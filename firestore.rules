@@ -1,0 +1,188 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Catalog data: curated via the seed script / Firebase console only.
+    // Public read, no client writes.
+    match /meals/{mealId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /ingredients/{ingredientId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /store_types/{storeTypeId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Managed via Firebase console (or a future admin tool) only — clients
+    // can never create a code or edit its terms, only atomically bump its
+    // redemption counter (see isValidPromoCodeRedemption).
+    match /promoCodes/{code} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && isValidPromoCodeRedemption();
+    }
+
+    // Per-device (anonymous auth) user data.
+    match /users/{uid} {
+      allow read, write: if false; // no fields live directly on this doc
+
+      match /weeklyPlan/{docId} {
+        allow read: if isOwner(uid);
+        allow write: if isOwner(uid) && isValidWeeklyPlan();
+      }
+
+      match /shoppingList/{docId} {
+        allow read: if isOwner(uid);
+        allow write: if isOwner(uid) && isValidShoppingList();
+      }
+
+      match /nutritionProfile/{docId} {
+        allow read: if isOwner(uid);
+        allow write: if isOwner(uid) && isValidNutritionProfile();
+      }
+
+      // A real multi-doc collection (unlike the singleton docs elsewhere in
+      // this file) — one doc per logged measurement. Update/delete allowed
+      // so a user can correct or remove a mis-entered reading; nothing else
+      // in the app relies on entries being immutable.
+      match /progressEntries/{docId} {
+        allow read: if isOwner(uid);
+        allow write: if isOwner(uid) && isValidProgressEntry();
+      }
+
+      // A free feature — favoriting is not gated by subscription tier.
+      match /favorites/{docId} {
+        allow read: if isOwner(uid);
+        allow write: if isOwner(uid) && isValidFavorites();
+      }
+
+      match /subscription/{docId} {
+        allow read: if isOwner(uid);
+        allow write: if isOwner(uid) && isValidEntitlement();
+      }
+
+      match /redeemedPromoCodes/{code} {
+        allow read: if isOwner(uid);
+        allow write: if isOwner(uid) && isValidRedeemedPromoCodeMarker();
+      }
+
+      // Create-only: once this doc exists, it can never be updated or
+      // deleted through the app, so claiming a free trial can only ever
+      // happen once per account via the normal client.
+      match /freeTrial/{docId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidFreeTrialMarker();
+        allow update, delete: if false;
+      }
+
+      // The required sign-up phone OTP step's marker — update-allowed
+      // (unlike freeTrial above) so a future "change phone number" flow
+      // can overwrite it without a rules change.
+      match /phoneVerification/{docId} {
+        allow read: if isOwner(uid);
+        allow write: if isOwner(uid) && isValidPhoneVerification();
+      }
+    }
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isValidWeeklyPlan() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['days'])
+        && data.keys().hasOnly(['days', 'generated_week_start', 'servings', 'generation_context'])
+        && data.days is map;
+    }
+
+    function isValidShoppingList() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['items']) && data.items is list;
+    }
+
+    function isValidFavorites() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['meal_ids']) && data.meal_ids is list;
+    }
+
+    // Not hasOnly(): several fields here are optional (target_weight_kg,
+    // dietary_preferences, meal_slot_share, ...) so this only checks that
+    // the always-required core fields are present with the right shape.
+    // Shape validation only — this cannot verify a purchase actually
+    // happened (that requires server-side receipt validation, e.g. a Cloud
+    // Function calling the Play Developer API / App Store Server API,
+    // which this project doesn't yet have). Documented as a known
+    // limitation: see the subscription feature's implementation summary.
+    function isValidEntitlement() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['tier', 'last_verified_at'])
+        && data.tier is string
+        && data.last_verified_at is string;
+    }
+
+    function isValidNutritionProfile() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['age', 'height_cm', 'current_weight_kg', 'sex', 'activity_level', 'goal', 'targets'])
+        && data.age is number
+        && data.height_cm is number
+        && data.current_weight_kg is number
+        && data.sex is string
+        && data.activity_level is string
+        && data.goal is string
+        && data.targets is map;
+    }
+
+    // Only permits redeeming an *existing* code (resource.data is null —
+    // and every field access below fails closed — for a doc that doesn't
+    // exist, so this can never be used to create one) by incrementing
+    // redeemed_count by exactly 1, only while the code is active and under
+    // its redemption cap, and never touching any other field (grants_days,
+    // max_redemptions, active, expires_at all stay exactly as configured).
+    // Doesn't check expires_at here (stored as an ISO string, not a native
+    // Timestamp, so it can't be compared against request.time in rules) —
+    // PromoCodeRepository checks that client-side before ever attempting
+    // the write; this rule's job is just the counter/cap/field-tamper
+    // invariants a client could otherwise abuse.
+    function isValidPromoCodeRedemption() {
+      let before = resource.data;
+      let after = request.resource.data;
+      return before.active == true
+        && (before.max_redemptions == null || before.redeemed_count < before.max_redemptions)
+        && after.redeemed_count == before.redeemed_count + 1
+        && after.active == before.active
+        && after.max_redemptions == before.max_redemptions
+        && after.expires_at == before.expires_at
+        && after.grants_days == before.grants_days;
+    }
+
+    function isValidRedeemedPromoCodeMarker() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['redeemed_at']) && data.redeemed_at is string;
+    }
+
+    function isValidProgressEntry() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['date', 'weight_kg'])
+        && data.date is string
+        && data.weight_kg is number;
+    }
+
+    function isValidFreeTrialMarker() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['claimed_at']) && data.claimed_at is string;
+    }
+
+    function isValidPhoneVerification() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['phone_number', 'verified_at'])
+        && data.phone_number is string
+        && data.verified_at is string;
+    }
+  }
+}

@@ -1,0 +1,2647 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ar.dart';
+import 'app_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('en')
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Molokheya'**
+  String get appTitle;
+
+  /// No description provided for @tabHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Meals'**
+  String get tabHome;
+
+  /// No description provided for @tabPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Planner'**
+  String get tabPlanner;
+
+  /// No description provided for @tabShoppingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping List'**
+  String get tabShoppingList;
+
+  /// No description provided for @tabFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find'**
+  String get tabFind;
+
+  /// No description provided for @tabNutrition.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get tabNutrition;
+
+  /// No description provided for @nutritionHubTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Nutrition'**
+  String get nutritionHubTitle;
+
+  /// No description provided for @tabMolokheyaPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Molokheya+'**
+  String get tabMolokheyaPlus;
+
+  /// No description provided for @favoriteCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite'**
+  String get favoriteCta;
+
+  /// No description provided for @unfavoriteCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get unfavoriteCta;
+
+  /// No description provided for @favoritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Favorites'**
+  String get favoritesTitle;
+
+  /// No description provided for @emptyFavoritesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet. Tap the heart on any meal to save it here.'**
+  String get emptyFavoritesMessage;
+
+  /// No description provided for @onboardingHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Molokheya'**
+  String get onboardingHeadline;
+
+  /// No description provided for @onboardingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your week with classic Egyptian meals.'**
+  String get onboardingSubtitle;
+
+  /// No description provided for @featuredMealsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Food Roulette 🎲'**
+  String get featuredMealsTitle;
+
+  /// No description provided for @featuredMealsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll pick for you!'**
+  String get featuredMealsSubtitle;
+
+  /// No description provided for @browseByCategoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse by Category'**
+  String get browseByCategoryTitle;
+
+  /// No description provided for @searchMealsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search meals…'**
+  String get searchMealsHint;
+
+  /// No description provided for @noMealSearchResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No meals match your search.'**
+  String get noMealSearchResults;
+
+  /// No description provided for @heroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan it. Cook it. Find what you\'re missing.'**
+  String get heroSubtitle;
+
+  /// No description provided for @heroPhrase1.
+  ///
+  /// In en, this message translates to:
+  /// **'What are we cooking today?'**
+  String get heroPhrase1;
+
+  /// No description provided for @heroPhrase2.
+  ///
+  /// In en, this message translates to:
+  /// **'Hungry? We have a plan.'**
+  String get heroPhrase2;
+
+  /// No description provided for @heroPhrase3.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week, deliciously planned.'**
+  String get heroPhrase3;
+
+  /// No description provided for @heroPhrase4.
+  ///
+  /// In en, this message translates to:
+  /// **'Good food doesn\'t need to be complicated.'**
+  String get heroPhrase4;
+
+  /// No description provided for @heroPhrase5.
+  ///
+  /// In en, this message translates to:
+  /// **'From our kitchen to yours.'**
+  String get heroPhrase5;
+
+  /// No description provided for @heroPhrase6.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook Egyptian. Eat happy.'**
+  String get heroPhrase6;
+
+  /// No description provided for @heroPhrase7.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure what to cook? We are.'**
+  String get heroPhrase7;
+
+  /// No description provided for @heroPhrase8.
+  ///
+  /// In en, this message translates to:
+  /// **'Less thinking. More eating.'**
+  String get heroPhrase8;
+
+  /// No description provided for @heroPhrase9.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next favorite meal is right here.'**
+  String get heroPhrase9;
+
+  /// No description provided for @heroPhrase10.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the fridge. We\'ll handle the rest.'**
+  String get heroPhrase10;
+
+  /// No description provided for @forYouTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'For You Today'**
+  String get forYouTodayTitle;
+
+  /// No description provided for @suggestionMissingIngredientsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You planned {meal} for {day}.'**
+  String suggestionMissingIngredientsTitle(String meal, String day);
+
+  /// No description provided for @suggestionMissingIngredientsSubtitleOne.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re missing {first}.'**
+  String suggestionMissingIngredientsSubtitleOne(String first);
+
+  /// No description provided for @suggestionMissingIngredientsSubtitleTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re missing {first} and {second}.'**
+  String suggestionMissingIngredientsSubtitleTwo(String first, String second);
+
+  /// No description provided for @suggestionMissingIngredientsSubtitleMany.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re missing {count} ingredients.'**
+  String suggestionMissingIngredientsSubtitleMany(int count);
+
+  /// No description provided for @suggestionFindIngredientsCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Find ingredients'**
+  String get suggestionFindIngredientsCta;
+
+  /// No description provided for @suggestionNearRecipeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re only {count} ingredients away from {meal}.'**
+  String suggestionNearRecipeTitle(int count, String meal);
+
+  /// No description provided for @suggestionNearRecipeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find what you\'re missing and start cooking.'**
+  String get suggestionNearRecipeSubtitle;
+
+  /// No description provided for @suggestionFridayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday calls for something special ❤️'**
+  String get suggestionFridayTitle;
+
+  /// No description provided for @suggestionFridaySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A meal made for the whole family.'**
+  String get suggestionFridaySubtitle;
+
+  /// No description provided for @suggestionFridayCta.
+  ///
+  /// In en, this message translates to:
+  /// **'See Friday favorites'**
+  String get suggestionFridayCta;
+
+  /// No description provided for @suggestionEveningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s getting late. Dinner in 20 minutes?'**
+  String get suggestionEveningTitle;
+
+  /// No description provided for @suggestionEveningSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s find you something quick.'**
+  String get suggestionEveningSubtitle;
+
+  /// No description provided for @suggestionEveningCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me'**
+  String get suggestionEveningCta;
+
+  /// No description provided for @suggestionPantryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Got eggs, basterma and bread? Dinner solved.'**
+  String get suggestionPantryTitle;
+
+  /// No description provided for @suggestionPantrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn what you have into a meal.'**
+  String get suggestionPantrySubtitle;
+
+  /// No description provided for @suggestionPantryCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Start cooking'**
+  String get suggestionPantryCta;
+
+  /// No description provided for @suggestionWeatherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s hot today. Let\'s keep cooking light.'**
+  String get suggestionWeatherTitle;
+
+  /// No description provided for @suggestionWeatherSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try something fresh and quick.'**
+  String get suggestionWeatherSubtitle;
+
+  /// No description provided for @suggestionWeatherCta.
+  ///
+  /// In en, this message translates to:
+  /// **'See light meals'**
+  String get suggestionWeatherCta;
+
+  /// No description provided for @suggestionDiscoveryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure what to cook today?'**
+  String get suggestionDiscoveryTitle;
+
+  /// No description provided for @suggestionDiscoverySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Here\'s something delicious to try.'**
+  String get suggestionDiscoverySubtitle;
+
+  /// No description provided for @suggestionDiscoveryCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get suggestionDiscoveryCta;
+
+  /// No description provided for @yourWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Week'**
+  String get yourWeekTitle;
+
+  /// No description provided for @yourWeekEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week is looking a little hungry 👀'**
+  String get yourWeekEmptyTitle;
+
+  /// No description provided for @yourWeekEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your meals and let Molokheya do the thinking.'**
+  String get yourWeekEmptySubtitle;
+
+  /// No description provided for @yourWeekPlanCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan my week'**
+  String get yourWeekPlanCta;
+
+  /// No description provided for @yourWeekViewPlannerCta.
+  ///
+  /// In en, this message translates to:
+  /// **'View Planner'**
+  String get yourWeekViewPlannerCta;
+
+  /// No description provided for @whatCanICookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What can I cook?'**
+  String get whatCanICookTitle;
+
+  /// No description provided for @whatCanICookSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what you have. We\'ll find the meal.'**
+  String get whatCanICookSubtitle;
+
+  /// No description provided for @whatCanICookCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose ingredients'**
+  String get whatCanICookCta;
+
+  /// No description provided for @whatCanICookInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Select what you have, and we\'ll show meals you can make.'**
+  String get whatCanICookInstructions;
+
+  /// No description provided for @whatCanICookEmptyResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching meals yet — try selecting a few more ingredients.'**
+  String get whatCanICookEmptyResults;
+
+  /// No description provided for @whatCanICookNoSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick some ingredients to see meals you can make.'**
+  String get whatCanICookNoSelection;
+
+  /// No description provided for @surpriseRevealTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We picked for you!'**
+  String get surpriseRevealTitle;
+
+  /// No description provided for @surpriseViewMealCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s cook it!'**
+  String get surpriseViewMealCta;
+
+  /// No description provided for @whatCanICookReadyBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to cook'**
+  String get whatCanICookReadyBadge;
+
+  /// No description provided for @whatCanICookMissingBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} missing'**
+  String whatCanICookMissingBadge(int count);
+
+  /// No description provided for @chooseLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get chooseLanguage;
+
+  /// No description provided for @languageArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get languageArabic;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @continueButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueButton;
+
+  /// No description provided for @searchTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Search ingredients'**
+  String get searchTooltip;
+
+  /// No description provided for @authSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get authSignInTitle;
+
+  /// No description provided for @authSignUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get authSignUpTitle;
+
+  /// No description provided for @authEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authEmailLabel;
+
+  /// No description provided for @authPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPasswordLabel;
+
+  /// No description provided for @authConfirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get authConfirmPasswordLabel;
+
+  /// No description provided for @authSignInButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get authSignInButton;
+
+  /// No description provided for @authSignUpButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get authSignUpButton;
+
+  /// No description provided for @authContinueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get authContinueWithGoogle;
+
+  /// No description provided for @authOrDivider.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get authOrDivider;
+
+  /// No description provided for @authNoAccountPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account? Sign up'**
+  String get authNoAccountPrompt;
+
+  /// No description provided for @authHaveAccountPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get authHaveAccountPrompt;
+
+  /// No description provided for @authPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords don\'t match'**
+  String get authPasswordMismatch;
+
+  /// No description provided for @authGenericError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong: {message}'**
+  String authGenericError(String message);
+
+  /// No description provided for @authPhoneVerificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify Your Phone'**
+  String get authPhoneVerificationTitle;
+
+  /// No description provided for @authPhoneVerificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One last step — confirm your phone number so your account is protected.'**
+  String get authPhoneVerificationBody;
+
+  /// No description provided for @authPhoneNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get authPhoneNumberLabel;
+
+  /// No description provided for @authPhoneNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'10XXXXXXXX'**
+  String get authPhoneNumberHint;
+
+  /// No description provided for @authPhoneInvalidError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid Egyptian phone number.'**
+  String get authPhoneInvalidError;
+
+  /// No description provided for @authSendCodeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Code'**
+  String get authSendCodeButton;
+
+  /// No description provided for @authOtpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the Code'**
+  String get authOtpTitle;
+
+  /// No description provided for @authOtpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to {phoneNumber}.'**
+  String authOtpBody(String phoneNumber);
+
+  /// No description provided for @authOtpCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code'**
+  String get authOtpCodeLabel;
+
+  /// No description provided for @authOtpInvalidError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code.'**
+  String get authOtpInvalidError;
+
+  /// No description provided for @authVerifyCodeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get authVerifyCodeButton;
+
+  /// No description provided for @authResendCodeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get authResendCodeButton;
+
+  /// No description provided for @authChangeNumberButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different number'**
+  String get authChangeNumberButton;
+
+  /// No description provided for @authNotYouSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Not you? Sign out'**
+  String get authNotYouSignOut;
+
+  /// No description provided for @settingsSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get settingsSignOut;
+
+  /// No description provided for @settingsSignedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {email}'**
+  String settingsSignedInAs(String email);
+
+  /// No description provided for @emptyMealsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No meals yet. Once the catalog is seeded, they\'ll show up here.'**
+  String get emptyMealsMessage;
+
+  /// No description provided for @seeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'See more'**
+  String get seeMore;
+
+  /// No description provided for @seeLess.
+  ///
+  /// In en, this message translates to:
+  /// **'See less'**
+  String get seeLess;
+
+  /// No description provided for @categoryBreakfast.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast'**
+  String get categoryBreakfast;
+
+  /// No description provided for @categoryMainDish.
+  ///
+  /// In en, this message translates to:
+  /// **'Main Dish'**
+  String get categoryMainDish;
+
+  /// No description provided for @categorySide.
+  ///
+  /// In en, this message translates to:
+  /// **'Side'**
+  String get categorySide;
+
+  /// No description provided for @categorySoupStew.
+  ///
+  /// In en, this message translates to:
+  /// **'Soup & Stew'**
+  String get categorySoupStew;
+
+  /// No description provided for @categoryDessert.
+  ///
+  /// In en, this message translates to:
+  /// **'Dessert'**
+  String get categoryDessert;
+
+  /// No description provided for @prepTimeMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min prep'**
+  String prepTimeMinutes(int minutes);
+
+  /// No description provided for @cookTimeMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min cook'**
+  String cookTimeMinutes(int minutes);
+
+  /// No description provided for @servingsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Servings'**
+  String get servingsLabel;
+
+  /// No description provided for @ingredientsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients'**
+  String get ingredientsHeading;
+
+  /// No description provided for @stepsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get stepsHeading;
+
+  /// No description provided for @viewFullRecipeCta.
+  ///
+  /// In en, this message translates to:
+  /// **'View full recipe'**
+  String get viewFullRecipeCta;
+
+  /// No description provided for @addToPlanButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to weekly plan'**
+  String get addToPlanButton;
+
+  /// No description provided for @chooseDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to which day?'**
+  String get chooseDayTitle;
+
+  /// No description provided for @clearDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this day'**
+  String get clearDay;
+
+  /// No description provided for @mealAddedToDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to {day}'**
+  String mealAddedToDay(String day);
+
+  /// No description provided for @planTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This Week'**
+  String get planTitle;
+
+  /// No description provided for @tapToChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to choose a meal'**
+  String get tapToChoose;
+
+  /// No description provided for @addMealToDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a meal'**
+  String get addMealToDay;
+
+  /// No description provided for @chooseCategoryPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a category'**
+  String get chooseCategoryPrompt;
+
+  /// No description provided for @generateShoppingListButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate shopping list'**
+  String get generateShoppingListButton;
+
+  /// No description provided for @emptyPlanMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No meals planned yet. Tap a day to add one.'**
+  String get emptyPlanMessage;
+
+  /// No description provided for @autoManagedPlanBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-planned for you every week from your Egyptian Diet profile. Edit your profile to change what shows up.'**
+  String get autoManagedPlanBanner;
+
+  /// No description provided for @premiumNoPlanYetMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your Egyptian Diet profile to get a personalized weekly plan, automatically.'**
+  String get premiumNoPlanYetMessage;
+
+  /// No description provided for @regeneratePlanTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate this week\'s plan'**
+  String get regeneratePlanTooltip;
+
+  /// No description provided for @noSuitableMealForDayMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No meal matched your profile for this day.'**
+  String get noSuitableMealForDayMessage;
+
+  /// No description provided for @shoppingListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping List'**
+  String get shoppingListTitle;
+
+  /// No description provided for @addItemButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get addItemButton;
+
+  /// No description provided for @addItemDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item'**
+  String get addItemDialogTitle;
+
+  /// No description provided for @addItemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Paper towels'**
+  String get addItemHint;
+
+  /// No description provided for @shareListButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareListButton;
+
+  /// No description provided for @emptyShoppingListMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your shopping list is empty. Generate it from your weekly plan.'**
+  String get emptyShoppingListMessage;
+
+  /// No description provided for @removeItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeItem;
+
+  /// No description provided for @searchIngredientTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find an ingredient'**
+  String get searchIngredientTitle;
+
+  /// No description provided for @searchIngredientHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for an ingredient…'**
+  String get searchIngredientHint;
+
+  /// No description provided for @usuallyAvailableAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually available at'**
+  String get usuallyAvailableAt;
+
+  /// No description provided for @noIngredientResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No ingredients found.'**
+  String get noIngredientResults;
+
+  /// No description provided for @searchStartPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Start typing to find an ingredient and where to buy it.'**
+  String get searchStartPrompt;
+
+  /// No description provided for @openInMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Maps'**
+  String get openInMaps;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @languageSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageSectionTitle;
+
+  /// No description provided for @aboutSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutSectionTitle;
+
+  /// No description provided for @aboutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Molokheya helps you plan a week of classic Egyptian meals and turns your plan into a shopping list automatically — no more standing in the kitchen wondering what\'s for dinner or what you\'re missing.'**
+  String get aboutBody;
+
+  /// No description provided for @aboutBodyPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'With Molokheya+, it goes further: tell us your goals and we build a personalized weekly nutrition plan with exact calories, macros, and portions for every meal, and keep it up to date as your needs change.'**
+  String get aboutBodyPremium;
+
+  /// No description provided for @aboutBodyPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Every recipe is real home-style Egyptian cooking, never AI-generated. Your profile and progress data stay private to your account.'**
+  String get aboutBodyPrivacy;
+
+  /// No description provided for @daySat.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturday'**
+  String get daySat;
+
+  /// No description provided for @daySun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get daySun;
+
+  /// No description provided for @dayMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get dayMon;
+
+  /// No description provided for @dayTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuesday'**
+  String get dayTue;
+
+  /// No description provided for @dayWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wednesday'**
+  String get dayWed;
+
+  /// No description provided for @dayThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday'**
+  String get dayThu;
+
+  /// No description provided for @dayFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday'**
+  String get dayFri;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @doneButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get doneButton;
+
+  /// No description provided for @storeCategorySupermarket.
+  ///
+  /// In en, this message translates to:
+  /// **'Supermarket'**
+  String get storeCategorySupermarket;
+
+  /// No description provided for @storeCategorySouk.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Souk / Greengrocer'**
+  String get storeCategorySouk;
+
+  /// No description provided for @storeCategoryButcher.
+  ///
+  /// In en, this message translates to:
+  /// **'Butcher'**
+  String get storeCategoryButcher;
+
+  /// No description provided for @storeCategorySpiceShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Spice Shop'**
+  String get storeCategorySpiceShop;
+
+  /// No description provided for @storeCategoryBakery.
+  ///
+  /// In en, this message translates to:
+  /// **'Bakery'**
+  String get storeCategoryBakery;
+
+  /// No description provided for @storeCategoryFishmonger.
+  ///
+  /// In en, this message translates to:
+  /// **'Fishmonger'**
+  String get storeCategoryFishmonger;
+
+  /// No description provided for @sectionProduce.
+  ///
+  /// In en, this message translates to:
+  /// **'Produce'**
+  String get sectionProduce;
+
+  /// No description provided for @sectionMeatPoultry.
+  ///
+  /// In en, this message translates to:
+  /// **'Meat & Poultry'**
+  String get sectionMeatPoultry;
+
+  /// No description provided for @sectionFish.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish'**
+  String get sectionFish;
+
+  /// No description provided for @sectionDairy.
+  ///
+  /// In en, this message translates to:
+  /// **'Dairy'**
+  String get sectionDairy;
+
+  /// No description provided for @sectionPantry.
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry'**
+  String get sectionPantry;
+
+  /// No description provided for @sectionSpice.
+  ///
+  /// In en, this message translates to:
+  /// **'Spices'**
+  String get sectionSpice;
+
+  /// No description provided for @sectionLegume.
+  ///
+  /// In en, this message translates to:
+  /// **'Legumes & Dried Beans'**
+  String get sectionLegume;
+
+  /// No description provided for @sectionBreadGrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Bread & Grains'**
+  String get sectionBreadGrain;
+
+  /// No description provided for @sectionOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get sectionOther;
+
+  /// No description provided for @nutritionProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Nutrition Profile'**
+  String get nutritionProfileTitle;
+
+  /// No description provided for @nutritionCreateCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Create My Nutrition Profile'**
+  String get nutritionCreateCta;
+
+  /// No description provided for @nutritionEditCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get nutritionEditCta;
+
+  /// No description provided for @viewProgressTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'View progress'**
+  String get viewProgressTooltip;
+
+  /// No description provided for @nutritionResetCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Profile'**
+  String get nutritionResetCta;
+
+  /// No description provided for @nutritionDeleteCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Nutrition Profile'**
+  String get nutritionDeleteCta;
+
+  /// No description provided for @nutritionDeleteConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This will delete your nutrition profile. Your saved recipes and weekly plan will not be affected.'**
+  String get nutritionDeleteConfirmMessage;
+
+  /// No description provided for @nutritionSaveCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Profile'**
+  String get nutritionSaveCta;
+
+  /// No description provided for @nutritionSectionBasicInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic Information'**
+  String get nutritionSectionBasicInfo;
+
+  /// No description provided for @nutritionAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get nutritionAge;
+
+  /// No description provided for @nutritionHeightCm.
+  ///
+  /// In en, this message translates to:
+  /// **'Height (cm)'**
+  String get nutritionHeightCm;
+
+  /// No description provided for @nutritionCurrentWeightKg.
+  ///
+  /// In en, this message translates to:
+  /// **'Current weight (kg)'**
+  String get nutritionCurrentWeightKg;
+
+  /// No description provided for @nutritionTargetWeightKg.
+  ///
+  /// In en, this message translates to:
+  /// **'Target weight (kg) — optional'**
+  String get nutritionTargetWeightKg;
+
+  /// No description provided for @nutritionSex.
+  ///
+  /// In en, this message translates to:
+  /// **'Biological sex'**
+  String get nutritionSex;
+
+  /// No description provided for @nutritionSexNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Used only for calorie calculations'**
+  String get nutritionSexNote;
+
+  /// No description provided for @nutritionSexMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get nutritionSexMale;
+
+  /// No description provided for @nutritionSexFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get nutritionSexFemale;
+
+  /// No description provided for @nutritionActivityLevelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity Level'**
+  String get nutritionActivityLevelTitle;
+
+  /// No description provided for @activitySedentary.
+  ///
+  /// In en, this message translates to:
+  /// **'Sedentary'**
+  String get activitySedentary;
+
+  /// No description provided for @activitySedentaryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Little or no exercise, a desk job'**
+  String get activitySedentaryDesc;
+
+  /// No description provided for @activityLightlyActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Lightly active'**
+  String get activityLightlyActive;
+
+  /// No description provided for @activityLightlyActiveDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Light exercise 1-3 days a week'**
+  String get activityLightlyActiveDesc;
+
+  /// No description provided for @activityModeratelyActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderately active'**
+  String get activityModeratelyActive;
+
+  /// No description provided for @activityModeratelyActiveDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate exercise 3-5 days a week'**
+  String get activityModeratelyActiveDesc;
+
+  /// No description provided for @activityVeryActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Very active'**
+  String get activityVeryActive;
+
+  /// No description provided for @activityVeryActiveDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard exercise 6-7 days a week'**
+  String get activityVeryActiveDesc;
+
+  /// No description provided for @activityExtremelyActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Extremely active'**
+  String get activityExtremelyActive;
+
+  /// No description provided for @activityExtremelyActiveDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Very hard training or a physical job, sometimes twice a day'**
+  String get activityExtremelyActiveDesc;
+
+  /// No description provided for @nutritionGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Goal'**
+  String get nutritionGoalTitle;
+
+  /// No description provided for @goalMaintain.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintain weight'**
+  String get goalMaintain;
+
+  /// No description provided for @goalLoseGradually.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose weight gradually'**
+  String get goalLoseGradually;
+
+  /// No description provided for @goalGainGradually.
+  ///
+  /// In en, this message translates to:
+  /// **'Gain weight gradually'**
+  String get goalGainGradually;
+
+  /// No description provided for @goalCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Use custom nutrition targets'**
+  String get goalCustom;
+
+  /// No description provided for @nutritionCalculatedTargetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated Daily Target'**
+  String get nutritionCalculatedTargetTitle;
+
+  /// No description provided for @nutritionCalculationExplanationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How this was calculated'**
+  String get nutritionCalculationExplanationTitle;
+
+  /// No description provided for @nutritionRestingCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated resting calorie needs'**
+  String get nutritionRestingCalories;
+
+  /// No description provided for @nutritionActivityAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity-adjusted estimate'**
+  String get nutritionActivityAdjustment;
+
+  /// No description provided for @nutritionGoalAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal adjustment'**
+  String get nutritionGoalAdjustment;
+
+  /// No description provided for @nutritionFinalEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated daily calorie target'**
+  String get nutritionFinalEstimate;
+
+  /// No description provided for @nutritionBelowSafetyFloorWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This calculated value is quite low, so we\'ve suggested a safer minimum instead. Consider using a manual target or speaking with a qualified dietitian or doctor.'**
+  String get nutritionBelowSafetyFloorWarning;
+
+  /// No description provided for @nutritionEstimateNotPrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'These are estimates for general informational purposes, not a medical prescription.'**
+  String get nutritionEstimateNotPrescription;
+
+  /// No description provided for @nutritionManualModeToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set my own targets manually'**
+  String get nutritionManualModeToggle;
+
+  /// No description provided for @nutritionDailyCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily calories (kcal)'**
+  String get nutritionDailyCalories;
+
+  /// No description provided for @nutritionDailyProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily protein (g)'**
+  String get nutritionDailyProtein;
+
+  /// No description provided for @nutritionDailyCarbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily carbohydrates (g)'**
+  String get nutritionDailyCarbs;
+
+  /// No description provided for @nutritionDailyFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily fat (g)'**
+  String get nutritionDailyFat;
+
+  /// No description provided for @nutritionDailyFiber.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily fiber (g)'**
+  String get nutritionDailyFiber;
+
+  /// No description provided for @nutritionSodiumLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Sodium limit (mg) — optional'**
+  String get nutritionSodiumLimit;
+
+  /// No description provided for @nutritionSugarLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugar limit (g) — optional'**
+  String get nutritionSugarLimit;
+
+  /// No description provided for @nutritionSatFatLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturated fat limit (g) — optional'**
+  String get nutritionSatFatLimit;
+
+  /// No description provided for @nutritionAllergiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies & Intolerances'**
+  String get nutritionAllergiesTitle;
+
+  /// No description provided for @nutritionPreferencesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dietary Preferences'**
+  String get nutritionPreferencesTitle;
+
+  /// No description provided for @nutritionReligiousTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Religious & Ingredient Preferences'**
+  String get nutritionReligiousTitle;
+
+  /// No description provided for @allergyLactoseIntolerance.
+  ///
+  /// In en, this message translates to:
+  /// **'Lactose intolerance'**
+  String get allergyLactoseIntolerance;
+
+  /// No description provided for @allergyMilkAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk allergy'**
+  String get allergyMilkAllergy;
+
+  /// No description provided for @allergyEggAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Egg allergy'**
+  String get allergyEggAllergy;
+
+  /// No description provided for @allergyGlutenAvoidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Gluten intolerance or avoidance'**
+  String get allergyGlutenAvoidance;
+
+  /// No description provided for @allergyWheatAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat allergy'**
+  String get allergyWheatAllergy;
+
+  /// No description provided for @allergyPeanutAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Peanut allergy'**
+  String get allergyPeanutAllergy;
+
+  /// No description provided for @allergyTreeNutAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree-nut allergy'**
+  String get allergyTreeNutAllergy;
+
+  /// No description provided for @allergySesameAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sesame allergy'**
+  String get allergySesameAllergy;
+
+  /// No description provided for @allergySoyAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Soy allergy'**
+  String get allergySoyAllergy;
+
+  /// No description provided for @allergyFishAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish allergy'**
+  String get allergyFishAllergy;
+
+  /// No description provided for @allergyShellfishAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Shellfish allergy'**
+  String get allergyShellfishAllergy;
+
+  /// No description provided for @prefVegetarian.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetarian'**
+  String get prefVegetarian;
+
+  /// No description provided for @prefVegan.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegan'**
+  String get prefVegan;
+
+  /// No description provided for @prefPescatarian.
+  ///
+  /// In en, this message translates to:
+  /// **'Pescatarian'**
+  String get prefPescatarian;
+
+  /// No description provided for @prefNoRedMeat.
+  ///
+  /// In en, this message translates to:
+  /// **'No red meat'**
+  String get prefNoRedMeat;
+
+  /// No description provided for @prefNoPoultry.
+  ///
+  /// In en, this message translates to:
+  /// **'No poultry'**
+  String get prefNoPoultry;
+
+  /// No description provided for @prefNoSeafood.
+  ///
+  /// In en, this message translates to:
+  /// **'No seafood'**
+  String get prefNoSeafood;
+
+  /// No description provided for @prefLowFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Low fat'**
+  String get prefLowFat;
+
+  /// No description provided for @prefLowSatFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Low saturated fat'**
+  String get prefLowSatFat;
+
+  /// No description provided for @prefLowSodium.
+  ///
+  /// In en, this message translates to:
+  /// **'Low sodium'**
+  String get prefLowSodium;
+
+  /// No description provided for @prefLowSugar.
+  ///
+  /// In en, this message translates to:
+  /// **'Low sugar'**
+  String get prefLowSugar;
+
+  /// No description provided for @prefHighProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'High protein'**
+  String get prefHighProtein;
+
+  /// No description provided for @prefHighFiber.
+  ///
+  /// In en, this message translates to:
+  /// **'High fiber'**
+  String get prefHighFiber;
+
+  /// No description provided for @prefLowerCarb.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower carbohydrate'**
+  String get prefLowerCarb;
+
+  /// No description provided for @religHalalOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Halal ingredients only'**
+  String get religHalalOnly;
+
+  /// No description provided for @religNoPork.
+  ///
+  /// In en, this message translates to:
+  /// **'No pork-derived ingredients'**
+  String get religNoPork;
+
+  /// No description provided for @religSyamiFasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Syami (Coptic Christian fasting)'**
+  String get religSyamiFasting;
+
+  /// No description provided for @nutritionExcludedIngredientsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Excluded Ingredients'**
+  String get nutritionExcludedIngredientsTitle;
+
+  /// No description provided for @nutritionDislikedIngredientsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients You Dislike'**
+  String get nutritionDislikedIngredientsTitle;
+
+  /// No description provided for @nutritionAddIngredient.
+  ///
+  /// In en, this message translates to:
+  /// **'Add ingredient'**
+  String get nutritionAddIngredient;
+
+  /// No description provided for @nutritionDisclaimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please note'**
+  String get nutritionDisclaimerTitle;
+
+  /// No description provided for @nutritionDisclaimerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition values and daily targets are estimates for general informational purposes. They are not medical advice. People with medical conditions, allergies, pregnancy, eating disorders, or specialized nutritional needs should consult a qualified healthcare professional.'**
+  String get nutritionDisclaimerBody;
+
+  /// No description provided for @nutritionUnder18Label.
+  ///
+  /// In en, this message translates to:
+  /// **'I am under 18'**
+  String get nutritionUnder18Label;
+
+  /// No description provided for @nutritionPregnantLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'I am pregnant or breastfeeding'**
+  String get nutritionPregnantLabel;
+
+  /// No description provided for @nutritionMedicalDietLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'I follow a medically prescribed diet'**
+  String get nutritionMedicalDietLabel;
+
+  /// No description provided for @nutritionSafetyRedirectMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on what you\'ve told us, we recommend manual targets and a conversation with a qualified professional instead of an automatic calculation.'**
+  String get nutritionSafetyRedirectMessage;
+
+  /// No description provided for @nutritionNoProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s build your plan'**
+  String get nutritionNoProfileTitle;
+
+  /// No description provided for @nutritionNoProfileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us your goals, activity level, and any dietary needs — we\'ll turn it into a personalized weekly meal plan with exact calories, macros, and portions, ready in a couple of minutes.'**
+  String get nutritionNoProfileBody;
+
+  /// No description provided for @nutritionSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition'**
+  String get nutritionSectionTitle;
+
+  /// No description provided for @nutritionServingSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Serving size'**
+  String get nutritionServingSize;
+
+  /// No description provided for @nutritionServings.
+  ///
+  /// In en, this message translates to:
+  /// **'Servings'**
+  String get nutritionServings;
+
+  /// No description provided for @nutritionCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories'**
+  String get nutritionCalories;
+
+  /// No description provided for @nutritionProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein'**
+  String get nutritionProtein;
+
+  /// No description provided for @nutritionCarbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbohydrates'**
+  String get nutritionCarbs;
+
+  /// No description provided for @nutritionFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat'**
+  String get nutritionFat;
+
+  /// No description provided for @nutritionSatFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturated fat'**
+  String get nutritionSatFat;
+
+  /// No description provided for @nutritionFiber.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiber'**
+  String get nutritionFiber;
+
+  /// No description provided for @nutritionSugar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugar'**
+  String get nutritionSugar;
+
+  /// No description provided for @nutritionSodium.
+  ///
+  /// In en, this message translates to:
+  /// **'Sodium'**
+  String get nutritionSodium;
+
+  /// No description provided for @nutritionDataIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition information is awaiting review.'**
+  String get nutritionDataIncomplete;
+
+  /// No description provided for @nutritionPerServing.
+  ///
+  /// In en, this message translates to:
+  /// **'Per serving'**
+  String get nutritionPerServing;
+
+  /// No description provided for @nutritionForYourServing.
+  ///
+  /// In en, this message translates to:
+  /// **'For your serving'**
+  String get nutritionForYourServing;
+
+  /// No description provided for @allergenBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergen information'**
+  String get allergenBannerTitle;
+
+  /// No description provided for @allergenBannerCrossContamination.
+  ///
+  /// In en, this message translates to:
+  /// **'This kitchen may prepare other dishes containing allergens not listed here.'**
+  String get allergenBannerCrossContamination;
+
+  /// No description provided for @whyThisFitsYouTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why this meal fits you'**
+  String get whyThisFitsYouTitle;
+
+  /// No description provided for @doesNotFitProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Doesn\'t fit your profile'**
+  String get doesNotFitProfileTitle;
+
+  /// No description provided for @reasonFitsCalorieTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Fits your calorie target'**
+  String get reasonFitsCalorieTarget;
+
+  /// No description provided for @reasonHighProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'High in protein'**
+  String get reasonHighProtein;
+
+  /// No description provided for @reasonGoodFiber.
+  ///
+  /// In en, this message translates to:
+  /// **'Good source of fiber'**
+  String get reasonGoodFiber;
+
+  /// No description provided for @reasonWithinFatLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Within your selected fat limit'**
+  String get reasonWithinFatLimit;
+
+  /// No description provided for @reasonWithinSatFatLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Within your saturated fat limit'**
+  String get reasonWithinSatFatLimit;
+
+  /// No description provided for @reasonWithinSodiumLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Within your sodium limit'**
+  String get reasonWithinSodiumLimit;
+
+  /// No description provided for @reasonWithinSugarLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Within your sugar limit'**
+  String get reasonWithinSugarLimit;
+
+  /// No description provided for @reasonNutritionDataIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition information is awaiting review'**
+  String get reasonNutritionDataIncomplete;
+
+  /// No description provided for @violatesStrictAllergyReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains {allergy}'**
+  String violatesStrictAllergyReason(String allergy);
+
+  /// No description provided for @violatesStrictPreferenceReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflicts with your {preference} preference'**
+  String violatesStrictPreferenceReason(String preference);
+
+  /// No description provided for @violatesExcludedIngredientReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains {ingredient}, which you\'ve excluded'**
+  String violatesExcludedIngredientReason(String ingredient);
+
+  /// No description provided for @violatesDislikedIngredientReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains {ingredient}, which you dislike'**
+  String violatesDislikedIngredientReason(String ingredient);
+
+  /// No description provided for @plannerNutritionSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned Nutrition'**
+  String get plannerNutritionSummaryTitle;
+
+  /// No description provided for @plannerTargetBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Below target'**
+  String get plannerTargetBelow;
+
+  /// No description provided for @plannerTargetNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Near target'**
+  String get plannerTargetNear;
+
+  /// No description provided for @plannerTargetAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'Above target'**
+  String get plannerTargetAbove;
+
+  /// No description provided for @substituteIngredientCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Substitute this ingredient'**
+  String get substituteIngredientCta;
+
+  /// No description provided for @substituteIngredientTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Substitute ingredient'**
+  String get substituteIngredientTitle;
+
+  /// No description provided for @substituteUseOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Use original ingredient'**
+  String get substituteUseOriginal;
+
+  /// No description provided for @substituteMayChangeTasteNote.
+  ///
+  /// In en, this message translates to:
+  /// **'May change the taste or texture'**
+  String get substituteMayChangeTasteNote;
+
+  /// No description provided for @substitutedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Substituted'**
+  String get substitutedBadge;
+
+  /// No description provided for @premiumLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock with Molokheya+'**
+  String get premiumLockedTitle;
+
+  /// No description provided for @premiumLockedGenericDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is part of Molokheya+.'**
+  String get premiumLockedGenericDescription;
+
+  /// No description provided for @premiumUnlockCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Molokheya+'**
+  String get premiumUnlockCta;
+
+  /// No description provided for @subscriptionScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Molokheya+'**
+  String get subscriptionScreenTitle;
+
+  /// No description provided for @subscriptionHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Molokheya+'**
+  String get subscriptionHeroTitle;
+
+  /// No description provided for @subscriptionHeroTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Egyptian diet, personalized — calories, macros, and meals picked to fit you.'**
+  String get subscriptionHeroTagline;
+
+  /// No description provided for @subscriptionBenefitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What you get'**
+  String get subscriptionBenefitsTitle;
+
+  /// No description provided for @benefitNutritionProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalized calorie & macro targets'**
+  String get benefitNutritionProfile;
+
+  /// No description provided for @benefitSmartRecommendations.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart meal recommendations that fit your goals'**
+  String get benefitSmartRecommendations;
+
+  /// No description provided for @benefitAllergyFiltering.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergy & dietary restriction filtering'**
+  String get benefitAllergyFiltering;
+
+  /// No description provided for @benefitDashboardTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly nutrition dashboard & macro tracking'**
+  String get benefitDashboardTracking;
+
+  /// No description provided for @benefitFiltersSubstitutions.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced nutrition filters & ingredient substitutions'**
+  String get benefitFiltersSubstitutions;
+
+  /// No description provided for @benefitFutureFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Future premium features'**
+  String get benefitFutureFeatures;
+
+  /// No description provided for @planMonthlyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get planMonthlyLabel;
+
+  /// No description provided for @planYearlyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get planYearlyLabel;
+
+  /// No description provided for @planYearlySavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {percent}%'**
+  String planYearlySavings(int percent);
+
+  /// No description provided for @subscribeCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe'**
+  String get subscribeCta;
+
+  /// No description provided for @restorePurchasesCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Purchases'**
+  String get restorePurchasesCta;
+
+  /// No description provided for @restorePurchasesSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your purchases have been restored.'**
+  String get restorePurchasesSuccess;
+
+  /// No description provided for @restorePurchasesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No previous purchase was found for this account.'**
+  String get restorePurchasesNone;
+
+  /// No description provided for @purchaseErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong completing the purchase. Please try again.'**
+  String get purchaseErrorGeneric;
+
+  /// No description provided for @purchaseInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing...'**
+  String get purchaseInProgress;
+
+  /// No description provided for @termsOfServiceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsOfServiceLabel;
+
+  /// No description provided for @privacyPolicyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicyLabel;
+
+  /// No description provided for @linkNotAvailableYet.
+  ///
+  /// In en, this message translates to:
+  /// **'This page isn\'t published yet.'**
+  String get linkNotAvailableYet;
+
+  /// No description provided for @faqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequently Asked Questions'**
+  String get faqTitle;
+
+  /// No description provided for @faqQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I cancel anytime?'**
+  String get faqQ1;
+
+  /// No description provided for @faqA1.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes — cancel anytime from your device\'s subscription settings. You\'ll keep Molokheya+ until the current billing period ends.'**
+  String get faqA1;
+
+  /// No description provided for @faqQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens to my data if I cancel?'**
+  String get faqQ2;
+
+  /// No description provided for @faqA2.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is deleted. Your nutrition profile, weekly plan, and saved preferences stay exactly as they are — premium features are simply paused until you subscribe again.'**
+  String get faqA2;
+
+  /// No description provided for @faqQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this medical advice?'**
+  String get faqQ3;
+
+  /// No description provided for @faqA3.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Molokheya+ gives general nutrition estimates for everyday planning, not medical advice — see the disclaimer on your nutrition profile.'**
+  String get faqA3;
+
+  /// No description provided for @faqQ4.
+  ///
+  /// In en, this message translates to:
+  /// **'Which payment methods are supported?'**
+  String get faqQ4;
+
+  /// No description provided for @faqA4.
+  ///
+  /// In en, this message translates to:
+  /// **'Whatever payment method is already on file with your Google Play or App Store account.'**
+  String get faqA4;
+
+  /// No description provided for @comparisonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare Plans'**
+  String get comparisonTitle;
+
+  /// No description provided for @comparisonFreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Molokheya'**
+  String get comparisonFreeTitle;
+
+  /// No description provided for @comparisonPremiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Molokheya+'**
+  String get comparisonPremiumTitle;
+
+  /// No description provided for @compareRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian recipes'**
+  String get compareRecipes;
+
+  /// No description provided for @compareCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe categories'**
+  String get compareCategories;
+
+  /// No description provided for @compareSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get compareSearch;
+
+  /// No description provided for @compareIngredientsDb.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients database'**
+  String get compareIngredientsDb;
+
+  /// No description provided for @compareFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get compareFavorites;
+
+  /// No description provided for @compareShoppingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping list'**
+  String get compareShoppingList;
+
+  /// No description provided for @compareBasicPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic weekly meal planner'**
+  String get compareBasicPlanner;
+
+  /// No description provided for @compareBasicNutrition.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic nutrition information'**
+  String get compareBasicNutrition;
+
+  /// No description provided for @comparePersonalizedProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalized nutrition profile'**
+  String get comparePersonalizedProfile;
+
+  /// No description provided for @compareDailyCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily calorie calculation'**
+  String get compareDailyCalories;
+
+  /// No description provided for @compareMacroTargets.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily macro targets'**
+  String get compareMacroTargets;
+
+  /// No description provided for @compareSmartRecommendations.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart meal recommendations'**
+  String get compareSmartRecommendations;
+
+  /// No description provided for @compareAllergyFiltering.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergy & dietary filtering'**
+  String get compareAllergyFiltering;
+
+  /// No description provided for @compareWeeklyDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly nutrition dashboard'**
+  String get compareWeeklyDashboard;
+
+  /// No description provided for @compareMacroTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily macro tracking'**
+  String get compareMacroTracking;
+
+  /// No description provided for @compareSubstitutions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredient substitutions'**
+  String get compareSubstitutions;
+
+  /// No description provided for @compareAdvancedFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced nutrition filters'**
+  String get compareAdvancedFilters;
+
+  /// No description provided for @compareFutureFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Future premium features'**
+  String get compareFutureFeatures;
+
+  /// No description provided for @currentPlanFreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Molokheya'**
+  String get currentPlanFreeTitle;
+
+  /// No description provided for @currentPlanFreeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Plan'**
+  String get currentPlanFreeSubtitle;
+
+  /// No description provided for @currentPlanPremiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Molokheya+'**
+  String get currentPlanPremiumTitle;
+
+  /// No description provided for @currentPlanPremiumSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get currentPlanPremiumSubtitle;
+
+  /// No description provided for @upgradeCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade'**
+  String get upgradeCta;
+
+  /// No description provided for @activeSubscriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Subscription'**
+  String get activeSubscriptionLabel;
+
+  /// No description provided for @renewalDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews {date}'**
+  String renewalDateLabel(String date);
+
+  /// No description provided for @manageSubscriptionCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Subscription'**
+  String get manageSubscriptionCta;
+
+  /// No description provided for @subscriptionSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get subscriptionSectionTitle;
+
+  /// No description provided for @promoCodeSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a promo code?'**
+  String get promoCodeSectionTitle;
+
+  /// No description provided for @promoCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter code'**
+  String get promoCodeHint;
+
+  /// No description provided for @promoCodeRedeemCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem'**
+  String get promoCodeRedeemCta;
+
+  /// No description provided for @promoCodeSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Success! Molokheya+ is now active for {days} more days.'**
+  String promoCodeSuccess(int days);
+
+  /// No description provided for @promoCodeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'That code isn\'t valid.'**
+  String get promoCodeNotFound;
+
+  /// No description provided for @promoCodeInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is no longer active.'**
+  String get promoCodeInactive;
+
+  /// No description provided for @promoCodeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'That code has expired.'**
+  String get promoCodeExpired;
+
+  /// No description provided for @promoCodeLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'That code has reached its redemption limit.'**
+  String get promoCodeLimitReached;
+
+  /// No description provided for @promoCodeAlreadyRedeemed.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve already redeemed this code.'**
+  String get promoCodeAlreadyRedeemed;
+
+  /// No description provided for @promoCodeGenericError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong redeeming that code. Please try again.'**
+  String get promoCodeGenericError;
+
+  /// No description provided for @freeTrialCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your 7-day free trial'**
+  String get freeTrialCta;
+
+  /// No description provided for @freeTrialDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Molokheya+ free for 7 days — no payment required now.'**
+  String get freeTrialDescription;
+
+  /// No description provided for @freeTrialSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free trial has started! Molokheya+ is active for the next 7 days.'**
+  String get freeTrialSuccess;
+
+  /// No description provided for @freeTrialError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong starting your trial. Please try again.'**
+  String get freeTrialError;
+
+  /// No description provided for @creatingPersonalizedPlanMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating your plan…'**
+  String get creatingPersonalizedPlanMessage;
+
+  /// No description provided for @creatingPersonalizedPlanSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re preparing meals that fit your goals and lifestyle.'**
+  String get creatingPersonalizedPlanSubtitle;
+
+  /// No description provided for @updatingPlanMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating your plan…'**
+  String get updatingPlanMessage;
+
+  /// No description provided for @needsChangedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your needs have changed. Updating your plan…'**
+  String get needsChangedMessage;
+
+  /// No description provided for @planReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan is ready'**
+  String get planReadyTitle;
+
+  /// No description provided for @planGenerationErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t create your plan right now. Your profile was saved — please try again.'**
+  String get planGenerationErrorMessage;
+
+  /// No description provided for @retryCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retryCta;
+
+  /// No description provided for @todaysMealsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s meals'**
+  String get todaysMealsTitle;
+
+  /// No description provided for @weeklyPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly plan'**
+  String get weeklyPlanTitle;
+
+  /// No description provided for @editProfileCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfileCta;
+
+  /// No description provided for @portionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Portion'**
+  String get portionLabel;
+
+  /// No description provided for @noMealsPlannedTodayMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No meals planned for today yet.'**
+  String get noMealsPlannedTodayMessage;
+
+  /// No description provided for @progressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progressTitle;
+
+  /// No description provided for @addProgressCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Add progress'**
+  String get addProgressCta;
+
+  /// No description provided for @progressDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get progressDateLabel;
+
+  /// No description provided for @progressWeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (kg)'**
+  String get progressWeightLabel;
+
+  /// No description provided for @progressWaistLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Waist (cm) — optional'**
+  String get progressWaistLabel;
+
+  /// No description provided for @progressBodyFatLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Body fat % — optional'**
+  String get progressBodyFatLabel;
+
+  /// No description provided for @progressNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note — optional'**
+  String get progressNoteLabel;
+
+  /// No description provided for @progressSaveCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Save progress'**
+  String get progressSaveCta;
+
+  /// No description provided for @progressEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No progress logged yet — add your first entry to start tracking.'**
+  String get progressEmptyMessage;
+
+  /// No description provided for @startingWeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting weight'**
+  String get startingWeightLabel;
+
+  /// No description provided for @currentWeightSummaryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current weight'**
+  String get currentWeightSummaryLabel;
+
+  /// No description provided for @goalWeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal weight'**
+  String get goalWeightLabel;
+
+  /// No description provided for @weightChangeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight change'**
+  String get weightChangeLabel;
+
+  /// No description provided for @recentEntriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent entries'**
+  String get recentEntriesTitle;
+
+  /// No description provided for @progressCelebrationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Amazing progress! 🎉'**
+  String get progressCelebrationTitle;
+
+  /// No description provided for @progressCloserToGoalMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re {kg} kg closer to your goal.'**
+  String progressCloserToGoalMessage(String kg);
+
+  /// No description provided for @progressSteadyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice and steady — right where you want to be.'**
+  String get progressSteadyMessage;
+
+  /// No description provided for @celebrationDismissCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice!'**
+  String get celebrationDismissCta;
+
+  /// No description provided for @dailyCalorieTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily calorie target'**
+  String get dailyCalorieTargetLabel;
+
+  /// No description provided for @proteinTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein target'**
+  String get proteinTargetLabel;
+
+  /// No description provided for @carbTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Carb target'**
+  String get carbTargetLabel;
+
+  /// No description provided for @fatTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat target'**
+  String get fatTargetLabel;
+
+  /// No description provided for @activityLevelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity level'**
+  String get activityLevelLabel;
+
+  /// No description provided for @customTargetsExplanationNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom targets are controlled manually. Changes to weight, activity, or goal will not automatically change your calorie or macro targets. Dietary restrictions and allergies will still update your meal plan.'**
+  String get customTargetsExplanationNote;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['ar', 'en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'en':
+      return AppLocalizationsEn();
+  }
+
+  throw FlutterError(
+      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
+}

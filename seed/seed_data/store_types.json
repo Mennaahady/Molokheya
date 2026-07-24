@@ -1,0 +1,82 @@
+[
+  {
+    "id": "spinneys",
+    "name_ar": "سبينيس",
+    "name_en": "Spinneys",
+    "category": "supermarket",
+    "notes_ar": "سلسلة سوبر ماركت واسعة الانتشار بمنتجات طازجة ومستوردة.",
+    "notes_en": "Wide-reaching supermarket chain with fresh produce and imported goods."
+  },
+  {
+    "id": "carrefour",
+    "name_ar": "كارفور",
+    "name_en": "Carrefour",
+    "category": "supermarket",
+    "notes_ar": "سلسلة هايبر ماركت كبيرة، أسعار متوسطة وتشكيلة واسعة.",
+    "notes_en": "Large hypermarket chain, mid-range prices and wide selection."
+  },
+  {
+    "id": "metro_market",
+    "name_ar": "مترو ماركت",
+    "name_en": "Metro Market",
+    "category": "supermarket",
+    "notes_ar": "سوبر ماركت منتشر في الأحياء السكنية.",
+    "notes_en": "Neighborhood supermarket chain, common in residential areas."
+  },
+  {
+    "id": "kazyon",
+    "name_ar": "كازيون",
+    "name_en": "Kazyon",
+    "category": "supermarket",
+    "notes_ar": "سلسلة سوبر ماركت اقتصادية.",
+    "notes_en": "Budget-friendly discount supermarket chain."
+  },
+  {
+    "id": "gourmet_egypt",
+    "name_ar": "جورميه إيجيبت",
+    "name_en": "Gourmet Egypt",
+    "category": "supermarket",
+    "notes_ar": "سوبر ماركت بمنتجات مستوردة ومتخصصة.",
+    "notes_en": "Supermarket known for imported and specialty items."
+  },
+  {
+    "id": "souk_khodary",
+    "name_ar": "سوق الخضار / الجمعية",
+    "name_en": "Local Souk / Greengrocer",
+    "category": "souk",
+    "notes_ar": "محل خضار أو سوق حي، أفضل مكان للخضروات والأعشاب الطازجة بسعر جيد.",
+    "notes_en": "Neighborhood greengrocer or open-air souk — best for fresh produce and herbs at good prices."
+  },
+  {
+    "id": "butcher_gazzar",
+    "name_ar": "الجزار",
+    "name_en": "Butcher",
+    "category": "butcher",
+    "notes_ar": "الجزار المحلي للحوم واللحم المفروم الطازج.",
+    "notes_en": "Local butcher for fresh meat and ground meat."
+  },
+  {
+    "id": "fishmonger",
+    "name_ar": "السماك",
+    "name_en": "Fishmonger",
+    "category": "fishmonger",
+    "notes_ar": "محل السمك الطازج في السوق أو الحي.",
+    "notes_en": "Fresh fish seller, usually at the souk or a neighborhood shop."
+  },
+  {
+    "id": "spice_shop_attar",
+    "name_ar": "العطار",
+    "name_en": "Spice Shop (Attar)",
+    "category": "spiceShop",
+    "notes_ar": "محل العطارة للبهارات والمكسرات والحبوب والمواد الجافة.",
+    "notes_en": "Traditional spice/dry-goods shop for spices, nuts, and grains."
+  },
+  {
+    "id": "bakery_forn",
+    "name_ar": "الفرن البلدي",
+    "name_en": "Local Bakery",
+    "category": "bakery",
+    "notes_ar": "الفرن البلدي للعيش الطازج يوميًا.",
+    "notes_en": "Neighborhood bakery for fresh daily bread."
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "name": "molokheya-seed",
+  "private": true,
+  "version": "1.0.0",
+  "description": "One-time uploader for the Molokheya Firestore catalog (meals, ingredients, store types).",
+  "type": "commonjs",
+  "scripts": {
+    "seed": "node seed_firestore.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.5.0"
+  }
+}

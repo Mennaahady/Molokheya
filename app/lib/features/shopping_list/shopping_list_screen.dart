@@ -1,0 +1,260 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
+
+import '../../core/theme/app_theme.dart';
+import '../../data/models/shopping_list_item.dart';
+import '../../data/repositories/plan_repository.dart';
+import '../../data/repositories/shopping_list_repository.dart';
+import '../../l10n/app_localizations.dart';
+import '../../widgets/format_quantity.dart';
+import '../../widgets/gradient_app_bar.dart';
+import '../../widgets/textured_scaffold.dart';
+
+class ShoppingListScreen extends ConsumerWidget {
+  const ShoppingListScreen({super.key});
+
+  Future<void> _addItem(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final controller = TextEditingController();
+    final name = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.addItemDialogTitle),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: InputDecoration(hintText: l10n.addItemHint),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(dialogContext).pop(), child: Text(l10n.cancel)),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(controller.text.trim()),
+            child: Text(l10n.save),
+          ),
+        ],
+      ),
+    );
+    if (name == null || name.isEmpty) return;
+
+    final uid = ref.read(currentUidProvider);
+    final currentItems = ref.read(shoppingListProvider).valueOrNull?.items ?? const [];
+    await ref.read(shoppingListRepositoryProvider).addCustomItem(uid, currentItems, name);
+  }
+
+  Future<void> _removeItem(WidgetRef ref, String itemId) async {
+    final uid = ref.read(currentUidProvider);
+    final currentItems = ref.read(shoppingListProvider).valueOrNull?.items ?? const [];
+    await ref.read(shoppingListRepositoryProvider).removeItem(uid, currentItems, itemId);
+  }
+
+  Future<void> _togglePurchased(WidgetRef ref, String itemId, bool purchased) async {
+    final uid = ref.read(currentUidProvider);
+    final currentItems = ref.read(shoppingListProvider).valueOrNull?.items ?? const [];
+    await ref.read(shoppingListRepositoryProvider).setPurchased(uid, currentItems, itemId, purchased);
+  }
+
+  Future<void> _setMealServings(WidgetRef ref, String mealId, num newServings) async {
+    if (newServings < 1) return;
+    final uid = ref.read(currentUidProvider);
+    final currentItems = ref.read(shoppingListProvider).valueOrNull?.items ?? const [];
+    await ref.read(shoppingListRepositoryProvider).setMealServings(uid, currentItems, mealId, newServings);
+  }
+
+  void _shareList(List<ShoppingListItem> items, String languageCode) {
+    final lines = items.map((item) {
+      final quantityPart =
+          item.isCustom ? '' : '${formatQuantity(item.quantity)} ${item.unit} — ';
+      return '• $quantityPart${item.name(languageCode)}';
+    });
+    SharePlus.instance.share(ShareParams(text: lines.join('\n')));
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final listAsync = ref.watch(shoppingListProvider);
+
+    return TexturedScaffold(
+      appBar: GradientAppBar(
+        title: Text(l10n.shoppingListTitle),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.share_outlined),
+            tooltip: l10n.shareListButton,
+            onPressed: () {
+              final items = listAsync.valueOrNull?.items ?? const [];
+              if (items.isNotEmpty) _shareList(items, languageCode);
+            },
+          ),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => _addItem(context, ref),
+        icon: const Icon(Icons.add),
+        label: Text(l10n.addItemButton),
+      ),
+      body: listAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, stackTrace) => Center(child: Text(error.toString())),
+        data: (list) {
+          if (list.items.isEmpty) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(l10n.emptyShoppingListMessage, textAlign: TextAlign.center),
+              ),
+            );
+          }
+
+          // Group by source meal, preserving first-appearance order; custom
+          // (manually added) items have no meal and go in their own section.
+          final byMeal = <String, List<ShoppingListItem>>{};
+          final mealOrder = <String>[];
+          final custom = <ShoppingListItem>[];
+          for (final item in list.items) {
+            if (item.isCustom || item.mealId == null) {
+              custom.add(item);
+            } else {
+              (byMeal[item.mealId!] ??= []).add(item);
+              if (byMeal[item.mealId]!.length == 1) mealOrder.add(item.mealId!);
+            }
+          }
+
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+            children: [
+              for (final mealId in mealOrder) ...[
+                _MealSectionHeader(
+                  mealName: byMeal[mealId]!.first.mealName(languageCode) ?? mealId,
+                  servings: byMeal[mealId]!.first.mealServings ?? 1,
+                  onDecrement: (byMeal[mealId]!.first.mealServings ?? 1) > 1
+                      ? () => _setMealServings(ref, mealId, (byMeal[mealId]!.first.mealServings ?? 1) - 1)
+                      : null,
+                  onIncrement: () =>
+                      _setMealServings(ref, mealId, (byMeal[mealId]!.first.mealServings ?? 1) + 1),
+                ),
+                for (final item in byMeal[mealId]!)
+                  _ShoppingListRow(
+                    item: item,
+                    languageCode: languageCode,
+                    onToggle: (v) => _togglePurchased(ref, item.id, v),
+                    onRemove: () => _removeItem(ref, item.id),
+                  ),
+              ],
+              if (custom.isNotEmpty) ...[
+                Padding(
+                  padding: const EdgeInsets.only(top: 16, bottom: 4),
+                  child: Text(l10n.sectionOther, style: Theme.of(context).textTheme.titleSmall),
+                ),
+                for (final item in custom)
+                  _ShoppingListRow(
+                    item: item,
+                    languageCode: languageCode,
+                    onToggle: (v) => _togglePurchased(ref, item.id, v),
+                    onRemove: () => _removeItem(ref, item.id),
+                  ),
+              ],
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// A meal's name plus a servings stepper — the primary way to adjust
+/// portions from the shopping list, deliberately placed as the section
+/// header (rather than buried in a menu) so it's the first thing seen for
+/// each meal.
+class _MealSectionHeader extends StatelessWidget {
+  final String mealName;
+  final num servings;
+  final VoidCallback? onDecrement;
+  final VoidCallback onIncrement;
+
+  const _MealSectionHeader({
+    required this.mealName,
+    required this.servings,
+    required this.onDecrement,
+    required this.onIncrement,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 20, bottom: 6),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              mealName,
+              style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          Container(
+            decoration: BoxDecoration(
+              color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.6),
+              borderRadius: BorderRadius.circular(AppTheme.inputRadius),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.remove_circle_outline, size: 20),
+                  tooltip: l10n.servingsLabel,
+                  onPressed: onDecrement,
+                  visualDensity: VisualDensity.compact,
+                ),
+                Text('${servings.round()}', style: Theme.of(context).textTheme.labelLarge),
+                IconButton(
+                  icon: const Icon(Icons.add_circle_outline, size: 20),
+                  tooltip: l10n.servingsLabel,
+                  onPressed: onIncrement,
+                  visualDensity: VisualDensity.compact,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ShoppingListRow extends StatelessWidget {
+  final ShoppingListItem item;
+  final String languageCode;
+  final ValueChanged<bool> onToggle;
+  final VoidCallback onRemove;
+
+  const _ShoppingListRow({
+    required this.item,
+    required this.languageCode,
+    required this.onToggle,
+    required this.onRemove,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: Checkbox(value: item.purchased, onChanged: (v) => onToggle(v ?? false)),
+      title: Text(
+        item.name(languageCode),
+        style: item.purchased
+            ? const TextStyle(decoration: TextDecoration.lineThrough, color: Colors.grey)
+            : null,
+      ),
+      subtitle: item.isCustom ? null : Text('${formatQuantity(item.quantity)} ${item.unit}'),
+      trailing: IconButton(icon: const Icon(Icons.delete_outline), onPressed: onRemove),
+      onTap: () => onToggle(!item.purchased),
+    );
+  }
+}

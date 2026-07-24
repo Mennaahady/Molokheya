@@ -1,0 +1,250 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/nutrition/auto_regenerate_premium_plan.dart';
+import '../../core/nutrition/personalized_weekly_plan_generator.dart';
+import '../../core/subscription/subscription_service.dart';
+import '../../data/models/meal.dart';
+import '../../data/models/nutrition_plan_generation_context.dart';
+import '../../data/models/shopping_list_item.dart';
+import '../../data/models/weekly_plan.dart';
+import '../../data/repositories/ingredient_repository.dart';
+import '../../data/repositories/meal_repository.dart';
+import '../../data/repositories/nutrition_profile_repository.dart';
+import '../../data/repositories/plan_repository.dart';
+import '../../data/repositories/shopping_list_repository.dart';
+import '../../l10n/app_localizations.dart';
+import '../../widgets/day_labels.dart';
+import '../../widgets/gradient_app_bar.dart';
+import '../../widgets/meal_hover_preview.dart';
+import '../../widgets/textured_scaffold.dart';
+import 'add_meal_sheet.dart';
+import 'premium_meal_card.dart';
+
+/// A planned day can reference a meal id that's since vanished from the
+/// catalog (rare, but the rest of this screen already guards for it with
+/// `?? mealId` fallbacks) — in that case there's nothing to preview, so the
+/// row passes through unwrapped instead of showing an empty popup.
+Widget _maybeWithHoverPreview(Meal? meal, Widget child) =>
+    meal == null ? child : MealHoverPreview(meal: meal, child: child);
+
+class PlannerScreen extends ConsumerWidget {
+  const PlannerScreen({super.key});
+
+  Future<void> _removeMeal(WidgetRef ref, String day, String mealId) async {
+    final uid = ref.read(currentUidProvider);
+    final currentPlan = ref.read(weeklyPlanProvider).valueOrNull ?? WeeklyPlan.empty();
+    await ref.read(planRepositoryProvider).save(uid, currentPlan.removeMeal(day: day, mealId: mealId));
+  }
+
+  /// The premium plan's one manual action — a full reshuffle from the
+  /// current profile, rather than per-meal editing (see the module doc on
+  /// [autoRegeneratePremiumPlanProvider] for why premium never hand-builds
+  /// its plan).
+  Future<void> _regenerateNow(WidgetRef ref) async {
+    final profile = ref.read(nutritionProfileProvider).valueOrNull;
+    if (profile == null) return;
+    final meals = await ref.read(mealsProvider.future);
+    final plan = generatePersonalizedWeeklyPlan(meals: meals, profile: profile)
+        .withGeneratedWeekStart(currentWeekStartId())
+        .withGenerationContext(NutritionPlanGenerationContext.fromProfile(profile));
+    final uid = ref.read(currentUidProvider);
+    await ref.read(planRepositoryProvider).save(uid, plan);
+  }
+
+  Future<void> _generateShoppingList(BuildContext context, WidgetRef ref, WeeklyPlan plan) async {
+    final meals = ref.read(mealsProvider).valueOrNull ?? const <Meal>[];
+    final ingredients = ref.read(ingredientsProvider).valueOrNull ?? const [];
+    final ingredientsById = {for (final i in ingredients) i.id: i};
+    final plannedMeals = meals.where((m) => plan.plannedMealIds.contains(m.id)).toList();
+    final uid = ref.read(currentUidProvider);
+    final previousItems =
+        ref.read(shoppingListProvider).valueOrNull?.items ?? const <ShoppingListItem>[];
+
+    await ref.read(shoppingListRepositoryProvider).regenerateFromPlan(
+          uid: uid,
+          plannedMeals: plannedMeals,
+          ingredientsById: ingredientsById,
+          previousItems: previousItems,
+        );
+
+    if (!context.mounted) return;
+    context.go('/shopping-list');
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final planAsync = ref.watch(weeklyPlanProvider);
+    final meals = ref.watch(mealsProvider).valueOrNull ?? const <Meal>[];
+    final mealsById = {for (final m in meals) m.id: m};
+    final ingredients = ref.watch(ingredientsProvider).valueOrNull ?? const [];
+    final ingredientsById = {for (final i in ingredients) i.id: i};
+
+    final isPremium = ref.watch(isPremiumProvider);
+    final hasProfile = ref.watch(nutritionProfileProvider).valueOrNull != null;
+    // Kicks off a silent regenerate whenever the saved plan is stale for
+    // the current week — a no-op for Free accounts and for premium
+    // accounts without a profile yet (see the provider doc).
+    ref.watch(autoRegeneratePremiumPlanProvider);
+    final isAutoManaged = isPremium && hasProfile;
+
+    return TexturedScaffold(
+      appBar: GradientAppBar(
+        title: Text(l10n.planTitle),
+        actions: [
+          if (isPremium) ...[
+            IconButton(
+              icon: const Icon(Icons.insights_outlined),
+              tooltip: l10n.viewProgressTooltip,
+              onPressed: () => context.go('/nutrition'),
+            ),
+            IconButton(
+              icon: const Icon(Icons.person_outline),
+              tooltip: l10n.nutritionEditCta,
+              onPressed: () => context.push('/nutrition-profile'),
+            ),
+            if (hasProfile)
+              IconButton(
+                icon: const Icon(Icons.refresh),
+                tooltip: l10n.regeneratePlanTooltip,
+                onPressed: () => _regenerateNow(ref),
+              ),
+          ],
+        ],
+      ),
+      body: planAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, stackTrace) => Center(child: Text(error.toString())),
+        data: (plan) {
+          final hasAnyMeal = plan.plannedMealIds.isNotEmpty;
+          return Column(
+            children: [
+              if (isAutoManaged)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                  child: Text(
+                    l10n.autoManagedPlanBanner,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodySmall
+                        ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                    textAlign: TextAlign.center,
+                  ),
+                )
+              else if (isPremium && !hasProfile)
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      Text(
+                        l10n.premiumNoPlanYetMessage,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 12),
+                      FilledButton(
+                        onPressed: () => context.push('/nutrition-profile'),
+                        child: Text(l10n.nutritionCreateCta),
+                      ),
+                    ],
+                  ),
+                )
+              else if (!hasAnyMeal)
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(
+                    l10n.emptyPlanMessage,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              Expanded(
+                child: ListView.builder(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: weekDayOrder.length,
+                  itemBuilder: (context, index) {
+                    final day = weekDayOrder[index];
+                    final dayMealIds = plan.days[day] ?? const <String>[];
+                    return Card(
+                      margin: const EdgeInsets.only(bottom: 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          ListTile(
+                            title: Text(
+                              labelForDay(l10n, day),
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            trailing: isAutoManaged
+                                ? null
+                                : IconButton(
+                                    icon: const Icon(Icons.add_circle_outline),
+                                    tooltip: l10n.addMealToDay,
+                                    onPressed: () => showAddMealSheet(context, ref, day),
+                                  ),
+                            onTap: isAutoManaged ? null : () => showAddMealSheet(context, ref, day),
+                          ),
+                          if (dayMealIds.isEmpty)
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                              child: Text(
+                                isAutoManaged ? l10n.noSuitableMealForDayMessage : l10n.tapToChoose,
+                                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      color: Theme.of(context).colorScheme.outline,
+                                    ),
+                              ),
+                            )
+                          else
+                            for (final mealId in dayMealIds)
+                              if (isPremium && mealsById[mealId] != null)
+                                Padding(
+                                  padding: const EdgeInsets.only(left: 12, right: 12),
+                                  child: PremiumMealCard(
+                                    meal: mealsById[mealId]!,
+                                    ingredientsById: ingredientsById,
+                                    onRemove: isAutoManaged ? null : () => _removeMeal(ref, day, mealId),
+                                  ),
+                                )
+                              else
+                                _maybeWithHoverPreview(
+                                  mealsById[mealId],
+                                  ListTile(
+                                    dense: true,
+                                    contentPadding: const EdgeInsets.only(left: 16, right: 4),
+                                    title: Text(mealsById[mealId]?.name(languageCode) ?? mealId),
+                                    trailing: IconButton(
+                                      icon: const Icon(Icons.close, size: 20),
+                                      tooltip: l10n.removeItem,
+                                      onPressed: () => _removeMeal(ref, day, mealId),
+                                    ),
+                                    onTap: () => context.push('/meal/$mealId'),
+                                  ),
+                                ),
+                          const SizedBox(height: 4),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    icon: const Icon(Icons.shopping_cart_outlined),
+                    label: Text(l10n.generateShoppingListButton),
+                    onPressed: hasAnyMeal ? () => _generateShoppingList(context, ref, plan) : null,
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}

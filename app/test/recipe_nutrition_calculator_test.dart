@@ -1,0 +1,140 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:molokheya/core/nutrition/recipe_nutrition_calculator.dart';
+import 'package:molokheya/data/models/enums.dart';
+import 'package:molokheya/data/models/ingredient.dart';
+import 'package:molokheya/data/models/meal.dart';
+
+Ingredient _ingredient(
+  String id, {
+  Map<String, double> gramsPerUnit = const {},
+  IngredientNutritionPer100g? nutritionPer100g,
+}) =>
+    Ingredient(
+      id: id,
+      nameAr: id,
+      nameEn: id,
+      category: IngredientCategory.produce,
+      defaultUnit: 'g',
+      unitType: UnitType.weight,
+      commonStoreTypeIds: const [],
+      gramsPerUnit: gramsPerUnit,
+      nutritionPer100g: nutritionPer100g,
+    );
+
+Meal _meal(List<MealIngredientRef> ingredients, {int servingsDefault = 2}) => Meal(
+      id: 'test_meal',
+      nameAr: 'test',
+      nameEn: 'test',
+      category: MealCategory.mainDish,
+      prepTimeMin: 10,
+      cookTimeMin: 10,
+      servingsDefault: servingsDefault,
+      steps: const [],
+      ingredients: ingredients,
+    );
+
+void main() {
+  test('sums grams-weighted nutrition and divides by servings', () {
+    final rice = _ingredient(
+      'rice',
+      gramsPerUnit: {'cup': 200},
+      nutritionPer100g: const IngredientNutritionPer100g(
+        calories: 130,
+        proteinGrams: 2.7,
+        carbsGrams: 28,
+        fatGrams: 0.3,
+        satFatGrams: 0.1,
+        fiberGrams: 0.4,
+        sugarGrams: 0.1,
+        sodiumMg: 1,
+      ),
+    );
+    final meal = _meal(
+      [const MealIngredientRef(ingredientId: 'rice', quantity: 1, unit: 'cup')],
+      servingsDefault: 2,
+    );
+
+    final result = calculateRecipeNutrition(meal: meal, ingredientsById: {'rice': rice});
+
+    expect(result.isComplete, isTrue);
+    expect(result.missingIngredientIds, isEmpty);
+    // 200g of rice at 130 kcal/100g = 260 kcal total, / 2 servings = 130.
+    expect(result.perServing!.calories, closeTo(130, 0.001));
+    expect(result.perServing!.proteinGrams, closeTo(2.7 * 2 / 2, 0.001));
+  });
+
+  test('flags a meal referencing an ingredient not present in the catalog', () {
+    final meal = _meal([const MealIngredientRef(ingredientId: 'unknown', quantity: 1, unit: 'cup')]);
+    final result = calculateRecipeNutrition(meal: meal, ingredientsById: const {});
+
+    expect(result.isComplete, isFalse);
+    expect(result.missingIngredientIds, contains('unknown'));
+  });
+
+  test('flags an ingredient with no nutritionPer100g on file', () {
+    final noNutrition = _ingredient('mystery', gramsPerUnit: {'cup': 100});
+    final meal = _meal([const MealIngredientRef(ingredientId: 'mystery', quantity: 1, unit: 'cup')]);
+
+    final result = calculateRecipeNutrition(meal: meal, ingredientsById: {'mystery': noNutrition});
+
+    expect(result.isComplete, isFalse);
+    expect(result.missingIngredientIds, contains('mystery'));
+  });
+
+  test('flags an ingredient with no unit conversion on file, rather than guessing', () {
+    final oil = _ingredient(
+      'oil',
+      gramsPerUnit: const {}, // no 'cup' conversion
+      nutritionPer100g: const IngredientNutritionPer100g(
+        calories: 884,
+        proteinGrams: 0,
+        carbsGrams: 0,
+        fatGrams: 100,
+        satFatGrams: 13,
+        fiberGrams: 0,
+        sugarGrams: 0,
+        sodiumMg: 0,
+      ),
+    );
+    final meal = _meal([const MealIngredientRef(ingredientId: 'oil', quantity: 1, unit: 'cup')]);
+
+    final result = calculateRecipeNutrition(meal: meal, ingredientsById: {'oil': oil});
+
+    expect(result.isComplete, isFalse);
+    expect(result.missingIngredientIds, contains('oil'));
+  });
+
+  test('a partial sum still comes back (not null) so the UI has something to show', () {
+    final rice = _ingredient(
+      'rice',
+      gramsPerUnit: {'cup': 200},
+      nutritionPer100g: const IngredientNutritionPer100g(
+        calories: 130,
+        proteinGrams: 2.7,
+        carbsGrams: 28,
+        fatGrams: 0.3,
+        satFatGrams: 0.1,
+        fiberGrams: 0.4,
+        sugarGrams: 0.1,
+        sodiumMg: 1,
+      ),
+    );
+    final meal = _meal([
+      const MealIngredientRef(ingredientId: 'rice', quantity: 1, unit: 'cup'),
+      const MealIngredientRef(ingredientId: 'unknown', quantity: 1, unit: 'cup'),
+    ]);
+
+    final result = calculateRecipeNutrition(meal: meal, ingredientsById: {'rice': rice});
+
+    expect(result.isComplete, isFalse);
+    expect(result.perServing, isNotNull);
+    expect(result.missingIngredientIds, ['unknown']);
+  });
+
+  test('an empty ingredient list yields no perServing and is not complete', () {
+    final meal = _meal(const []);
+    final result = calculateRecipeNutrition(meal: meal, ingredientsById: const {});
+    expect(result.perServing, isNull);
+    expect(result.isComplete, isFalse);
+  });
+}

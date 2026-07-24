@@ -1,0 +1,1364 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Molokheya';
+
+  @override
+  String get tabHome => 'Meals';
+
+  @override
+  String get tabPlanner => 'Planner';
+
+  @override
+  String get tabShoppingList => 'Shopping List';
+
+  @override
+  String get tabFind => 'Find';
+
+  @override
+  String get tabNutrition => 'Profile';
+
+  @override
+  String get nutritionHubTitle => 'My Nutrition';
+
+  @override
+  String get tabMolokheyaPlus => 'Molokheya+';
+
+  @override
+  String get favoriteCta => 'Favorite';
+
+  @override
+  String get unfavoriteCta => 'Remove from favorites';
+
+  @override
+  String get favoritesTitle => 'My Favorites';
+
+  @override
+  String get emptyFavoritesMessage =>
+      'No favorites yet. Tap the heart on any meal to save it here.';
+
+  @override
+  String get onboardingHeadline => 'Molokheya';
+
+  @override
+  String get onboardingSubtitle =>
+      'Plan your week with classic Egyptian meals.';
+
+  @override
+  String get featuredMealsTitle => 'Food Roulette 🎲';
+
+  @override
+  String get featuredMealsSubtitle => 'We\'ll pick for you!';
+
+  @override
+  String get browseByCategoryTitle => 'Browse by Category';
+
+  @override
+  String get searchMealsHint => 'Search meals…';
+
+  @override
+  String get noMealSearchResults => 'No meals match your search.';
+
+  @override
+  String get heroSubtitle => 'Plan it. Cook it. Find what you\'re missing.';
+
+  @override
+  String get heroPhrase1 => 'What are we cooking today?';
+
+  @override
+  String get heroPhrase2 => 'Hungry? We have a plan.';
+
+  @override
+  String get heroPhrase3 => 'Your week, deliciously planned.';
+
+  @override
+  String get heroPhrase4 => 'Good food doesn\'t need to be complicated.';
+
+  @override
+  String get heroPhrase5 => 'From our kitchen to yours.';
+
+  @override
+  String get heroPhrase6 => 'Cook Egyptian. Eat happy.';
+
+  @override
+  String get heroPhrase7 => 'Not sure what to cook? We are.';
+
+  @override
+  String get heroPhrase8 => 'Less thinking. More eating.';
+
+  @override
+  String get heroPhrase9 => 'Your next favorite meal is right here.';
+
+  @override
+  String get heroPhrase10 => 'Open the fridge. We\'ll handle the rest.';
+
+  @override
+  String get forYouTodayTitle => 'For You Today';
+
+  @override
+  String suggestionMissingIngredientsTitle(String meal, String day) {
+    return 'You planned $meal for $day.';
+  }
+
+  @override
+  String suggestionMissingIngredientsSubtitleOne(String first) {
+    return 'You\'re missing $first.';
+  }
+
+  @override
+  String suggestionMissingIngredientsSubtitleTwo(String first, String second) {
+    return 'You\'re missing $first and $second.';
+  }
+
+  @override
+  String suggestionMissingIngredientsSubtitleMany(int count) {
+    return 'You\'re missing $count ingredients.';
+  }
+
+  @override
+  String get suggestionFindIngredientsCta => 'Find ingredients';
+
+  @override
+  String suggestionNearRecipeTitle(int count, String meal) {
+    return 'You\'re only $count ingredients away from $meal.';
+  }
+
+  @override
+  String get suggestionNearRecipeSubtitle =>
+      'Find what you\'re missing and start cooking.';
+
+  @override
+  String get suggestionFridayTitle => 'Friday calls for something special ❤️';
+
+  @override
+  String get suggestionFridaySubtitle => 'A meal made for the whole family.';
+
+  @override
+  String get suggestionFridayCta => 'See Friday favorites';
+
+  @override
+  String get suggestionEveningTitle =>
+      'It\'s getting late. Dinner in 20 minutes?';
+
+  @override
+  String get suggestionEveningSubtitle => 'Let\'s find you something quick.';
+
+  @override
+  String get suggestionEveningCta => 'Show me';
+
+  @override
+  String get suggestionPantryTitle =>
+      'Got eggs, basterma and bread? Dinner solved.';
+
+  @override
+  String get suggestionPantrySubtitle => 'Turn what you have into a meal.';
+
+  @override
+  String get suggestionPantryCta => 'Start cooking';
+
+  @override
+  String get suggestionWeatherTitle =>
+      'It\'s hot today. Let\'s keep cooking light.';
+
+  @override
+  String get suggestionWeatherSubtitle => 'Try something fresh and quick.';
+
+  @override
+  String get suggestionWeatherCta => 'See light meals';
+
+  @override
+  String get suggestionDiscoveryTitle => 'Not sure what to cook today?';
+
+  @override
+  String get suggestionDiscoverySubtitle =>
+      'Here\'s something delicious to try.';
+
+  @override
+  String get suggestionDiscoveryCta => 'Explore';
+
+  @override
+  String get yourWeekTitle => 'Your Week';
+
+  @override
+  String get yourWeekEmptyTitle => 'Your week is looking a little hungry 👀';
+
+  @override
+  String get yourWeekEmptySubtitle =>
+      'Plan your meals and let Molokheya do the thinking.';
+
+  @override
+  String get yourWeekPlanCta => 'Plan my week';
+
+  @override
+  String get yourWeekViewPlannerCta => 'View Planner';
+
+  @override
+  String get whatCanICookTitle => 'What can I cook?';
+
+  @override
+  String get whatCanICookSubtitle =>
+      'Tell us what you have. We\'ll find the meal.';
+
+  @override
+  String get whatCanICookCta => 'Choose ingredients';
+
+  @override
+  String get whatCanICookInstructions =>
+      'Select what you have, and we\'ll show meals you can make.';
+
+  @override
+  String get whatCanICookEmptyResults =>
+      'No matching meals yet — try selecting a few more ingredients.';
+
+  @override
+  String get whatCanICookNoSelection =>
+      'Pick some ingredients to see meals you can make.';
+
+  @override
+  String get surpriseRevealTitle => 'We picked for you!';
+
+  @override
+  String get surpriseViewMealCta => 'Let\'s cook it!';
+
+  @override
+  String get whatCanICookReadyBadge => 'Ready to cook';
+
+  @override
+  String whatCanICookMissingBadge(int count) {
+    return '$count missing';
+  }
+
+  @override
+  String get chooseLanguage => 'Choose your language';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get continueButton => 'Continue';
+
+  @override
+  String get searchTooltip => 'Search ingredients';
+
+  @override
+  String get authSignInTitle => 'Sign In';
+
+  @override
+  String get authSignUpTitle => 'Create Account';
+
+  @override
+  String get authEmailLabel => 'Email';
+
+  @override
+  String get authPasswordLabel => 'Password';
+
+  @override
+  String get authConfirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get authSignInButton => 'Sign In';
+
+  @override
+  String get authSignUpButton => 'Create Account';
+
+  @override
+  String get authContinueWithGoogle => 'Continue with Google';
+
+  @override
+  String get authOrDivider => 'or';
+
+  @override
+  String get authNoAccountPrompt => 'Don\'t have an account? Sign up';
+
+  @override
+  String get authHaveAccountPrompt => 'Already have an account? Sign in';
+
+  @override
+  String get authPasswordMismatch => 'Passwords don\'t match';
+
+  @override
+  String authGenericError(String message) {
+    return 'Something went wrong: $message';
+  }
+
+  @override
+  String get authPhoneVerificationTitle => 'Verify Your Phone';
+
+  @override
+  String get authPhoneVerificationBody =>
+      'One last step — confirm your phone number so your account is protected.';
+
+  @override
+  String get authPhoneNumberLabel => 'Phone number';
+
+  @override
+  String get authPhoneNumberHint => '10XXXXXXXX';
+
+  @override
+  String get authPhoneInvalidError => 'Enter a valid Egyptian phone number.';
+
+  @override
+  String get authSendCodeButton => 'Send Code';
+
+  @override
+  String get authOtpTitle => 'Enter the Code';
+
+  @override
+  String authOtpBody(String phoneNumber) {
+    return 'We sent a 6-digit code to $phoneNumber.';
+  }
+
+  @override
+  String get authOtpCodeLabel => 'Verification code';
+
+  @override
+  String get authOtpInvalidError => 'Enter the 6-digit code.';
+
+  @override
+  String get authVerifyCodeButton => 'Verify';
+
+  @override
+  String get authResendCodeButton => 'Resend code';
+
+  @override
+  String get authChangeNumberButton => 'Use a different number';
+
+  @override
+  String get authNotYouSignOut => 'Not you? Sign out';
+
+  @override
+  String get settingsSignOut => 'Sign out';
+
+  @override
+  String settingsSignedInAs(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get emptyMealsMessage =>
+      'No meals yet. Once the catalog is seeded, they\'ll show up here.';
+
+  @override
+  String get seeMore => 'See more';
+
+  @override
+  String get seeLess => 'See less';
+
+  @override
+  String get categoryBreakfast => 'Breakfast';
+
+  @override
+  String get categoryMainDish => 'Main Dish';
+
+  @override
+  String get categorySide => 'Side';
+
+  @override
+  String get categorySoupStew => 'Soup & Stew';
+
+  @override
+  String get categoryDessert => 'Dessert';
+
+  @override
+  String prepTimeMinutes(int minutes) {
+    return '$minutes min prep';
+  }
+
+  @override
+  String cookTimeMinutes(int minutes) {
+    return '$minutes min cook';
+  }
+
+  @override
+  String get servingsLabel => 'Servings';
+
+  @override
+  String get ingredientsHeading => 'Ingredients';
+
+  @override
+  String get stepsHeading => 'Steps';
+
+  @override
+  String get viewFullRecipeCta => 'View full recipe';
+
+  @override
+  String get addToPlanButton => 'Add to weekly plan';
+
+  @override
+  String get chooseDayTitle => 'Add to which day?';
+
+  @override
+  String get clearDay => 'Clear this day';
+
+  @override
+  String mealAddedToDay(String day) {
+    return 'Added to $day';
+  }
+
+  @override
+  String get planTitle => 'This Week';
+
+  @override
+  String get tapToChoose => 'Tap to choose a meal';
+
+  @override
+  String get addMealToDay => 'Add a meal';
+
+  @override
+  String get chooseCategoryPrompt => 'Pick a category';
+
+  @override
+  String get generateShoppingListButton => 'Generate shopping list';
+
+  @override
+  String get emptyPlanMessage => 'No meals planned yet. Tap a day to add one.';
+
+  @override
+  String get autoManagedPlanBanner =>
+      'Auto-planned for you every week from your Egyptian Diet profile. Edit your profile to change what shows up.';
+
+  @override
+  String get premiumNoPlanYetMessage =>
+      'Create your Egyptian Diet profile to get a personalized weekly plan, automatically.';
+
+  @override
+  String get regeneratePlanTooltip => 'Regenerate this week\'s plan';
+
+  @override
+  String get noSuitableMealForDayMessage =>
+      'No meal matched your profile for this day.';
+
+  @override
+  String get shoppingListTitle => 'Shopping List';
+
+  @override
+  String get addItemButton => 'Add item';
+
+  @override
+  String get addItemDialogTitle => 'Add an item';
+
+  @override
+  String get addItemHint => 'e.g. Paper towels';
+
+  @override
+  String get shareListButton => 'Share';
+
+  @override
+  String get emptyShoppingListMessage =>
+      'Your shopping list is empty. Generate it from your weekly plan.';
+
+  @override
+  String get removeItem => 'Remove';
+
+  @override
+  String get searchIngredientTitle => 'Find an ingredient';
+
+  @override
+  String get searchIngredientHint => 'Search for an ingredient…';
+
+  @override
+  String get usuallyAvailableAt => 'Usually available at';
+
+  @override
+  String get noIngredientResults => 'No ingredients found.';
+
+  @override
+  String get searchStartPrompt =>
+      'Start typing to find an ingredient and where to buy it.';
+
+  @override
+  String get openInMaps => 'Open in Maps';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get languageSectionTitle => 'Language';
+
+  @override
+  String get aboutSectionTitle => 'About';
+
+  @override
+  String get aboutBody =>
+      'Molokheya helps you plan a week of classic Egyptian meals and turns your plan into a shopping list automatically — no more standing in the kitchen wondering what\'s for dinner or what you\'re missing.';
+
+  @override
+  String get aboutBodyPremium =>
+      'With Molokheya+, it goes further: tell us your goals and we build a personalized weekly nutrition plan with exact calories, macros, and portions for every meal, and keep it up to date as your needs change.';
+
+  @override
+  String get aboutBodyPrivacy =>
+      'Every recipe is real home-style Egyptian cooking, never AI-generated. Your profile and progress data stay private to your account.';
+
+  @override
+  String get daySat => 'Saturday';
+
+  @override
+  String get daySun => 'Sunday';
+
+  @override
+  String get dayMon => 'Monday';
+
+  @override
+  String get dayTue => 'Tuesday';
+
+  @override
+  String get dayWed => 'Wednesday';
+
+  @override
+  String get dayThu => 'Thursday';
+
+  @override
+  String get dayFri => 'Friday';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get doneButton => 'Done';
+
+  @override
+  String get storeCategorySupermarket => 'Supermarket';
+
+  @override
+  String get storeCategorySouk => 'Local Souk / Greengrocer';
+
+  @override
+  String get storeCategoryButcher => 'Butcher';
+
+  @override
+  String get storeCategorySpiceShop => 'Spice Shop';
+
+  @override
+  String get storeCategoryBakery => 'Bakery';
+
+  @override
+  String get storeCategoryFishmonger => 'Fishmonger';
+
+  @override
+  String get sectionProduce => 'Produce';
+
+  @override
+  String get sectionMeatPoultry => 'Meat & Poultry';
+
+  @override
+  String get sectionFish => 'Fish';
+
+  @override
+  String get sectionDairy => 'Dairy';
+
+  @override
+  String get sectionPantry => 'Pantry';
+
+  @override
+  String get sectionSpice => 'Spices';
+
+  @override
+  String get sectionLegume => 'Legumes & Dried Beans';
+
+  @override
+  String get sectionBreadGrain => 'Bread & Grains';
+
+  @override
+  String get sectionOther => 'Other';
+
+  @override
+  String get nutritionProfileTitle => 'My Nutrition Profile';
+
+  @override
+  String get nutritionCreateCta => 'Create My Nutrition Profile';
+
+  @override
+  String get nutritionEditCta => 'Edit Profile';
+
+  @override
+  String get viewProgressTooltip => 'View progress';
+
+  @override
+  String get nutritionResetCta => 'Reset Profile';
+
+  @override
+  String get nutritionDeleteCta => 'Delete Nutrition Profile';
+
+  @override
+  String get nutritionDeleteConfirmMessage =>
+      'This will delete your nutrition profile. Your saved recipes and weekly plan will not be affected.';
+
+  @override
+  String get nutritionSaveCta => 'Save Profile';
+
+  @override
+  String get nutritionSectionBasicInfo => 'Basic Information';
+
+  @override
+  String get nutritionAge => 'Age';
+
+  @override
+  String get nutritionHeightCm => 'Height (cm)';
+
+  @override
+  String get nutritionCurrentWeightKg => 'Current weight (kg)';
+
+  @override
+  String get nutritionTargetWeightKg => 'Target weight (kg) — optional';
+
+  @override
+  String get nutritionSex => 'Biological sex';
+
+  @override
+  String get nutritionSexNote => 'Used only for calorie calculations';
+
+  @override
+  String get nutritionSexMale => 'Male';
+
+  @override
+  String get nutritionSexFemale => 'Female';
+
+  @override
+  String get nutritionActivityLevelTitle => 'Activity Level';
+
+  @override
+  String get activitySedentary => 'Sedentary';
+
+  @override
+  String get activitySedentaryDesc => 'Little or no exercise, a desk job';
+
+  @override
+  String get activityLightlyActive => 'Lightly active';
+
+  @override
+  String get activityLightlyActiveDesc => 'Light exercise 1-3 days a week';
+
+  @override
+  String get activityModeratelyActive => 'Moderately active';
+
+  @override
+  String get activityModeratelyActiveDesc =>
+      'Moderate exercise 3-5 days a week';
+
+  @override
+  String get activityVeryActive => 'Very active';
+
+  @override
+  String get activityVeryActiveDesc => 'Hard exercise 6-7 days a week';
+
+  @override
+  String get activityExtremelyActive => 'Extremely active';
+
+  @override
+  String get activityExtremelyActiveDesc =>
+      'Very hard training or a physical job, sometimes twice a day';
+
+  @override
+  String get nutritionGoalTitle => 'Your Goal';
+
+  @override
+  String get goalMaintain => 'Maintain weight';
+
+  @override
+  String get goalLoseGradually => 'Lose weight gradually';
+
+  @override
+  String get goalGainGradually => 'Gain weight gradually';
+
+  @override
+  String get goalCustom => 'Use custom nutrition targets';
+
+  @override
+  String get nutritionCalculatedTargetTitle => 'Estimated Daily Target';
+
+  @override
+  String get nutritionCalculationExplanationTitle => 'How this was calculated';
+
+  @override
+  String get nutritionRestingCalories => 'Estimated resting calorie needs';
+
+  @override
+  String get nutritionActivityAdjustment => 'Activity-adjusted estimate';
+
+  @override
+  String get nutritionGoalAdjustment => 'Goal adjustment';
+
+  @override
+  String get nutritionFinalEstimate => 'Estimated daily calorie target';
+
+  @override
+  String get nutritionBelowSafetyFloorWarning =>
+      'This calculated value is quite low, so we\'ve suggested a safer minimum instead. Consider using a manual target or speaking with a qualified dietitian or doctor.';
+
+  @override
+  String get nutritionEstimateNotPrescription =>
+      'These are estimates for general informational purposes, not a medical prescription.';
+
+  @override
+  String get nutritionManualModeToggle => 'Set my own targets manually';
+
+  @override
+  String get nutritionDailyCalories => 'Daily calories (kcal)';
+
+  @override
+  String get nutritionDailyProtein => 'Daily protein (g)';
+
+  @override
+  String get nutritionDailyCarbs => 'Daily carbohydrates (g)';
+
+  @override
+  String get nutritionDailyFat => 'Daily fat (g)';
+
+  @override
+  String get nutritionDailyFiber => 'Daily fiber (g)';
+
+  @override
+  String get nutritionSodiumLimit => 'Sodium limit (mg) — optional';
+
+  @override
+  String get nutritionSugarLimit => 'Sugar limit (g) — optional';
+
+  @override
+  String get nutritionSatFatLimit => 'Saturated fat limit (g) — optional';
+
+  @override
+  String get nutritionAllergiesTitle => 'Allergies & Intolerances';
+
+  @override
+  String get nutritionPreferencesTitle => 'Dietary Preferences';
+
+  @override
+  String get nutritionReligiousTitle => 'Religious & Ingredient Preferences';
+
+  @override
+  String get allergyLactoseIntolerance => 'Lactose intolerance';
+
+  @override
+  String get allergyMilkAllergy => 'Milk allergy';
+
+  @override
+  String get allergyEggAllergy => 'Egg allergy';
+
+  @override
+  String get allergyGlutenAvoidance => 'Gluten intolerance or avoidance';
+
+  @override
+  String get allergyWheatAllergy => 'Wheat allergy';
+
+  @override
+  String get allergyPeanutAllergy => 'Peanut allergy';
+
+  @override
+  String get allergyTreeNutAllergy => 'Tree-nut allergy';
+
+  @override
+  String get allergySesameAllergy => 'Sesame allergy';
+
+  @override
+  String get allergySoyAllergy => 'Soy allergy';
+
+  @override
+  String get allergyFishAllergy => 'Fish allergy';
+
+  @override
+  String get allergyShellfishAllergy => 'Shellfish allergy';
+
+  @override
+  String get prefVegetarian => 'Vegetarian';
+
+  @override
+  String get prefVegan => 'Vegan';
+
+  @override
+  String get prefPescatarian => 'Pescatarian';
+
+  @override
+  String get prefNoRedMeat => 'No red meat';
+
+  @override
+  String get prefNoPoultry => 'No poultry';
+
+  @override
+  String get prefNoSeafood => 'No seafood';
+
+  @override
+  String get prefLowFat => 'Low fat';
+
+  @override
+  String get prefLowSatFat => 'Low saturated fat';
+
+  @override
+  String get prefLowSodium => 'Low sodium';
+
+  @override
+  String get prefLowSugar => 'Low sugar';
+
+  @override
+  String get prefHighProtein => 'High protein';
+
+  @override
+  String get prefHighFiber => 'High fiber';
+
+  @override
+  String get prefLowerCarb => 'Lower carbohydrate';
+
+  @override
+  String get religHalalOnly => 'Halal ingredients only';
+
+  @override
+  String get religNoPork => 'No pork-derived ingredients';
+
+  @override
+  String get religSyamiFasting => 'Syami (Coptic Christian fasting)';
+
+  @override
+  String get nutritionExcludedIngredientsTitle => 'Excluded Ingredients';
+
+  @override
+  String get nutritionDislikedIngredientsTitle => 'Ingredients You Dislike';
+
+  @override
+  String get nutritionAddIngredient => 'Add ingredient';
+
+  @override
+  String get nutritionDisclaimerTitle => 'Please note';
+
+  @override
+  String get nutritionDisclaimerBody =>
+      'Nutrition values and daily targets are estimates for general informational purposes. They are not medical advice. People with medical conditions, allergies, pregnancy, eating disorders, or specialized nutritional needs should consult a qualified healthcare professional.';
+
+  @override
+  String get nutritionUnder18Label => 'I am under 18';
+
+  @override
+  String get nutritionPregnantLabel => 'I am pregnant or breastfeeding';
+
+  @override
+  String get nutritionMedicalDietLabel =>
+      'I follow a medically prescribed diet';
+
+  @override
+  String get nutritionSafetyRedirectMessage =>
+      'Based on what you\'ve told us, we recommend manual targets and a conversation with a qualified professional instead of an automatic calculation.';
+
+  @override
+  String get nutritionNoProfileTitle => 'Let\'s build your plan';
+
+  @override
+  String get nutritionNoProfileBody =>
+      'Tell us your goals, activity level, and any dietary needs — we\'ll turn it into a personalized weekly meal plan with exact calories, macros, and portions, ready in a couple of minutes.';
+
+  @override
+  String get nutritionSectionTitle => 'Nutrition';
+
+  @override
+  String get nutritionServingSize => 'Serving size';
+
+  @override
+  String get nutritionServings => 'Servings';
+
+  @override
+  String get nutritionCalories => 'Calories';
+
+  @override
+  String get nutritionProtein => 'Protein';
+
+  @override
+  String get nutritionCarbs => 'Carbohydrates';
+
+  @override
+  String get nutritionFat => 'Fat';
+
+  @override
+  String get nutritionSatFat => 'Saturated fat';
+
+  @override
+  String get nutritionFiber => 'Fiber';
+
+  @override
+  String get nutritionSugar => 'Sugar';
+
+  @override
+  String get nutritionSodium => 'Sodium';
+
+  @override
+  String get nutritionDataIncomplete =>
+      'Nutrition information is awaiting review.';
+
+  @override
+  String get nutritionPerServing => 'Per serving';
+
+  @override
+  String get nutritionForYourServing => 'For your serving';
+
+  @override
+  String get allergenBannerTitle => 'Allergen information';
+
+  @override
+  String get allergenBannerCrossContamination =>
+      'This kitchen may prepare other dishes containing allergens not listed here.';
+
+  @override
+  String get whyThisFitsYouTitle => 'Why this meal fits you';
+
+  @override
+  String get doesNotFitProfileTitle => 'Doesn\'t fit your profile';
+
+  @override
+  String get reasonFitsCalorieTarget => 'Fits your calorie target';
+
+  @override
+  String get reasonHighProtein => 'High in protein';
+
+  @override
+  String get reasonGoodFiber => 'Good source of fiber';
+
+  @override
+  String get reasonWithinFatLimit => 'Within your selected fat limit';
+
+  @override
+  String get reasonWithinSatFatLimit => 'Within your saturated fat limit';
+
+  @override
+  String get reasonWithinSodiumLimit => 'Within your sodium limit';
+
+  @override
+  String get reasonWithinSugarLimit => 'Within your sugar limit';
+
+  @override
+  String get reasonNutritionDataIncomplete =>
+      'Nutrition information is awaiting review';
+
+  @override
+  String violatesStrictAllergyReason(String allergy) {
+    return 'Contains $allergy';
+  }
+
+  @override
+  String violatesStrictPreferenceReason(String preference) {
+    return 'Conflicts with your $preference preference';
+  }
+
+  @override
+  String violatesExcludedIngredientReason(String ingredient) {
+    return 'Contains $ingredient, which you\'ve excluded';
+  }
+
+  @override
+  String violatesDislikedIngredientReason(String ingredient) {
+    return 'Contains $ingredient, which you dislike';
+  }
+
+  @override
+  String get plannerNutritionSummaryTitle => 'Planned Nutrition';
+
+  @override
+  String get plannerTargetBelow => 'Below target';
+
+  @override
+  String get plannerTargetNear => 'Near target';
+
+  @override
+  String get plannerTargetAbove => 'Above target';
+
+  @override
+  String get substituteIngredientCta => 'Substitute this ingredient';
+
+  @override
+  String get substituteIngredientTitle => 'Substitute ingredient';
+
+  @override
+  String get substituteUseOriginal => 'Use original ingredient';
+
+  @override
+  String get substituteMayChangeTasteNote => 'May change the taste or texture';
+
+  @override
+  String get substitutedBadge => 'Substituted';
+
+  @override
+  String get premiumLockedTitle => 'Unlock with Molokheya+';
+
+  @override
+  String get premiumLockedGenericDescription =>
+      'This feature is part of Molokheya+.';
+
+  @override
+  String get premiumUnlockCta => 'Upgrade to Molokheya+';
+
+  @override
+  String get subscriptionScreenTitle => 'Molokheya+';
+
+  @override
+  String get subscriptionHeroTitle => 'Molokheya+';
+
+  @override
+  String get subscriptionHeroTagline =>
+      'Your Egyptian diet, personalized — calories, macros, and meals picked to fit you.';
+
+  @override
+  String get subscriptionBenefitsTitle => 'What you get';
+
+  @override
+  String get benefitNutritionProfile => 'Personalized calorie & macro targets';
+
+  @override
+  String get benefitSmartRecommendations =>
+      'Smart meal recommendations that fit your goals';
+
+  @override
+  String get benefitAllergyFiltering =>
+      'Allergy & dietary restriction filtering';
+
+  @override
+  String get benefitDashboardTracking =>
+      'Weekly nutrition dashboard & macro tracking';
+
+  @override
+  String get benefitFiltersSubstitutions =>
+      'Advanced nutrition filters & ingredient substitutions';
+
+  @override
+  String get benefitFutureFeatures => 'Future premium features';
+
+  @override
+  String get planMonthlyLabel => 'Monthly';
+
+  @override
+  String get planYearlyLabel => 'Yearly';
+
+  @override
+  String planYearlySavings(int percent) {
+    return 'Save $percent%';
+  }
+
+  @override
+  String get subscribeCta => 'Subscribe';
+
+  @override
+  String get restorePurchasesCta => 'Restore Purchases';
+
+  @override
+  String get restorePurchasesSuccess => 'Your purchases have been restored.';
+
+  @override
+  String get restorePurchasesNone =>
+      'No previous purchase was found for this account.';
+
+  @override
+  String get purchaseErrorGeneric =>
+      'Something went wrong completing the purchase. Please try again.';
+
+  @override
+  String get purchaseInProgress => 'Processing...';
+
+  @override
+  String get termsOfServiceLabel => 'Terms of Service';
+
+  @override
+  String get privacyPolicyLabel => 'Privacy Policy';
+
+  @override
+  String get linkNotAvailableYet => 'This page isn\'t published yet.';
+
+  @override
+  String get faqTitle => 'Frequently Asked Questions';
+
+  @override
+  String get faqQ1 => 'Can I cancel anytime?';
+
+  @override
+  String get faqA1 =>
+      'Yes — cancel anytime from your device\'s subscription settings. You\'ll keep Molokheya+ until the current billing period ends.';
+
+  @override
+  String get faqQ2 => 'What happens to my data if I cancel?';
+
+  @override
+  String get faqA2 =>
+      'Nothing is deleted. Your nutrition profile, weekly plan, and saved preferences stay exactly as they are — premium features are simply paused until you subscribe again.';
+
+  @override
+  String get faqQ3 => 'Is this medical advice?';
+
+  @override
+  String get faqA3 =>
+      'No. Molokheya+ gives general nutrition estimates for everyday planning, not medical advice — see the disclaimer on your nutrition profile.';
+
+  @override
+  String get faqQ4 => 'Which payment methods are supported?';
+
+  @override
+  String get faqA4 =>
+      'Whatever payment method is already on file with your Google Play or App Store account.';
+
+  @override
+  String get comparisonTitle => 'Compare Plans';
+
+  @override
+  String get comparisonFreeTitle => 'Molokheya';
+
+  @override
+  String get comparisonPremiumTitle => 'Molokheya+';
+
+  @override
+  String get compareRecipes => 'Egyptian recipes';
+
+  @override
+  String get compareCategories => 'Recipe categories';
+
+  @override
+  String get compareSearch => 'Search';
+
+  @override
+  String get compareIngredientsDb => 'Ingredients database';
+
+  @override
+  String get compareFavorites => 'Favorites';
+
+  @override
+  String get compareShoppingList => 'Shopping list';
+
+  @override
+  String get compareBasicPlanner => 'Basic weekly meal planner';
+
+  @override
+  String get compareBasicNutrition => 'Basic nutrition information';
+
+  @override
+  String get comparePersonalizedProfile => 'Personalized nutrition profile';
+
+  @override
+  String get compareDailyCalories => 'Daily calorie calculation';
+
+  @override
+  String get compareMacroTargets => 'Daily macro targets';
+
+  @override
+  String get compareSmartRecommendations => 'Smart meal recommendations';
+
+  @override
+  String get compareAllergyFiltering => 'Allergy & dietary filtering';
+
+  @override
+  String get compareWeeklyDashboard => 'Weekly nutrition dashboard';
+
+  @override
+  String get compareMacroTracking => 'Daily macro tracking';
+
+  @override
+  String get compareSubstitutions => 'Ingredient substitutions';
+
+  @override
+  String get compareAdvancedFilters => 'Advanced nutrition filters';
+
+  @override
+  String get compareFutureFeatures => 'Future premium features';
+
+  @override
+  String get currentPlanFreeTitle => 'Molokheya';
+
+  @override
+  String get currentPlanFreeSubtitle => 'Free Plan';
+
+  @override
+  String get currentPlanPremiumTitle => 'Molokheya+';
+
+  @override
+  String get currentPlanPremiumSubtitle => 'Member';
+
+  @override
+  String get upgradeCta => 'Upgrade';
+
+  @override
+  String get activeSubscriptionLabel => 'Active Subscription';
+
+  @override
+  String renewalDateLabel(String date) {
+    return 'Renews $date';
+  }
+
+  @override
+  String get manageSubscriptionCta => 'Manage Subscription';
+
+  @override
+  String get subscriptionSectionTitle => 'Subscription';
+
+  @override
+  String get promoCodeSectionTitle => 'Have a promo code?';
+
+  @override
+  String get promoCodeHint => 'Enter code';
+
+  @override
+  String get promoCodeRedeemCta => 'Redeem';
+
+  @override
+  String promoCodeSuccess(int days) {
+    return 'Success! Molokheya+ is now active for $days more days.';
+  }
+
+  @override
+  String get promoCodeNotFound => 'That code isn\'t valid.';
+
+  @override
+  String get promoCodeInactive => 'That code is no longer active.';
+
+  @override
+  String get promoCodeExpired => 'That code has expired.';
+
+  @override
+  String get promoCodeLimitReached =>
+      'That code has reached its redemption limit.';
+
+  @override
+  String get promoCodeAlreadyRedeemed => 'You\'ve already redeemed this code.';
+
+  @override
+  String get promoCodeGenericError =>
+      'Something went wrong redeeming that code. Please try again.';
+
+  @override
+  String get freeTrialCta => 'Start your 7-day free trial';
+
+  @override
+  String get freeTrialDescription =>
+      'Try Molokheya+ free for 7 days — no payment required now.';
+
+  @override
+  String get freeTrialSuccess =>
+      'Your free trial has started! Molokheya+ is active for the next 7 days.';
+
+  @override
+  String get freeTrialError =>
+      'Something went wrong starting your trial. Please try again.';
+
+  @override
+  String get creatingPersonalizedPlanMessage => 'Creating your plan…';
+
+  @override
+  String get creatingPersonalizedPlanSubtitle =>
+      'We\'re preparing meals that fit your goals and lifestyle.';
+
+  @override
+  String get updatingPlanMessage => 'Updating your plan…';
+
+  @override
+  String get needsChangedMessage =>
+      'Your needs have changed. Updating your plan…';
+
+  @override
+  String get planReadyTitle => 'Your plan is ready';
+
+  @override
+  String get planGenerationErrorMessage =>
+      'We couldn\'t create your plan right now. Your profile was saved — please try again.';
+
+  @override
+  String get retryCta => 'Retry';
+
+  @override
+  String get todaysMealsTitle => 'Today\'s meals';
+
+  @override
+  String get weeklyPlanTitle => 'Weekly plan';
+
+  @override
+  String get editProfileCta => 'Edit profile';
+
+  @override
+  String get portionLabel => 'Portion';
+
+  @override
+  String get noMealsPlannedTodayMessage => 'No meals planned for today yet.';
+
+  @override
+  String get progressTitle => 'Progress';
+
+  @override
+  String get addProgressCta => 'Add progress';
+
+  @override
+  String get progressDateLabel => 'Date';
+
+  @override
+  String get progressWeightLabel => 'Weight (kg)';
+
+  @override
+  String get progressWaistLabel => 'Waist (cm) — optional';
+
+  @override
+  String get progressBodyFatLabel => 'Body fat % — optional';
+
+  @override
+  String get progressNoteLabel => 'Note — optional';
+
+  @override
+  String get progressSaveCta => 'Save progress';
+
+  @override
+  String get progressEmptyMessage =>
+      'No progress logged yet — add your first entry to start tracking.';
+
+  @override
+  String get startingWeightLabel => 'Starting weight';
+
+  @override
+  String get currentWeightSummaryLabel => 'Current weight';
+
+  @override
+  String get goalWeightLabel => 'Goal weight';
+
+  @override
+  String get weightChangeLabel => 'Weight change';
+
+  @override
+  String get recentEntriesTitle => 'Recent entries';
+
+  @override
+  String get progressCelebrationTitle => 'Amazing progress! 🎉';
+
+  @override
+  String progressCloserToGoalMessage(String kg) {
+    return 'You\'re $kg kg closer to your goal.';
+  }
+
+  @override
+  String get progressSteadyMessage =>
+      'Nice and steady — right where you want to be.';
+
+  @override
+  String get celebrationDismissCta => 'Nice!';
+
+  @override
+  String get dailyCalorieTargetLabel => 'Daily calorie target';
+
+  @override
+  String get proteinTargetLabel => 'Protein target';
+
+  @override
+  String get carbTargetLabel => 'Carb target';
+
+  @override
+  String get fatTargetLabel => 'Fat target';
+
+  @override
+  String get activityLevelLabel => 'Activity level';
+
+  @override
+  String get customTargetsExplanationNote =>
+      'Custom targets are controlled manually. Changes to weight, activity, or goal will not automatically change your calorie or macro targets. Dietary restrictions and allergies will still update your meal plan.';
+}

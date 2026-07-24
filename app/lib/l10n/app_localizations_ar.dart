@@ -1,0 +1,1343 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get appTitle => 'ملوخية';
+
+  @override
+  String get tabHome => 'الوجبات';
+
+  @override
+  String get tabPlanner => 'الخطة';
+
+  @override
+  String get tabShoppingList => 'قائمة التسوق';
+
+  @override
+  String get tabFind => 'البحث';
+
+  @override
+  String get tabNutrition => 'الملف الشخصي';
+
+  @override
+  String get nutritionHubTitle => 'بياناتي الغذائية';
+
+  @override
+  String get tabMolokheyaPlus => 'ملوخية+';
+
+  @override
+  String get favoriteCta => 'إضافة للمفضلة';
+
+  @override
+  String get unfavoriteCta => 'إزالة من المفضلة';
+
+  @override
+  String get favoritesTitle => 'المفضلة';
+
+  @override
+  String get emptyFavoritesMessage =>
+      'لا توجد وجبات مفضلة بعد. اضغط على القلب في أي وجبة لحفظها هنا.';
+
+  @override
+  String get onboardingHeadline => 'ملوخية';
+
+  @override
+  String get onboardingSubtitle => 'خطط أسبوعك بأشهر الأكلات المصرية.';
+
+  @override
+  String get featuredMealsTitle => 'روليت الأكل 🎲';
+
+  @override
+  String get featuredMealsSubtitle => 'هنختارلك!';
+
+  @override
+  String get browseByCategoryTitle => 'تصفح حسب القسم';
+
+  @override
+  String get searchMealsHint => 'دور على أكلة…';
+
+  @override
+  String get noMealSearchResults => 'مفيش نتائج مطابقة.';
+
+  @override
+  String get heroSubtitle => 'خططها. اطبخها. وهات اللي ناقصك.';
+
+  @override
+  String get heroPhrase1 => 'هناكل إيه النهارده؟';
+
+  @override
+  String get heroPhrase2 => 'جعان؟ عندنا الخطة.';
+
+  @override
+  String get heroPhrase3 => 'أسبوعك متخطط… وطعمه حلو.';
+
+  @override
+  String get heroPhrase4 => 'الأكل الحلو مش لازم يبقى معقد.';
+
+  @override
+  String get heroPhrase5 => 'من مطبخنا لمطبخك.';
+
+  @override
+  String get heroPhrase6 => 'اطبخ مصري… وكل مبسوط.';
+
+  @override
+  String get heroPhrase7 => 'مش عارف تطبخ إيه؟ إحنا عارفين.';
+
+  @override
+  String get heroPhrase8 => 'تفكير أقل… أكل أكتر.';
+
+  @override
+  String get heroPhrase9 => 'أكلتك المفضلة الجاية مستنياك هنا.';
+
+  @override
+  String get heroPhrase10 => 'افتح التلاجة… وسيب الباقي علينا.';
+
+  @override
+  String get forYouTodayTitle => 'ليك النهارده';
+
+  @override
+  String suggestionMissingIngredientsTitle(String meal, String day) {
+    return 'مخطط $meal ليوم $day.';
+  }
+
+  @override
+  String suggestionMissingIngredientsSubtitleOne(String first) {
+    return 'ناقصك $first.';
+  }
+
+  @override
+  String suggestionMissingIngredientsSubtitleTwo(String first, String second) {
+    return 'ناقصك $first و$second.';
+  }
+
+  @override
+  String suggestionMissingIngredientsSubtitleMany(int count) {
+    return 'ناقصك $count مكونات.';
+  }
+
+  @override
+  String get suggestionFindIngredientsCta => 'دور على المكونات';
+
+  @override
+  String suggestionNearRecipeTitle(int count, String meal) {
+    return 'ناقصك $count مكونات بس عشان تعمل $meal.';
+  }
+
+  @override
+  String get suggestionNearRecipeSubtitle => 'هات اللي ناقصك وابدأ طبخ.';
+
+  @override
+  String get suggestionFridayTitle => 'الجمعة عايزة أكلة تجمع العيلة ❤️';
+
+  @override
+  String get suggestionFridaySubtitle => 'اختار أكلة حلوة للّمة.';
+
+  @override
+  String get suggestionFridayCta => 'شوف أكلات الجمعة';
+
+  @override
+  String get suggestionEveningTitle => 'الوقت اتأخر… عشا في ٢٠ دقيقة؟';
+
+  @override
+  String get suggestionEveningSubtitle => 'يلا نلاقي أكلة سريعة.';
+
+  @override
+  String get suggestionEveningCta => 'وريني';
+
+  @override
+  String get suggestionPantryTitle => 'عندك بيض وبسطرمة وعيش؟ العشا اتحل.';
+
+  @override
+  String get suggestionPantrySubtitle => 'اعمل أكلة من اللي موجود عندك.';
+
+  @override
+  String get suggestionPantryCta => 'ابدأ طبخ';
+
+  @override
+  String get suggestionWeatherTitle => 'الجو حر النهارده… خلينا في أكلة خفيفة.';
+
+  @override
+  String get suggestionWeatherSubtitle => 'جرب حاجة فريش وسريعة.';
+
+  @override
+  String get suggestionWeatherCta => 'شوف أكلات خفيفة';
+
+  @override
+  String get suggestionDiscoveryTitle => 'مش عارف تطبخ إيه النهارده؟';
+
+  @override
+  String get suggestionDiscoverySubtitle => 'دي أكلة هتعجبك، جربها.';
+
+  @override
+  String get suggestionDiscoveryCta => 'استكشف';
+
+  @override
+  String get yourWeekTitle => 'أسبوعك';
+
+  @override
+  String get yourWeekEmptyTitle => 'أسبوعك شكله جعان شوية 👀';
+
+  @override
+  String get yourWeekEmptySubtitle => 'خطط أكلك وسيب ملوخية تفكر معاك.';
+
+  @override
+  String get yourWeekPlanCta => 'خطط أسبوعي';
+
+  @override
+  String get yourWeekViewPlannerCta => 'شوف الجدول';
+
+  @override
+  String get whatCanICookTitle => 'أطبخ إيه؟';
+
+  @override
+  String get whatCanICookSubtitle => 'قولنا عندك إيه… وإحنا نلاقي لك الأكلة.';
+
+  @override
+  String get whatCanICookCta => 'اختار المكونات';
+
+  @override
+  String get whatCanICookInstructions =>
+      'اختار اللي عندك، وإحنا نوريك الأكلات اللي تقدر تعملها.';
+
+  @override
+  String get whatCanICookEmptyResults =>
+      'لسه مفيش أكلات مطابقة — جرب تختار مكونات أكتر.';
+
+  @override
+  String get whatCanICookNoSelection =>
+      'اختار بعض المكونات عشان تشوف الأكلات اللي تقدر تعملها.';
+
+  @override
+  String get surpriseRevealTitle => 'اخترنا لك!';
+
+  @override
+  String get surpriseViewMealCta => 'يلا نطبخها!';
+
+  @override
+  String get whatCanICookReadyBadge => 'جاهزة للطبخ';
+
+  @override
+  String whatCanICookMissingBadge(int count) {
+    return 'ناقصها $count';
+  }
+
+  @override
+  String get chooseLanguage => 'اختر لغتك';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get continueButton => 'متابعة';
+
+  @override
+  String get searchTooltip => 'ابحث عن مكون';
+
+  @override
+  String get authSignInTitle => 'تسجيل الدخول';
+
+  @override
+  String get authSignUpTitle => 'إنشاء حساب';
+
+  @override
+  String get authEmailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get authPasswordLabel => 'كلمة المرور';
+
+  @override
+  String get authConfirmPasswordLabel => 'تأكيد كلمة المرور';
+
+  @override
+  String get authSignInButton => 'تسجيل الدخول';
+
+  @override
+  String get authSignUpButton => 'إنشاء حساب';
+
+  @override
+  String get authContinueWithGoogle => 'المتابعة باستخدام Google';
+
+  @override
+  String get authOrDivider => 'أو';
+
+  @override
+  String get authNoAccountPrompt => 'ليس لديك حساب؟ سجّل الآن';
+
+  @override
+  String get authHaveAccountPrompt => 'لديك حساب بالفعل؟ سجّل الدخول';
+
+  @override
+  String get authPasswordMismatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String authGenericError(String message) {
+    return 'حدث خطأ: $message';
+  }
+
+  @override
+  String get authPhoneVerificationTitle => 'تأكيد رقم الهاتف';
+
+  @override
+  String get authPhoneVerificationBody =>
+      'خطوة أخيرة — أكّد رقم هاتفك عشان نحمي حسابك.';
+
+  @override
+  String get authPhoneNumberLabel => 'رقم الهاتف';
+
+  @override
+  String get authPhoneNumberHint => '10XXXXXXXX';
+
+  @override
+  String get authPhoneInvalidError => 'من فضلك أدخل رقم هاتف مصري صحيح.';
+
+  @override
+  String get authSendCodeButton => 'إرسال الكود';
+
+  @override
+  String get authOtpTitle => 'أدخل الكود';
+
+  @override
+  String authOtpBody(String phoneNumber) {
+    return 'أرسلنا كود مكوّن من 6 أرقام إلى $phoneNumber.';
+  }
+
+  @override
+  String get authOtpCodeLabel => 'كود التحقق';
+
+  @override
+  String get authOtpInvalidError => 'من فضلك أدخل الكود المكوّن من 6 أرقام.';
+
+  @override
+  String get authVerifyCodeButton => 'تأكيد';
+
+  @override
+  String get authResendCodeButton => 'إعادة إرسال الكود';
+
+  @override
+  String get authChangeNumberButton => 'استخدام رقم مختلف';
+
+  @override
+  String get authNotYouSignOut => 'مش أنت؟ تسجيل الخروج';
+
+  @override
+  String get settingsSignOut => 'تسجيل الخروج';
+
+  @override
+  String settingsSignedInAs(String email) {
+    return 'مسجل الدخول باسم $email';
+  }
+
+  @override
+  String get emptyMealsMessage =>
+      'لا توجد وجبات بعد. ستظهر هنا بمجرد إعداد الكتالوج.';
+
+  @override
+  String get seeMore => 'عرض المزيد';
+
+  @override
+  String get seeLess => 'عرض أقل';
+
+  @override
+  String get categoryBreakfast => 'فطار';
+
+  @override
+  String get categoryMainDish => 'طبق رئيسي';
+
+  @override
+  String get categorySide => 'طبق جانبي';
+
+  @override
+  String get categorySoupStew => 'شوربة وطواجن';
+
+  @override
+  String get categoryDessert => 'حلويات';
+
+  @override
+  String prepTimeMinutes(int minutes) {
+    return '$minutes دقيقة تحضير';
+  }
+
+  @override
+  String cookTimeMinutes(int minutes) {
+    return '$minutes دقيقة طهي';
+  }
+
+  @override
+  String get servingsLabel => 'عدد الأفراد';
+
+  @override
+  String get ingredientsHeading => 'المكونات';
+
+  @override
+  String get stepsHeading => 'خطوات التحضير';
+
+  @override
+  String get viewFullRecipeCta => 'عرض الوصفة كاملة';
+
+  @override
+  String get addToPlanButton => 'أضف لخطة الأسبوع';
+
+  @override
+  String get chooseDayTitle => 'أضف لأي يوم؟';
+
+  @override
+  String get clearDay => 'إفراغ هذا اليوم';
+
+  @override
+  String mealAddedToDay(String day) {
+    return 'تمت الإضافة إلى $day';
+  }
+
+  @override
+  String get planTitle => 'هذا الأسبوع';
+
+  @override
+  String get tapToChoose => 'اضغط لاختيار وجبة';
+
+  @override
+  String get addMealToDay => 'أضف وجبة';
+
+  @override
+  String get chooseCategoryPrompt => 'اختار قسم';
+
+  @override
+  String get generateShoppingListButton => 'إنشاء قائمة التسوق';
+
+  @override
+  String get emptyPlanMessage =>
+      'لا توجد وجبات مخططة بعد. اضغط على يوم لإضافة وجبة.';
+
+  @override
+  String get autoManagedPlanBanner =>
+      'بيتخطط لك أسبوعيًا تلقائيًا حسب ملف الدايت المصري بتاعك. عدّل ملفك عشان تغيّر الوجبات.';
+
+  @override
+  String get premiumNoPlanYetMessage =>
+      'أنشئ ملف الدايت المصري بتاعك عشان تحصل على خطة أسبوعية شخصية تلقائيًا.';
+
+  @override
+  String get regeneratePlanTooltip => 'إعادة تخطيط هذا الأسبوع';
+
+  @override
+  String get noSuitableMealForDayMessage =>
+      'لا توجد وجبة مناسبة لملفك في هذا اليوم.';
+
+  @override
+  String get shoppingListTitle => 'قائمة التسوق';
+
+  @override
+  String get addItemButton => 'إضافة عنصر';
+
+  @override
+  String get addItemDialogTitle => 'إضافة عنصر';
+
+  @override
+  String get addItemHint => 'مثال: مناديل ورقية';
+
+  @override
+  String get shareListButton => 'مشاركة';
+
+  @override
+  String get emptyShoppingListMessage =>
+      'قائمة التسوق فارغة. أنشئها من خطة الأسبوع.';
+
+  @override
+  String get removeItem => 'إزالة';
+
+  @override
+  String get searchIngredientTitle => 'ابحث عن مكون';
+
+  @override
+  String get searchIngredientHint => 'اكتب اسم المكون…';
+
+  @override
+  String get usuallyAvailableAt => 'متوفر عادة في';
+
+  @override
+  String get noIngredientResults => 'لا توجد نتائج.';
+
+  @override
+  String get searchStartPrompt => 'ابدأ الكتابة للبحث عن مكون ومعرفة أين تجده.';
+
+  @override
+  String get openInMaps => 'فتح في الخرائط';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get languageSectionTitle => 'اللغة';
+
+  @override
+  String get aboutSectionTitle => 'عن التطبيق';
+
+  @override
+  String get aboutBody =>
+      'يساعدك تطبيق ملوخية على تخطيط أسبوع كامل من أشهر الأكلات المصرية، وتحويل خطتك لقائمة تسوق أوتوماتيك — من غير ما تقف في المطبخ متسائل هتعمل إيه النهارده أو ناقصك إيه.';
+
+  @override
+  String get aboutBodyPremium =>
+      'ومع ملوخية+، بنروح لأبعد من كده: قولنا هدفك وهنبني لك خطة تغذية أسبوعية شخصية بسعرات وماكروز وكميات مظبوطة لكل وجبة، وهنحدّثها كل ما احتياجاتك تتغير.';
+
+  @override
+  String get aboutBodyPrivacy =>
+      'كل وصفة أكل مصري حقيقي بيتعمل في البيت، مفيش أي حاجة مولّدة بالذكاء الاصطناعي. بياناتك وتقدمك يفضلوا خاصين بحسابك بس.';
+
+  @override
+  String get daySat => 'السبت';
+
+  @override
+  String get daySun => 'الأحد';
+
+  @override
+  String get dayMon => 'الإثنين';
+
+  @override
+  String get dayTue => 'الثلاثاء';
+
+  @override
+  String get dayWed => 'الأربعاء';
+
+  @override
+  String get dayThu => 'الخميس';
+
+  @override
+  String get dayFri => 'الجمعة';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get doneButton => 'تم';
+
+  @override
+  String get storeCategorySupermarket => 'سوبر ماركت';
+
+  @override
+  String get storeCategorySouk => 'سوق / محل خضار';
+
+  @override
+  String get storeCategoryButcher => 'جزار';
+
+  @override
+  String get storeCategorySpiceShop => 'محل عطارة وبهارات';
+
+  @override
+  String get storeCategoryBakery => 'مخبز';
+
+  @override
+  String get storeCategoryFishmonger => 'سمّاك';
+
+  @override
+  String get sectionProduce => 'خضروات وفاكهة';
+
+  @override
+  String get sectionMeatPoultry => 'لحوم ودواجن';
+
+  @override
+  String get sectionFish => 'أسماك';
+
+  @override
+  String get sectionDairy => 'ألبان';
+
+  @override
+  String get sectionPantry => 'مؤن';
+
+  @override
+  String get sectionSpice => 'بهارات';
+
+  @override
+  String get sectionLegume => 'بقوليات';
+
+  @override
+  String get sectionBreadGrain => 'عيش وحبوب';
+
+  @override
+  String get sectionOther => 'أخرى';
+
+  @override
+  String get nutritionProfileTitle => 'ملفي الغذائي';
+
+  @override
+  String get nutritionCreateCta => 'أنشئ ملفي الغذائي';
+
+  @override
+  String get nutritionEditCta => 'تعديل الملف';
+
+  @override
+  String get viewProgressTooltip => 'عرض التقدم';
+
+  @override
+  String get nutritionResetCta => 'إعادة تعيين الملف';
+
+  @override
+  String get nutritionDeleteCta => 'حذف الملف الغذائي';
+
+  @override
+  String get nutritionDeleteConfirmMessage =>
+      'سيؤدي هذا إلى حذف ملفك الغذائي فقط. أكلك المحفوظ وخطة أسبوعك لن يتأثروا.';
+
+  @override
+  String get nutritionSaveCta => 'حفظ الملف';
+
+  @override
+  String get nutritionSectionBasicInfo => 'معلومات أساسية';
+
+  @override
+  String get nutritionAge => 'العمر';
+
+  @override
+  String get nutritionHeightCm => 'الطول (سم)';
+
+  @override
+  String get nutritionCurrentWeightKg => 'الوزن الحالي (كجم)';
+
+  @override
+  String get nutritionTargetWeightKg => 'الوزن المستهدف (كجم) — اختياري';
+
+  @override
+  String get nutritionSex => 'الجنس البيولوجي';
+
+  @override
+  String get nutritionSexNote => 'يُستخدم فقط لحساب السعرات الحرارية';
+
+  @override
+  String get nutritionSexMale => 'ذكر';
+
+  @override
+  String get nutritionSexFemale => 'أنثى';
+
+  @override
+  String get nutritionActivityLevelTitle => 'مستوى النشاط';
+
+  @override
+  String get activitySedentary => 'قليل الحركة';
+
+  @override
+  String get activitySedentaryDesc => 'حركة قليلة أو معدومة، شغل مكتبي';
+
+  @override
+  String get activityLightlyActive => 'نشاط خفيف';
+
+  @override
+  String get activityLightlyActiveDesc => 'تمرين خفيف من ١ إلى ٣ أيام أسبوعيًا';
+
+  @override
+  String get activityModeratelyActive => 'نشاط متوسط';
+
+  @override
+  String get activityModeratelyActiveDesc =>
+      'تمرين متوسط من ٣ إلى ٥ أيام أسبوعيًا';
+
+  @override
+  String get activityVeryActive => 'نشاط عالي';
+
+  @override
+  String get activityVeryActiveDesc => 'تمرين شاق من ٦ إلى ٧ أيام أسبوعيًا';
+
+  @override
+  String get activityExtremelyActive => 'نشاط مكثف جدًا';
+
+  @override
+  String get activityExtremelyActiveDesc =>
+      'تدريب مكثف جدًا أو شغل مجهود بدني، وأحيانًا مرتين يوميًا';
+
+  @override
+  String get nutritionGoalTitle => 'هدفك';
+
+  @override
+  String get goalMaintain => 'الحفاظ على الوزن';
+
+  @override
+  String get goalLoseGradually => 'خسارة وزن تدريجية';
+
+  @override
+  String get goalGainGradually => 'زيادة وزن تدريجية';
+
+  @override
+  String get goalCustom => 'استخدام أهداف غذائية مخصصة';
+
+  @override
+  String get nutritionCalculatedTargetTitle => 'الهدف اليومي التقديري';
+
+  @override
+  String get nutritionCalculationExplanationTitle => 'طريقة الحساب';
+
+  @override
+  String get nutritionRestingCalories => 'احتياج السعرات وقت الراحة (تقديري)';
+
+  @override
+  String get nutritionActivityAdjustment => 'التقدير بعد تعديل النشاط';
+
+  @override
+  String get nutritionGoalAdjustment => 'تعديل الهدف';
+
+  @override
+  String get nutritionFinalEstimate => 'الهدف اليومي التقديري للسعرات';
+
+  @override
+  String get nutritionBelowSafetyFloorWarning =>
+      'القيمة المحسوبة منخفضة جدًا، لذلك اقترحنا حدًا أدنى أكثر أمانًا بدلًا منها. يُفضل استخدام هدف يدوي أو استشارة أخصائي تغذية أو طبيب.';
+
+  @override
+  String get nutritionEstimateNotPrescription =>
+      'هذه تقديرات لأغراض معلوماتية عامة، وليست وصفة طبية.';
+
+  @override
+  String get nutritionManualModeToggle => 'أحدد أهدافي بنفسي يدويًا';
+
+  @override
+  String get nutritionDailyCalories => 'السعرات اليومية (كالوري)';
+
+  @override
+  String get nutritionDailyProtein => 'البروتين اليومي (جم)';
+
+  @override
+  String get nutritionDailyCarbs => 'الكربوهيدرات اليومية (جم)';
+
+  @override
+  String get nutritionDailyFat => 'الدهون اليومية (جم)';
+
+  @override
+  String get nutritionDailyFiber => 'الألياف اليومية (جم)';
+
+  @override
+  String get nutritionSodiumLimit => 'حد الصوديوم (مجم) — اختياري';
+
+  @override
+  String get nutritionSugarLimit => 'حد السكر (جم) — اختياري';
+
+  @override
+  String get nutritionSatFatLimit => 'حد الدهون المشبعة (جم) — اختياري';
+
+  @override
+  String get nutritionAllergiesTitle => 'الحساسية وعدم التحمل';
+
+  @override
+  String get nutritionPreferencesTitle => 'التفضيلات الغذائية';
+
+  @override
+  String get nutritionReligiousTitle => 'التفضيلات الدينية والمكونات';
+
+  @override
+  String get allergyLactoseIntolerance => 'عدم تحمل اللاكتوز';
+
+  @override
+  String get allergyMilkAllergy => 'حساسية الحليب';
+
+  @override
+  String get allergyEggAllergy => 'حساسية البيض';
+
+  @override
+  String get allergyGlutenAvoidance => 'تجنب الجلوتين';
+
+  @override
+  String get allergyWheatAllergy => 'حساسية القمح';
+
+  @override
+  String get allergyPeanutAllergy => 'حساسية الفول السوداني';
+
+  @override
+  String get allergyTreeNutAllergy => 'حساسية المكسرات';
+
+  @override
+  String get allergySesameAllergy => 'حساسية السمسم';
+
+  @override
+  String get allergySoyAllergy => 'حساسية الصويا';
+
+  @override
+  String get allergyFishAllergy => 'حساسية السمك';
+
+  @override
+  String get allergyShellfishAllergy => 'حساسية المحار';
+
+  @override
+  String get prefVegetarian => 'نباتي';
+
+  @override
+  String get prefVegan => 'نباتي صرف';
+
+  @override
+  String get prefPescatarian => 'نباتي مع أسماك';
+
+  @override
+  String get prefNoRedMeat => 'بدون لحوم حمراء';
+
+  @override
+  String get prefNoPoultry => 'بدون دواجن';
+
+  @override
+  String get prefNoSeafood => 'بدون مأكولات بحرية';
+
+  @override
+  String get prefLowFat => 'قليل الدهون';
+
+  @override
+  String get prefLowSatFat => 'قليل الدهون المشبعة';
+
+  @override
+  String get prefLowSodium => 'قليل الصوديوم';
+
+  @override
+  String get prefLowSugar => 'قليل السكر';
+
+  @override
+  String get prefHighProtein => 'عالي البروتين';
+
+  @override
+  String get prefHighFiber => 'عالي الألياف';
+
+  @override
+  String get prefLowerCarb => 'أقل كربوهيدرات';
+
+  @override
+  String get religHalalOnly => 'مكونات حلال فقط';
+
+  @override
+  String get religNoPork => 'بدون مكونات مشتقة من الخنزير';
+
+  @override
+  String get religSyamiFasting => 'صيامي (الصيام القبطي)';
+
+  @override
+  String get nutritionExcludedIngredientsTitle => 'مكونات مستبعدة';
+
+  @override
+  String get nutritionDislikedIngredientsTitle => 'مكونات لا تفضلها';
+
+  @override
+  String get nutritionAddIngredient => 'إضافة مكون';
+
+  @override
+  String get nutritionDisclaimerTitle => 'يُرجى الملاحظة';
+
+  @override
+  String get nutritionDisclaimerBody =>
+      'القيم الغذائية والأهداف اليومية تقديرية ولأغراض المعلومات العامة فقط، ولا تُعد نصيحة طبية. يُنصح الأشخاص الذين لديهم حالات صحية أو حساسية غذائية أو حمل أو اضطرابات أكل أو احتياجات غذائية خاصة باستشارة مختص صحي مؤهل.';
+
+  @override
+  String get nutritionUnder18Label => 'عمري أقل من ١٨ سنة';
+
+  @override
+  String get nutritionPregnantLabel => 'أنا حامل أو مرضعة';
+
+  @override
+  String get nutritionMedicalDietLabel => 'أتبع نظامًا غذائيًا موصوفًا طبيًا';
+
+  @override
+  String get nutritionSafetyRedirectMessage =>
+      'بناءً على ما أخبرتنا به، ننصح باستخدام أهداف يدوية واستشارة مختص مؤهل بدلًا من الحساب التلقائي.';
+
+  @override
+  String get nutritionNoProfileTitle => 'يلا نجهز خطتك';
+
+  @override
+  String get nutritionNoProfileBody =>
+      'قولنا هدفك، مستوى نشاطك، وأي احتياجات غذائية عندك — وهنحولها لخطة أسبوعية شخصية بسعرات وماكروز وكميات مظبوطة، جاهزة في دقيقتين.';
+
+  @override
+  String get nutritionSectionTitle => 'القيم الغذائية';
+
+  @override
+  String get nutritionServingSize => 'حجم الحصة';
+
+  @override
+  String get nutritionServings => 'عدد الحصص';
+
+  @override
+  String get nutritionCalories => 'السعرات';
+
+  @override
+  String get nutritionProtein => 'البروتين';
+
+  @override
+  String get nutritionCarbs => 'الكربوهيدرات';
+
+  @override
+  String get nutritionFat => 'الدهون';
+
+  @override
+  String get nutritionSatFat => 'الدهون المشبعة';
+
+  @override
+  String get nutritionFiber => 'الألياف';
+
+  @override
+  String get nutritionSugar => 'السكر';
+
+  @override
+  String get nutritionSodium => 'الصوديوم';
+
+  @override
+  String get nutritionDataIncomplete => 'القيم الغذائية لسه قيد المراجعة.';
+
+  @override
+  String get nutritionPerServing => 'لكل حصة';
+
+  @override
+  String get nutritionForYourServing => 'لحصتك المختارة';
+
+  @override
+  String get allergenBannerTitle => 'معلومات عن مسببات الحساسية';
+
+  @override
+  String get allergenBannerCrossContamination =>
+      'قد يُحضَّر في نفس المطبخ أطباق أخرى تحتوي على مسببات حساسية غير مذكورة هنا.';
+
+  @override
+  String get whyThisFitsYouTitle => 'لماذا تناسبك هذه الوجبة';
+
+  @override
+  String get doesNotFitProfileTitle => 'مش مناسبة لملفك الغذائي';
+
+  @override
+  String get reasonFitsCalorieTarget => 'تناسب هدف السعرات بتاعك';
+
+  @override
+  String get reasonHighProtein => 'غنية بالبروتين';
+
+  @override
+  String get reasonGoodFiber => 'مصدر جيد للألياف';
+
+  @override
+  String get reasonWithinFatLimit => 'ضمن حد الدهون اللي اخترته';
+
+  @override
+  String get reasonWithinSatFatLimit => 'ضمن حد الدهون المشبعة بتاعك';
+
+  @override
+  String get reasonWithinSodiumLimit => 'ضمن حد الصوديوم بتاعك';
+
+  @override
+  String get reasonWithinSugarLimit => 'ضمن حد السكر بتاعك';
+
+  @override
+  String get reasonNutritionDataIncomplete => 'القيم الغذائية لسه قيد المراجعة';
+
+  @override
+  String violatesStrictAllergyReason(String allergy) {
+    return 'بيها $allergy';
+  }
+
+  @override
+  String violatesStrictPreferenceReason(String preference) {
+    return 'بيتعارض مع تفضيلك $preference';
+  }
+
+  @override
+  String violatesExcludedIngredientReason(String ingredient) {
+    return 'بيها $ingredient اللي مستبعده';
+  }
+
+  @override
+  String violatesDislikedIngredientReason(String ingredient) {
+    return 'بيها $ingredient اللي مش بتحبه';
+  }
+
+  @override
+  String get plannerNutritionSummaryTitle => 'القيم الغذائية المخططة';
+
+  @override
+  String get plannerTargetBelow => 'أقل من الهدف';
+
+  @override
+  String get plannerTargetNear => 'قريب من الهدف';
+
+  @override
+  String get plannerTargetAbove => 'أعلى من الهدف';
+
+  @override
+  String get substituteIngredientCta => 'استبدال هذا المكون';
+
+  @override
+  String get substituteIngredientTitle => 'استبدال المكون';
+
+  @override
+  String get substituteUseOriginal => 'استخدام المكون الأصلي';
+
+  @override
+  String get substituteMayChangeTasteNote => 'ممكن يغيّر الطعم أو القوام';
+
+  @override
+  String get substitutedBadge => 'تم الاستبدال';
+
+  @override
+  String get premiumLockedTitle => 'افتحها مع ملوخية+';
+
+  @override
+  String get premiumLockedGenericDescription => 'الميزة دي جزء من ملوخية+.';
+
+  @override
+  String get premiumUnlockCta => 'الترقية لملوخية+';
+
+  @override
+  String get subscriptionScreenTitle => 'ملوخية+';
+
+  @override
+  String get subscriptionHeroTitle => 'ملوخية+';
+
+  @override
+  String get subscriptionHeroTagline =>
+      'نظامك الغذائي المصري، مخصص ليك — سعرات وماكروز ووجبات تناسبك بالظبط.';
+
+  @override
+  String get subscriptionBenefitsTitle => 'هتاخد إيه';
+
+  @override
+  String get benefitNutritionProfile => 'سعرات وماكروز مخصصة ليك';
+
+  @override
+  String get benefitSmartRecommendations => 'اقتراحات وجبات ذكية تناسب هدفك';
+
+  @override
+  String get benefitAllergyFiltering => 'فلترة الحساسية والقيود الغذائية';
+
+  @override
+  String get benefitDashboardTracking => 'لوحة غذائية أسبوعية ومتابعة الماكروز';
+
+  @override
+  String get benefitFiltersSubstitutions =>
+      'فلاتر غذائية متقدمة واستبدال المكونات';
+
+  @override
+  String get benefitFutureFeatures => 'كل الميزات الجديدة اللي هتيجي';
+
+  @override
+  String get planMonthlyLabel => 'شهري';
+
+  @override
+  String get planYearlyLabel => 'سنوي';
+
+  @override
+  String planYearlySavings(int percent) {
+    return 'وفّر $percent%';
+  }
+
+  @override
+  String get subscribeCta => 'اشترك';
+
+  @override
+  String get restorePurchasesCta => 'استعادة المشتريات';
+
+  @override
+  String get restorePurchasesSuccess => 'تم استعادة مشترياتك.';
+
+  @override
+  String get restorePurchasesNone => 'مفيش اشتراك سابق مرتبط بالحساب ده.';
+
+  @override
+  String get purchaseErrorGeneric =>
+      'حصل خطأ في إتمام عملية الشراء، حاول تاني.';
+
+  @override
+  String get purchaseInProgress => 'جاري المعالجة...';
+
+  @override
+  String get termsOfServiceLabel => 'شروط الاستخدام';
+
+  @override
+  String get privacyPolicyLabel => 'سياسة الخصوصية';
+
+  @override
+  String get linkNotAvailableYet => 'الصفحة دي لسه مش منشورة.';
+
+  @override
+  String get faqTitle => 'أسئلة شائعة';
+
+  @override
+  String get faqQ1 => 'أقدر ألغي الاشتراك في أي وقت؟';
+
+  @override
+  String get faqA1 =>
+      'أيوه، تقدر تلغي في أي وقت من إعدادات الاشتراكات في جهازك. هتفضل مستخدم ملوخية+ لحد ما فترة الفوترة الحالية تخلص.';
+
+  @override
+  String get faqQ2 => 'هيحصل إيه لبياناتي لو لغيت الاشتراك؟';
+
+  @override
+  String get faqA2 =>
+      'مفيش حاجة هتتمسح. ملفك الغذائي وخطتك الأسبوعية وتفضيلاتك المحفوظة هتفضل زي ما هي — بس الميزات المدفوعة هتتوقف لحد ما تشترك تاني.';
+
+  @override
+  String get faqQ3 => 'ده استشارة طبية؟';
+
+  @override
+  String get faqA3 =>
+      'لأ. ملوخية+ بيقدملك تقديرات غذائية عامة للتخطيط اليومي، مش استشارة طبية — شوف التنويه في ملفك الغذائي.';
+
+  @override
+  String get faqQ4 => 'إيه طرق الدفع المتاحة؟';
+
+  @override
+  String get faqA4 =>
+      'أي وسيلة دفع مسجلة بالفعل في حساب جوجل بلاي أو آب ستور بتاعك.';
+
+  @override
+  String get comparisonTitle => 'قارن بين الخطط';
+
+  @override
+  String get comparisonFreeTitle => 'ملوخية';
+
+  @override
+  String get comparisonPremiumTitle => 'ملوخية+';
+
+  @override
+  String get compareRecipes => 'وصفات مصرية';
+
+  @override
+  String get compareCategories => 'تصنيفات الوصفات';
+
+  @override
+  String get compareSearch => 'البحث';
+
+  @override
+  String get compareIngredientsDb => 'قاعدة بيانات المكونات';
+
+  @override
+  String get compareFavorites => 'المفضلة';
+
+  @override
+  String get compareShoppingList => 'قائمة التسوق';
+
+  @override
+  String get compareBasicPlanner => 'خطة أسبوعية أساسية';
+
+  @override
+  String get compareBasicNutrition => 'معلومات غذائية أساسية';
+
+  @override
+  String get comparePersonalizedProfile => 'ملف غذائي شخصي';
+
+  @override
+  String get compareDailyCalories => 'حساب السعرات اليومية';
+
+  @override
+  String get compareMacroTargets => 'أهداف الماكروز اليومية';
+
+  @override
+  String get compareSmartRecommendations => 'اقتراحات وجبات ذكية';
+
+  @override
+  String get compareAllergyFiltering => 'فلترة الحساسية والقيود الغذائية';
+
+  @override
+  String get compareWeeklyDashboard => 'لوحة القيم الغذائية الأسبوعية';
+
+  @override
+  String get compareMacroTracking => 'متابعة الماكروز اليومية';
+
+  @override
+  String get compareSubstitutions => 'استبدال المكونات';
+
+  @override
+  String get compareAdvancedFilters => 'فلاتر غذائية متقدمة';
+
+  @override
+  String get compareFutureFeatures => 'كل الميزات الجديدة اللي هتيجي';
+
+  @override
+  String get currentPlanFreeTitle => 'ملوخية';
+
+  @override
+  String get currentPlanFreeSubtitle => 'خطة مجانية';
+
+  @override
+  String get currentPlanPremiumTitle => 'ملوخية+';
+
+  @override
+  String get currentPlanPremiumSubtitle => 'عضو';
+
+  @override
+  String get upgradeCta => 'ترقية';
+
+  @override
+  String get activeSubscriptionLabel => 'اشتراك فعّال';
+
+  @override
+  String renewalDateLabel(String date) {
+    return 'بيتجدد $date';
+  }
+
+  @override
+  String get manageSubscriptionCta => 'إدارة الاشتراك';
+
+  @override
+  String get subscriptionSectionTitle => 'الاشتراك';
+
+  @override
+  String get promoCodeSectionTitle => 'عندك كود خصم؟';
+
+  @override
+  String get promoCodeHint => 'اكتب الكود';
+
+  @override
+  String get promoCodeRedeemCta => 'استخدام الكود';
+
+  @override
+  String promoCodeSuccess(int days) {
+    return 'تم بنجاح! ملوخية+ مفعّلة لمدة $days يوم كمان.';
+  }
+
+  @override
+  String get promoCodeNotFound => 'الكود ده مش صحيح.';
+
+  @override
+  String get promoCodeInactive => 'الكود ده مش شغال دلوقتي.';
+
+  @override
+  String get promoCodeExpired => 'الكود ده انتهت صلاحيته.';
+
+  @override
+  String get promoCodeLimitReached => 'الكود ده وصل لحد الاستخدام المسموح.';
+
+  @override
+  String get promoCodeAlreadyRedeemed => 'انت استخدمت الكود ده قبل كده.';
+
+  @override
+  String get promoCodeGenericError => 'حصل خطأ في استخدام الكود، حاول تاني.';
+
+  @override
+  String get freeTrialCta => 'جرب 7 أيام مجانًا';
+
+  @override
+  String get freeTrialDescription =>
+      'جرب ملوخية+ مجانًا لمدة 7 أيام — من غير أي دفع دلوقتي.';
+
+  @override
+  String get freeTrialSuccess =>
+      'تجربتك المجانية بدأت! ملوخية+ متاحة ليك 7 أيام جاية.';
+
+  @override
+  String get freeTrialError => 'حصل خطأ في بدء التجربة المجانية، حاول تاني.';
+
+  @override
+  String get creatingPersonalizedPlanMessage => 'بنجهز خطتك…';
+
+  @override
+  String get creatingPersonalizedPlanSubtitle =>
+      'بنختار لك وجبات تناسب هدفك واحتياجاتك.';
+
+  @override
+  String get updatingPlanMessage => 'بنحدّث خطتك…';
+
+  @override
+  String get needsChangedMessage => 'احتياجاتك اتغيرت، بنحدّث خطتك…';
+
+  @override
+  String get planReadyTitle => 'خطتك جاهزة';
+
+  @override
+  String get planGenerationErrorMessage =>
+      'معرفناش نجهز خطتك دلوقتي. بياناتك اتحفظت — حاول تاني.';
+
+  @override
+  String get retryCta => 'حاول تاني';
+
+  @override
+  String get todaysMealsTitle => 'وجبات النهارده';
+
+  @override
+  String get weeklyPlanTitle => 'الخطة الأسبوعية';
+
+  @override
+  String get editProfileCta => 'تعديل البيانات';
+
+  @override
+  String get portionLabel => 'الكمية';
+
+  @override
+  String get noMealsPlannedTodayMessage => 'مفيش وجبات متخططة النهارده لسه.';
+
+  @override
+  String get progressTitle => 'التقدم';
+
+  @override
+  String get addProgressCta => 'إضافة تقدم';
+
+  @override
+  String get progressDateLabel => 'التاريخ';
+
+  @override
+  String get progressWeightLabel => 'الوزن (كجم)';
+
+  @override
+  String get progressWaistLabel => 'محيط الخصر (سم) — اختياري';
+
+  @override
+  String get progressBodyFatLabel => 'نسبة الدهون % — اختياري';
+
+  @override
+  String get progressNoteLabel => 'ملاحظة — اختياري';
+
+  @override
+  String get progressSaveCta => 'حفظ التقدم';
+
+  @override
+  String get progressEmptyMessage =>
+      'لسه معملتش تسجيل للتقدم — سجّل أول قياس عشان تبدأ المتابعة.';
+
+  @override
+  String get startingWeightLabel => 'الوزن الأول';
+
+  @override
+  String get currentWeightSummaryLabel => 'الوزن الحالي';
+
+  @override
+  String get goalWeightLabel => 'الوزن المستهدف';
+
+  @override
+  String get weightChangeLabel => 'التغيّر في الوزن';
+
+  @override
+  String get recentEntriesTitle => 'آخر القياسات';
+
+  @override
+  String get progressCelebrationTitle => 'تقدم رائع! 🎉';
+
+  @override
+  String progressCloserToGoalMessage(String kg) {
+    return 'قربت $kg كجم من هدفك.';
+  }
+
+  @override
+  String get progressSteadyMessage => 'ثابت وبإتزان — بالظبط زي ما إنت عايز.';
+
+  @override
+  String get celebrationDismissCta => 'تمام!';
+
+  @override
+  String get dailyCalorieTargetLabel => 'هدف السعرات اليومي';
+
+  @override
+  String get proteinTargetLabel => 'هدف البروتين';
+
+  @override
+  String get carbTargetLabel => 'هدف الكربوهيدرات';
+
+  @override
+  String get fatTargetLabel => 'هدف الدهون';
+
+  @override
+  String get activityLevelLabel => 'مستوى النشاط';
+
+  @override
+  String get customTargetsExplanationNote =>
+      'الأهداف المخصصة يتم تحديدها يدويًا. تغيير الوزن أو النشاط لن يغيّر السعرات أو الماكروز تلقائيًا، لكن الحساسية والقيود الغذائية ستظل تحدّث خطة الوجبات.';
+}

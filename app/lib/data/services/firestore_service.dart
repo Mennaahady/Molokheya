@@ -1,0 +1,128 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+import '../models/entitlement.dart';
+import '../models/ingredient.dart';
+import '../models/meal.dart';
+import '../models/nutrition_profile.dart';
+import '../models/progress_entry.dart';
+import '../models/promo_code.dart';
+import '../models/shopping_list_item.dart';
+import '../models/store_type.dart';
+import '../models/weekly_plan.dart';
+
+/// Typed access to Firestore collections. `meals`/`ingredients`/`storeTypes`
+/// are public read-only catalog data; the per-user docs live under
+/// `users/{uid}` and are read/write only for that uid (see firestore.rules).
+class FirestoreService {
+  final FirebaseFirestore _db = FirebaseFirestore.instance;
+
+  CollectionReference<Meal> get meals => _db.collection('meals').withConverter<Meal>(
+        fromFirestore: Meal.fromFirestore,
+        toFirestore: Meal.toFirestore,
+      );
+
+  CollectionReference<Ingredient> get ingredients =>
+      _db.collection('ingredients').withConverter<Ingredient>(
+            fromFirestore: Ingredient.fromFirestore,
+            toFirestore: Ingredient.toFirestore,
+          );
+
+  CollectionReference<StoreType> get storeTypes =>
+      _db.collection('store_types').withConverter<StoreType>(
+            fromFirestore: StoreType.fromFirestore,
+            toFirestore: StoreType.toFirestore,
+          );
+
+  DocumentReference<WeeklyPlan> weeklyPlanDoc(String uid) => _db
+      .collection('users')
+      .doc(uid)
+      .collection('weeklyPlan')
+      .doc('current')
+      .withConverter<WeeklyPlan>(
+        fromFirestore: WeeklyPlan.fromFirestore,
+        toFirestore: WeeklyPlan.toFirestore,
+      );
+
+  DocumentReference<ShoppingList> shoppingListDoc(String uid) => _db
+      .collection('users')
+      .doc(uid)
+      .collection('shoppingList')
+      .doc('current')
+      .withConverter<ShoppingList>(
+        fromFirestore: ShoppingList.fromFirestore,
+        toFirestore: ShoppingList.toFirestore,
+      );
+
+  /// Nullable converter: an absent doc (no profile created yet) reads back
+  /// as `null` rather than throwing, since "no profile" is a normal, common
+  /// state — not an error.
+  DocumentReference<NutritionProfile?> nutritionProfileDoc(String uid) => _db
+      .collection('users')
+      .doc(uid)
+      .collection('nutritionProfile')
+      .doc('current')
+      .withConverter<NutritionProfile?>(
+        fromFirestore: NutritionProfile.fromFirestore,
+        toFirestore: NutritionProfile.toFirestore,
+      );
+
+  /// Nullable converter: no doc yet reads back as `null`, treated the same
+  /// as [Entitlement.free] by [SubscriptionService] — a brand-new account
+  /// is a free user, not an error state.
+  DocumentReference<Entitlement?> subscriptionDoc(String uid) => _db
+      .collection('users')
+      .doc(uid)
+      .collection('subscription')
+      .doc('current')
+      .withConverter<Entitlement?>(
+        fromFirestore: Entitlement.fromFirestore,
+        toFirestore: Entitlement.toFirestore,
+      );
+
+  /// Managed via Firebase console (or a future admin tool), same as meals/
+  /// ingredients/store_types — nullable converter since looking up a code
+  /// that doesn't exist is a normal "invalid code" outcome, not an error.
+  DocumentReference<PromoCode?> promoCodeDoc(String code) =>
+      _db.collection('promoCodes').doc(code).withConverter<PromoCode?>(
+            fromFirestore: PromoCode.fromFirestore,
+            toFirestore: PromoCode.toFirestore,
+          );
+
+  /// A per-user marker recording that [code] has already been redeemed by
+  /// this account — its mere existence is the signal, so no custom model
+  /// is needed for it.
+  DocumentReference<Map<String, dynamic>> redeemedPromoCodeDoc(String uid, String code) =>
+      _db.collection('users').doc(uid).collection('redeemedPromoCodes').doc(code);
+
+  /// A per-user marker recording that the one-time free trial has already
+  /// been claimed by this account — same "existence is the signal" pattern
+  /// as [redeemedPromoCodeDoc].
+  DocumentReference<Map<String, dynamic>> freeTrialDoc(String uid) =>
+      _db.collection('users').doc(uid).collection('freeTrial').doc('current');
+
+  /// Historical progress log — a real multi-doc collection (unlike the
+  /// singleton docs above), one document per logged measurement, so it can
+  /// grow indefinitely and be queried chronologically.
+  CollectionReference<ProgressEntry> progressEntries(String uid) => _db
+      .collection('users')
+      .doc(uid)
+      .collection('progressEntries')
+      .withConverter<ProgressEntry>(
+        fromFirestore: ProgressEntry.fromFirestore,
+        toFirestore: ProgressEntry.toFirestore,
+      );
+
+  /// A free feature (see the subscription comparison table) — a single doc
+  /// holding the list of favorited meal ids, same "singleton doc" shape as
+  /// [weeklyPlanDoc]/[shoppingListDoc]. Raw map, not a typed model: the
+  /// only field is the id list, so a converter would just add ceremony.
+  DocumentReference<Map<String, dynamic>> favoritesDoc(String uid) =>
+      _db.collection('users').doc(uid).collection('favorites').doc('current');
+
+  /// A per-account marker recording the phone number verified via OTP at
+  /// sign-up and when that happened — its mere existence is the signal,
+  /// same "existence is the signal" pattern as [freeTrialDoc]. Raw map:
+  /// two fields don't need a typed model.
+  DocumentReference<Map<String, dynamic>> phoneVerificationDoc(String uid) =>
+      _db.collection('users').doc(uid).collection('phoneVerification').doc('current');
+}

@@ -1,0 +1,157 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../models/ingredient.dart';
+import '../models/meal.dart';
+import '../models/shopping_list_item.dart';
+import '../services/firestore_service.dart';
+import 'meal_repository.dart';
+import 'plan_repository.dart';
+
+/// Pure, Firestore-free aggregation: one line per (meal, ingredient, unit) —
+/// deliberately *not* summed across meals, so each meal's ingredient list
+/// stays intact and independently scalable by its own serving count. A meal
+/// planned more than once in the week still only produces one shopping
+/// section (the first occurrence wins), matching how `plannedMeals` is
+/// built from deduplicated catalog meals upstream.
+///
+/// `purchased` and any previously-adjusted `mealServings` are carried over
+/// from [previousItems] when the same (mealId, ingredientId, unit) is still
+/// present; manually-added custom items in [previousItems] pass through
+/// untouched.
+List<ShoppingListItem> aggregateShoppingList({
+  required List<Meal> plannedMeals,
+  required Map<String, Ingredient> ingredientsById,
+  required List<ShoppingListItem> previousItems,
+}) {
+  final previousByKey = <String, ShoppingListItem>{
+    for (final item in previousItems)
+      if (!item.isCustom && item.mealId != null) '${item.mealId}::${item.ingredientId}::${item.unit}': item,
+  };
+  final previousServingsByMealId = <String, num>{
+    for (final item in previousItems)
+      if (!item.isCustom && item.mealId != null && item.mealServings != null)
+        item.mealId!: item.mealServings!,
+  };
+
+  final generated = <ShoppingListItem>[];
+  final seenMealIds = <String>{};
+  for (final meal in plannedMeals) {
+    if (!seenMealIds.add(meal.id)) continue;
+    final servings = previousServingsByMealId[meal.id] ?? meal.servingsDefault;
+    for (final ref in meal.ingredients) {
+      final ingredient = ingredientsById[ref.ingredientId];
+      final key = '${meal.id}::${ref.ingredientId}::${ref.unit}';
+      generated.add(ShoppingListItem(
+        id: key,
+        ingredientId: ref.ingredientId,
+        nameAr: ingredient?.nameAr ?? ref.ingredientId,
+        nameEn: ingredient?.nameEn ?? ref.ingredientId,
+        quantity: ref.quantity / meal.servingsDefault * servings,
+        unit: ref.unit,
+        purchased: previousByKey[key]?.purchased ?? false,
+        isCustom: false,
+        mealId: meal.id,
+        mealNameAr: meal.nameAr,
+        mealNameEn: meal.nameEn,
+        mealServings: servings,
+      ));
+    }
+  }
+
+  final customItems = previousItems.where((item) => item.isCustom).toList();
+
+  return [...generated, ...customItems];
+}
+
+class ShoppingListRepository {
+  final FirestoreService _firestore;
+
+  ShoppingListRepository(this._firestore);
+
+  Stream<ShoppingList> watch(String uid) => _firestore
+      .shoppingListDoc(uid)
+      .snapshots()
+      .map((snapshot) => snapshot.data() ?? ShoppingList.empty());
+
+  Future<void> _save(String uid, List<ShoppingListItem> items) =>
+      _firestore.shoppingListDoc(uid).set(ShoppingList(items: items));
+
+  Future<void> regenerateFromPlan({
+    required String uid,
+    required List<Meal> plannedMeals,
+    required Map<String, Ingredient> ingredientsById,
+    required List<ShoppingListItem> previousItems,
+  }) {
+    final items = aggregateShoppingList(
+      plannedMeals: plannedMeals,
+      ingredientsById: ingredientsById,
+      previousItems: previousItems,
+    );
+    return _save(uid, items);
+  }
+
+  Future<void> setPurchased(
+    String uid,
+    List<ShoppingListItem> currentItems,
+    String itemId,
+    bool purchased,
+  ) {
+    final updated = currentItems
+        .map((item) => item.id == itemId ? item.copyWith(purchased: purchased) : item)
+        .toList();
+    return _save(uid, updated);
+  }
+
+  /// Rescales every line belonging to [mealId] to [newServings], relative to
+  /// each line's own currently-stored servings — so adjusting one meal's
+  /// portion never touches another meal's ingredients.
+  Future<void> setMealServings(
+    String uid,
+    List<ShoppingListItem> currentItems,
+    String mealId,
+    num newServings,
+  ) {
+    final updated = currentItems.map((item) {
+      if (item.mealId != mealId || item.mealServings == null) return item;
+      final scaled = item.quantity * newServings / item.mealServings!;
+      return item.copyWith(quantity: scaled, mealServings: newServings);
+    }).toList();
+    return _save(uid, updated);
+  }
+
+  Future<void> addCustomItem(
+    String uid,
+    List<ShoppingListItem> currentItems,
+    String name,
+  ) {
+    final item = ShoppingListItem(
+      id: 'custom:${DateTime.now().microsecondsSinceEpoch}',
+      ingredientId: null,
+      nameAr: name,
+      nameEn: name,
+      quantity: 1,
+      unit: '',
+      purchased: false,
+      isCustom: true,
+    );
+    return _save(uid, [...currentItems, item]);
+  }
+
+  Future<void> removeItem(
+    String uid,
+    List<ShoppingListItem> currentItems,
+    String itemId,
+  ) {
+    final updated = currentItems.where((item) => item.id != itemId).toList();
+    return _save(uid, updated);
+  }
+}
+
+final shoppingListRepositoryProvider = Provider<ShoppingListRepository>(
+  (ref) => ShoppingListRepository(ref.watch(firestoreServiceProvider)),
+);
+
+final shoppingListProvider = StreamProvider<ShoppingList>((ref) {
+  final uid = ref.watch(currentUidProvider);
+  return ref.watch(shoppingListRepositoryProvider).watch(uid);
+});

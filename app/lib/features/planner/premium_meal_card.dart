@@ -1,0 +1,169 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/theme/app_theme.dart';
+import '../../data/models/ingredient.dart';
+import '../../data/models/meal.dart';
+import '../../l10n/app_localizations.dart';
+import '../../widgets/category_labels.dart';
+import '../../widgets/format_quantity.dart';
+
+/// The Plus/premium planner row — a collapsed summary (name, time,
+/// servings) that expands in place to the same ingredients + steps detail
+/// as the full recipe page, so a subscriber can cook straight from the
+/// weekly plan without leaving it. The Free plan keeps the plain name-only
+/// row this replaces; see [PlannerScreen].
+class PremiumMealCard extends StatefulWidget {
+  final Meal meal;
+  final Map<String, Ingredient> ingredientsById;
+
+  /// Null for the app-managed premium plan (see [PlannerScreen]) — that
+  /// plan isn't hand-edited, so there's nothing to remove a single meal
+  /// from. Left in as a hook for any future context that reuses this card
+  /// but does allow manual removal.
+  final VoidCallback? onRemove;
+
+  const PremiumMealCard({
+    super.key,
+    required this.meal,
+    required this.ingredientsById,
+    this.onRemove,
+  });
+
+  @override
+  State<PremiumMealCard> createState() => _PremiumMealCardState();
+}
+
+class _PremiumMealCardState extends State<PremiumMealCard> {
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final meal = widget.meal;
+    final categoryColor = colorForMealCategory(meal.category);
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          InkWell(
+            onTap: () => setState(() => _expanded = !_expanded),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 10, 4, 10),
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 16,
+                    backgroundColor: categoryColor.withValues(alpha: 0.15),
+                    child: Icon(iconForMealCategory(meal.category), size: 16, color: categoryColor),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          meal.name(languageCode),
+                          style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                        ),
+                        Text(
+                          '${l10n.prepTimeMinutes(meal.prepTimeMin)} · ${l10n.cookTimeMinutes(meal.cookTimeMin)} · '
+                          '${l10n.servingsLabel} ${meal.servingsDefault}',
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelSmall
+                              ?.copyWith(color: colorScheme.onSurfaceVariant),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(_expanded ? Icons.expand_less : Icons.expand_more, color: colorScheme.onSurfaceVariant),
+                  if (widget.onRemove != null)
+                    IconButton(
+                      icon: const Icon(Icons.close, size: 20),
+                      tooltip: l10n.removeItem,
+                      onPressed: widget.onRemove,
+                    ),
+                ],
+              ),
+            ),
+          ),
+          if (_expanded)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Divider(height: 1),
+                  const SizedBox(height: 10),
+                  Text(
+                    l10n.ingredientsHeading,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 6),
+                  for (final ref in meal.ingredients)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 3),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.circle, size: 5),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              widget.ingredientsById[ref.ingredientId]?.name(languageCode) ?? ref.ingredientId,
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                          ),
+                          Text(
+                            '${formatQuantity(ref.quantity)} ${ref.unit}',
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+                          ),
+                        ],
+                      ),
+                    ),
+                  const SizedBox(height: 10),
+                  Text(
+                    l10n.stepsHeading,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 6),
+                  for (final step in meal.steps)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 5),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CircleAvatar(
+                            radius: 10,
+                            backgroundColor: AppTheme.primaryGreen.withValues(alpha: 0.15),
+                            child: Text(
+                              '${step.order}',
+                              style: const TextStyle(fontSize: 10, color: AppTheme.primaryGreen, fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(child: Text(step.text(languageCode), style: Theme.of(context).textTheme.bodySmall)),
+                        ],
+                      ),
+                    ),
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton(
+                      onPressed: () => context.push('/meal/${meal.id}'),
+                      child: Text(l10n.viewFullRecipeCta),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

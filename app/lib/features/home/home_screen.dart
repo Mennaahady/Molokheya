@@ -1,0 +1,260 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import '../../core/services/home_recommendation_service.dart';
+import '../../core/subscription/subscription_service.dart';
+import '../../core/theme/app_theme.dart';
+import '../../data/models/meal.dart';
+import '../../data/models/shopping_list_item.dart';
+import '../../data/models/today_suggestion.dart';
+import '../../data/models/weekly_plan.dart';
+import '../../data/repositories/meal_repository.dart';
+import '../../data/repositories/nutrition_profile_repository.dart';
+import '../../data/repositories/plan_repository.dart';
+import '../../data/repositories/shopping_list_repository.dart';
+import '../../l10n/app_localizations.dart';
+import '../../widgets/gradient_app_bar.dart';
+import '../../widgets/meal_card.dart';
+import '../../widgets/textured_scaffold.dart';
+import '../nutrition_hub/planner_nutrition_summary.dart';
+import '../nutrition_hub/today_meals_section.dart';
+import 'category_browse_buttons.dart';
+import 'featured_meals_slider.dart';
+import 'home_hero_section.dart';
+import 'today_suggestion_card.dart';
+import 'week_planner_preview.dart';
+import 'what_can_i_cook_card.dart';
+
+/// The meal-name search query, live-filtering the catalog as the user
+/// types — kept as a plain query-string provider (not tied into
+/// mealsProvider itself) so it's trivial to reset and doesn't affect any
+/// other screen watching the meal list.
+final _mealSearchQueryProvider = StateProvider<String>((ref) => '');
+
+class HomeScreen extends ConsumerStatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  bool _shownReadyBanner = false;
+
+  /// The nutrition-profile save flow lands here (not the Profile tab)
+  /// after (re)generating a plan, since this is where the plan is actually
+  /// shown — see nutrition_profile_screen.dart's redirect.
+  void _maybeShowReadyBanner(BuildContext context) {
+    if (_shownReadyBanner) return;
+    final extra = GoRouterState.of(context).extra;
+    if (extra is! Map || extra['justGenerated'] != true) return;
+    _shownReadyBanner = true;
+    final l10n = AppLocalizations.of(context)!;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.planReadyTitle)));
+    });
+  }
+
+  void _openSuggestion(BuildContext context, TodaySuggestion suggestion) {
+    switch (suggestion.kind) {
+      case TodaySuggestionKind.plannerMissingIngredients:
+      case TodaySuggestionKind.shoppingListNearRecipe:
+      case TodaySuggestionKind.weatherLight:
+        // Ingredient search is temporarily disabled; the shopping list is
+        // the closest stand-in for "go see what you still need."
+        context.push('/shopping-list');
+        break;
+      case TodaySuggestionKind.pantryIdea:
+        context.push('/what-can-i-cook');
+        break;
+      case TodaySuggestionKind.friday:
+      case TodaySuggestionKind.timeBasedDinner:
+      case TodaySuggestionKind.discovery:
+        if (suggestion.mealId != null) {
+          context.push('/meal/${suggestion.mealId}');
+        } else {
+          context.push('/shopping-list');
+        }
+        break;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _maybeShowReadyBanner(context);
+    final l10n = AppLocalizations.of(context)!;
+    final mealsAsync = ref.watch(mealsProvider);
+    final plan = ref.watch(weeklyPlanProvider).valueOrNull ?? WeeklyPlan.empty();
+    final shoppingListItems =
+        ref.watch(shoppingListProvider).valueOrNull?.items ?? const <ShoppingListItem>[];
+    final isPremium = ref.watch(isPremiumProvider);
+    final nutritionProfile = ref.watch(nutritionProfileProvider).valueOrNull;
+    final hasPersonalizedPlan = isPremium && nutritionProfile != null;
+
+    return TexturedScaffold(
+      appBar: GradientAppBar(
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(l10n.appTitle),
+            if (isPremium)
+              Text(
+                '+',
+                style: DefaultTextStyle.of(context)
+                    .style
+                    .copyWith(fontWeight: FontWeight.w800, color: AppTheme.accentGold),
+              ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.favorite_border),
+            tooltip: l10n.favoritesTitle,
+            onPressed: () => context.push('/favorites'),
+          ),
+        ],
+      ),
+      body: mealsAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, stackTrace) => Center(child: Text(error.toString())),
+        data: (meals) {
+          final mealsById = {for (final m in meals) m.id: m};
+
+          if (hasPersonalizedPlan) {
+            return ListView(
+              padding: const EdgeInsets.all(20),
+              children: [
+                TodayMealsSection(plan: plan, mealsById: mealsById),
+                const SizedBox(height: 16),
+                PlannerNutritionSummary(plan: plan, mealsById: mealsById, targets: nutritionProfile.targets),
+              ],
+            );
+          }
+
+          final now = DateTime.now();
+          final suggestion = pickTodaySuggestion(
+            plan: plan,
+            meals: meals,
+            shoppingListItems: shoppingListItems,
+            now: now,
+          );
+          final upcoming = upcomingPlannedMeals(plan, now);
+          final languageCode = Localizations.localeOf(context).languageCode;
+          final searchQuery = ref.watch(_mealSearchQueryProvider).trim().toLowerCase();
+          final searchResults = searchQuery.isEmpty
+              ? const <Meal>[]
+              : meals.where((m) => m.name(languageCode).toLowerCase().contains(searchQuery)).toList();
+
+          return ListView(
+            children: [
+              const Padding(
+                padding: EdgeInsets.fromLTRB(20, 20, 20, 4),
+                child: HomeHeroSection(),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
+                child: TextField(
+                  decoration: InputDecoration(
+                    hintText: l10n.searchMealsHint,
+                    prefixIcon: const Icon(Icons.search),
+                  ),
+                  onChanged: (value) => ref.read(_mealSearchQueryProvider.notifier).state = value,
+                ),
+              ),
+              if (searchQuery.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
+                  child: searchResults.isEmpty
+                      ? Text(
+                          l10n.noMealSearchResults,
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                color: Theme.of(context).colorScheme.onSurfaceVariant,
+                              ),
+                        )
+                      : Column(
+                          children: [
+                            for (final meal in searchResults) ...[
+                              MealCard(meal: meal, onTap: () => context.push('/meal/${meal.id}')),
+                              const SizedBox(height: 8),
+                            ],
+                          ],
+                        ),
+                ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+                child: Text(l10n.forYouTodayTitle, style: Theme.of(context).textTheme.titleMedium),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: TodaySuggestionCard(
+                  suggestion: suggestion,
+                  relatedMeal: suggestion.mealId != null ? mealsById[suggestion.mealId] : null,
+                  onCta: () => _openSuggestion(context, suggestion),
+                ),
+              ),
+              if (meals.isNotEmpty) ...[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.featuredMealsTitle,
+                        style: GoogleFonts.changa(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                          color: AppTheme.primaryGreen,
+                        ),
+                      ),
+                      Text(
+                        l10n.featuredMealsSubtitle,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
+                            ),
+                      ),
+                    ],
+                  ),
+                ),
+                FeaturedMealsSlider(
+                  allMeals: meals,
+                  onMealTap: (meal) => context.push('/meal/${meal.id}'),
+                ),
+              ],
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+                child: Text(l10n.yourWeekTitle, style: Theme.of(context).textTheme.titleMedium),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: WeekPlannerPreview(
+                  upcoming: upcoming,
+                  mealsById: mealsById,
+                  onMealTap: (meal) => context.push('/meal/${meal.id}'),
+                  onViewPlanner: () => context.go('/planner'),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+                child: WhatCanICookCard(onTap: () => context.push('/what-can-i-cook')),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+                child: Text(l10n.browseByCategoryTitle, style: Theme.of(context).textTheme.titleMedium),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                child: CategoryBrowseButtons(
+                  meals: meals,
+                  onMealTap: (meal) => context.push('/meal/${meal.id}'),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
