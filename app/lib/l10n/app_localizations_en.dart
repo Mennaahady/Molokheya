@@ -293,51 +293,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get authPhoneVerificationTitle => 'Verify Your Phone';
-
-  @override
-  String get authPhoneVerificationBody =>
-      'One last step — confirm your phone number so your account is protected.';
-
-  @override
-  String get authPhoneNumberLabel => 'Phone number';
-
-  @override
-  String get authPhoneNumberHint => '10XXXXXXXX';
-
-  @override
-  String get authPhoneInvalidError => 'Enter a valid Egyptian phone number.';
-
-  @override
-  String get authSendCodeButton => 'Send Code';
-
-  @override
-  String get authOtpTitle => 'Enter the Code';
-
-  @override
-  String authOtpBody(String phoneNumber) {
-    return 'We sent a 6-digit code to $phoneNumber.';
-  }
-
-  @override
-  String get authOtpCodeLabel => 'Verification code';
-
-  @override
-  String get authOtpInvalidError => 'Enter the 6-digit code.';
-
-  @override
-  String get authVerifyCodeButton => 'Verify';
-
-  @override
-  String get authResendCodeButton => 'Resend code';
-
-  @override
-  String get authChangeNumberButton => 'Use a different number';
-
-  @override
-  String get authNotYouSignOut => 'Not you? Sign out';
-
-  @override
   String get settingsSignOut => 'Sign out';
 
   @override

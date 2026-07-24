@@ -8,7 +8,6 @@ import 'core/subscription/subscription_service.dart';
 import 'core/theme/app_theme.dart';
 import 'data/services/auth_service.dart';
 import 'features/auth/auth_gate_screen.dart';
-import 'features/auth/phone_verification_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'widgets/molokheya_logo.dart';
@@ -41,21 +40,9 @@ class MolokheyaApp extends ConsumerWidget {
     return userAsync.when(
       loading: () => _shell(locale, const _SplashScreen()),
       error: (error, stackTrace) => _shell(locale, _SplashScreen(error: error.toString())),
-      data: (user) {
-        if (user == null) return _shell(locale, const AuthGateScreen());
-
-        // The required sign-up phone-OTP step — every signed-in account
-        // (email/password or Google) must complete this once before
-        // reaching the main app; see phone_verification_screen.dart.
-        final phoneVerifiedAsync = ref.watch(phoneVerifiedProvider);
-        return phoneVerifiedAsync.when(
-          loading: () => _shell(locale, const _SplashScreen()),
-          error: (error, stackTrace) => _shell(locale, _SplashScreen(error: error.toString())),
-          data: (verified) => verified
-              ? _SignedInApp(locale: locale)
-              : _shell(locale, const PhoneVerificationScreen()),
-        );
-      },
+      data: (user) => user == null
+          ? _shell(locale, const AuthGateScreen())
+          : _SignedInApp(locale: locale),
     );
   }
 

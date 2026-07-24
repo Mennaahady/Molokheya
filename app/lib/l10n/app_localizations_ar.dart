@@ -285,51 +285,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get authPhoneVerificationTitle => 'تأكيد رقم الهاتف';
-
-  @override
-  String get authPhoneVerificationBody =>
-      'خطوة أخيرة — أكّد رقم هاتفك عشان نحمي حسابك.';
-
-  @override
-  String get authPhoneNumberLabel => 'رقم الهاتف';
-
-  @override
-  String get authPhoneNumberHint => '10XXXXXXXX';
-
-  @override
-  String get authPhoneInvalidError => 'من فضلك أدخل رقم هاتف مصري صحيح.';
-
-  @override
-  String get authSendCodeButton => 'إرسال الكود';
-
-  @override
-  String get authOtpTitle => 'أدخل الكود';
-
-  @override
-  String authOtpBody(String phoneNumber) {
-    return 'أرسلنا كود مكوّن من 6 أرقام إلى $phoneNumber.';
-  }
-
-  @override
-  String get authOtpCodeLabel => 'كود التحقق';
-
-  @override
-  String get authOtpInvalidError => 'من فضلك أدخل الكود المكوّن من 6 أرقام.';
-
-  @override
-  String get authVerifyCodeButton => 'تأكيد';
-
-  @override
-  String get authResendCodeButton => 'إعادة إرسال الكود';
-
-  @override
-  String get authChangeNumberButton => 'استخدام رقم مختلف';
-
-  @override
-  String get authNotYouSignOut => 'مش أنت؟ تسجيل الخروج';
-
-  @override
   String get settingsSignOut => 'تسجيل الخروج';
 
   @override

@@ -123,24 +123,6 @@
     "placeholders": { "message": { "type": "String" } }
   },
 
-  "authPhoneVerificationTitle": "Verify Your Phone",
-  "authPhoneVerificationBody": "One last step — confirm your phone number so your account is protected.",
-  "authPhoneNumberLabel": "Phone number",
-  "authPhoneNumberHint": "10XXXXXXXX",
-  "authPhoneInvalidError": "Enter a valid Egyptian phone number.",
-  "authSendCodeButton": "Send Code",
-  "authOtpTitle": "Enter the Code",
-  "authOtpBody": "We sent a 6-digit code to {phoneNumber}.",
-  "@authOtpBody": {
-    "placeholders": { "phoneNumber": { "type": "String" } }
-  },
-  "authOtpCodeLabel": "Verification code",
-  "authOtpInvalidError": "Enter the 6-digit code.",
-  "authVerifyCodeButton": "Verify",
-  "authResendCodeButton": "Resend code",
-  "authChangeNumberButton": "Use a different number",
-  "authNotYouSignOut": "Not you? Sign out",
-
   "settingsSignOut": "Sign out",
   "settingsSignedInAs": "Signed in as {email}",
   "@settingsSignedInAs": {

@@ -102,21 +102,6 @@
   "authPasswordMismatch": "كلمتا المرور غير متطابقتين",
   "authGenericError": "حدث خطأ: {message}",
 
-  "authPhoneVerificationTitle": "تأكيد رقم الهاتف",
-  "authPhoneVerificationBody": "خطوة أخيرة — أكّد رقم هاتفك عشان نحمي حسابك.",
-  "authPhoneNumberLabel": "رقم الهاتف",
-  "authPhoneNumberHint": "10XXXXXXXX",
-  "authPhoneInvalidError": "من فضلك أدخل رقم هاتف مصري صحيح.",
-  "authSendCodeButton": "إرسال الكود",
-  "authOtpTitle": "أدخل الكود",
-  "authOtpBody": "أرسلنا كود مكوّن من 6 أرقام إلى {phoneNumber}.",
-  "authOtpCodeLabel": "كود التحقق",
-  "authOtpInvalidError": "من فضلك أدخل الكود المكوّن من 6 أرقام.",
-  "authVerifyCodeButton": "تأكيد",
-  "authResendCodeButton": "إعادة إرسال الكود",
-  "authChangeNumberButton": "استخدام رقم مختلف",
-  "authNotYouSignOut": "مش أنت؟ تسجيل الخروج",
-
   "settingsSignOut": "تسجيل الخروج",
   "settingsSignedInAs": "مسجل الدخول باسم {email}",
 

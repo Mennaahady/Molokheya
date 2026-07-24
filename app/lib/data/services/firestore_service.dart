@@ -118,11 +118,4 @@ class FirestoreService {
   /// only field is the id list, so a converter would just add ceremony.
   DocumentReference<Map<String, dynamic>> favoritesDoc(String uid) =>
       _db.collection('users').doc(uid).collection('favorites').doc('current');
-
-  /// A per-account marker recording the phone number verified via OTP at
-  /// sign-up and when that happened — its mere existence is the signal,
-  /// same "existence is the signal" pattern as [freeTrialDoc]. Raw map:
-  /// two fields don't need a typed model.
-  DocumentReference<Map<String, dynamic>> phoneVerificationDoc(String uid) =>
-      _db.collection('users').doc(uid).collection('phoneVerification').doc('current');
 }

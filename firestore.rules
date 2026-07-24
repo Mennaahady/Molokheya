@@ -80,14 +80,6 @@ service cloud.firestore {
         allow create: if isOwner(uid) && isValidFreeTrialMarker();
         allow update, delete: if false;
       }
-
-      // The required sign-up phone OTP step's marker — update-allowed
-      // (unlike freeTrial above) so a future "change phone number" flow
-      // can overwrite it without a rules change.
-      match /phoneVerification/{docId} {
-        allow read: if isOwner(uid);
-        allow write: if isOwner(uid) && isValidPhoneVerification();
-      }
     }
 
     function isOwner(uid) {
@@ -176,13 +168,6 @@ service cloud.firestore {
     function isValidFreeTrialMarker() {
       let data = request.resource.data;
       return data.keys().hasAll(['claimed_at']) && data.claimed_at is string;
-    }
-
-    function isValidPhoneVerification() {
-      let data = request.resource.data;
-      return data.keys().hasAll(['phone_number', 'verified_at'])
-        && data.phone_number is string
-        && data.verified_at is string;
     }
   }
 }
