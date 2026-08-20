@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/budget/recipe_cost_calculator.dart';
 import '../../core/nutrition/allergen_derivation_service.dart';
 import '../../core/nutrition/recipe_nutrition_calculator.dart';
 import '../../core/subscription/subscription_service.dart';
@@ -16,11 +17,13 @@ import '../../data/models/weekly_plan.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/allergen_banner.dart';
 import '../../widgets/category_labels.dart';
+import '../../widgets/cooked_section.dart';
 import '../../widgets/day_labels.dart';
 import '../../widgets/format_quantity.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/ingredient_substitution_button.dart';
 import '../../widgets/premium_guard.dart';
+import '../../widgets/recipe_cost_section.dart';
 import '../../widgets/recipe_nutrition_section.dart';
 import '../../widgets/recipe_suitability_section.dart';
 import '../../widgets/textured_scaffold.dart';
@@ -59,6 +62,7 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
     ];
     final substitutedMeal = meal.withIngredients(effectiveRefs);
     final nutritionResult = calculateRecipeNutrition(meal: substitutedMeal, ingredientsById: ingredientsById);
+    final costResult = calculateRecipeCost(meal: substitutedMeal, ingredientsById: ingredientsById);
     final tags = deriveRecipeTags([
       for (final ref in effectiveRefs)
         if (ingredientsById[ref.ingredientId] != null) ingredientsById[ref.ingredientId]!,
@@ -69,6 +73,8 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
       nutritionPerServing: nutritionResult.perServing,
       nutritionDataComplete: nutritionResult.isComplete,
       tags: tags,
+      costPerServing: costResult.perServing,
+      costDataComplete: costResult.isComplete,
     );
   }
 
@@ -127,7 +133,11 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
     // the same as the Planner tab's own manual controls.
     final isAutoManagedPlan = isPremium && profile != null;
 
-    final servings = _servings ??= meal.servingsDefault;
+    // Starts at 1 serving regardless of the recipe's own batch size — the
+    // ingredient list below already scales by servings/servingsDefault, so
+    // this correctly shows a single portion's worth by default; the
+    // stepper lets them scale up from there.
+    final servings = _servings ??= 1;
     final ingredientsById = <String, Ingredient>{
       for (final ingredient in ingredientsAsync.asData?.value ?? const <Ingredient>[]) ingredient.id: ingredient,
     };
@@ -164,6 +174,10 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
             const SizedBox(height: 16),
           ],
           AllergenBanner(tags: effectiveMeal.tags),
+          const SizedBox(height: 16),
+          RecipeCostSection(meal: effectiveMeal, servings: servings),
+          const SizedBox(height: 16),
+          CookedSection(mealId: widget.mealId),
           const SizedBox(height: 16),
           PremiumGuard(
             featureTitle: l10n.nutritionSectionTitle,

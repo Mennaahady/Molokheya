@@ -280,6 +280,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authPasswordMismatch => 'كلمتا المرور غير متطابقتين';
 
   @override
+  String get authInvalidEmail => 'من فضلك أدخلي بريدًا إلكترونيًا صحيحًا';
+
+  @override
+  String get authPasswordTooShort => 'كلمة المرور لازم تكون 6 أحرف على الأقل';
+
+  @override
   String authGenericError(String message) {
     return 'حدث خطأ: $message';
   }
@@ -369,6 +375,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get generateShoppingListButton => 'إنشاء قائمة التسوق';
 
   @override
+  String get selectAllDaysLabel => 'كل الأيام';
+
+  @override
+  String get selectAllDaysHint =>
+      'امسح علامة اليوم عشان تشيله من قائمة التسوق.';
+
+  @override
   String get emptyPlanMessage =>
       'لا توجد وجبات مخططة بعد. اضغط على يوم لإضافة وجبة.';
 
@@ -386,6 +399,16 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get noSuitableMealForDayMessage =>
       'لا توجد وجبة مناسبة لملفك في هذا اليوم.';
+
+  @override
+  String get rerollMealTooltip => 'اختار حاجة تانية';
+
+  @override
+  String get changeMealCta => 'تغيير';
+
+  @override
+  String get noAlternativeMealMessage =>
+      'مفيش وجبة تانية مناسبة لملفك هنا دلوقتي.';
 
   @override
   String get shoppingListTitle => 'قائمة التسوق';
@@ -408,6 +431,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get removeItem => 'إزالة';
+
+  @override
+  String get shoppingListEstimatedTotalLabel => 'التكلفة التقريبية الإجمالية';
+
+  @override
+  String get shoppingListCostIncomplete =>
+      'بعض العناصر لسه مالهاش سعر، فالإجمالي ده تقريبي مش نهائي.';
 
   @override
   String get searchIngredientTitle => 'ابحث عن مكون';
@@ -567,6 +597,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nutritionTargetWeightKg => 'الوزن المستهدف (كجم) — اختياري';
 
   @override
+  String get nutritionFieldRequired => 'الحقل ده مطلوب';
+
+  @override
+  String nutritionAgeRangeError(int min, int max) {
+    return 'أدخلي عمر بين $min و $max';
+  }
+
+  @override
+  String nutritionHeightRangeError(int min, int max) {
+    return 'أدخلي طول بين $min و $max سم';
+  }
+
+  @override
+  String nutritionWeightRangeError(int min, int max) {
+    return 'أدخلي وزن بين $min و $max كجم';
+  }
+
+  @override
   String get nutritionSex => 'الجنس البيولوجي';
 
   @override
@@ -635,6 +683,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nutritionCalculationExplanationTitle => 'طريقة الحساب';
 
   @override
+  String get nutritionSeeCalculationSubtitle =>
+      'شوف الأرقام اللي بنينا عليها التقدير';
+
+  @override
+  String get nutritionAdvancedLimitsTitle => 'حدود إضافية (اختياري)';
+
+  @override
   String get nutritionRestingCalories => 'احتياج السعرات وقت الراحة (تقديري)';
 
   @override
@@ -685,10 +740,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nutritionAllergiesTitle => 'الحساسية وعدم التحمل';
 
   @override
+  String get nutritionAllergiesSubtitle =>
+      'اختار أي حاجة لازم تتجنبها — سيبها لو مفيش حاجة تنطبق عليك.';
+
+  @override
   String get nutritionPreferencesTitle => 'التفضيلات الغذائية';
 
   @override
+  String get nutritionPreferencesSubtitle =>
+      'اختياري — اختار أي حاجة تشبه طريقتك في الأكل.';
+
+  @override
   String get nutritionReligiousTitle => 'التفضيلات الدينية والمكونات';
+
+  @override
+  String get nutritionReligiousSubtitle =>
+      'قواعد غذائية اختيارية بيتبعها بعض الناس.';
+
+  @override
+  String get nutritionNoneSelected => 'لم يتم اختيار أي شيء';
+
+  @override
+  String nutritionSelectedCount(int count) {
+    return 'تم اختيار $count';
+  }
 
   @override
   String get allergyLactoseIntolerance => 'عدم تحمل اللاكتوز';
@@ -775,7 +850,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nutritionExcludedIngredientsTitle => 'مكونات مستبعدة';
 
   @override
+  String get nutritionExcludedIngredientsSubtitle => 'مش هنحطها في خطتك أبدًا.';
+
+  @override
   String get nutritionDislikedIngredientsTitle => 'مكونات لا تفضلها';
+
+  @override
+  String get nutritionDislikedIngredientsSubtitle =>
+      'برضه هتتشال من خطتك — قايمة منفصلة للحاجات اللي مش بتحبها بس.';
 
   @override
   String get nutritionAddIngredient => 'إضافة مكون';
@@ -848,6 +930,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nutritionForYourServing => 'لحصتك المختارة';
+
+  @override
+  String get costLabel => 'التكلفة';
+
+  @override
+  String get costSectionTitle => 'التكلفة التقريبية';
+
+  @override
+  String get costForYourServing => 'لحصتك المختارة';
+
+  @override
+  String get costDataIncomplete => 'تكلفة الوصفة لسه مش متاحة.';
+
+  @override
+  String get budgetMealFinderTitle => 'أكلات في حدود ميزانيتك';
+
+  @override
+  String get budgetMealFinderSubtitle =>
+      'قولنا معاك كام، وهنجيبلك أكلات تناسب المبلغ ده.';
+
+  @override
+  String get budgetMealFinderCta => 'دور على أكلات';
+
+  @override
+  String get budgetMealFinderAmountLabel => 'معاك كام؟ (جنيه)';
+
+  @override
+  String get budgetMealFinderCategoryLabel => 'نوع الوجبة';
+
+  @override
+  String get budgetMealFinderCategoryAny => 'أي نوع';
+
+  @override
+  String get budgetMealFinderEmptyResults =>
+      'مفيش أكلات في حدود المبلغ ده دلوقتي — جرّب مبلغ أكبر.';
+
+  @override
+  String get budgetMealFinderNoInput =>
+      'اكتب مبلغ عشان نوريك الأكلات اللي في حدوده.';
+
+  @override
+  String get nutritionBudgetSectionTitle => 'الميزانية (اختياري)';
+
+  @override
+  String get nutritionBudgetSubtitle =>
+      'حدد سقف مصاريف، وهنحافظ على خطتك في حدوده.';
+
+  @override
+  String get nutritionBudgetAmountLabel => 'المبلغ (جنيه)';
+
+  @override
+  String get nutritionBudgetPeriodLabel => 'لكل';
+
+  @override
+  String get nutritionBudgetPeriodMeal => 'وجبة';
+
+  @override
+  String get nutritionBudgetPeriodDay => 'يوم';
+
+  @override
+  String get nutritionBudgetPeriodWeek => 'أسبوع';
+
+  @override
+  String get nutritionBudgetPeriodMonth => 'شهر (4 أسابيع)';
 
   @override
   String get allergenBannerTitle => 'معلومات عن مسببات الحساسية';
@@ -946,7 +1092,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subscriptionScreenTitle => 'ملوخية+';
 
   @override
-  String get subscriptionHeroTitle => 'ملوخية+';
+  String get subscriptionHeroTitle => 'ملوخية';
 
   @override
   String get subscriptionHeroTagline =>
@@ -1011,9 +1157,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get privacyPolicyLabel => 'سياسة الخصوصية';
 
   @override
-  String get linkNotAvailableYet => 'الصفحة دي لسه مش منشورة.';
-
-  @override
   String get faqTitle => 'أسئلة شائعة';
 
   @override
@@ -1048,10 +1191,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get comparisonTitle => 'قارن بين الخطط';
 
   @override
+  String get comparisonSubtitle => 'دوس عشان تشوف كل حاجة موجودة في كل خطة';
+
+  @override
   String get comparisonFreeTitle => 'ملوخية';
 
   @override
-  String get comparisonPremiumTitle => 'ملوخية+';
+  String get comparisonPremiumTitle => 'ملوخية';
 
   @override
   String get compareRecipes => 'وصفات مصرية';
@@ -1084,7 +1230,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get compareDailyCalories => 'حساب السعرات اليومية';
 
   @override
-  String get compareMacroTargets => 'أهداف الماكروز اليومية';
+  String get compareMacroTargets => 'أهداف البروتين والكارب والدهون';
 
   @override
   String get compareSmartRecommendations => 'اقتراحات وجبات ذكية';
@@ -1096,7 +1242,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get compareWeeklyDashboard => 'لوحة القيم الغذائية الأسبوعية';
 
   @override
-  String get compareMacroTracking => 'متابعة الماكروز اليومية';
+  String get compareMacroTracking => 'متابعة البروتين والكارب والدهون';
 
   @override
   String get compareSubstitutions => 'استبدال المكونات';
@@ -1114,10 +1260,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get currentPlanFreeSubtitle => 'خطة مجانية';
 
   @override
-  String get currentPlanPremiumTitle => 'ملوخية+';
-
-  @override
-  String get currentPlanPremiumSubtitle => 'عضو';
+  String get currentPlanPremiumTitle => 'ملوخية';
 
   @override
   String get upgradeCta => 'ترقية';
@@ -1230,7 +1373,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get progressDateLabel => 'التاريخ';
 
   @override
+  String get dailyTargetsSectionTitle => 'اللي بنستهدفه كل يوم';
+
+  @override
   String get progressWeightLabel => 'الوزن (كجم)';
+
+  @override
+  String get progressMoreDetailsTitle => 'تفاصيل إضافية (اختياري)';
 
   @override
   String get progressWaistLabel => 'محيط الخصر (سم) — اختياري';
@@ -1295,4 +1444,48 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get customTargetsExplanationNote =>
       'الأهداف المخصصة يتم تحديدها يدويًا. تغيير الوزن أو النشاط لن يغيّر السعرات أو الماكروز تلقائيًا، لكن الحساسية والقيود الغذائية ستظل تحدّث خطة الوجبات.';
+
+  @override
+  String get markCookedCta => 'تحديد كمطبوخ';
+
+  @override
+  String get cookedSectionTitle => 'طبخت الأكلة دي؟';
+
+  @override
+  String get alreadyCookedLabel => 'طبخت الأكلة دي';
+
+  @override
+  String cookedOnLabel(String date) {
+    return 'اتطبخت في $date';
+  }
+
+  @override
+  String get rateMealTitle => 'كانت عاملة إزاي؟';
+
+  @override
+  String get rateMealPrompt => 'اضغط على نجمة عشان تقيّم الأكلة';
+
+  @override
+  String get yourRatingLabel => 'تقييمك';
+
+  @override
+  String get skipRatingCta => 'تخطي';
+
+  @override
+  String get saveRatingCta => 'حفظ';
+
+  @override
+  String get cookAgainCta => 'اطبخها تاني';
+
+  @override
+  String get historyTitle => 'السجل';
+
+  @override
+  String get historyEmptyMessage =>
+      'لسه معملتش أي أكلة. حدد أكلة كمطبوخة عشان تبدأ سجلك.';
+
+  @override
+  String ratingStarSemanticLabel(int rating) {
+    return '$rating من 5 نجوم';
+  }
 }

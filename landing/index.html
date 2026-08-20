@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Molokheya: Coming Soon</title>
+  <meta name="description" content="Molokheya, your Egyptian meal-planning app. Coming soon.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <!-- Google Analytics (GA4) — same property the app uses -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KWGSL5C8GG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KWGSL5C8GG');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-green: #1E4D2B;
+      --secondary-green: #2F6B3A;
+      --accent-gold: #F4C542;
+      --cream: #FFF8EE;
+      --dark: #122016;
+      --terracotta: #B5502E;
+      --berry: #B5335C;
+      --blue: #1C6EA4;
+      --flag-red: #CE1126;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+    }
+    a { color: inherit; }
+
+    /* ---------- shared section rhythm ---------- */
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section { position: relative; }
+
+    .section-head {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 44px;
+    }
+
+    .section-head .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--secondary-green);
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: var(--dark);
+    }
+
+    .section-head .ar {
+      font-size: 16px;
+      color: #7a7364;
+      direction: rtl;
+      margin: 0;
+    }
+
+    /* ---------- scroll-reveal ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Section headers travel a bit further so a new section reads as its
+       own arriving beat, not just a continuation of the one above it —
+       stands in for a hard divider line between sections that share the
+       same background. */
+    .section-head.reveal {
+      transform: translateY(44px);
+      transition-duration: 0.8s;
+    }
+    .section-head.reveal.visible {
+      transform: translateY(0);
+    }
+
+    /* ---------- nav ---------- */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background: transparent;
+      transition: background 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+    }
+    .nav.scrolled {
+      background: rgba(18, 32, 22, 0.92);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      padding: 10px 24px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 17px;
+    }
+    .nav-brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 3px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s ease;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: var(--accent-gold);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: #ffffff; }
+    .nav-links a.active::after { width: 100%; }
+
+    @media (max-width: 620px) {
+      .nav-links { display: none; }
+    }
+
+    /* ---------- hero ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      background: linear-gradient(160deg, var(--primary-green), var(--dark) 85%);
+      color: #ffffff;
+      overflow: hidden;
+    }
+    .hero-texture {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(circle, rgba(244, 197, 66, 0.09) 1.5px, transparent 1.5px);
+      background-size: 34px 34px;
+      animation: driftTexture 40s linear infinite;
+    }
+    @keyframes driftTexture {
+      from { background-position: 0 0; }
+      to { background-position: 340px 340px; }
+    }
+    .hero-glow {
+      position: absolute;
+      width: 620px;
+      height: 620px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 197, 66, 0.16), transparent 70%);
+      top: -220px;
+      right: -180px;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+    }
+    .logo-ring {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      padding: 8px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+      animation: floatY 5s ease-in-out infinite;
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .logo-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-gold);
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 44px);
+      font-weight: 800;
+      margin: 0 0 6px;
+      letter-spacing: 0.3px;
+    }
+    .hero .arabic-name {
+      font-size: 21px;
+      font-weight: 600;
+      color: #ffffff;
+      margin: 0 0 22px;
+    }
+    .hero-motto {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin: 0 0 32px;
+    }
+    .hero-motto::before,
+    .hero-motto::after {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: rgba(244, 197, 66, 0.5);
+    }
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .scroll-cue .chevron {
+      width: 10px;
+      height: 10px;
+      border-right: 2px solid rgba(255, 255, 255, 0.75);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.75);
+      transform: rotate(45deg);
+      animation: bounceDown 1.8s ease-in-out infinite;
+    }
+    @keyframes bounceDown {
+      0%, 100% { transform: rotate(45deg) translate(0, 0); }
+      50% { transform: rotate(45deg) translate(4px, 4px); }
+    }
+
+    /* ---------- intro strip / dish rotator ---------- */
+    .intro {
+      padding: 56px 24px;
+      text-align: center;
+      background: var(--cream);
+    }
+    .intro p {
+      max-width: 620px;
+      margin: 0 auto 4px;
+      font-size: 17px;
+      line-height: 1.7;
+      color: #3a3630;
+    }
+    .intro .ar {
+      max-width: 620px;
+      margin: 0 auto 26px;
+      font-size: 14px;
+      color: #8a8377;
+      direction: rtl;
+    }
+    .dish-rotator {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(30, 77, 43, 0.12);
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 14px;
+      color: #6b6558;
+      box-shadow: 0 4px 16px rgba(30, 77, 43, 0.06);
+    }
+    .dish-rotator .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      flex-shrink: 0;
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.4; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+    .dish-rotator #dish-name {
+      font-weight: 700;
+      color: var(--primary-green);
+      display: inline-block;
+      min-width: 130px;
+      text-align: left;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .dish-rotator #dish-name.swap {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+
+    /* ---------- features ---------- */
+    .features {
+      padding: 90px 24px 100px;
+      background: var(--cream);
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 680px) {
+      .feature-grid { grid-template-columns: 1fr; }
+    }
+    .feature-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px 26px;
+      box-shadow: 0 6px 24px rgba(30, 77, 43, 0.07);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 34px rgba(30, 77, 43, 0.14);
+    }
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .feature-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--dark);
+    }
+    .feature-card p {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #6b6558;
+      margin: 0;
+    }
+
+    /* ---------- how it works ---------- */
+    .how {
+      padding: 90px 24px 100px;
+      background: #ffffff;
+    }
+    .steps {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    @media (max-width: 720px) {
+      .steps { grid-template-columns: 1fr; gap: 40px; }
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 26px;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: repeating-linear-gradient(to right, rgba(30, 77, 43, 0.25) 0 8px, transparent 8px 16px);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 1.1s ease;
+    }
+    .steps.visible::before { transform: scaleX(1); }
+    @media (max-width: 720px) {
+      .steps::before { display: none; }
+    }
+    .step {
+      text-align: center;
+      position: relative;
+    }
+    .step .num {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--primary-green);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      box-shadow: 0 8px 20px rgba(30, 77, 43, 0.25);
+      position: relative;
+      z-index: 1;
+    }
+    .step:nth-child(2) .num { background: var(--secondary-green); }
+    .step:nth-child(3) .num { background: var(--terracotta); }
+    .step h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    .step p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #6b6558;
+      margin: 0;
+      max-width: 240px;
+      margin-inline: auto;
+    }
+
+    /* ---------- Molokheya+ teaser ---------- */
+    .plus {
+      padding: 90px 24px;
+      background: linear-gradient(135deg, #fff6e0, #fff0cc);
+    }
+    .plus-card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--dark);
+      border-radius: 28px;
+      padding: 48px 40px;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+    .plus-card::before {
+      content: '';
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 197, 66, 0.18), transparent 70%);
+      top: -120px;
+      left: -80px;
+    }
+    .plus-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-gold);
+      color: var(--dark);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+      background-size: 200% 100%;
+      animation: shimmer 3.5s ease-in-out infinite;
+      background-image: linear-gradient(110deg, var(--accent-gold) 40%, #fff2c2 50%, var(--accent-gold) 60%);
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .plus-card h2 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .plus-card > p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.75);
+      margin: 0 0 26px;
+      max-width: 480px;
+      position: relative;
+      z-index: 1;
+    }
+    .plus-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    @media (max-width: 560px) {
+      .plus-list { grid-template-columns: 1fr; }
+    }
+    .plus-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .plus-list .check {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(244, 197, 66, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .plus-list .check svg { width: 11px; height: 11px; }
+
+    /* ---------- notify-me (small, inline in footer) ---------- */
+    .footer-notify {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .notify-form {
+      display: flex;
+      gap: 6px;
+    }
+    .notify-form input {
+      width: 150px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 11px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .notify-form input::placeholder { color: rgba(255, 255, 255, 0.45); }
+    .notify-form input:focus { border-color: var(--accent-gold); }
+    .notify-form button {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-gold);
+      color: var(--dark);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .notify-form button:hover { transform: translateY(-1px); }
+    .notify-form button:disabled {
+      opacity: 0.6;
+      cursor: default;
+      transform: none;
+    }
+    .notify-status {
+      min-height: 14px;
+      font-size: 11px;
+      margin: -6px 0 12px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    .notify-status.error { color: #ffb0a8; }
+    .notify-status.success { color: var(--accent-gold); font-weight: 700; }
+    @media (max-width: 380px) {
+      .footer-notify { flex-direction: column; }
+      .notify-form input { width: 200px; }
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      padding: 24px 24px 18px;
+      background: linear-gradient(160deg, var(--primary-green), var(--dark) 85%);
+    }
+    .footer-row {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+    }
+    footer a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.75);
+      transition: color 0.2s ease;
+    }
+    footer a:hover { color: var(--accent-gold); }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--primary-green);
+      color: var(--cream);
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(30, 77, 43, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 500;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .footer-copy {
+      max-width: 1040px;
+      margin: 14px auto 0;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    @media (max-width: 420px) {
+      .hero { padding-top: 100px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <a href="#top" class="nav-brand">
+      <img src="assets/icon.png" alt="Molokheya logo">
+      Molokheya
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features" data-nav="features">Features</a></li>
+      <li><a href="#how-it-works" data-nav="how-it-works">How it works</a></li>
+      <li><a href="#plus" data-nav="plus">Molokheya+</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-texture"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <span class="badge">Coming Soon</span>
+      <div class="logo-ring">
+        <img src="assets/icon.png" alt="Molokheya logo">
+      </div>
+
+      <h1>Molokheya</h1>
+      <p class="arabic-name">ملوخية</p>
+
+      <p class="hero-motto">Made in Egypt, for Egyptian kitchens</p>
+
+      <a href="#intro" class="scroll-cue">
+        See what's coming
+        <span class="chevron"></span>
+      </a>
+    </div>
+  </header>
+
+  <section class="intro" id="intro">
+    <p class="reveal">No AI-generated recipes and no shortcuts. Just real, home-style Egyptian cooking, planned around your week.</p>
+    <p class="ar reveal">مفيش وصفات مولّدة بالذكاء الاصطناعي. أكل بيتي حقيقي، متخطط على مقاس أسبوعك.</p>
+    <div class="dish-rotator reveal">
+      <span class="dot"></span>
+      Today's inspiration: <span id="dish-name">Koshari</span>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What's inside</span>
+        <h2>Everything for your week, in one place</h2>
+        <p class="ar">كل حاجة محتاجها لأسبوعك في مكان واحد</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background: rgba(244,197,66,0.15);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9942a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4c-3-2-6-2-8-1v14c2-1 5-1 8 1V4Z"/>
+              <path d="M12 4c3-2 6-2 8-1v14c-2-1-5-1-8 1V4Z"/>
+              <path d="M12 4v14"/>
+            </svg>
+          </div>
+          <h3>Real Egyptian recipes</h3>
+          <p>A curated catalog of dishes people actually cook at home, organized by category, not algorithm.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background: rgba(47,107,58,0.12);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--secondary-green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="16" rx="2"/>
+              <path d="M3 10h18M8 3v4M16 3v4"/>
+              <path d="M8 14h2M14 14h2M8 17h2"/>
+            </svg>
+          </div>
+          <h3>Weekly meal plans</h3>
+          <p>Build your own week or let Molokheya+ generate one that fits your goals automatically.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background: rgba(181,80,46,0.12);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 8h16l-1.5 11a2 2 0 0 1-2 1.7H7.5a2 2 0 0 1-2-1.7L4 8Z"/>
+              <path d="M8 8V6a4 4 0 0 1 8 0v2"/>
+            </svg>
+          </div>
+          <h3>Shopping lists</h3>
+          <p>Generated straight from your plan, with quantities scaled to your servings. Nothing to tally by hand.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background: rgba(181,51,92,0.12);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--berry)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-7.5-4.6-10-9.3C.5 8 2.3 4.5 6 4c2-.3 3.6.6 6 3 2.4-2.4 4-3.3 6-3 3.7.5 5.5 4 4 7.7C19.5 16.4 12 21 12 21Z"/>
+            </svg>
+          </div>
+          <h3>Personalized nutrition</h3>
+          <p>Molokheya+ calculates your calorie and macro targets, and steers your plan around them.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background: rgba(30,77,43,0.12);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/>
+              <circle cx="7.5" cy="7.5" r="1.5" fill="var(--primary-green)" stroke="none"/>
+            </svg>
+          </div>
+          <h3>Cost estimates &amp; budget search</h3>
+          <p>See what each recipe costs to make, and search for meals that fit exactly what you have to spend.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how-it-works">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Getting started</span>
+        <h2>Three steps to your first plan</h2>
+        <p class="ar">ثلاث خطوات لأول خطة ليك</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Tell us about you</h3>
+          <p>Age, goals, allergies, and what you just don't like eating.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Get your weekly plan</h3>
+          <p>Built from real recipes, portioned to fit your calorie and macro targets.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Shop &amp; cook</h3>
+          <p>One shopping list, no surprises, no guessing what's for dinner.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plus" id="plus">
+    <div class="wrap">
+      <div class="plus-card reveal">
+        <span class="plus-badge">MOLOKHEYA+</span>
+        <h2>For when you want it done for you</h2>
+        <p>An optional upgrade that turns Molokheya from a recipe box into a full nutrition plan, built entirely around you.</p>
+        <ul class="plus-list">
+          <li><span class="check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>Personalized calorie &amp; macro targets</li>
+          <li><span class="check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>Automatically generated weekly plans</li>
+          <li><span class="check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>Allergy &amp; dietary filtering, set once</li>
+          <li><span class="check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>Weekly nutrition dashboard &amp; tracking</li>
+          <li><span class="check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>Budget-aware plans, priced meal by meal</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-notify">
+      <form class="notify-form" id="notify-form" novalidate>
+        <input type="email" id="notify-email" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Notify Me</button>
+      </form>
+    </div>
+    <p class="notify-status" id="notify-status" aria-live="polite"></p>
+    <div class="footer-row">
+      <div class="footer-links">
+        <a href="mailto:support@molokheya-app.com" id="support-link">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; 2026 Molokheya</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- nav: solid background once scrolled past the hero ----
+    const nav = document.getElementById('nav');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const onScroll = () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    };
+    document.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // ---- scroll-reveal ----
+    const revealEls = document.querySelectorAll('.reveal, .steps');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 4) * 90}ms`;
+      revealObserver.observe(el);
+    });
+
+    // ---- active nav link tracking ----
+    const sections = ['features', 'how-it-works', 'plus'].map((id) => document.getElementById(id));
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const link = document.querySelector(`.nav-links a[data-nav="${entry.target.id}"]`);
+        if (!link) return;
+        if (entry.isIntersecting) {
+          navLinks.forEach((l) => l.classList.remove('active'));
+          link.classList.add('active');
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach((s) => s && navObserver.observe(s));
+
+    // ---- dish name rotator ----
+    const dishes = ['Koshari', 'Molokhia', 'Ful Medames', 'Mahshi', 'Fattah', 'Kofta', 'Sayadeya'];
+    const dishEl = document.getElementById('dish-name');
+    let dishIndex = 0;
+    setInterval(() => {
+      dishEl.classList.add('swap');
+      setTimeout(() => {
+        dishIndex = (dishIndex + 1) % dishes.length;
+        dishEl.textContent = dishes[dishIndex];
+        dishEl.classList.remove('swap');
+      }, 260);
+    }, 2400);
+
+    // ---- support link: copy the address too, in case there's no default mail app ----
+    const supportLink = document.getElementById('support-link');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+    if (supportLink) {
+      supportLink.addEventListener('click', () => {
+        const email = 'support@molokheya-app.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(() => {
+            showToast('Copied ' + email);
+          }).catch(() => {
+            showToast(email);
+          });
+        } else {
+          showToast(email);
+        }
+      });
+    }
+  </script>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js';
+    import { getFirestore, collection, addDoc } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: 'AIzaSyCI2j2cokyvshgjQxueci49G3TYJod4Vh8',
+      authDomain: 'molokheyaapp.firebaseapp.com',
+      projectId: 'molokheyaapp',
+      storageBucket: 'molokheyaapp.firebasestorage.app',
+      messagingSenderId: '404650605740',
+      appId: '1:404650605740:web:aa4223908c81c51a87f309',
+    };
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const notifyForm = document.getElementById('notify-form');
+    const emailInput = document.getElementById('notify-email');
+    const status = document.getElementById('notify-status');
+    const submitBtn = notifyForm.querySelector('button');
+    const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+    notifyForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      if (!emailPattern.test(email)) {
+        status.textContent = 'Please enter a valid email address.';
+        status.className = 'notify-status error';
+        return;
+      }
+      submitBtn.disabled = true;
+      status.textContent = '';
+      status.className = 'notify-status';
+      try {
+        await addDoc(collection(db, 'waitlist'), { email, created_at: new Date().toISOString() });
+        notifyForm.reset();
+        status.textContent = "You're on the list. We'll email you at launch.";
+        status.className = 'notify-status success';
+        submitBtn.textContent = 'Added';
+      } catch (err) {
+        status.textContent = 'Something went wrong. Please try again.';
+        status.className = 'notify-status error';
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

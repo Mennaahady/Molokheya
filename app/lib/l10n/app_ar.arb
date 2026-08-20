@@ -100,6 +100,8 @@
   "authNoAccountPrompt": "ليس لديك حساب؟ سجّل الآن",
   "authHaveAccountPrompt": "لديك حساب بالفعل؟ سجّل الدخول",
   "authPasswordMismatch": "كلمتا المرور غير متطابقتين",
+  "authInvalidEmail": "من فضلك أدخلي بريدًا إلكترونيًا صحيحًا",
+  "authPasswordTooShort": "كلمة المرور لازم تكون 6 أحرف على الأقل",
   "authGenericError": "حدث خطأ: {message}",
 
   "settingsSignOut": "تسجيل الخروج",
@@ -132,11 +134,16 @@
   "addMealToDay": "أضف وجبة",
   "chooseCategoryPrompt": "اختار قسم",
   "generateShoppingListButton": "إنشاء قائمة التسوق",
+  "selectAllDaysLabel": "كل الأيام",
+  "selectAllDaysHint": "امسح علامة اليوم عشان تشيله من قائمة التسوق.",
   "emptyPlanMessage": "لا توجد وجبات مخططة بعد. اضغط على يوم لإضافة وجبة.",
   "autoManagedPlanBanner": "بيتخطط لك أسبوعيًا تلقائيًا حسب ملف الدايت المصري بتاعك. عدّل ملفك عشان تغيّر الوجبات.",
   "premiumNoPlanYetMessage": "أنشئ ملف الدايت المصري بتاعك عشان تحصل على خطة أسبوعية شخصية تلقائيًا.",
   "regeneratePlanTooltip": "إعادة تخطيط هذا الأسبوع",
   "noSuitableMealForDayMessage": "لا توجد وجبة مناسبة لملفك في هذا اليوم.",
+  "rerollMealTooltip": "اختار حاجة تانية",
+  "changeMealCta": "تغيير",
+  "noAlternativeMealMessage": "مفيش وجبة تانية مناسبة لملفك هنا دلوقتي.",
 
   "shoppingListTitle": "قائمة التسوق",
   "addItemButton": "إضافة عنصر",
@@ -145,6 +152,8 @@
   "shareListButton": "مشاركة",
   "emptyShoppingListMessage": "قائمة التسوق فارغة. أنشئها من خطة الأسبوع.",
   "removeItem": "إزالة",
+  "shoppingListEstimatedTotalLabel": "التكلفة التقريبية الإجمالية",
+  "shoppingListCostIncomplete": "بعض العناصر لسه مالهاش سعر، فالإجمالي ده تقريبي مش نهائي.",
 
   "searchIngredientTitle": "ابحث عن مكون",
   "searchIngredientHint": "اكتب اسم المكون…",
@@ -204,6 +213,19 @@
   "nutritionHeightCm": "الطول (سم)",
   "nutritionCurrentWeightKg": "الوزن الحالي (كجم)",
   "nutritionTargetWeightKg": "الوزن المستهدف (كجم) — اختياري",
+  "nutritionFieldRequired": "الحقل ده مطلوب",
+  "nutritionAgeRangeError": "أدخلي عمر بين {min} و {max}",
+  "@nutritionAgeRangeError": {
+    "placeholders": { "min": { "type": "int" }, "max": { "type": "int" } }
+  },
+  "nutritionHeightRangeError": "أدخلي طول بين {min} و {max} سم",
+  "@nutritionHeightRangeError": {
+    "placeholders": { "min": { "type": "int" }, "max": { "type": "int" } }
+  },
+  "nutritionWeightRangeError": "أدخلي وزن بين {min} و {max} كجم",
+  "@nutritionWeightRangeError": {
+    "placeholders": { "min": { "type": "int" }, "max": { "type": "int" } }
+  },
   "nutritionSex": "الجنس البيولوجي",
   "nutritionSexNote": "يُستخدم فقط لحساب السعرات الحرارية",
   "nutritionSexMale": "ذكر",
@@ -229,6 +251,8 @@
 
   "nutritionCalculatedTargetTitle": "الهدف اليومي التقديري",
   "nutritionCalculationExplanationTitle": "طريقة الحساب",
+  "nutritionSeeCalculationSubtitle": "شوف الأرقام اللي بنينا عليها التقدير",
+  "nutritionAdvancedLimitsTitle": "حدود إضافية (اختياري)",
   "nutritionRestingCalories": "احتياج السعرات وقت الراحة (تقديري)",
   "nutritionActivityAdjustment": "التقدير بعد تعديل النشاط",
   "nutritionGoalAdjustment": "تعديل الهدف",
@@ -247,8 +271,13 @@
   "nutritionSatFatLimit": "حد الدهون المشبعة (جم) — اختياري",
 
   "nutritionAllergiesTitle": "الحساسية وعدم التحمل",
+  "nutritionAllergiesSubtitle": "اختار أي حاجة لازم تتجنبها — سيبها لو مفيش حاجة تنطبق عليك.",
   "nutritionPreferencesTitle": "التفضيلات الغذائية",
+  "nutritionPreferencesSubtitle": "اختياري — اختار أي حاجة تشبه طريقتك في الأكل.",
   "nutritionReligiousTitle": "التفضيلات الدينية والمكونات",
+  "nutritionReligiousSubtitle": "قواعد غذائية اختيارية بيتبعها بعض الناس.",
+  "nutritionNoneSelected": "لم يتم اختيار أي شيء",
+  "nutritionSelectedCount": "تم اختيار {count}",
 
   "allergyLactoseIntolerance": "عدم تحمل اللاكتوز",
   "allergyMilkAllergy": "حساسية الحليب",
@@ -281,7 +310,9 @@
   "religSyamiFasting": "صيامي (الصيام القبطي)",
 
   "nutritionExcludedIngredientsTitle": "مكونات مستبعدة",
+  "nutritionExcludedIngredientsSubtitle": "مش هنحطها في خطتك أبدًا.",
   "nutritionDislikedIngredientsTitle": "مكونات لا تفضلها",
+  "nutritionDislikedIngredientsSubtitle": "برضه هتتشال من خطتك — قايمة منفصلة للحاجات اللي مش بتحبها بس.",
   "nutritionAddIngredient": "إضافة مكون",
 
   "nutritionDisclaimerTitle": "يُرجى الملاحظة",
@@ -308,6 +339,30 @@
   "nutritionDataIncomplete": "القيم الغذائية لسه قيد المراجعة.",
   "nutritionPerServing": "لكل حصة",
   "nutritionForYourServing": "لحصتك المختارة",
+
+  "costLabel": "التكلفة",
+  "costSectionTitle": "التكلفة التقريبية",
+  "costForYourServing": "لحصتك المختارة",
+  "costDataIncomplete": "تكلفة الوصفة لسه مش متاحة.",
+
+  "budgetMealFinderTitle": "أكلات في حدود ميزانيتك",
+  "budgetMealFinderSubtitle": "قولنا معاك كام، وهنجيبلك أكلات تناسب المبلغ ده.",
+  "budgetMealFinderCta": "دور على أكلات",
+  "budgetMealFinderAmountLabel": "معاك كام؟ (جنيه)",
+  "budgetMealFinderCategoryLabel": "نوع الوجبة",
+  "budgetMealFinderCategoryAny": "أي نوع",
+  "budgetMealFinderEmptyResults": "مفيش أكلات في حدود المبلغ ده دلوقتي — جرّب مبلغ أكبر.",
+  "budgetMealFinderNoInput": "اكتب مبلغ عشان نوريك الأكلات اللي في حدوده.",
+
+  "nutritionBudgetSectionTitle": "الميزانية (اختياري)",
+  "nutritionBudgetSubtitle": "حدد سقف مصاريف، وهنحافظ على خطتك في حدوده.",
+  "nutritionBudgetAmountLabel": "المبلغ (جنيه)",
+  "nutritionBudgetPeriodLabel": "لكل",
+  "nutritionBudgetPeriodMeal": "وجبة",
+  "nutritionBudgetPeriodDay": "يوم",
+  "nutritionBudgetPeriodWeek": "أسبوع",
+  "nutritionBudgetPeriodMonth": "شهر (4 أسابيع)",
+
   "allergenBannerTitle": "معلومات عن مسببات الحساسية",
   "allergenBannerCrossContamination": "قد يُحضَّر في نفس المطبخ أطباق أخرى تحتوي على مسببات حساسية غير مذكورة هنا.",
 
@@ -354,7 +409,7 @@
   "premiumUnlockCta": "الترقية لملوخية+",
 
   "subscriptionScreenTitle": "ملوخية+",
-  "subscriptionHeroTitle": "ملوخية+",
+  "subscriptionHeroTitle": "ملوخية",
   "subscriptionHeroTagline": "نظامك الغذائي المصري، مخصص ليك — سعرات وماكروز ووجبات تناسبك بالظبط.",
   "subscriptionBenefitsTitle": "هتاخد إيه",
   "benefitNutritionProfile": "سعرات وماكروز مخصصة ليك",
@@ -379,7 +434,6 @@
 
   "termsOfServiceLabel": "شروط الاستخدام",
   "privacyPolicyLabel": "سياسة الخصوصية",
-  "linkNotAvailableYet": "الصفحة دي لسه مش منشورة.",
 
   "faqTitle": "أسئلة شائعة",
   "faqQ1": "أقدر ألغي الاشتراك في أي وقت؟",
@@ -392,8 +446,9 @@
   "faqA4": "أي وسيلة دفع مسجلة بالفعل في حساب جوجل بلاي أو آب ستور بتاعك.",
 
   "comparisonTitle": "قارن بين الخطط",
+  "comparisonSubtitle": "دوس عشان تشوف كل حاجة موجودة في كل خطة",
   "comparisonFreeTitle": "ملوخية",
-  "comparisonPremiumTitle": "ملوخية+",
+  "comparisonPremiumTitle": "ملوخية",
   "compareRecipes": "وصفات مصرية",
   "compareCategories": "تصنيفات الوصفات",
   "compareSearch": "البحث",
@@ -404,19 +459,18 @@
   "compareBasicNutrition": "معلومات غذائية أساسية",
   "comparePersonalizedProfile": "ملف غذائي شخصي",
   "compareDailyCalories": "حساب السعرات اليومية",
-  "compareMacroTargets": "أهداف الماكروز اليومية",
+  "compareMacroTargets": "أهداف البروتين والكارب والدهون",
   "compareSmartRecommendations": "اقتراحات وجبات ذكية",
   "compareAllergyFiltering": "فلترة الحساسية والقيود الغذائية",
   "compareWeeklyDashboard": "لوحة القيم الغذائية الأسبوعية",
-  "compareMacroTracking": "متابعة الماكروز اليومية",
+  "compareMacroTracking": "متابعة البروتين والكارب والدهون",
   "compareSubstitutions": "استبدال المكونات",
   "compareAdvancedFilters": "فلاتر غذائية متقدمة",
   "compareFutureFeatures": "كل الميزات الجديدة اللي هتيجي",
 
   "currentPlanFreeTitle": "ملوخية",
   "currentPlanFreeSubtitle": "خطة مجانية",
-  "currentPlanPremiumTitle": "ملوخية+",
-  "currentPlanPremiumSubtitle": "عضو",
+  "currentPlanPremiumTitle": "ملوخية",
   "upgradeCta": "ترقية",
   "activeSubscriptionLabel": "اشتراك فعّال",
   "renewalDateLabel": "بيتجدد {date}",
@@ -462,7 +516,9 @@
   "progressTitle": "التقدم",
   "addProgressCta": "إضافة تقدم",
   "progressDateLabel": "التاريخ",
+  "dailyTargetsSectionTitle": "اللي بنستهدفه كل يوم",
   "progressWeightLabel": "الوزن (كجم)",
+  "progressMoreDetailsTitle": "تفاصيل إضافية (اختياري)",
   "progressWaistLabel": "محيط الخصر (سم) — اختياري",
   "progressBodyFatLabel": "نسبة الدهون % — اختياري",
   "progressNoteLabel": "ملاحظة — اختياري",
@@ -488,5 +544,25 @@
   "fatTargetLabel": "هدف الدهون",
   "activityLevelLabel": "مستوى النشاط",
 
-  "customTargetsExplanationNote": "الأهداف المخصصة يتم تحديدها يدويًا. تغيير الوزن أو النشاط لن يغيّر السعرات أو الماكروز تلقائيًا، لكن الحساسية والقيود الغذائية ستظل تحدّث خطة الوجبات."
+  "customTargetsExplanationNote": "الأهداف المخصصة يتم تحديدها يدويًا. تغيير الوزن أو النشاط لن يغيّر السعرات أو الماكروز تلقائيًا، لكن الحساسية والقيود الغذائية ستظل تحدّث خطة الوجبات.",
+
+  "markCookedCta": "تحديد كمطبوخ",
+  "cookedSectionTitle": "طبخت الأكلة دي؟",
+  "alreadyCookedLabel": "طبخت الأكلة دي",
+  "cookedOnLabel": "اتطبخت في {date}",
+  "@cookedOnLabel": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "rateMealTitle": "كانت عاملة إزاي؟",
+  "rateMealPrompt": "اضغط على نجمة عشان تقيّم الأكلة",
+  "yourRatingLabel": "تقييمك",
+  "skipRatingCta": "تخطي",
+  "saveRatingCta": "حفظ",
+  "cookAgainCta": "اطبخها تاني",
+  "historyTitle": "السجل",
+  "historyEmptyMessage": "لسه معملتش أي أكلة. حدد أكلة كمطبوخة عشان تبدأ سجلك.",
+  "ratingStarSemanticLabel": "{rating} من 5 نجوم",
+  "@ratingStarSemanticLabel": {
+    "placeholders": { "rating": { "type": "int" } }
+  }
 }

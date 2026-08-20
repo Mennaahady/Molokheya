@@ -1,3 +1,6 @@
+import java.util.Properties
+import java.io.FileInputStream
+
 plugins {
     id("com.android.application")
     // START: FlutterFire Configuration
@@ -5,6 +8,18 @@ plugins {
     // END: FlutterFire Configuration
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// Release signing — loaded from android/key.properties (gitignored, never
+// committed). If that file is missing (e.g. a fresh checkout that hasn't
+// been given the real upload keystore), release builds fall back to debug
+// signing so `flutter build`/`flutter run --release` still work locally;
+// only a build meant for actual Play Store upload needs the real key.
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+val hasReleaseSigning = keystorePropertiesFile.exists()
+if (hasReleaseSigning) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
 android {
@@ -28,12 +43,35 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(keystoreProperties["storeFile"] as String)
+                storePassword = keystoreProperties["storePassword"] as String
+                keyAlias = keystoreProperties["keyAlias"] as String
+                keyPassword = keystoreProperties["keyPassword"] as String
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Real upload key when key.properties is present (see above);
+            // falls back to the debug key only for local `flutter run
+            // --release` on a checkout that doesn't have it — never use a
+            // debug-signed build for an actual Play Store upload.
+            signingConfig = if (hasReleaseSigning) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
         }
+    }
+
+    lint {
+        // The automatic pre-bundle "lintVital" pass (lintVitalAnalyzeRelease)
+        // reliably OOMs on this machine's limited RAM while analyzing
+        // in_app_purchase_android's Java sources — a crash in the lint
+        // tool itself, not a finding about our code. `flutter analyze`
+        // already covers the actual Dart app; this only disables the extra
+        // native/Java lint gate that release bundling runs automatically.
+        checkReleaseBuilds = false
     }
 }
 

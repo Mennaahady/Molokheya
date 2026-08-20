@@ -20,6 +20,16 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Public "notify me" landing-page waitlist — anyone can add their own
+    // email (the landing page has no auth), never read back through the
+    // client, never updated or deleted. Abuse surface is limited to
+    // spamming rows into a write-only collection with no read/display path.
+    match /waitlist/{docId} {
+      allow read: if false;
+      allow create: if isValidWaitlistEntry();
+      allow update, delete: if false;
+    }
+
     // Managed via Firebase console (or a future admin tool) only — clients
     // can never create a code or edit its terms, only atomically bump its
     // redemption counter (see isValidPromoCodeRedemption).
@@ -60,6 +70,14 @@ service cloud.firestore {
       match /favorites/{docId} {
         allow read: if isOwner(uid);
         allow write: if isOwner(uid) && isValidFavorites();
+      }
+
+      // "I cooked this" log — a real multi-doc collection like
+      // progressEntries, since the same meal can be cooked (and rated)
+      // multiple times. Also a free feature, not gated by subscription tier.
+      match /cookedMeals/{docId} {
+        allow read: if isOwner(uid);
+        allow write: if isOwner(uid) && isValidCookedMeal();
       }
 
       match /subscription/{docId} {
@@ -165,9 +183,29 @@ service cloud.firestore {
         && data.weight_kg is number;
     }
 
+    // rating is optional (a cook can be logged before it's rated) but must
+    // be a 1-5 number when present.
+    function isValidCookedMeal() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['meal_id', 'cooked_at'])
+        && data.meal_id is string
+        && data.cooked_at is string
+        && (!('rating' in data) || (data.rating is number && data.rating >= 1 && data.rating <= 5));
+    }
+
     function isValidFreeTrialMarker() {
       let data = request.resource.data;
       return data.keys().hasAll(['claimed_at']) && data.claimed_at is string;
+    }
+
+    function isValidWaitlistEntry() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['email', 'created_at'])
+        && data.email is string
+        && data.email.size() > 3
+        && data.email.size() < 200
+        && data.email.matches('^[^@\\s]+@[^@\\s]+[.][^@\\s]+$')
+        && data.created_at is string;
     }
   }
 }

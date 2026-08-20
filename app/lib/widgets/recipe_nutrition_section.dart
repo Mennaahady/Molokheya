@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/theme/app_theme.dart';
 import '../data/models/meal.dart';
 import '../l10n/app_localizations.dart';
 import 'format_quantity.dart';
@@ -46,7 +47,7 @@ class RecipeNutritionSection extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Builder(builder: (context) {
-                final scaled = base.scaledBy(servings / meal.servingsDefault);
+                final scaled = base.scaledBy(servings);
                 return Column(
                   children: [
                     _row(context, l10n.nutritionCalories, '${formatQuantity(scaled.calories)} kcal'),
@@ -73,7 +74,13 @@ class RecipeNutritionSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(label, style: Theme.of(context).textTheme.bodyMedium),
-            Text(value, style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+            Text(
+              value,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: AppTheme.primaryGreen,
+                  ),
+            ),
           ],
         ),
       );

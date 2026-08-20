@@ -133,7 +133,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 7.783999999999999
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "taameya",
@@ -279,7 +286,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 16.538000000000004
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "shakshuka",
@@ -415,7 +429,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 10.082000000000003
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "koshari",
@@ -586,7 +607,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 20.540000000000003
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "molokhia_chicken",
@@ -732,7 +760,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 44.373
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "mahshi_kromb",
@@ -893,7 +928,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 28.0375
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "mahshi_wara2_enab",
@@ -1044,7 +1086,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 16.6875
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "fattah",
@@ -1195,7 +1244,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 51.500499999999995
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "bamia_lahma",
@@ -1336,7 +1392,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 46.071
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "kofta_bel_sos",
@@ -1482,7 +1545,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 48.1045
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "sayadeya",
@@ -1623,7 +1693,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 49.295500000000004
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "hawawshi",
@@ -1764,7 +1841,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 38.453
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "kebda_eskandarani",
@@ -1900,7 +1984,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 29.858
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "torly",
@@ -2061,7 +2152,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 39.775999999999996
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "macarona_bechamel",
@@ -2212,7 +2310,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 34.913333333333334
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "shorbet_ads",
@@ -2348,7 +2453,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 6.228
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "loubia",
@@ -2489,7 +2601,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 35.8025
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "roz_bel_sha3ria",
@@ -2600,7 +2719,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 6.2405
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "salata_baladi",
@@ -2726,7 +2852,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 8.046000000000001
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "tahina_salad",
@@ -2837,7 +2970,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 6.462999999999999
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "bessara",
@@ -2973,7 +3113,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 8.320500000000001
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "om_ali",
@@ -3104,7 +3251,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 13.820666666666666
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "basbousa",
@@ -3240,7 +3394,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 9.07675
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "roz_bel_laban",
@@ -3351,7 +3512,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 10.546000000000001
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "beid_bel_basturma",
@@ -3457,7 +3625,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 44.690000000000005
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "fiteer_meshaltet",
@@ -3588,7 +3763,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 14.8905
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "balila",
@@ -3704,7 +3886,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 13.867625
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "omelette_masri",
@@ -3830,7 +4019,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 18.463
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "gebna_tomatem",
@@ -3936,7 +4132,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 22.054
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "hamam_mahshi",
@@ -4077,7 +4280,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 113.088
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "molokhia_bil_zeit",
@@ -4208,7 +4418,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 9.703
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "samak_meshwi",
@@ -4334,7 +4551,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 44.178000000000004
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "gambari_bel_toum",
@@ -4465,7 +4689,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 41.038000000000004
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "dawood_basha",
@@ -4606,7 +4837,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 54.90500000000001
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "ferakh_mashwiya",
@@ -4737,7 +4975,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 34.8555
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "ferakh_bel_furn",
@@ -4868,7 +5113,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 37.978
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "kabab_halla",
@@ -4999,7 +5251,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 49.853
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "ruz_be_lahma",
@@ -5130,7 +5389,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 43.223
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "lahma_bel_basal",
@@ -5256,7 +5522,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 50.518
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "arnab_bel_tomatem",
@@ -5392,7 +5665,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 64.2885
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "sujuk_bel_salsa",
@@ -5513,7 +5793,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 31.098
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "batates_bel_lahma",
@@ -5649,7 +5936,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 45.010999999999996
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "freekeh_bel_ferakh",
@@ -5780,7 +6074,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 43.95799999999999
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "kofta_sinia",
@@ -5926,7 +6227,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 38.749
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "fasolia_khadra",
@@ -6062,7 +6370,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 45.961
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "kobeba_shorba",
@@ -6198,7 +6513,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 40.84425
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "shorbet_lisan_asfour",
@@ -6329,7 +6651,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 35.710499999999996
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "shorbet_khudar",
@@ -6460,7 +6789,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 6.918
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "roz_mo3amar",
@@ -6576,7 +6912,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 10.806000000000001
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "batates_mekabkaba",
@@ -6697,7 +7040,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 5.8805000000000005
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "salata_malfoof",
@@ -6808,7 +7158,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 3.553
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "torshi",
@@ -6929,7 +7286,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 5.4495
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "baba_ghanoug",
@@ -7050,7 +7414,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 6.547999999999999
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "dukkah",
@@ -7171,7 +7542,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 6.428
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "kunafa_bel_ashta",
@@ -7307,7 +7685,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 13.27225
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "zalabya",
@@ -7433,7 +7818,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 7.831666666666667
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "balah_el_sham",
@@ -7564,7 +7956,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 12.451666666666668
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "ghorayebah",
@@ -7680,7 +8079,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 11.731
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "kahk",
@@ -7801,7 +8207,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 15.406666666666666
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "mehalabiya",
@@ -7917,7 +8330,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 12.495999999999999
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "ful_akhdar_bel_salata",
@@ -8058,7 +8478,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 9.375000000000002
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "taameya_bil_furn",
@@ -8204,7 +8631,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 9.398000000000001
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "eggah_khodar",
@@ -8340,7 +8774,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 10.842999999999998
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "beid_maslou_bel_dukkah",
@@ -8471,7 +8912,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 13.4205
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "homos_sham",
@@ -8602,7 +9050,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 15.6105
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "freekeh_bel_laban",
@@ -8723,7 +9178,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 13.497000000000002
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "ful_bil_lahma_mafrouma",
@@ -8864,7 +9326,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 19.4065
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "bamia_bil_zeit",
@@ -9000,7 +9469,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 10.077
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "kofta_meshwiya",
@@ -9141,7 +9617,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 54.2255
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "samak_bil_forn_khodar",
@@ -9292,7 +9775,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 48.620000000000005
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "ruz_bel_ads_wel_basal",
@@ -9418,7 +9908,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 7.1979999999999995
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "ferakh_shish_tawook",
@@ -9554,7 +10051,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 19.398
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "ruz_bel_gambari_wel_khodar",
@@ -9705,7 +10209,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 36.83050000000001
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "fasolia_beida_bel_lahma",
@@ -9846,7 +10357,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 46.650999999999996
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "homos_bel_tahina",
@@ -9972,7 +10490,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 17.303
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "salatet_khas_wel_khiar",
@@ -10088,7 +10613,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 8.458
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "zaytoun_bel_toum",
@@ -10199,7 +10731,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 10.340000000000002
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "salatet_loubia",
@@ -10330,7 +10869,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 7.94
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "batata_mashwiya_bil_furn",
@@ -10446,7 +10992,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 5.323
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "salatet_freekeh",
@@ -10567,7 +11120,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 7.239999999999999
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "salatet_gazar_bel_lamoon",
@@ -10673,7 +11233,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 2.8405
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "shorbet_loubia_bayda",
@@ -10814,7 +11381,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 7.8812500000000005
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "shorbet_gambari",
@@ -10950,7 +11524,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 26.232499999999998
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "shorbet_freekeh_bel_ferakh",
@@ -11081,7 +11662,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 38.198
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "shorbet_kousa",
@@ -11212,7 +11800,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 6.688000000000001
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "shorbet_hamam",
@@ -11348,7 +11943,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 55.58049999999999
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "yakhnet_bettengan",
@@ -11484,7 +12086,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 6.045999999999999
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "yakhnet_kousa_bel_lahma",
@@ -11625,7 +12234,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 35.0725
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "halawet_tamr_bil_goz",
@@ -11736,7 +12352,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 11.88
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "balouza",
@@ -11847,7 +12470,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 3.89
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "mehalabiya_bel_asal",
@@ -11963,7 +12593,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 15.495999999999999
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "qatayef_bil_furn",
@@ -12099,7 +12736,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 17.644
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "halawa_simsimiya",
@@ -12205,7 +12849,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 15.007499999999999
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "kunafa_bil_mikassarat",
@@ -12331,7 +12982,14 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 22.1825
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "basbousa_bil_asal",
@@ -12457,6 +13115,13 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
     "nutrition_data_complete": true,
-    "nutrition_missing_ingredient_ids": []
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 18.596
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   }
 ]

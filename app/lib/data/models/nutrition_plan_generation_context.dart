@@ -1,3 +1,4 @@
+import 'enums.dart';
 import 'nutrition_profile.dart';
 
 /// A snapshot of every profile field that actually influences plan
@@ -26,6 +27,8 @@ class NutritionPlanGenerationContext {
   final Map<String, bool> religiousPreferences;
   final List<String> excludedIngredientIds;
   final List<String> dislikedIngredientIds;
+  final double? budgetAmountEgp;
+  final BudgetPeriod? budgetPeriod;
 
   const NutritionPlanGenerationContext({
     required this.calorieTarget,
@@ -37,6 +40,8 @@ class NutritionPlanGenerationContext {
     required this.religiousPreferences,
     required this.excludedIngredientIds,
     required this.dislikedIngredientIds,
+    this.budgetAmountEgp,
+    this.budgetPeriod,
   });
 
   factory NutritionPlanGenerationContext.fromProfile(NutritionProfile profile) {
@@ -51,6 +56,8 @@ class NutritionPlanGenerationContext {
       religiousPreferences: Map.of(prefs.religiousPreferences),
       excludedIngredientIds: List.of(prefs.excludedIngredientIds),
       dislikedIngredientIds: List.of(prefs.dislikedIngredientIds),
+      budgetAmountEgp: profile.targets.budgetAmountEgp,
+      budgetPeriod: profile.targets.budgetPeriod,
     );
   }
 
@@ -70,7 +77,9 @@ class NutritionPlanGenerationContext {
       _mapEquals(dietaryPreferenceKinds, other.dietaryPreferenceKinds) &&
       _mapEquals(religiousPreferences, other.religiousPreferences) &&
       _listEquals(excludedIngredientIds, other.excludedIngredientIds) &&
-      _listEquals(dislikedIngredientIds, other.dislikedIngredientIds);
+      _listEquals(dislikedIngredientIds, other.dislikedIngredientIds) &&
+      budgetAmountEgp == other.budgetAmountEgp &&
+      budgetPeriod == other.budgetPeriod;
 
   @override
   int get hashCode => Object.hash(
@@ -83,6 +92,8 @@ class NutritionPlanGenerationContext {
         religiousPreferences.length,
         excludedIngredientIds.length,
         dislikedIngredientIds.length,
+        budgetAmountEgp,
+        budgetPeriod,
       );
 
   factory NutritionPlanGenerationContext.fromJson(Map<String, dynamic> json) => NutritionPlanGenerationContext(
@@ -95,6 +106,9 @@ class NutritionPlanGenerationContext {
         religiousPreferences: _readBoolMap(json['religious_preferences']),
         excludedIngredientIds: _readStringList(json['excluded_ingredient_ids']),
         dislikedIngredientIds: _readStringList(json['disliked_ingredient_ids']),
+        budgetAmountEgp: (json['budget_amount_egp'] as num?)?.toDouble(),
+        budgetPeriod:
+            json['budget_period'] != null ? budgetPeriodFromId(json['budget_period'] as String) : null,
       );
 
   Map<String, dynamic> toJson() => {
@@ -107,6 +121,8 @@ class NutritionPlanGenerationContext {
         'religious_preferences': religiousPreferences,
         'excluded_ingredient_ids': excludedIngredientIds,
         'disliked_ingredient_ids': dislikedIngredientIds,
+        'budget_amount_egp': budgetAmountEgp,
+        'budget_period': budgetPeriod?.name,
       };
 }
 

@@ -32,12 +32,13 @@ class SubscriptionConfig {
   static const double referenceMonthlyPriceEgp = 79;
   static const double referenceYearlyPriceEgp = 699;
 
-  /// Left blank deliberately: no privacy policy / terms page has been
-  /// hosted yet (see docs/STORE_SUBMISSION.md, "Privacy policy" section —
-  /// both stores require one, and it needs to actually describe what this
-  /// app collects). The subscription screen shows a "not available yet"
-  /// message instead of opening a link while these are empty. Fill these in
-  /// once a real page is hosted (e.g. via Firebase Hosting).
+  /// Not read by the app itself — the Terms of Service and Privacy Policy
+  /// are shown in-app (see lib/features/legal/) so they're always readable
+  /// without needing a hosted page. Both app stores additionally require a
+  /// *publicly reachable URL* to enter in their console (see
+  /// docs/STORE_SUBMISSION.md, "Privacy policy" section) — fill these in,
+  /// purely for your own reference when filling out those forms, once the
+  /// same content is also hosted somewhere (e.g. Firebase Hosting).
   static const String termsOfServiceUrl = '';
   static const String privacyPolicyUrl = '';
 

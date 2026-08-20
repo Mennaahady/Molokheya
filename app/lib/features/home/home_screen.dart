@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../core/nutrition/reroll_meal_action.dart';
 import '../../core/services/home_recommendation_service.dart';
 import '../../core/subscription/subscription_service.dart';
 import '../../core/theme/app_theme.dart';
@@ -17,9 +18,11 @@ import '../../data/repositories/shopping_list_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/meal_card.dart';
+import '../../widgets/molokheya_plus_icon.dart' show GoldPlusBadge;
 import '../../widgets/textured_scaffold.dart';
 import '../nutrition_hub/planner_nutrition_summary.dart';
 import '../nutrition_hub/today_meals_section.dart';
+import 'budget_meal_finder_card.dart';
 import 'category_browse_buttons.dart';
 import 'featured_meals_slider.dart';
 import 'home_hero_section.dart';
@@ -82,6 +85,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     }
   }
 
+  Future<void> _rerollMeal(BuildContext context, String day, String mealId) async {
+    final l10n = AppLocalizations.of(context)!;
+    final changed = await rerollPlannedMeal(ref, day: day, mealId: mealId);
+    if (!changed && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.noAlternativeMealMessage)));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     _maybeShowReadyBanner(context);
@@ -100,16 +111,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(l10n.appTitle),
-            if (isPremium)
-              Text(
-                '+',
-                style: DefaultTextStyle.of(context)
-                    .style
-                    .copyWith(fontWeight: FontWeight.w800, color: AppTheme.accentGold),
-              ),
+            if (isPremium) ...[
+              const SizedBox(width: 4),
+              const GoldPlusBadge(size: 16),
+            ],
           ],
         ),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.history),
+            tooltip: l10n.historyTitle,
+            onPressed: () => context.push('/history'),
+          ),
           IconButton(
             icon: const Icon(Icons.favorite_border),
             tooltip: l10n.favoritesTitle,
@@ -127,9 +140,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             return ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                TodayMealsSection(plan: plan, mealsById: mealsById),
+                TodayMealsSection(
+                  plan: plan,
+                  mealsById: mealsById,
+                  onReroll: (day, mealId) => _rerollMeal(context, day, mealId),
+                ),
                 const SizedBox(height: 16),
-                PlannerNutritionSummary(plan: plan, mealsById: mealsById, targets: nutritionProfile.targets),
+                PlannerNutritionSummary(
+                  plan: plan,
+                  mealsById: mealsById,
+                  targets: nutritionProfile.targets,
+                  onReroll: (day, mealId) => _rerollMeal(context, day, mealId),
+                ),
               ],
             );
           }
@@ -223,6 +245,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   onMealTap: (meal) => context.push('/meal/${meal.id}'),
                 ),
               ],
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
+                child: BudgetMealFinderCard(onTap: () => context.push('/budget-meal-finder')),
+              ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
                 child: Text(l10n.yourWeekTitle, style: Theme.of(context).textTheme.titleMedium),

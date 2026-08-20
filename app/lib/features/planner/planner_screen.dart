@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/nutrition/auto_regenerate_premium_plan.dart';
+import '../../core/nutrition/meal_rating_service.dart';
 import '../../core/nutrition/personalized_weekly_plan_generator.dart';
+import '../../core/nutrition/reroll_meal_action.dart';
 import '../../core/subscription/subscription_service.dart';
 import '../../data/models/meal.dart';
 import '../../data/models/nutrition_plan_generation_context.dart';
@@ -16,6 +18,7 @@ import '../../data/repositories/plan_repository.dart';
 import '../../data/repositories/shopping_list_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/day_labels.dart';
+import '../../widgets/format_cost.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/meal_hover_preview.dart';
 import '../../widgets/textured_scaffold.dart';
@@ -29,35 +32,60 @@ import 'premium_meal_card.dart';
 Widget _maybeWithHoverPreview(Meal? meal, Widget child) =>
     meal == null ? child : MealHoverPreview(meal: meal, child: child);
 
-class PlannerScreen extends ConsumerWidget {
+class PlannerScreen extends ConsumerStatefulWidget {
   const PlannerScreen({super.key});
 
-  Future<void> _removeMeal(WidgetRef ref, String day, String mealId) async {
+  @override
+  ConsumerState<PlannerScreen> createState() => _PlannerScreenState();
+}
+
+class _PlannerScreenState extends ConsumerState<PlannerScreen> {
+  /// Which days the shopping-list button pulls from — every day by
+  /// default (the previous, only behavior), narrowed by unchecking days
+  /// in the list below.
+  final Set<String> _selectedDays = Set<String>.from(weekDayOrder);
+
+  Future<void> _removeMeal(String day, String mealId) async {
     final uid = ref.read(currentUidProvider);
     final currentPlan = ref.read(weeklyPlanProvider).valueOrNull ?? WeeklyPlan.empty();
     await ref.read(planRepositoryProvider).save(uid, currentPlan.removeMeal(day: day, mealId: mealId));
+  }
+
+  Future<void> _rerollMeal(String day, String mealId) async {
+    final l10n = AppLocalizations.of(context)!;
+    final changed = await rerollPlannedMeal(ref, day: day, mealId: mealId);
+    if (!changed && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.noAlternativeMealMessage)));
+    }
   }
 
   /// The premium plan's one manual action — a full reshuffle from the
   /// current profile, rather than per-meal editing (see the module doc on
   /// [autoRegeneratePremiumPlanProvider] for why premium never hand-builds
   /// its plan).
-  Future<void> _regenerateNow(WidgetRef ref) async {
+  Future<void> _regenerateNow() async {
     final profile = ref.read(nutritionProfileProvider).valueOrNull;
     if (profile == null) return;
     final meals = await ref.read(mealsProvider.future);
-    final plan = generatePersonalizedWeeklyPlan(meals: meals, profile: profile)
+    final plan = generatePersonalizedWeeklyPlan(
+      meals: meals,
+      profile: profile,
+      mealRatingWeights: ref.read(mealRatingWeightsProvider),
+    )
         .withGeneratedWeekStart(currentWeekStartId())
         .withGenerationContext(NutritionPlanGenerationContext.fromProfile(profile));
     final uid = ref.read(currentUidProvider);
     await ref.read(planRepositoryProvider).save(uid, plan);
   }
 
-  Future<void> _generateShoppingList(BuildContext context, WidgetRef ref, WeeklyPlan plan) async {
+  Future<void> _generateShoppingList(WeeklyPlan plan) async {
     final meals = ref.read(mealsProvider).valueOrNull ?? const <Meal>[];
     final ingredients = ref.read(ingredientsProvider).valueOrNull ?? const [];
     final ingredientsById = {for (final i in ingredients) i.id: i};
-    final plannedMeals = meals.where((m) => plan.plannedMealIds.contains(m.id)).toList();
+    final selectedMealIds = <String>{
+      for (final day in _selectedDays) ...?plan.days[day],
+    };
+    final plannedMeals = meals.where((m) => selectedMealIds.contains(m.id)).toList();
     final uid = ref.read(currentUidProvider);
     final previousItems =
         ref.read(shoppingListProvider).valueOrNull?.items ?? const <ShoppingListItem>[];
@@ -69,12 +97,12 @@ class PlannerScreen extends ConsumerWidget {
           previousItems: previousItems,
         );
 
-    if (!context.mounted) return;
+    if (!mounted) return;
     context.go('/shopping-list');
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final languageCode = Localizations.localeOf(context).languageCode;
     final planAsync = ref.watch(weeklyPlanProvider);
@@ -96,21 +124,20 @@ class PlannerScreen extends ConsumerWidget {
         title: Text(l10n.planTitle),
         actions: [
           if (isPremium) ...[
+            // Editing the profile lives one tap further, inside the
+            // Nutrition tab this opens — a dedicated "Edit profile" button
+            // there (see nutrition_hub_screen.dart), so this app bar
+            // doesn't need its own separate shortcut to the same screen.
             IconButton(
               icon: const Icon(Icons.insights_outlined),
               tooltip: l10n.viewProgressTooltip,
               onPressed: () => context.go('/nutrition'),
             ),
-            IconButton(
-              icon: const Icon(Icons.person_outline),
-              tooltip: l10n.nutritionEditCta,
-              onPressed: () => context.push('/nutrition-profile'),
-            ),
             if (hasProfile)
               IconButton(
                 icon: const Icon(Icons.refresh),
                 tooltip: l10n.regeneratePlanTooltip,
-                onPressed: () => _regenerateNow(ref),
+                onPressed: _regenerateNow,
               ),
           ],
         ],
@@ -120,6 +147,10 @@ class PlannerScreen extends ConsumerWidget {
         error: (error, stackTrace) => Center(child: Text(error.toString())),
         data: (plan) {
           final hasAnyMeal = plan.plannedMealIds.isNotEmpty;
+          final hasSelectedMeal = _selectedDays.any((day) => (plan.days[day] ?? const []).isNotEmpty);
+          final allSelected = _selectedDays.length == weekDayOrder.length;
+          final noneSelected = _selectedDays.isEmpty;
+
           return Column(
             children: [
               if (isAutoManaged)
@@ -161,9 +192,33 @@ class PlannerScreen extends ConsumerWidget {
                     textAlign: TextAlign.center,
                   ),
                 ),
+              if (hasAnyMeal)
+                CheckboxListTile(
+                  value: noneSelected ? false : (allSelected ? true : null),
+                  tristate: true,
+                  dense: true,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  title: Text(l10n.selectAllDaysLabel, style: Theme.of(context).textTheme.labelLarge),
+                  subtitle: Text(
+                    l10n.selectAllDaysHint,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodySmall
+                        ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  ),
+                  onChanged: (_) => setState(() {
+                    if (allSelected) {
+                      _selectedDays.clear();
+                    } else {
+                      _selectedDays
+                        ..clear()
+                        ..addAll(weekDayOrder);
+                    }
+                  }),
+                ),
               Expanded(
                 child: ListView.builder(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                   itemCount: weekDayOrder.length,
                   itemBuilder: (context, index) {
                     final day = weekDayOrder[index];
@@ -174,6 +229,18 @@ class PlannerScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           ListTile(
+                            leading: dayMealIds.isEmpty
+                                ? null
+                                : Checkbox(
+                                    value: _selectedDays.contains(day),
+                                    onChanged: (checked) => setState(() {
+                                      if (checked ?? false) {
+                                        _selectedDays.add(day);
+                                      } else {
+                                        _selectedDays.remove(day);
+                                      }
+                                    }),
+                                  ),
                             title: Text(
                               labelForDay(l10n, day),
                               style: Theme.of(context).textTheme.titleMedium,
@@ -205,7 +272,8 @@ class PlannerScreen extends ConsumerWidget {
                                   child: PremiumMealCard(
                                     meal: mealsById[mealId]!,
                                     ingredientsById: ingredientsById,
-                                    onRemove: isAutoManaged ? null : () => _removeMeal(ref, day, mealId),
+                                    onRemove: isAutoManaged ? null : () => _removeMeal(day, mealId),
+                                    onReroll: isAutoManaged ? () => _rerollMeal(day, mealId) : null,
                                   ),
                                 )
                               else
@@ -213,12 +281,20 @@ class PlannerScreen extends ConsumerWidget {
                                   mealsById[mealId],
                                   ListTile(
                                     dense: true,
-                                    contentPadding: const EdgeInsets.only(left: 16, right: 4),
+                                    contentPadding: const EdgeInsetsDirectional.only(start: 16, end: 4),
                                     title: Text(mealsById[mealId]?.name(languageCode) ?? mealId),
+                                    subtitle: mealsById[mealId]?.costPerServing != null
+                                        ? Text(formatCostEgp(
+                                            mealsById[mealId]!
+                                                .costPerServing!
+                                                .scaledBy(mealsById[mealId]!.servingsDefault)
+                                                .egp,
+                                          ))
+                                        : null,
                                     trailing: IconButton(
                                       icon: const Icon(Icons.close, size: 20),
                                       tooltip: l10n.removeItem,
-                                      onPressed: () => _removeMeal(ref, day, mealId),
+                                      onPressed: () => _removeMeal(day, mealId),
                                     ),
                                     onTap: () => context.push('/meal/$mealId'),
                                   ),
@@ -237,7 +313,7 @@ class PlannerScreen extends ConsumerWidget {
                   child: FilledButton.icon(
                     icon: const Icon(Icons.shopping_cart_outlined),
                     label: Text(l10n.generateShoppingListButton),
-                    onPressed: hasAnyMeal ? () => _generateShoppingList(context, ref, plan) : null,
+                    onPressed: hasSelectedMeal ? () => _generateShoppingList(plan) : null,
                   ),
                 ),
               ),

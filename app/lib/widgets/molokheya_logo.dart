@@ -1,6 +1,6 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
+
+import '../core/theme/app_theme.dart';
 
 /// The app's mark — a real image asset (assets/icon/icon.png), used
 /// everywhere the logo appears: next to the app name in the Home app bar,
@@ -30,7 +30,9 @@ class MolokheyaLogo extends StatelessWidget {
   }
 }
 
-/// Subtle scattered rice-fleck + blue-tint texture, meant as a
+/// Background treatment matching the website hero's `.hero-texture` +
+/// `.hero-glow` exactly (see landing/index.html) — an even grid of tiny
+/// gold dots plus a soft gold glow in the top-right corner. Meant as a
 /// Positioned.fill overlay on top of a solid/gradient background — not a
 /// standalone widget with its own size.
 class MolokheyaTexture extends StatelessWidget {
@@ -39,34 +41,43 @@ class MolokheyaTexture extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IgnorePointer(
-      child: CustomPaint(painter: _TexturePainter(), size: Size.infinite),
+      child: Stack(
+        children: [
+          Positioned(
+            top: -220,
+            right: -180,
+            child: Container(
+              width: 620,
+              height: 620,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [AppTheme.accentGold.withValues(alpha: 0.16), Colors.transparent],
+                ),
+              ),
+            ),
+          ),
+          Positioned.fill(child: CustomPaint(painter: _DotGridPainter())),
+        ],
+      ),
     );
   }
 }
 
-class _TexturePainter extends CustomPainter {
+class _DotGridPainter extends CustomPainter {
+  static const _spacing = 34.0;
+  static const _dotRadius = 1.5;
+
   @override
   void paint(Canvas canvas, Size size) {
-    final random = Random(42);
-    for (var i = 0; i < 70; i++) {
-      final dx = random.nextDouble() * size.width;
-      final dy = random.nextDouble() * size.height;
-      final isBlue = i % 5 == 0;
-      final color = isBlue
-          ? const Color(0xFF1C6EA4).withValues(alpha: 0.05)
-          : const Color(0xFFFFF3D6).withValues(alpha: 0.08);
-      final radius = 3.0 + random.nextDouble() * 5.0;
-      canvas.save();
-      canvas.translate(dx, dy);
-      canvas.rotate(random.nextDouble() * pi);
-      canvas.drawOval(
-        Rect.fromCenter(center: Offset.zero, width: radius * 2.4, height: radius),
-        Paint()..color = color,
-      );
-      canvas.restore();
+    final paint = Paint()..color = AppTheme.accentGold.withValues(alpha: 0.09);
+    for (var y = 0.0; y < size.height; y += _spacing) {
+      for (var x = 0.0; x < size.width; x += _spacing) {
+        canvas.drawCircle(Offset(x, y), _dotRadius, paint);
+      }
     }
   }
 
   @override
-  bool shouldRepaint(covariant _TexturePainter oldDelegate) => false;
+  bool shouldRepaint(covariant _DotGridPainter oldDelegate) => false;
 }

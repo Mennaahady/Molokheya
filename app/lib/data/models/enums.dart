@@ -75,6 +75,10 @@ enum DietaryPreferenceKind {
 /// logic under a new tag.
 enum ReligiousOrIngredientPreference { halalOnly, noPork, syamiFasting }
 
+/// The period a user's optional budget amount applies to — converted to a
+/// per-day EGP ceiling for plan generation (see weekly_plan_budget_service.dart).
+enum BudgetPeriod { perMeal, perDay, perWeek, perMonth }
+
 MealCategory mealCategoryFromId(String id) => MealCategory.values.firstWhere(
       (c) => c.name == id,
       orElse: () => MealCategory.mainDish,
@@ -114,4 +118,9 @@ NutritionGoal nutritionGoalFromId(String id) => NutritionGoal.values.firstWhere(
 NutritionReviewStatus nutritionReviewStatusFromId(String id) => NutritionReviewStatus.values.firstWhere(
       (c) => c.name == id,
       orElse: () => NutritionReviewStatus.draft,
+    );
+
+BudgetPeriod budgetPeriodFromId(String id) => BudgetPeriod.values.firstWhere(
+      (p) => p.name == id,
+      orElse: () => BudgetPeriod.perDay,
     );

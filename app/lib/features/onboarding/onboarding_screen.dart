@@ -35,9 +35,14 @@ class OnboardingScreen extends ConsumerWidget {
                     const MolokheyaLogo(size: 120),
                     const SizedBox(height: 20),
                     const Text(
-                      'Molokheya — ملوخية',
+                      'Molokheya',
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Colors.white),
+                    ),
+                    const Text(
+                      'ملوخية',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.white),
                     ),
                     const SizedBox(height: 8),
                     const Text(

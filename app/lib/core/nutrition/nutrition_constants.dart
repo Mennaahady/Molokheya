@@ -27,6 +27,19 @@ class NutritionConstants {
   static const double loseGraduallyAdjustmentKcal = -400;
   static const double gainGraduallyAdjustmentKcal = 300;
 
+  // ---- Nutrition profile input bounds ----
+  // Physiologically plausible ranges for the profile form — rejects clearly
+  // impossible entries (negative age, 0kg weight, a 999cm height) before
+  // they ever reach the BMR formula, which has no such guard of its own and
+  // will otherwise happily compute (and save, and plan around) a nonsense
+  // calorie target from nonsense inputs.
+  static const int profileMinAge = 10;
+  static const int profileMaxAge = 120;
+  static const double profileMinHeightCm = 100;
+  static const double profileMaxHeightCm = 250;
+  static const double profileMinWeightKg = 20;
+  static const double profileMaxWeightKg = 300;
+
   // ---- Minimum-calorie safety floor ----
   // Below this, an automatic calculation is not silently applied — the UI
   // must warn and point the user to a manual target or a professional
@@ -126,4 +139,20 @@ class NutritionConstants {
   // also skipped — both only while there's still another eligible
   // candidate left, never at the cost of leaving a slot empty.
   static const int planMaxRepeatsPerWeek = 2;
+
+  // ---- Molokheya+ rating feedback: how much a meal's average cook-rating
+  // nudges its odds of being picked again. A soft weight multiplier, never
+  // a filter — clamped well above 0 so even a poorly-rated meal can still
+  // turn up occasionally, just less often. An unrated meal always gets the
+  // neutral weight of 1.0 (today's exact uniform-random behavior). ----
+  static const double ratingWeightPerStarDelta = 0.3;
+  static const double minRatingWeight = 0.4;
+  static const double maxRatingWeight = 1.8;
+
+  // ---- Budget: period -> days, for converting a profile's budget amount
+  // into a per-day EGP ceiling (see weekly_plan_budget_service.dart) ----
+  // There's no multi-week plan state in this app, so "a month" is treated
+  // as a flat 4 weeks (matching how users actually described it), not a
+  // real calendar month.
+  static const int planBudgetMonthDays = 28;
 }

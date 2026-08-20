@@ -172,6 +172,14 @@ class Ingredient {
   final NutritionReviewStatus nutritionStatus;
   final DateTime? nutritionReviewedDate;
 
+  /// EGP per 100g in the same recipe-usable form [nutritionPer100g] uses.
+  /// Currently hand-estimated retail prices (see [priceSource]), not live
+  /// or scraped — editable later without touching any calculation code.
+  final double? priceEgpPer100g;
+  final String? priceSource;
+  final NutritionReviewStatus priceStatus;
+  final DateTime? priceReviewedDate;
+
   const Ingredient({
     required this.id,
     required this.nameAr,
@@ -186,6 +194,10 @@ class Ingredient {
     this.nutritionSource,
     this.nutritionStatus = NutritionReviewStatus.draft,
     this.nutritionReviewedDate,
+    this.priceEgpPer100g,
+    this.priceSource,
+    this.priceStatus = NutritionReviewStatus.draft,
+    this.priceReviewedDate,
   });
 
   String name(String languageCode) => languageCode == 'ar' ? nameAr : nameEn;
@@ -217,6 +229,14 @@ class Ingredient {
         nutritionReviewedDate: json['nutrition_reviewed_date'] != null
             ? DateTime.tryParse(json['nutrition_reviewed_date'] as String)
             : null,
+        priceEgpPer100g: (json['price_egp_per_100g'] as num?)?.toDouble(),
+        priceSource: json['price_source'] as String?,
+        priceStatus: json['price_status'] != null
+            ? nutritionReviewStatusFromId(json['price_status'] as String)
+            : NutritionReviewStatus.draft,
+        priceReviewedDate: json['price_reviewed_date'] != null
+            ? DateTime.tryParse(json['price_reviewed_date'] as String)
+            : null,
       );
 
   Map<String, dynamic> toJson() => {
@@ -232,6 +252,10 @@ class Ingredient {
         'nutrition_source': nutritionSource,
         'nutrition_status': nutritionStatus.name,
         'nutrition_reviewed_date': nutritionReviewedDate?.toIso8601String(),
+        if (priceEgpPer100g != null) 'price_egp_per_100g': priceEgpPer100g,
+        'price_source': priceSource,
+        'price_status': priceStatus.name,
+        'price_reviewed_date': priceReviewedDate?.toIso8601String(),
       };
 
   static Ingredient fromFirestore(

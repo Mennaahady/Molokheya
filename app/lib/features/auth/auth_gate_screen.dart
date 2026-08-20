@@ -30,8 +30,18 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
     super.dispose();
   }
 
+  static final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
   Future<void> _submitEmailForm() async {
     final l10n = AppLocalizations.of(context)!;
+    if (!_emailPattern.hasMatch(_emailController.text.trim())) {
+      setState(() => _errorMessage = l10n.authInvalidEmail);
+      return;
+    }
+    if (_isSignUp && _passwordController.text.length < 6) {
+      setState(() => _errorMessage = l10n.authPasswordTooShort);
+      return;
+    }
     if (_isSignUp && _passwordController.text != _confirmPasswordController.text) {
       setState(() => _errorMessage = l10n.authPasswordMismatch);
       return;

@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/budget/shopping_list_cost_calculator.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/models/shopping_list_item.dart';
+import '../../data/repositories/ingredient_repository.dart';
 import '../../data/repositories/plan_repository.dart';
 import '../../data/repositories/shopping_list_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/format_cost.dart';
 import '../../widgets/format_quantity.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/textured_scaffold.dart';
@@ -75,6 +78,8 @@ class ShoppingListScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final languageCode = Localizations.localeOf(context).languageCode;
     final listAsync = ref.watch(shoppingListProvider);
+    final ingredients = ref.watch(ingredientsProvider).valueOrNull ?? const [];
+    final ingredientsById = {for (final i in ingredients) i.id: i};
 
     return TexturedScaffold(
       appBar: GradientAppBar(
@@ -122,9 +127,12 @@ class ShoppingListScreen extends ConsumerWidget {
             }
           }
 
+          final costResult = calculateShoppingListCost(items: list.items, ingredientsById: ingredientsById);
+
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
             children: [
+              _ShoppingListCostSummary(result: costResult),
               for (final mealId in mealOrder) ...[
                 _MealSectionHeader(
                   mealName: byMeal[mealId]!.first.mealName(languageCode) ?? mealId,
@@ -139,6 +147,7 @@ class ShoppingListScreen extends ConsumerWidget {
                   _ShoppingListRow(
                     item: item,
                     languageCode: languageCode,
+                    costEgp: shoppingListItemCostEgp(item: item, ingredientsById: ingredientsById),
                     onToggle: (v) => _togglePurchased(ref, item.id, v),
                     onRemove: () => _removeItem(ref, item.id),
                   ),
@@ -152,6 +161,7 @@ class ShoppingListScreen extends ConsumerWidget {
                   _ShoppingListRow(
                     item: item,
                     languageCode: languageCode,
+                    costEgp: shoppingListItemCostEgp(item: item, ingredientsById: ingredientsById),
                     onToggle: (v) => _togglePurchased(ref, item.id, v),
                     onRemove: () => _removeItem(ref, item.id),
                   ),
@@ -159,6 +169,50 @@ class ShoppingListScreen extends ConsumerWidget {
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+/// The whole list's estimated cost, shown once above every section — a
+/// direct answer to "how much will this shopping trip cost," reusing the
+/// same per-ingredient pricing the meal/plan screens already show.
+class _ShoppingListCostSummary extends StatelessWidget {
+  final ShoppingListCostResult result;
+
+  const _ShoppingListCostSummary({required this.result});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(l10n.shoppingListEstimatedTotalLabel, style: Theme.of(context).textTheme.titleSmall),
+                Text(
+                  formatCostEgp(result.totalEgp),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                ),
+              ],
+            ),
+            if (!result.isComplete) ...[
+              const SizedBox(height: 4),
+              Text(
+                l10n.shoppingListCostIncomplete,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -231,18 +285,26 @@ class _MealSectionHeader extends StatelessWidget {
 class _ShoppingListRow extends StatelessWidget {
   final ShoppingListItem item;
   final String languageCode;
+  final double? costEgp;
   final ValueChanged<bool> onToggle;
   final VoidCallback onRemove;
 
   const _ShoppingListRow({
     required this.item,
     required this.languageCode,
+    required this.costEgp,
     required this.onToggle,
     required this.onRemove,
   });
 
   @override
   Widget build(BuildContext context) {
+    final subtitleText = item.isCustom
+        ? null
+        : costEgp != null
+            ? '${formatQuantity(item.quantity)} ${item.unit} · ${formatCostEgp(costEgp!)}'
+            : '${formatQuantity(item.quantity)} ${item.unit}';
+
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: Checkbox(value: item.purchased, onChanged: (v) => onToggle(v ?? false)),
@@ -252,7 +314,7 @@ class _ShoppingListRow extends StatelessWidget {
             ? const TextStyle(decoration: TextDecoration.lineThrough, color: Colors.grey)
             : null,
       ),
-      subtitle: item.isCustom ? null : Text('${formatQuantity(item.quantity)} ${item.unit}'),
+      subtitle: subtitleText != null ? Text(subtitleText) : null,
       trailing: IconButton(icon: const Icon(Icons.delete_outline), onPressed: onRemove),
       onTap: () => onToggle(!item.purchased),
     );

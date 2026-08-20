@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../models/cooked_meal_entry.dart';
 import '../models/entitlement.dart';
 import '../models/ingredient.dart';
 import '../models/meal.dart';
@@ -118,4 +119,16 @@ class FirestoreService {
   /// only field is the id list, so a converter would just add ceremony.
   DocumentReference<Map<String, dynamic>> favoritesDoc(String uid) =>
       _db.collection('users').doc(uid).collection('favorites').doc('current');
+
+  /// "I cooked this" log — a real multi-doc collection like
+  /// [progressEntries], since the same meal can be cooked (and rated)
+  /// multiple times on different dates.
+  CollectionReference<CookedMealEntry> cookedMeals(String uid) => _db
+      .collection('users')
+      .doc(uid)
+      .collection('cookedMeals')
+      .withConverter<CookedMealEntry>(
+        fromFirestore: CookedMealEntry.fromFirestore,
+        toFirestore: CookedMealEntry.toFirestore,
+      );
 }

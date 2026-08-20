@@ -6,6 +6,7 @@ import '../../data/models/nutrition_profile.dart';
 import '../../data/models/suitability_result.dart';
 import '../../data/models/weekly_plan.dart';
 import '../../widgets/meals_by_category_list.dart' show mealCategoryOrder;
+import '../budget/weekly_plan_budget_service.dart';
 import 'meal_randomizer.dart';
 import 'nutrition_constants.dart';
 import 'recipe_suitability_service.dart';
@@ -70,6 +71,67 @@ double optimizePlanServing({required Meal meal, required double mealShareBudgetC
   return stepped.clamp(NutritionConstants.planMinServing, NutritionConstants.planMaxServing);
 }
 
+/// Assigns every meal on one day a serving so the *day's total* calories
+/// lands as close to [calorieTarget] as possible without going over it —
+/// this is what actually makes a day add up to the target, which a fixed
+/// "breakfast is always 25%, lunch is always 35%" split (the old approach)
+/// can't guarantee: a day with only two required meals and a day with all
+/// five categories included both need their calories to add up to the
+/// *same* daily target, from a completely different number of meals.
+///
+/// Every meal gets the same scale factor — `calorieTarget / (the day's
+/// total baseline calories)` — applied via [optimizePlanServing], so
+/// portions move together rather than one meal being scaled up while
+/// another is scaled down. Each meal is still clamped to
+/// [NutritionConstants.planMinServing]..[NutritionConstants.planMaxServing],
+/// so if that clamping alone leaves the day over target (every meal was
+/// already at the floor and still too much), the largest remaining
+/// contributors are trimmed further — in that order — until the day is
+/// back at or under target, or every meal has hit the floor. Never invents
+/// portions to reach the target from below; a day that's short even at
+/// every meal's maximum just stays short.
+Map<String, double> optimizeDayServings({
+  required List<Meal> dayMeals,
+  required double calorieTarget,
+}) {
+  if (dayMeals.isEmpty) return {};
+
+  final baselineCalories = <String, double>{
+    for (final meal in dayMeals) meal.id: meal.nutritionPerServing?.calories ?? 0,
+  };
+  final total = baselineCalories.values.fold(0.0, (sum, cal) => sum + cal);
+
+  if (total <= 0 || calorieTarget <= 0) {
+    return {for (final meal in dayMeals) meal.id: NutritionConstants.planBaselineServing};
+  }
+
+  final servings = <String, double>{
+    for (final meal in dayMeals)
+      meal.id: optimizePlanServing(
+        meal: meal,
+        mealShareBudgetCalories: calorieTarget * (baselineCalories[meal.id]! / total),
+      ),
+  };
+
+  double dayTotal() =>
+      dayMeals.fold(0.0, (sum, meal) => sum + baselineCalories[meal.id]! * servings[meal.id]!);
+
+  if (dayTotal() > calorieTarget) {
+    final byContribution = List<Meal>.from(dayMeals)
+      ..sort((a, b) =>
+          (baselineCalories[b.id]! * servings[b.id]!).compareTo(baselineCalories[a.id]! * servings[a.id]!));
+    for (final meal in byContribution) {
+      while (dayTotal() > calorieTarget && servings[meal.id]! > NutritionConstants.planMinServing) {
+        servings[meal.id] = (servings[meal.id]! - NutritionConstants.planServingStep)
+            .clamp(NutritionConstants.planMinServing, NutritionConstants.planMaxServing);
+      }
+      if (dayTotal() <= calorieTarget) break;
+    }
+  }
+
+  return servings;
+}
+
 /// Builds a full week using the same deterministic [evaluateRecipeSuitability]
 /// check the rest of the nutrition feature uses to establish which recipes
 /// are even allowed (strict allergies/exclusions/religious/excluded-
@@ -97,11 +159,25 @@ WeeklyPlan generatePersonalizedWeeklyPlan({
   required List<Meal> meals,
   required NutritionProfile profile,
   MealRandomizer? randomizer,
+  Map<String, double> mealRatingWeights = const {},
 }) {
   final random = randomizer ?? MealRandomizer();
   final mealsByCategory = <MealCategory, List<Meal>>{
     for (final category in mealCategoryOrder) category: meals.where((m) => m.category == category).toList(),
   };
+
+  // Budget ceilings, computed once for the whole run — both null (a pure
+  // no-op) when the profile has no budget set. perMealCeiling, when set, is
+  // flat and never decremented; perDayCeiling is reset and tracked down
+  // fresh for each day below.
+  final perMealCeiling = perMealBudgetCeilingEgp(
+    budgetAmountEgp: profile.targets.budgetAmountEgp,
+    budgetPeriod: profile.targets.budgetPeriod,
+  );
+  final perDayCeiling = perDayBudgetCeilingEgp(
+    budgetAmountEgp: profile.targets.budgetAmountEgp,
+    budgetPeriod: profile.targets.budgetPeriod,
+  );
 
   final usedCountThisWeek = <String, int>{};
   var lastUsedDayIndexByMealId = <String, int>{};
@@ -109,6 +185,9 @@ WeeklyPlan generatePersonalizedWeeklyPlan({
 
   for (var dayIndex = 0; dayIndex < weekDayOrder.length; dayIndex++) {
     final day = weekDayOrder[dayIndex];
+    final dayChosenMeals = <Meal>[];
+    var remainingDayBudget = perDayCeiling ?? double.infinity;
+
     for (final category in mealCategoryOrder) {
       if (!_requiredCategories.contains(category) && !_includesOptionalCategory(category, dayIndex)) {
         continue;
@@ -119,15 +198,18 @@ WeeklyPlan generatePersonalizedWeeklyPlan({
 
       final slots = mealSlotsForCategory[category];
       final mealSlot = slots != null && slots.isNotEmpty ? slots.first : null;
-      final mealShare = mealSlot != null
-          ? (NutritionConstants.defaultMealSlotShare[mealSlotId(mealSlot)] ??
-              NutritionConstants.defaultSingleMealShare)
-          : NutritionConstants.defaultSingleMealShare;
+
+      // Budget decides which meal is eligible here, same as suitability;
+      // calories alone still decide the final portion size, in
+      // optimizeDayServings below — the two constraints never both try to
+      // rewrite `servings`.
+      final budgetCeiling = perMealCeiling ?? remainingDayBudget;
 
       final allowed = <_Candidate>[];
       for (final meal in candidates) {
         final result = evaluateRecipeSuitability(meal: meal, profile: profile, mealSlot: mealSlot);
         if (!result.isAllowed) continue;
+        if (!fitsRemainingBudget(meal: meal, remainingBudgetEgp: budgetCeiling)) continue;
         allowed.add(_Candidate(meal: meal, result: result));
       }
       if (allowed.isEmpty) continue;
@@ -145,19 +227,144 @@ WeeklyPlan generatePersonalizedWeeklyPlan({
           .toList();
       if (underRepeatCap.isNotEmpty) pool = underRepeatCap;
 
-      final chosen = random.pick(pool);
+      final chosen = random.pickWeighted(
+        pool,
+        [for (final c in pool) mealRatingWeights[c.meal.id] ?? 1.0],
+      );
       usedCountThisWeek[chosen.meal.id] = (usedCountThisWeek[chosen.meal.id] ?? 0) + 1;
       lastUsedDayIndexByMealId = {...lastUsedDayIndexByMealId, chosen.meal.id: dayIndex};
+      dayChosenMeals.add(chosen.meal);
+      if (perMealCeiling == null) {
+        remainingDayBudget -= chosen.meal.costPerServing?.egp ?? 0;
+      }
+    }
 
-      final servings = optimizePlanServing(
-        meal: chosen.meal,
-        mealShareBudgetCalories: profile.targets.calories * mealShare,
-      );
-      plan = plan.addMeal(day: day, mealId: chosen.meal.id, mealServings: servings);
+    // Servings are decided once per day, across every meal that ended up
+    // on it together (see optimizeDayServings) — not per meal against a
+    // fixed % share, which is what let a day's actual total drift away
+    // from the target depending on how many optional categories it
+    // happened to include.
+    final dayServings = optimizeDayServings(dayMeals: dayChosenMeals, calorieTarget: profile.targets.calories);
+    for (final meal in dayChosenMeals) {
+      plan = plan.addMeal(day: day, mealId: meal.id, mealServings: dayServings[meal.id]);
     }
   }
 
   return plan;
+}
+
+/// The "pick something different" reroll: replaces just the one meal at
+/// [day] currently occupying [currentMealId]'s slot with a different,
+/// eligible meal of the same category — every other day and slot in
+/// [currentPlan] is untouched. Unlike [generatePersonalizedWeeklyPlan],
+/// this isn't building a week from scratch, so diversity state (how many
+/// times each meal is already used this week, what ran yesterday) is
+/// reconstructed from [currentPlan] itself rather than carried over from a
+/// generation loop.
+///
+/// [excludedMealIds] lets a caller keep excluding meals across repeated
+/// taps in one sitting (see reroll_meal_action.dart) so mashing the button
+/// cycles through the eligible pool instead of looping straight back to
+/// something just dismissed — once that pool is exhausted, this falls
+/// back to allowing a repeat rather than refusing to change anything.
+///
+/// Returns [currentPlan] itself (same instance) if [currentMealId] isn't
+/// actually in [meals], or if there's no eligible alternative at all —
+/// callers can check with `identical(result, currentPlan)`.
+WeeklyPlan rerollMeal({
+  required WeeklyPlan currentPlan,
+  required String day,
+  required String currentMealId,
+  required List<Meal> meals,
+  required NutritionProfile profile,
+  Set<String> excludedMealIds = const {},
+  MealRandomizer? randomizer,
+  Map<String, double> mealRatingWeights = const {},
+}) {
+  Meal? currentMeal;
+  for (final meal in meals) {
+    if (meal.id == currentMealId) {
+      currentMeal = meal;
+      break;
+    }
+  }
+  if (currentMeal == null) return currentPlan;
+
+  final category = currentMeal.category;
+  final slots = mealSlotsForCategory[category];
+  final mealSlot = slots != null && slots.isNotEmpty ? slots.first : null;
+
+  // Same budget-ceiling logic as generatePersonalizedWeeklyPlan, but
+  // reconstructed from the day's already-chosen meals (minus the one being
+  // replaced) since there's no running total to carry over here.
+  final mealsById = {for (final m in meals) m.id: m};
+  final otherDayMealIds = List<String>.from(currentPlan.days[day] ?? const [])..remove(currentMealId);
+  final otherDayCostEgp =
+      otherDayMealIds.fold<double>(0, (sum, id) => sum + (mealsById[id]?.costPerServing?.egp ?? 0));
+  final perMealCeiling = perMealBudgetCeilingEgp(
+    budgetAmountEgp: profile.targets.budgetAmountEgp,
+    budgetPeriod: profile.targets.budgetPeriod,
+  );
+  final perDayCeiling = perDayBudgetCeilingEgp(
+    budgetAmountEgp: profile.targets.budgetAmountEgp,
+    budgetPeriod: profile.targets.budgetPeriod,
+  );
+  final budgetCeiling = perMealCeiling ?? ((perDayCeiling ?? double.infinity) - otherDayCostEgp);
+
+  final sameCategory = meals.where((meal) => meal.category == category && meal.id != currentMealId);
+  final allowed = <Meal>[
+    for (final meal in sameCategory)
+      if (evaluateRecipeSuitability(meal: meal, profile: profile, mealSlot: mealSlot).isAllowed &&
+          fitsRemainingBudget(meal: meal, remainingBudgetEgp: budgetCeiling))
+        meal,
+  ];
+  if (allowed.isEmpty) return currentPlan;
+
+  final usedCountThisWeek = <String, int>{};
+  for (final dayMeals in currentPlan.days.values) {
+    for (final id in dayMeals) {
+      usedCountThisWeek[id] = (usedCountThisWeek[id] ?? 0) + 1;
+    }
+  }
+  final dayIndex = weekDayOrder.indexOf(day);
+  final yesterday = dayIndex > 0 ? weekDayOrder[dayIndex - 1] : null;
+  final yesterdayMealIds = (yesterday != null ? currentPlan.days[yesterday] : null)?.toSet() ?? const <String>{};
+
+  var pool = allowed.where((meal) => !excludedMealIds.contains(meal.id)).toList();
+  if (pool.isEmpty) pool = allowed;
+
+  final notUsedYesterday = pool.where((meal) => !yesterdayMealIds.contains(meal.id)).toList();
+  if (notUsedYesterday.isNotEmpty) pool = notUsedYesterday;
+
+  final underRepeatCap =
+      pool.where((meal) => (usedCountThisWeek[meal.id] ?? 0) < NutritionConstants.planMaxRepeatsPerWeek).toList();
+  if (underRepeatCap.isNotEmpty) pool = underRepeatCap;
+
+  final random = randomizer ?? MealRandomizer();
+  final picked = random.pickWeighted(
+    pool,
+    [for (final m in pool) mealRatingWeights[m.id] ?? 1.0],
+  );
+
+  // Reconcile servings across the *whole* day's post-swap meal set (see
+  // optimizeDayServings), not just the swapped meal in isolation —
+  // otherwise a reroll could leave the day's total off target again,
+  // right after generation carefully brought it on target.
+  final dayMealIds = List<String>.from(currentPlan.days[day] ?? const [])
+    ..remove(currentMealId)
+    ..add(picked.id);
+  final dayMeals = <Meal>[
+    for (final id in dayMealIds)
+      for (final meal in meals)
+        if (meal.id == id) meal,
+  ];
+  final dayServings = optimizeDayServings(dayMeals: dayMeals, calorieTarget: profile.targets.calories);
+
+  var updated = currentPlan.removeMeal(day: day, mealId: currentMealId);
+  for (final meal in dayMeals) {
+    updated = updated.addMeal(day: day, mealId: meal.id, mealServings: dayServings[meal.id]);
+  }
+  return updated;
 }
 
 /// Regenerates only today-and-later days of [currentPlan], leaving earlier
@@ -173,10 +380,16 @@ WeeklyPlan regenerateFromToday({
   required NutritionProfile profile,
   MealRandomizer? randomizer,
   DateTime? now,
+  Map<String, double> mealRatingWeights = const {},
 }) {
   final today = now ?? DateTime.now();
   final todayIndex = today.weekday % 7; // DateTime.sunday == 7 -> matches weekDayOrder's Sunday start
-  final freshPlan = generatePersonalizedWeeklyPlan(meals: meals, profile: profile, randomizer: randomizer);
+  final freshPlan = generatePersonalizedWeeklyPlan(
+    meals: meals,
+    profile: profile,
+    randomizer: randomizer,
+    mealRatingWeights: mealRatingWeights,
+  );
 
   var merged = currentPlan;
   for (var i = todayIndex; i < weekDayOrder.length; i++) {

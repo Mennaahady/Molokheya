@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../subscription/subscription_service.dart';
 import '../theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
-import '../../widgets/molokheya_logo.dart';
+import '../../widgets/molokheya_plus_icon.dart';
 
 // Ingredient search ('/search', tabFind) is temporarily disabled — the
 // route is removed from app_router.dart too. Re-add '/search' here (in its
@@ -71,38 +71,10 @@ class ScaffoldWithNavBar extends ConsumerWidget {
                 ),
                 label: l10n.tabNutrition,
               ),
-            NavigationDestination(icon: const _MolokheyaPlusIcon(), label: l10n.tabMolokheyaPlus),
+            NavigationDestination(icon: const MolokheyaPlusIcon(size: 22), label: l10n.tabMolokheyaPlus),
           ],
         ),
       ),
-    );
-  }
-}
-
-/// The Molokheya+ tab's icon — the app's own logo mark with a small gold
-/// "+" badge, echoing [PremiumBadge]'s "logo + plus" branding instead of a
-/// generic stock icon.
-class _MolokheyaPlusIcon extends StatelessWidget {
-  const _MolokheyaPlusIcon();
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        const MolokheyaLogo(size: 22),
-        Positioned(
-          right: -4,
-          bottom: -4,
-          child: Container(
-            width: 13,
-            height: 13,
-            alignment: Alignment.center,
-            decoration: const BoxDecoration(color: AppTheme.accentGold, shape: BoxShape.circle),
-            child: const Icon(Icons.add, size: 10, color: AppTheme.darkColor),
-          ),
-        ),
-      ],
     );
   }
 }

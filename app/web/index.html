@@ -20,6 +20,12 @@
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Weekly meal prep planner for common Egyptian meals.">
 
+  <!-- Required by google_sign_in_web — without this, GoogleSignIn().signIn()
+       throws "Null check operator used on a null value" on web. This is the
+       auto-provisioned Web client id for this Firebase project (client_type
+       3 in android/app/google-services.json). -->
+  <meta name="google-signin-client_id" content="404650605740-trutqdoo9mvedjklmcd6p5drqltmprbi.apps.googleusercontent.com">
+
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -33,6 +39,38 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <style>
+    #molokheya-splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      background: linear-gradient(to bottom, #1E4D2B, #122016);
+      z-index: 9999;
+    }
+    #molokheya-splash img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      animation: molokheya-pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes molokheya-pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.06); opacity: 0.85; }
+    }
+  </style>
+  <div id="molokheya-splash">
+    <img src="icons/Icon-192.png" alt="Molokheya">
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('molokheya-splash');
+      if (splash) splash.remove();
+    });
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

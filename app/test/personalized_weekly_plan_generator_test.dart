@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:molokheya/core/nutrition/meal_randomizer.dart';
+import 'package:molokheya/core/nutrition/nutrition_constants.dart';
 import 'package:molokheya/core/nutrition/personalized_weekly_plan_generator.dart';
 import 'package:molokheya/data/models/enums.dart';
 import 'package:molokheya/data/models/ingredient.dart';
@@ -24,6 +25,7 @@ Meal _meal(
   MealCategory category, {
   IngredientTags tags = const IngredientTags(),
   List<MealIngredientRef> ingredients = const [],
+  RecipeCostPerServing? costPerServing,
 }) =>
     Meal(
       id: id,
@@ -37,11 +39,14 @@ Meal _meal(
       ingredients: ingredients,
       tags: tags,
       nutritionPerServing: _neutralNutrition,
+      costPerServing: costPerServing,
     );
 
 NutritionProfile _profile({
   Map<String, bool> allergies = const {},
   List<String> excludedIngredientIds = const [],
+  double? budgetAmountEgp,
+  BudgetPeriod? budgetPeriod,
 }) =>
     NutritionProfile(
       age: 30,
@@ -51,7 +56,15 @@ NutritionProfile _profile({
       activityLevel: ActivityLevel.moderatelyActive,
       goal: NutritionGoal.maintain,
       targetsAreManual: true,
-      targets: const NutritionTargets(calories: 2000, proteinGrams: 100, carbsGrams: 250, fatGrams: 65, fiberGrams: 30),
+      targets: NutritionTargets(
+        calories: 2000,
+        proteinGrams: 100,
+        carbsGrams: 250,
+        fatGrams: 65,
+        fiberGrams: 30,
+        budgetAmountEgp: budgetAmountEgp,
+        budgetPeriod: budgetPeriod,
+      ),
       dietaryPreferences: DietaryPreferences(
         allergiesAndIntolerances: allergies,
         dietaryPreferenceKinds: const {},
@@ -197,6 +210,28 @@ void main() {
         expect(plan.days[day], isEmpty);
       }
     });
+
+    test('a day with only the two required meals still reaches the full daily calorie target', () {
+      // Catalog has no side/soup/dessert candidates, so every day only ever
+      // gets breakfast + main dish (2 meals) — under the old fixed-%-share
+      // approach that would leave a day well short of the daily target;
+      // day-level reconciliation should scale those two meals to cover it.
+      final catalog = [
+        _meal('breakfast_1', MealCategory.breakfast),
+        _meal('main_1', MealCategory.mainDish),
+      ];
+      final profile = _profile(); // targets.calories: 2000
+
+      final plan = generatePersonalizedWeeklyPlan(meals: catalog, profile: profile);
+
+      for (final day in weekDayOrder) {
+        final dayCalories = plan.days[day]!.fold<double>(
+          0,
+          (sum, mealId) => sum + 500 * (plan.servingsFor(day: day, mealId: mealId) ?? 0),
+        );
+        expect(dayCalories, 2000, reason: '$day should reach the full daily target from just its two meals');
+      }
+    });
   });
 
   group('regenerateFromToday', () {
@@ -238,6 +273,216 @@ void main() {
         expect(regenerated.days[day]!.any((id) => id.startsWith('breakfast_')), isTrue);
         expect(regenerated.days[day]!.any((id) => id.startsWith('main_')), isTrue);
       }
+    });
+  });
+
+  group('optimizeDayServings', () {
+    test('scales every meal by the same factor toward the day calorie target', () {
+      final meals = [_meal('breakfast_1', MealCategory.breakfast), _meal('main_1', MealCategory.mainDish)];
+      // Both meals are 500 kcal baseline (1000 total); a 1500 kcal target
+      // needs a uniform x1.5 -> 750 kcal each -> 1500 total.
+      final servings = optimizeDayServings(dayMeals: meals, calorieTarget: 1500);
+
+      expect(servings['breakfast_1'], 1.5);
+      expect(servings['main_1'], 1.5);
+    });
+
+    test('a day with only two required meals still reaches the full daily target between them', () {
+      // This is the bug the day-level reconciliation fixes: two 500 kcal
+      // meals covering a 2000 kcal day (no optional categories that day)
+      // must scale well past 1x each to cover the whole day, not just
+      // whatever a fixed per-meal share would have assigned.
+      final meals = [_meal('breakfast_1', MealCategory.breakfast), _meal('main_1', MealCategory.mainDish)];
+      final servings = optimizeDayServings(dayMeals: meals, calorieTarget: 2000);
+
+      expect(servings['breakfast_1'], 2.0); // clamped at the maximum
+      expect(servings['main_1'], 2.0);
+    });
+
+    test('never returns a serving below the minimum, even for a very low target', () {
+      final meals = [_meal('breakfast_1', MealCategory.breakfast), _meal('main_1', MealCategory.mainDish)];
+      final servings = optimizeDayServings(dayMeals: meals, calorieTarget: 50);
+
+      expect(servings['breakfast_1'], 0.5);
+      expect(servings['main_1'], 0.5);
+    });
+
+    test('falls back to the baseline serving for a meal with no nutrition data, without affecting the other meal', () {
+      const noData = Meal(
+        id: 'no_data',
+        nameAr: 'no_data',
+        nameEn: 'no_data',
+        category: MealCategory.side,
+        prepTimeMin: 10,
+        cookTimeMin: 10,
+        servingsDefault: 2,
+        steps: [],
+        ingredients: [],
+      );
+      final meals = [_meal('main_1', MealCategory.mainDish), noData];
+      final servings = optimizeDayServings(dayMeals: meals, calorieTarget: 1000);
+
+      expect(servings['no_data'], 1.0);
+      expect(servings['main_1'], 2.0); // all 1000 kcal of target attributed to the one meal with data
+    });
+
+    test('returns an empty map for an empty day', () {
+      expect(optimizeDayServings(dayMeals: [], calorieTarget: 2000), isEmpty);
+    });
+  });
+
+  group('rerollMeal', () {
+    test('replaces the meal with a different one of the same category', () {
+      final catalog = _fullCatalog();
+      final profile = _profile();
+      final plan = WeeklyPlan.empty().addMeal(day: 'mon', mealId: 'main_1', mealServings: 1.0);
+
+      final rerolled = rerollMeal(
+        currentPlan: plan,
+        day: 'mon',
+        currentMealId: 'main_1',
+        meals: catalog,
+        profile: profile,
+        randomizer: MealRandomizer.seeded(1),
+      );
+
+      expect(rerolled.days['mon'], isNot(contains('main_1')));
+      expect(rerolled.days['mon']!.single, startsWith('main_'));
+    });
+
+    test('excludes the given meal ids when an alternative remains after excluding them', () {
+      final catalog = _fullCatalog(); // main_1, main_2, main_3
+      final profile = _profile();
+      final plan = WeeklyPlan.empty().addMeal(day: 'mon', mealId: 'main_1', mealServings: 1.0);
+
+      final rerolled = rerollMeal(
+        currentPlan: plan,
+        day: 'mon',
+        currentMealId: 'main_1',
+        meals: catalog,
+        profile: profile,
+        excludedMealIds: const {'main_2'},
+        randomizer: MealRandomizer.seeded(1),
+      );
+
+      expect(rerolled.days['mon']!.single, 'main_3');
+    });
+
+    test('never picks a meal that violates a strict allergy', () {
+      final catalog = [
+        ..._fullCatalog(),
+        _meal('main_milk', MealCategory.mainDish, tags: const IngredientTags(containsMilk: true)),
+      ];
+      final profile = _profile(allergies: {AllergyOrIntolerance.milkAllergy.name: true});
+      final plan = WeeklyPlan.empty().addMeal(day: 'mon', mealId: 'main_1', mealServings: 1.0);
+
+      for (var seed = 0; seed < 10; seed++) {
+        final rerolled = rerollMeal(
+          currentPlan: plan,
+          day: 'mon',
+          currentMealId: 'main_1',
+          meals: catalog,
+          profile: profile,
+          randomizer: MealRandomizer.seeded(seed),
+        );
+        expect(rerolled.days['mon'], isNot(contains('main_milk')));
+      }
+    });
+
+    test('leaves the plan unchanged when there is no eligible alternative', () {
+      final catalog = [_meal('main_1', MealCategory.mainDish)];
+      final profile = _profile();
+      final plan = WeeklyPlan.empty().addMeal(day: 'mon', mealId: 'main_1', mealServings: 1.0);
+
+      final rerolled = rerollMeal(
+        currentPlan: plan,
+        day: 'mon',
+        currentMealId: 'main_1',
+        meals: catalog,
+        profile: profile,
+      );
+
+      expect(identical(rerolled, plan), isTrue);
+    });
+
+    test('leaves the plan unchanged when the current meal id is not in the catalog', () {
+      final catalog = _fullCatalog();
+      final profile = _profile();
+      final plan = WeeklyPlan.empty().addMeal(day: 'mon', mealId: 'ghost_meal', mealServings: 1.0);
+
+      final rerolled = rerollMeal(
+        currentPlan: plan,
+        day: 'mon',
+        currentMealId: 'ghost_meal',
+        meals: catalog,
+        profile: profile,
+      );
+
+      expect(identical(rerolled, plan), isTrue);
+    });
+
+    test('stores a servings value for the newly picked meal', () {
+      final catalog = _fullCatalog();
+      final profile = _profile();
+      final plan = WeeklyPlan.empty().addMeal(day: 'mon', mealId: 'main_1', mealServings: 1.0);
+
+      final rerolled = rerollMeal(
+        currentPlan: plan,
+        day: 'mon',
+        currentMealId: 'main_1',
+        meals: catalog,
+        profile: profile,
+        randomizer: MealRandomizer.seeded(1),
+      );
+
+      final newMealId = rerolled.days['mon']!.single;
+      expect(rerolled.servingsFor(day: 'mon', mealId: newMealId), isNotNull);
+    });
+
+    test('re-reconciles servings across the whole day, not just the rerolled meal', () {
+      // Day starts under-target (both meals left at a stale 1.0 serving,
+      // as if generated before this reconciliation existed) — a reroll
+      // should bring the *whole* day back on target, including the
+      // sibling meal that wasn't the one rerolled.
+      final catalog = _fullCatalog();
+      final profile = _profile(); // targets.calories: 2000
+      final plan = WeeklyPlan.empty()
+          .addMeal(day: 'mon', mealId: 'breakfast_1', mealServings: 1.0)
+          .addMeal(day: 'mon', mealId: 'main_1', mealServings: 1.0);
+
+      final rerolled = rerollMeal(
+        currentPlan: plan,
+        day: 'mon',
+        currentMealId: 'main_1',
+        meals: catalog,
+        profile: profile,
+        randomizer: MealRandomizer.seeded(1),
+      );
+
+      expect(rerolled.servingsFor(day: 'mon', mealId: 'breakfast_1'), 2.0);
+      final newMainId = rerolled.days['mon']!.firstWhere((id) => id.startsWith('main_'));
+      expect(rerolled.servingsFor(day: 'mon', mealId: newMainId), 2.0);
+    });
+
+    test('leaves every other day and every other meal in the same day untouched', () {
+      final catalog = _fullCatalog();
+      final profile = _profile();
+      final plan = WeeklyPlan.empty()
+          .addMeal(day: 'mon', mealId: 'breakfast_1', mealServings: 1.0)
+          .addMeal(day: 'mon', mealId: 'main_1', mealServings: 1.0)
+          .addMeal(day: 'tue', mealId: 'main_2', mealServings: 1.0);
+
+      final rerolled = rerollMeal(
+        currentPlan: plan,
+        day: 'mon',
+        currentMealId: 'main_1',
+        meals: catalog,
+        profile: profile,
+        randomizer: MealRandomizer.seeded(1),
+      );
+
+      expect(rerolled.days['mon'], contains('breakfast_1'));
+      expect(rerolled.days['tue'], plan.days['tue']);
     });
   });
 
@@ -381,6 +626,179 @@ void main() {
       final highServings = highPlan.servingsFor(day: 'mon', mealId: mainMealId)!;
       final lowServings = lowPlan.servingsFor(day: 'mon', mealId: mainMealId)!;
       expect(lowServings, lessThan(highServings));
+    });
+  });
+
+  group('budget constraint', () {
+    test('a plan with no budget set can include an expensive meal (regression guard)', () {
+      final catalog = [
+        _meal('breakfast_1', MealCategory.breakfast, costPerServing: const RecipeCostPerServing(egp: 5)),
+        _meal('main_1', MealCategory.mainDish, costPerServing: const RecipeCostPerServing(egp: 500)),
+      ];
+      final profile = _profile(); // no budgetAmountEgp/budgetPeriod
+
+      final plan = generatePersonalizedWeeklyPlan(meals: catalog, profile: profile);
+
+      expect(plan.plannedMealIds, contains('main_1'), reason: 'no budget means no price filtering at all');
+    });
+
+    test('a per-meal budget excludes a meal priced above it, every day', () {
+      final catalog = [
+        _meal('breakfast_1', MealCategory.breakfast, costPerServing: const RecipeCostPerServing(egp: 5)),
+        _meal('main_cheap', MealCategory.mainDish, costPerServing: const RecipeCostPerServing(egp: 20)),
+        _meal('main_expensive', MealCategory.mainDish, costPerServing: const RecipeCostPerServing(egp: 200)),
+      ];
+      final profile = _profile(budgetAmountEgp: 50, budgetPeriod: BudgetPeriod.perMeal);
+
+      for (var seed = 0; seed < 10; seed++) {
+        final plan = generatePersonalizedWeeklyPlan(
+          meals: catalog,
+          profile: profile,
+          randomizer: MealRandomizer.seeded(seed),
+        );
+        expect(plan.plannedMealIds, isNot(contains('main_expensive')));
+      }
+    });
+
+    test('a tight per-day budget can leave a required category empty for the day, rather than exceeding it', () {
+      final catalog = [
+        _meal('breakfast_1', MealCategory.breakfast, costPerServing: const RecipeCostPerServing(egp: 10)),
+        _meal('main_1', MealCategory.mainDish, costPerServing: const RecipeCostPerServing(egp: 500)),
+      ];
+      // Only enough for breakfast; main dish never fits the remaining budget.
+      final profile = _profile(budgetAmountEgp: 15, budgetPeriod: BudgetPeriod.perDay);
+
+      final plan = generatePersonalizedWeeklyPlan(meals: catalog, profile: profile);
+
+      for (final day in weekDayOrder) {
+        expect(plan.days[day], contains('breakfast_1'));
+        expect(plan.days[day], isNot(contains('main_1')));
+      }
+    });
+
+    test('a meal with no cost data is never disqualified by a budget', () {
+      final catalog = [
+        _meal('breakfast_1', MealCategory.breakfast, costPerServing: const RecipeCostPerServing(egp: 5)),
+        _meal('main_no_cost', MealCategory.mainDish), // costPerServing left null
+      ];
+      final profile = _profile(budgetAmountEgp: 1, budgetPeriod: BudgetPeriod.perMeal);
+
+      final plan = generatePersonalizedWeeklyPlan(meals: catalog, profile: profile);
+
+      expect(plan.plannedMealIds, contains('main_no_cost'));
+    });
+
+    test('rerollMeal respects a per-meal budget ceiling', () {
+      final catalog = [
+        _meal('main_cheap', MealCategory.mainDish, costPerServing: const RecipeCostPerServing(egp: 20)),
+        _meal('main_expensive', MealCategory.mainDish, costPerServing: const RecipeCostPerServing(egp: 200)),
+      ];
+      final profile = _profile(budgetAmountEgp: 50, budgetPeriod: BudgetPeriod.perMeal);
+      final plan = WeeklyPlan.empty().addMeal(day: 'mon', mealId: 'main_expensive', mealServings: 1.0);
+
+      for (var seed = 0; seed < 10; seed++) {
+        final rerolled = rerollMeal(
+          currentPlan: plan,
+          day: 'mon',
+          currentMealId: 'main_expensive',
+          meals: catalog,
+          profile: profile,
+          randomizer: MealRandomizer.seeded(seed),
+        );
+        expect(rerolled.days['mon'], contains('main_cheap'));
+      }
+    });
+  });
+
+  group('rating boost', () {
+    test('a highly-rated meal is picked more often than a same-category alternative, '
+        'but the alternative can still turn up (a soft nudge, never a hard exclude)', () {
+      final catalog = [
+        _meal('main_current', MealCategory.mainDish),
+        _meal('main_favorite', MealCategory.mainDish),
+        _meal('main_other', MealCategory.mainDish),
+      ];
+      final profile = _profile();
+      final plan = WeeklyPlan.empty().addMeal(day: 'mon', mealId: 'main_current', mealServings: 1.0);
+      final weights = {'main_favorite': NutritionConstants.maxRatingWeight};
+
+      var favoriteCount = 0;
+      var otherCount = 0;
+      for (var seed = 0; seed < 200; seed++) {
+        final rerolled = rerollMeal(
+          currentPlan: plan,
+          day: 'mon',
+          currentMealId: 'main_current',
+          meals: catalog,
+          profile: profile,
+          randomizer: MealRandomizer.seeded(seed),
+          mealRatingWeights: weights,
+        );
+        if (rerolled.days['mon']!.contains('main_favorite')) favoriteCount++;
+        if (rerolled.days['mon']!.contains('main_other')) otherCount++;
+      }
+
+      expect(favoriteCount, greaterThan(otherCount));
+      expect(otherCount, greaterThan(0), reason: 'the lower-weighted meal must still be reachable sometimes');
+    });
+
+    test('a low-rated meal is picked less often, but never excluded outright', () {
+      final catalog = [
+        _meal('main_current', MealCategory.mainDish),
+        _meal('main_disliked', MealCategory.mainDish),
+        _meal('main_neutral', MealCategory.mainDish),
+      ];
+      final profile = _profile();
+      final plan = WeeklyPlan.empty().addMeal(day: 'mon', mealId: 'main_current', mealServings: 1.0);
+      final weights = {'main_disliked': NutritionConstants.minRatingWeight};
+
+      var dislikedCount = 0;
+      var neutralCount = 0;
+      for (var seed = 0; seed < 200; seed++) {
+        final rerolled = rerollMeal(
+          currentPlan: plan,
+          day: 'mon',
+          currentMealId: 'main_current',
+          meals: catalog,
+          profile: profile,
+          randomizer: MealRandomizer.seeded(seed),
+          mealRatingWeights: weights,
+        );
+        if (rerolled.days['mon']!.contains('main_disliked')) dislikedCount++;
+        if (rerolled.days['mon']!.contains('main_neutral')) neutralCount++;
+      }
+
+      expect(neutralCount, greaterThan(dislikedCount));
+      expect(dislikedCount, greaterThan(0), reason: 'a badly-rated meal must still be reachable sometimes');
+    });
+
+    test('an empty ratings map (the default) behaves like today\'s plain uniform pick — regression guard', () {
+      final catalog = [
+        _meal('main_current', MealCategory.mainDish),
+        _meal('main_a', MealCategory.mainDish),
+        _meal('main_b', MealCategory.mainDish),
+      ];
+      final profile = _profile();
+      final plan = WeeklyPlan.empty().addMeal(day: 'mon', mealId: 'main_current', mealServings: 1.0);
+
+      var aCount = 0;
+      var bCount = 0;
+      for (var seed = 0; seed < 200; seed++) {
+        final rerolled = rerollMeal(
+          currentPlan: plan,
+          day: 'mon',
+          currentMealId: 'main_current',
+          meals: catalog,
+          profile: profile,
+          randomizer: MealRandomizer.seeded(seed),
+        );
+        if (rerolled.days['mon']!.contains('main_a')) aCount++;
+        if (rerolled.days['mon']!.contains('main_b')) bCount++;
+      }
+
+      // Roughly balanced (no skew introduced by an absent/empty weights map).
+      expect(aCount, greaterThan(60));
+      expect(bCount, greaterThan(60));
     });
   });
 }

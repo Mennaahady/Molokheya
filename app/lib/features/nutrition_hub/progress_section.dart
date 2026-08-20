@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/nutrition/meal_rating_service.dart';
 import '../../core/nutrition/personalized_weekly_plan_generator.dart';
 import '../../core/nutrition/progress_service.dart';
 import '../../core/theme/app_theme.dart';
@@ -83,7 +84,12 @@ class _ProgressSectionState extends ConsumerState<ProgressSection> {
         final meals = await ref.read(mealsProvider.future);
         final currentPlan = ref.read(weeklyPlanProvider).valueOrNull;
         if (currentPlan != null) {
-          final regenerated = regenerateFromToday(currentPlan: currentPlan, meals: meals, profile: updatedProfile);
+          final regenerated = regenerateFromToday(
+            currentPlan: currentPlan,
+            meals: meals,
+            profile: updatedProfile,
+            mealRatingWeights: ref.read(mealRatingWeightsProvider),
+          );
           await ref.read(planRepositoryProvider).save(uid, regenerated);
         }
 
@@ -292,24 +298,34 @@ class _AddProgressDialogState extends State<_AddProgressDialog> {
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(labelText: l10n.progressWeightLabel),
             ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: _waistController,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              decoration: InputDecoration(labelText: l10n.progressWaistLabel),
+            Theme(
+              data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+              child: ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                childrenPadding: EdgeInsets.zero,
+                title: Text(l10n.progressMoreDetailsTitle, style: Theme.of(context).textTheme.labelLarge),
+                children: [
+                  TextField(
+                    controller: _waistController,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    decoration: InputDecoration(labelText: l10n.progressWaistLabel),
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: _bodyFatController,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    decoration: InputDecoration(labelText: l10n.progressBodyFatLabel),
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: _noteController,
+                    decoration: InputDecoration(labelText: l10n.progressNoteLabel),
+                  ),
+                  const SizedBox(height: 10),
+                ],
+              ),
             ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: _bodyFatController,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              decoration: InputDecoration(labelText: l10n.progressBodyFatLabel),
-            ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: _noteController,
-              decoration: InputDecoration(labelText: l10n.progressNoteLabel),
-            ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 12),
             Align(
               alignment: AlignmentDirectional.centerEnd,
               child: FilledButton(onPressed: _submit, child: Text(l10n.progressSaveCta)),

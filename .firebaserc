@@ -2,6 +2,17 @@
   "projects": {
     "default": "molokheyaapp"
   },
-  "targets": {},
+  "targets": {
+    "molokheyaapp": {
+      "hosting": {
+        "app": [
+          "molokheyaapp"
+        ],
+        "landing": [
+          "molokheya-landing"
+        ]
+      }
+    }
+  },
   "etags": {}
 }

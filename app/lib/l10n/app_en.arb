@@ -118,6 +118,8 @@
   "authNoAccountPrompt": "Don't have an account? Sign up",
   "authHaveAccountPrompt": "Already have an account? Sign in",
   "authPasswordMismatch": "Passwords don't match",
+  "authInvalidEmail": "Please enter a valid email address",
+  "authPasswordTooShort": "Password must be at least 6 characters",
   "authGenericError": "Something went wrong: {message}",
   "@authGenericError": {
     "placeholders": { "message": { "type": "String" } }
@@ -165,11 +167,16 @@
   "addMealToDay": "Add a meal",
   "chooseCategoryPrompt": "Pick a category",
   "generateShoppingListButton": "Generate shopping list",
+  "selectAllDaysLabel": "All days",
+  "selectAllDaysHint": "Uncheck a day to leave it out of the shopping list.",
   "emptyPlanMessage": "No meals planned yet. Tap a day to add one.",
   "autoManagedPlanBanner": "Auto-planned for you every week from your Egyptian Diet profile. Edit your profile to change what shows up.",
   "premiumNoPlanYetMessage": "Create your Egyptian Diet profile to get a personalized weekly plan, automatically.",
   "regeneratePlanTooltip": "Regenerate this week's plan",
   "noSuitableMealForDayMessage": "No meal matched your profile for this day.",
+  "rerollMealTooltip": "Pick something different",
+  "changeMealCta": "Change",
+  "noAlternativeMealMessage": "No other meal fits your profile here right now.",
 
   "shoppingListTitle": "Shopping List",
   "addItemButton": "Add item",
@@ -178,6 +185,8 @@
   "shareListButton": "Share",
   "emptyShoppingListMessage": "Your shopping list is empty. Generate it from your weekly plan.",
   "removeItem": "Remove",
+  "shoppingListEstimatedTotalLabel": "Estimated total",
+  "shoppingListCostIncomplete": "Some items don't have a price yet, so this total is a partial estimate.",
 
   "searchIngredientTitle": "Find an ingredient",
   "searchIngredientHint": "Search for an ingredient…",
@@ -237,6 +246,19 @@
   "nutritionHeightCm": "Height (cm)",
   "nutritionCurrentWeightKg": "Current weight (kg)",
   "nutritionTargetWeightKg": "Target weight (kg) — optional",
+  "nutritionFieldRequired": "Required",
+  "nutritionAgeRangeError": "Enter an age between {min} and {max}",
+  "@nutritionAgeRangeError": {
+    "placeholders": { "min": { "type": "int" }, "max": { "type": "int" } }
+  },
+  "nutritionHeightRangeError": "Enter a height between {min} and {max} cm",
+  "@nutritionHeightRangeError": {
+    "placeholders": { "min": { "type": "int" }, "max": { "type": "int" } }
+  },
+  "nutritionWeightRangeError": "Enter a weight between {min} and {max} kg",
+  "@nutritionWeightRangeError": {
+    "placeholders": { "min": { "type": "int" }, "max": { "type": "int" } }
+  },
   "nutritionSex": "Biological sex",
   "nutritionSexNote": "Used only for calorie calculations",
   "nutritionSexMale": "Male",
@@ -262,6 +284,8 @@
 
   "nutritionCalculatedTargetTitle": "Estimated Daily Target",
   "nutritionCalculationExplanationTitle": "How this was calculated",
+  "nutritionSeeCalculationSubtitle": "See the numbers behind your estimate",
+  "nutritionAdvancedLimitsTitle": "More limits (optional)",
   "nutritionRestingCalories": "Estimated resting calorie needs",
   "nutritionActivityAdjustment": "Activity-adjusted estimate",
   "nutritionGoalAdjustment": "Goal adjustment",
@@ -280,8 +304,16 @@
   "nutritionSatFatLimit": "Saturated fat limit (g) — optional",
 
   "nutritionAllergiesTitle": "Allergies & Intolerances",
+  "nutritionAllergiesSubtitle": "Tap anything you need to avoid — skip this if none apply.",
   "nutritionPreferencesTitle": "Dietary Preferences",
+  "nutritionPreferencesSubtitle": "Optional — pick any that match how you like to eat.",
   "nutritionReligiousTitle": "Religious & Ingredient Preferences",
+  "nutritionReligiousSubtitle": "Optional dietary rules some people follow.",
+  "nutritionNoneSelected": "None selected",
+  "nutritionSelectedCount": "{count} selected",
+  "@nutritionSelectedCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
 
   "allergyLactoseIntolerance": "Lactose intolerance",
   "allergyMilkAllergy": "Milk allergy",
@@ -314,7 +346,9 @@
   "religSyamiFasting": "Syami (Coptic Christian fasting)",
 
   "nutritionExcludedIngredientsTitle": "Excluded Ingredients",
+  "nutritionExcludedIngredientsSubtitle": "We'll never include these in your plan.",
   "nutritionDislikedIngredientsTitle": "Ingredients You Dislike",
+  "nutritionDislikedIngredientsSubtitle": "Also kept out of your plan — a separate list for things you'd simply rather not eat.",
   "nutritionAddIngredient": "Add ingredient",
 
   "nutritionDisclaimerTitle": "Please note",
@@ -341,6 +375,30 @@
   "nutritionDataIncomplete": "Nutrition information is awaiting review.",
   "nutritionPerServing": "Per serving",
   "nutritionForYourServing": "For your serving",
+
+  "costLabel": "Cost",
+  "costSectionTitle": "Estimated Cost",
+  "costForYourServing": "For your serving",
+  "costDataIncomplete": "Cost estimate not yet available for this recipe.",
+
+  "budgetMealFinderTitle": "Meals within your budget",
+  "budgetMealFinderSubtitle": "Tell us what you have to spend, and we'll find meals that fit.",
+  "budgetMealFinderCta": "Find meals",
+  "budgetMealFinderAmountLabel": "How much do you have? (EGP)",
+  "budgetMealFinderCategoryLabel": "Meal type",
+  "budgetMealFinderCategoryAny": "Any",
+  "budgetMealFinderEmptyResults": "No meals fit that budget yet — try a higher amount.",
+  "budgetMealFinderNoInput": "Enter an amount to see meals you can afford.",
+
+  "nutritionBudgetSectionTitle": "Budget (optional)",
+  "nutritionBudgetSubtitle": "Set a spending limit and we'll keep your plan within it.",
+  "nutritionBudgetAmountLabel": "Amount (EGP)",
+  "nutritionBudgetPeriodLabel": "Per",
+  "nutritionBudgetPeriodMeal": "Meal",
+  "nutritionBudgetPeriodDay": "Day",
+  "nutritionBudgetPeriodWeek": "Week",
+  "nutritionBudgetPeriodMonth": "Month (4 weeks)",
+
   "allergenBannerTitle": "Allergen information",
   "allergenBannerCrossContamination": "This kitchen may prepare other dishes containing allergens not listed here.",
 
@@ -387,7 +445,7 @@
   "premiumUnlockCta": "Upgrade to Molokheya+",
 
   "subscriptionScreenTitle": "Molokheya+",
-  "subscriptionHeroTitle": "Molokheya+",
+  "subscriptionHeroTitle": "Molokheya",
   "subscriptionHeroTagline": "Your Egyptian diet, personalized — calories, macros, and meals picked to fit you.",
   "subscriptionBenefitsTitle": "What you get",
   "benefitNutritionProfile": "Personalized calorie & macro targets",
@@ -412,7 +470,6 @@
 
   "termsOfServiceLabel": "Terms of Service",
   "privacyPolicyLabel": "Privacy Policy",
-  "linkNotAvailableYet": "This page isn't published yet.",
 
   "faqTitle": "Frequently Asked Questions",
   "faqQ1": "Can I cancel anytime?",
@@ -425,8 +482,9 @@
   "faqA4": "Whatever payment method is already on file with your Google Play or App Store account.",
 
   "comparisonTitle": "Compare Plans",
+  "comparisonSubtitle": "Tap to see everything included in each plan",
   "comparisonFreeTitle": "Molokheya",
-  "comparisonPremiumTitle": "Molokheya+",
+  "comparisonPremiumTitle": "Molokheya",
   "compareRecipes": "Egyptian recipes",
   "compareCategories": "Recipe categories",
   "compareSearch": "Search",
@@ -437,19 +495,18 @@
   "compareBasicNutrition": "Basic nutrition information",
   "comparePersonalizedProfile": "Personalized nutrition profile",
   "compareDailyCalories": "Daily calorie calculation",
-  "compareMacroTargets": "Daily macro targets",
+  "compareMacroTargets": "Protein, carb & fat targets",
   "compareSmartRecommendations": "Smart meal recommendations",
   "compareAllergyFiltering": "Allergy & dietary filtering",
   "compareWeeklyDashboard": "Weekly nutrition dashboard",
-  "compareMacroTracking": "Daily macro tracking",
+  "compareMacroTracking": "Track protein, carbs & fat",
   "compareSubstitutions": "Ingredient substitutions",
   "compareAdvancedFilters": "Advanced nutrition filters",
   "compareFutureFeatures": "Future premium features",
 
   "currentPlanFreeTitle": "Molokheya",
   "currentPlanFreeSubtitle": "Free Plan",
-  "currentPlanPremiumTitle": "Molokheya+",
-  "currentPlanPremiumSubtitle": "Member",
+  "currentPlanPremiumTitle": "Molokheya",
   "upgradeCta": "Upgrade",
   "activeSubscriptionLabel": "Active Subscription",
   "renewalDateLabel": "Renews {date}",
@@ -495,7 +552,9 @@
   "progressTitle": "Progress",
   "addProgressCta": "Add progress",
   "progressDateLabel": "Date",
+  "dailyTargetsSectionTitle": "What we're aiming for each day",
   "progressWeightLabel": "Weight (kg)",
+  "progressMoreDetailsTitle": "More details (optional)",
   "progressWaistLabel": "Waist (cm) — optional",
   "progressBodyFatLabel": "Body fat % — optional",
   "progressNoteLabel": "Note — optional",
@@ -521,5 +580,25 @@
   "fatTargetLabel": "Fat target",
   "activityLevelLabel": "Activity level",
 
-  "customTargetsExplanationNote": "Custom targets are controlled manually. Changes to weight, activity, or goal will not automatically change your calorie or macro targets. Dietary restrictions and allergies will still update your meal plan."
+  "customTargetsExplanationNote": "Custom targets are controlled manually. Changes to weight, activity, or goal will not automatically change your calorie or macro targets. Dietary restrictions and allergies will still update your meal plan.",
+
+  "markCookedCta": "Mark as cooked",
+  "cookedSectionTitle": "Cooked this?",
+  "alreadyCookedLabel": "You've cooked this",
+  "cookedOnLabel": "Cooked on {date}",
+  "@cookedOnLabel": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "rateMealTitle": "How was it?",
+  "rateMealPrompt": "Tap a star to rate this meal",
+  "yourRatingLabel": "Your rating",
+  "skipRatingCta": "Skip",
+  "saveRatingCta": "Save",
+  "cookAgainCta": "Cook again",
+  "historyTitle": "History",
+  "historyEmptyMessage": "Nothing cooked yet. Mark a meal as cooked to start building your history.",
+  "ratingStarSemanticLabel": "{rating} out of 5 stars",
+  "@ratingStarSemanticLabel": {
+    "placeholders": { "rating": { "type": "int" } }
+  }
 }

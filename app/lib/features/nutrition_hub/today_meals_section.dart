@@ -11,7 +11,12 @@ class TodayMealsSection extends StatelessWidget {
   final WeeklyPlan plan;
   final Map<String, Meal> mealsById;
 
-  const TodayMealsSection({super.key, required this.plan, required this.mealsById});
+  /// "Pick something different" for one meal — null hides the button on
+  /// every card (this section is also used read-only). See
+  /// reroll_meal_action.dart for what actually happens on tap.
+  final void Function(String day, String mealId)? onReroll;
+
+  const TodayMealsSection({super.key, required this.plan, required this.mealsById, this.onReroll});
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +47,7 @@ class TodayMealsSection extends StatelessWidget {
                     meal: mealsById[mealId]!,
                     servings: plan.servingsFor(day: today, mealId: mealId) ??
                         mealsById[mealId]!.servingsDefault.toDouble(),
+                    onReroll: onReroll == null ? null : () => onReroll!(today, mealId),
                   ),
           ],
         ),

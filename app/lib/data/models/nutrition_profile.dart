@@ -16,6 +16,14 @@ class NutritionTargets {
   final double? sugarLimitG;
   final double? satFatLimitG;
 
+  /// Optional spending limit — [budgetPeriod] says what [budgetAmountEgp]
+  /// applies to (a single meal, a day, a week, or four weeks). Both null
+  /// together means "no budget set", same "null = not set" idiom as the
+  /// limits above; the UI is responsible for keeping them set/unset in
+  /// tandem, not this model.
+  final double? budgetAmountEgp;
+  final BudgetPeriod? budgetPeriod;
+
   const NutritionTargets({
     required this.calories,
     required this.proteinGrams,
@@ -25,6 +33,8 @@ class NutritionTargets {
     this.sodiumLimitMg,
     this.sugarLimitG,
     this.satFatLimitG,
+    this.budgetAmountEgp,
+    this.budgetPeriod,
   });
 
   factory NutritionTargets.fromJson(Map<String, dynamic> json) => NutritionTargets(
@@ -36,6 +46,9 @@ class NutritionTargets {
         sodiumLimitMg: (json['sodium_limit_mg'] as num?)?.toDouble(),
         sugarLimitG: (json['sugar_limit_g'] as num?)?.toDouble(),
         satFatLimitG: (json['sat_fat_limit_g'] as num?)?.toDouble(),
+        budgetAmountEgp: (json['budget_amount_egp'] as num?)?.toDouble(),
+        budgetPeriod:
+            json['budget_period'] != null ? budgetPeriodFromId(json['budget_period'] as String) : null,
       );
 
   Map<String, dynamic> toJson() => {
@@ -47,6 +60,8 @@ class NutritionTargets {
         'sodium_limit_mg': sodiumLimitMg,
         'sugar_limit_g': sugarLimitG,
         'sat_fat_limit_g': satFatLimitG,
+        'budget_amount_egp': budgetAmountEgp,
+        'budget_period': budgetPeriod?.name,
       };
 }
 

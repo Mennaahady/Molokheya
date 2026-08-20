@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/nutrition/planned_nutrition_service.dart';
+import '../../core/theme/app_theme.dart';
 import '../../data/models/meal.dart';
 import '../../data/models/nutrition_profile.dart';
 import '../../data/models/weekly_plan.dart';
@@ -20,11 +21,16 @@ class PlannerNutritionSummary extends StatefulWidget {
   final Map<String, Meal> mealsById;
   final NutritionTargets targets;
 
+  /// "Pick something different" for one meal — null hides the button on
+  /// every card. See reroll_meal_action.dart for what happens on tap.
+  final void Function(String day, String mealId)? onReroll;
+
   const PlannerNutritionSummary({
     super.key,
     required this.plan,
     required this.mealsById,
     required this.targets,
+    this.onReroll,
   });
 
   @override
@@ -92,6 +98,7 @@ class _PlannerNutritionSummaryState extends State<PlannerNutritionSummary> {
                   meal: widget.mealsById[mealId]!,
                   servings: widget.plan.servingsFor(day: _selectedDay, mealId: mealId) ??
                       widget.mealsById[mealId]!.servingsDefault.toDouble(),
+                  onReroll: widget.onReroll == null ? null : () => widget.onReroll!(_selectedDay, mealId),
                 ),
           ],
         ),
@@ -115,9 +122,17 @@ class _PlannerNutritionSummaryState extends State<PlannerNutritionSummary> {
       child: Row(
         children: [
           Expanded(child: Text(label, style: Theme.of(context).textTheme.bodyMedium)),
-          Text(
-            '${planned.round()} / ${target.round()} $unit',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+          RichText(
+            text: TextSpan(
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: colorScheme.onSurface),
+              children: [
+                TextSpan(
+                  text: '${planned.round()}',
+                  style: const TextStyle(fontWeight: FontWeight.w800, color: AppTheme.primaryGreen, fontSize: 16),
+                ),
+                TextSpan(text: ' / ${target.round()} $unit'),
+              ],
+            ),
           ),
           const SizedBox(width: 10),
           Chip(

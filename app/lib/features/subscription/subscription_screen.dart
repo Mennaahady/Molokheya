@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/subscription/subscription_config.dart';
 import '../../core/subscription/subscription_service.dart';
@@ -12,7 +11,7 @@ import '../../data/repositories/promo_code_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/molokheya_logo.dart';
-import '../../widgets/premium_badge.dart';
+import '../../widgets/molokheya_plus_icon.dart' show GoldPlusBadge;
 import '../../widgets/textured_scaffold.dart';
 
 /// The dedicated Molokheya+ page — hero, benefits, plan picker with live
@@ -29,15 +28,6 @@ class SubscriptionScreen extends ConsumerStatefulWidget {
 class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
   BillingPeriodChoice _selected = BillingPeriodChoice.yearly;
   bool _busy = false;
-
-  Future<void> _openLink(String url) async {
-    final l10n = AppLocalizations.of(context)!;
-    if (url.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.linkNotAvailableYet)));
-      return;
-    }
-    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-  }
 
   Future<void> _subscribe() async {
     final l10n = AppLocalizations.of(context)!;
@@ -115,7 +105,16 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
     });
 
     return TexturedScaffold(
-      appBar: GradientAppBar(title: Text(l10n.subscriptionScreenTitle)),
+      appBar: GradientAppBar(
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(l10n.appTitle),
+            const SizedBox(width: 6),
+            const GoldPlusBadge(size: 16),
+          ],
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -127,26 +126,7 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
             _FreeTrialCard(l10n: l10n, busy: _busy, onStart: _startFreeTrial),
             const SizedBox(height: 24),
           ],
-          if (isPremium)
-            Card(
-              color: AppTheme.primaryGreen.withValues(alpha: 0.08),
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  children: [
-                    const MolokheyaLogo(size: 28),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        '${l10n.currentPlanPremiumTitle} · ${l10n.currentPlanPremiumSubtitle}',
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            )
-          else
+          if (!isPremium)
             productsAsync.when(
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, stackTrace) => Text(error.toString()),
@@ -173,12 +153,12 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               TextButton(
-                onPressed: () => _openLink(SubscriptionConfig.termsOfServiceUrl),
+                onPressed: () => context.push('/terms'),
                 child: Text(l10n.termsOfServiceLabel),
               ),
               const Text('·'),
               TextButton(
-                onPressed: () => _openLink(SubscriptionConfig.privacyPolicyUrl),
+                onPressed: () => context.push('/privacy'),
                 child: Text(l10n.privacyPolicyLabel),
               ),
             ],
@@ -219,12 +199,17 @@ class _HeroSection extends StatelessWidget {
             decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
             child: const MolokheyaLogo(size: 56),
           ),
-          const SizedBox(height: 12),
-          const PremiumBadge(fontSize: 13),
-          const SizedBox(height: 12),
-          Text(
-            l10n.subscriptionHeroTitle,
-            style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w800, color: Colors.white),
+          const SizedBox(height: 16),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                l10n.subscriptionHeroTitle,
+                style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w800, color: Colors.white),
+              ),
+              const SizedBox(width: 6),
+              const GoldPlusBadge(size: 26),
+            ],
           ),
           const SizedBox(height: 10),
           Text(
@@ -580,13 +565,21 @@ class _ComparisonSection extends StatelessWidget {
     ];
 
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+      clipBehavior: Clip.antiAlias,
+      child: Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          title: Text(l10n.comparisonTitle, style: Theme.of(context).textTheme.titleMedium),
+          subtitle: Text(
+            l10n.comparisonSubtitle,
+            style: Theme.of(context)
+                .textTheme
+                .bodySmall
+                ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+          ),
+          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          expandedCrossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.comparisonTitle, style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 12),
             Row(
               children: [
                 const MolokheyaLogo(size: 18),
@@ -601,6 +594,8 @@ class _ComparisonSection extends StatelessWidget {
                 const MolokheyaLogo(size: 18),
                 const SizedBox(width: 6),
                 Text(l10n.comparisonPremiumTitle, style: const TextStyle(fontWeight: FontWeight.w700)),
+                const SizedBox(width: 4),
+                const GoldPlusBadge(size: 14),
               ],
             ),
             for (final row in premiumRows) _compareRow(context, row),
@@ -648,7 +643,7 @@ class _FaqSection extends StatelessWidget {
             ),
             for (final entry in entries)
               ExpansionTile(
-                title: Text(entry.$1),
+                title: Text(entry.$1, style: const TextStyle(fontWeight: FontWeight.bold)),
                 childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                 expandedCrossAxisAlignment: CrossAxisAlignment.start,
                 children: [Text(entry.$2)],

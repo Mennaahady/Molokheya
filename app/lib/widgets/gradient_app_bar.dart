@@ -3,15 +3,13 @@ import 'package:go_router/go_router.dart';
 
 import '../core/theme/app_theme.dart';
 import 'language_toggle_button.dart';
-import 'lantern_garland.dart';
 import 'molokheya_logo.dart';
 
-/// A diagonal-gradient, rounded-bottom app bar with a hanging-lantern
-/// garland along the bottom — used across the app instead of a flat
-/// Material default. AppTheme's appBarTheme.backgroundColor is transparent
-/// specifically so this gradient shows through; any screen using a plain
-/// AppBar directly instead of this widget will look broken (invisible
-/// background), so use this everywhere.
+/// A diagonal-gradient, rounded-bottom app bar — used across the app
+/// instead of a flat Material default. AppTheme's appBarTheme.backgroundColor
+/// is transparent specifically so this gradient shows through; any screen
+/// using a plain AppBar directly instead of this widget will look broken
+/// (invisible background), so use this everywhere.
 ///
 /// Always appends a compact [LanguageToggleButton] and a settings icon
 /// after any screen-specific actions — both are common enough to want
@@ -22,12 +20,10 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget title;
   final List<Widget>? actions;
 
-  static const double _garlandHeight = 26;
-
   const GradientAppBar({super.key, required this.title, this.actions});
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight + _garlandHeight);
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
   @override
   Widget build(BuildContext context) {
@@ -62,10 +58,6 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
           ],
           backgroundColor: Colors.transparent,
           elevation: 0,
-          bottom: const PreferredSize(
-            preferredSize: Size.fromHeight(_garlandHeight),
-            child: LanternGarland(height: _garlandHeight),
-          ),
         ),
       ),
     );

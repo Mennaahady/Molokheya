@@ -15,6 +15,7 @@ import '../../data/repositories/plan_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/molokheya_logo.dart';
+import '../../widgets/molokheya_plus_icon.dart' show GoldPlusBadge;
 import '../../widgets/textured_scaffold.dart';
 
 const String _appVersion = '0.1.0';
@@ -129,15 +130,20 @@ class _CurrentPlanCard extends ConsumerWidget {
                   isPremium ? l10n.currentPlanPremiumTitle : l10n.currentPlanFreeTitle,
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
                 ),
+                if (isPremium) ...[
+                  const SizedBox(width: 6),
+                  const GoldPlusBadge(size: 18),
+                ],
               ],
             ),
-            Text(
-              isPremium ? l10n.currentPlanPremiumSubtitle : l10n.currentPlanFreeSubtitle,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
-            ),
+            if (!isPremium)
+              Text(
+                l10n.currentPlanFreeSubtitle,
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ),
             const SizedBox(height: 12),
             if (isPremium) ...[
               Row(

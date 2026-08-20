@@ -119,6 +119,26 @@ class RecipeNutritionPerServing {
       };
 }
 
+/// Estimated cost of one serving of a recipe, in EGP — derived from
+/// ingredient prices by [calculateRecipeCost] the same way
+/// [RecipeNutritionPerServing] is derived from ingredient nutrition (see
+/// test/tool_compute_cost.dart for how the seed data gets this baked in).
+class RecipeCostPerServing {
+  final double egp;
+
+  const RecipeCostPerServing({required this.egp});
+
+  /// Scales by [servings] directly (e.g. 1.5 for a serving-and-a-half) —
+  /// [egp] is already the cost of ONE serving, same convention as
+  /// [RecipeNutritionPerServing.scaledBy].
+  RecipeCostPerServing scaledBy(num servings) => RecipeCostPerServing(egp: egp * servings);
+
+  factory RecipeCostPerServing.fromJson(Map<String, dynamic> json) =>
+      RecipeCostPerServing(egp: (json['egp'] as num).toDouble());
+
+  Map<String, dynamic> toJson() => {'egp': egp};
+}
+
 class Meal {
   final String id;
   final String nameAr;
@@ -161,6 +181,17 @@ class Meal {
   final bool nutritionDataComplete;
   final List<String> nutritionMissingIngredientIds;
 
+  /// Per-serving cost in EGP, derived from ingredient prices by
+  /// [calculateRecipeCost] — null means never computed. Same
+  /// completeness/provenance shape as the nutrition fields above, kept as
+  /// its own axis rather than folded into them since cost and nutrition
+  /// are independently sourced.
+  final RecipeCostPerServing? costPerServing;
+  final String? costSource;
+  final NutritionReviewStatus costStatus;
+  final bool costDataComplete;
+  final List<String> costMissingIngredientIds;
+
   const Meal({
     required this.id,
     required this.nameAr,
@@ -180,6 +211,11 @@ class Meal {
     this.nutritionReviewedDate,
     this.nutritionDataComplete = false,
     this.nutritionMissingIngredientIds = const [],
+    this.costPerServing,
+    this.costSource,
+    this.costStatus = NutritionReviewStatus.draft,
+    this.costDataComplete = false,
+    this.costMissingIngredientIds = const [],
   });
 
   String name(String languageCode) => languageCode == 'ar' ? nameAr : nameEn;
@@ -195,6 +231,8 @@ class Meal {
     RecipeNutritionPerServing? nutritionPerServing,
     bool? nutritionDataComplete,
     IngredientTags? tags,
+    RecipeCostPerServing? costPerServing,
+    bool? costDataComplete,
   }) =>
       Meal(
         id: id,
@@ -215,6 +253,11 @@ class Meal {
         nutritionReviewedDate: nutritionReviewedDate,
         nutritionDataComplete: nutritionDataComplete ?? this.nutritionDataComplete,
         nutritionMissingIngredientIds: nutritionMissingIngredientIds,
+        costPerServing: costPerServing ?? this.costPerServing,
+        costSource: costSource,
+        costStatus: costStatus,
+        costDataComplete: costDataComplete ?? this.costDataComplete,
+        costMissingIngredientIds: costMissingIngredientIds,
       );
 
   factory Meal.fromJson(String id, Map<String, dynamic> json) => Meal(
@@ -253,6 +296,17 @@ class Meal {
         nutritionMissingIngredientIds: (json['nutrition_missing_ingredient_ids'] as List<dynamic>? ?? const [])
             .map((e) => e as String)
             .toList(),
+        costPerServing: json['cost_per_serving'] != null
+            ? RecipeCostPerServing.fromJson(Map<String, dynamic>.from(json['cost_per_serving'] as Map))
+            : null,
+        costSource: json['cost_source'] as String?,
+        costStatus: json['cost_status'] != null
+            ? nutritionReviewStatusFromId(json['cost_status'] as String)
+            : NutritionReviewStatus.draft,
+        costDataComplete: json['cost_data_complete'] as bool? ?? false,
+        costMissingIngredientIds: (json['cost_missing_ingredient_ids'] as List<dynamic>? ?? const [])
+            .map((e) => e as String)
+            .toList(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -273,6 +327,11 @@ class Meal {
         'nutrition_reviewed_date': nutritionReviewedDate?.toIso8601String(),
         'nutrition_data_complete': nutritionDataComplete,
         'nutrition_missing_ingredient_ids': nutritionMissingIngredientIds,
+        if (costPerServing != null) 'cost_per_serving': costPerServing!.toJson(),
+        'cost_source': costSource,
+        'cost_status': costStatus.name,
+        'cost_data_complete': costDataComplete,
+        'cost_missing_ingredient_ids': costMissingIngredientIds,
       };
 
   static Meal fromFirestore(

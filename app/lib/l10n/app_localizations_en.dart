@@ -288,6 +288,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authPasswordMismatch => 'Passwords don\'t match';
 
   @override
+  String get authInvalidEmail => 'Please enter a valid email address';
+
+  @override
+  String get authPasswordTooShort => 'Password must be at least 6 characters';
+
+  @override
   String authGenericError(String message) {
     return 'Something went wrong: $message';
   }
@@ -377,6 +383,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get generateShoppingListButton => 'Generate shopping list';
 
   @override
+  String get selectAllDaysLabel => 'All days';
+
+  @override
+  String get selectAllDaysHint =>
+      'Uncheck a day to leave it out of the shopping list.';
+
+  @override
   String get emptyPlanMessage => 'No meals planned yet. Tap a day to add one.';
 
   @override
@@ -393,6 +406,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noSuitableMealForDayMessage =>
       'No meal matched your profile for this day.';
+
+  @override
+  String get rerollMealTooltip => 'Pick something different';
+
+  @override
+  String get changeMealCta => 'Change';
+
+  @override
+  String get noAlternativeMealMessage =>
+      'No other meal fits your profile here right now.';
 
   @override
   String get shoppingListTitle => 'Shopping List';
@@ -415,6 +438,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get removeItem => 'Remove';
+
+  @override
+  String get shoppingListEstimatedTotalLabel => 'Estimated total';
+
+  @override
+  String get shoppingListCostIncomplete =>
+      'Some items don\'t have a price yet, so this total is a partial estimate.';
 
   @override
   String get searchIngredientTitle => 'Find an ingredient';
@@ -575,6 +605,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nutritionTargetWeightKg => 'Target weight (kg) — optional';
 
   @override
+  String get nutritionFieldRequired => 'Required';
+
+  @override
+  String nutritionAgeRangeError(int min, int max) {
+    return 'Enter an age between $min and $max';
+  }
+
+  @override
+  String nutritionHeightRangeError(int min, int max) {
+    return 'Enter a height between $min and $max cm';
+  }
+
+  @override
+  String nutritionWeightRangeError(int min, int max) {
+    return 'Enter a weight between $min and $max kg';
+  }
+
+  @override
   String get nutritionSex => 'Biological sex';
 
   @override
@@ -643,6 +691,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nutritionCalculationExplanationTitle => 'How this was calculated';
 
   @override
+  String get nutritionSeeCalculationSubtitle =>
+      'See the numbers behind your estimate';
+
+  @override
+  String get nutritionAdvancedLimitsTitle => 'More limits (optional)';
+
+  @override
   String get nutritionRestingCalories => 'Estimated resting calorie needs';
 
   @override
@@ -693,10 +748,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nutritionAllergiesTitle => 'Allergies & Intolerances';
 
   @override
+  String get nutritionAllergiesSubtitle =>
+      'Tap anything you need to avoid — skip this if none apply.';
+
+  @override
   String get nutritionPreferencesTitle => 'Dietary Preferences';
 
   @override
+  String get nutritionPreferencesSubtitle =>
+      'Optional — pick any that match how you like to eat.';
+
+  @override
   String get nutritionReligiousTitle => 'Religious & Ingredient Preferences';
+
+  @override
+  String get nutritionReligiousSubtitle =>
+      'Optional dietary rules some people follow.';
+
+  @override
+  String get nutritionNoneSelected => 'None selected';
+
+  @override
+  String nutritionSelectedCount(int count) {
+    return '$count selected';
+  }
 
   @override
   String get allergyLactoseIntolerance => 'Lactose intolerance';
@@ -783,7 +858,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nutritionExcludedIngredientsTitle => 'Excluded Ingredients';
 
   @override
+  String get nutritionExcludedIngredientsSubtitle =>
+      'We\'ll never include these in your plan.';
+
+  @override
   String get nutritionDislikedIngredientsTitle => 'Ingredients You Dislike';
+
+  @override
+  String get nutritionDislikedIngredientsSubtitle =>
+      'Also kept out of your plan — a separate list for things you\'d simply rather not eat.';
 
   @override
   String get nutritionAddIngredient => 'Add ingredient';
@@ -858,6 +941,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nutritionForYourServing => 'For your serving';
+
+  @override
+  String get costLabel => 'Cost';
+
+  @override
+  String get costSectionTitle => 'Estimated Cost';
+
+  @override
+  String get costForYourServing => 'For your serving';
+
+  @override
+  String get costDataIncomplete =>
+      'Cost estimate not yet available for this recipe.';
+
+  @override
+  String get budgetMealFinderTitle => 'Meals within your budget';
+
+  @override
+  String get budgetMealFinderSubtitle =>
+      'Tell us what you have to spend, and we\'ll find meals that fit.';
+
+  @override
+  String get budgetMealFinderCta => 'Find meals';
+
+  @override
+  String get budgetMealFinderAmountLabel => 'How much do you have? (EGP)';
+
+  @override
+  String get budgetMealFinderCategoryLabel => 'Meal type';
+
+  @override
+  String get budgetMealFinderCategoryAny => 'Any';
+
+  @override
+  String get budgetMealFinderEmptyResults =>
+      'No meals fit that budget yet — try a higher amount.';
+
+  @override
+  String get budgetMealFinderNoInput =>
+      'Enter an amount to see meals you can afford.';
+
+  @override
+  String get nutritionBudgetSectionTitle => 'Budget (optional)';
+
+  @override
+  String get nutritionBudgetSubtitle =>
+      'Set a spending limit and we\'ll keep your plan within it.';
+
+  @override
+  String get nutritionBudgetAmountLabel => 'Amount (EGP)';
+
+  @override
+  String get nutritionBudgetPeriodLabel => 'Per';
+
+  @override
+  String get nutritionBudgetPeriodMeal => 'Meal';
+
+  @override
+  String get nutritionBudgetPeriodDay => 'Day';
+
+  @override
+  String get nutritionBudgetPeriodWeek => 'Week';
+
+  @override
+  String get nutritionBudgetPeriodMonth => 'Month (4 weeks)';
 
   @override
   String get allergenBannerTitle => 'Allergen information';
@@ -958,7 +1106,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subscriptionScreenTitle => 'Molokheya+';
 
   @override
-  String get subscriptionHeroTitle => 'Molokheya+';
+  String get subscriptionHeroTitle => 'Molokheya';
 
   @override
   String get subscriptionHeroTagline =>
@@ -1027,9 +1175,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyPolicyLabel => 'Privacy Policy';
 
   @override
-  String get linkNotAvailableYet => 'This page isn\'t published yet.';
-
-  @override
   String get faqTitle => 'Frequently Asked Questions';
 
   @override
@@ -1064,10 +1209,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get comparisonTitle => 'Compare Plans';
 
   @override
+  String get comparisonSubtitle =>
+      'Tap to see everything included in each plan';
+
+  @override
   String get comparisonFreeTitle => 'Molokheya';
 
   @override
-  String get comparisonPremiumTitle => 'Molokheya+';
+  String get comparisonPremiumTitle => 'Molokheya';
 
   @override
   String get compareRecipes => 'Egyptian recipes';
@@ -1100,7 +1249,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compareDailyCalories => 'Daily calorie calculation';
 
   @override
-  String get compareMacroTargets => 'Daily macro targets';
+  String get compareMacroTargets => 'Protein, carb & fat targets';
 
   @override
   String get compareSmartRecommendations => 'Smart meal recommendations';
@@ -1112,7 +1261,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compareWeeklyDashboard => 'Weekly nutrition dashboard';
 
   @override
-  String get compareMacroTracking => 'Daily macro tracking';
+  String get compareMacroTracking => 'Track protein, carbs & fat';
 
   @override
   String get compareSubstitutions => 'Ingredient substitutions';
@@ -1130,10 +1279,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currentPlanFreeSubtitle => 'Free Plan';
 
   @override
-  String get currentPlanPremiumTitle => 'Molokheya+';
-
-  @override
-  String get currentPlanPremiumSubtitle => 'Member';
+  String get currentPlanPremiumTitle => 'Molokheya';
 
   @override
   String get upgradeCta => 'Upgrade';
@@ -1250,7 +1396,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get progressDateLabel => 'Date';
 
   @override
+  String get dailyTargetsSectionTitle => 'What we\'re aiming for each day';
+
+  @override
   String get progressWeightLabel => 'Weight (kg)';
+
+  @override
+  String get progressMoreDetailsTitle => 'More details (optional)';
 
   @override
   String get progressWaistLabel => 'Waist (cm) — optional';
@@ -1316,4 +1468,48 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get customTargetsExplanationNote =>
       'Custom targets are controlled manually. Changes to weight, activity, or goal will not automatically change your calorie or macro targets. Dietary restrictions and allergies will still update your meal plan.';
+
+  @override
+  String get markCookedCta => 'Mark as cooked';
+
+  @override
+  String get cookedSectionTitle => 'Cooked this?';
+
+  @override
+  String get alreadyCookedLabel => 'You\'ve cooked this';
+
+  @override
+  String cookedOnLabel(String date) {
+    return 'Cooked on $date';
+  }
+
+  @override
+  String get rateMealTitle => 'How was it?';
+
+  @override
+  String get rateMealPrompt => 'Tap a star to rate this meal';
+
+  @override
+  String get yourRatingLabel => 'Your rating';
+
+  @override
+  String get skipRatingCta => 'Skip';
+
+  @override
+  String get saveRatingCta => 'Save';
+
+  @override
+  String get cookAgainCta => 'Cook again';
+
+  @override
+  String get historyTitle => 'History';
+
+  @override
+  String get historyEmptyMessage =>
+      'Nothing cooked yet. Mark a meal as cooked to start building your history.';
+
+  @override
+  String ratingStarSemanticLabel(int rating) {
+    return '$rating out of 5 stars';
+  }
 }

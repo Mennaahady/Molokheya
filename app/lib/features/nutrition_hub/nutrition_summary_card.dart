@@ -42,6 +42,14 @@ class NutritionSummaryCard extends StatelessWidget {
             const SizedBox(height: 14),
             const Divider(height: 1),
             const SizedBox(height: 14),
+            Text(
+              l10n.dailyTargetsSectionTitle,
+              style: Theme.of(context)
+                  .textTheme
+                  .labelMedium
+                  ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 8),
             Row(
               children: [
                 Expanded(child: _target(context, l10n.dailyCalorieTargetLabel, '${profile.targets.calories.round()}')),

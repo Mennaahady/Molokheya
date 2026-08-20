@@ -108,11 +108,16 @@ class PlannedMealDetail {
   /// scaled macros in that case can't be shown, not just incomplete.
   final RecipeNutritionPerServing? adjustedNutrition;
 
+  /// Null when the recipe has no cost data at all (never computed) —
+  /// scaled cost in that case can't be shown, not just incomplete.
+  final RecipeCostPerServing? adjustedCost;
+
   const PlannedMealDetail({
     required this.meal,
     required this.servings,
     required this.adjustedIngredients,
     required this.adjustedNutrition,
+    required this.adjustedCost,
   });
 }
 
@@ -131,5 +136,6 @@ PlannedMealDetail plannedMealDetail({required Meal meal, required double serving
     servings: servings,
     adjustedIngredients: adjustedIngredients,
     adjustedNutrition: meal.nutritionPerServing?.scaledBy(servings),
+    adjustedCost: meal.costPerServing?.scaledBy(servings),
   );
 }

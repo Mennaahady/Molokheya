@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/nutrition/meal_rating_service.dart';
 import '../../core/nutrition/nutrition_calculation_service.dart';
+import '../../core/nutrition/nutrition_constants.dart';
 import '../../core/nutrition/personalized_weekly_plan_generator.dart';
 import '../../core/nutrition/plan_invalidation.dart';
 import '../../core/theme/app_theme.dart';
@@ -18,6 +20,7 @@ import '../../data/repositories/nutrition_profile_repository.dart';
 import '../../data/repositories/plan_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/branded_loading_modal.dart';
+import '../../widgets/format_cost.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/nutrition_labels.dart';
 import '../../widgets/premium_guard.dart';
@@ -48,8 +51,10 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
   final _sodiumLimitController = TextEditingController();
   final _sugarLimitController = TextEditingController();
   final _satFatLimitController = TextEditingController();
+  final _budgetAmountController = TextEditingController();
 
   BiologicalSex _sex = BiologicalSex.female;
+  BudgetPeriod _budgetPeriod = BudgetPeriod.perDay;
   ActivityLevel _activityLevel = ActivityLevel.sedentary;
   NutritionGoal _goal = NutritionGoal.maintain;
   bool _manualMode = false;
@@ -92,6 +97,7 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
     _sodiumLimitController.dispose();
     _sugarLimitController.dispose();
     _satFatLimitController.dispose();
+    _budgetAmountController.dispose();
     super.dispose();
   }
 
@@ -127,6 +133,10 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
     if (profile.targets.sodiumLimitMg != null) _sodiumLimitController.text = _formatNum(profile.targets.sodiumLimitMg!);
     if (profile.targets.sugarLimitG != null) _sugarLimitController.text = _formatNum(profile.targets.sugarLimitG!);
     if (profile.targets.satFatLimitG != null) _satFatLimitController.text = _formatNum(profile.targets.satFatLimitG!);
+    if (profile.targets.budgetAmountEgp != null) {
+      _budgetAmountController.text = _formatNum(profile.targets.budgetAmountEgp!);
+    }
+    _budgetPeriod = profile.targets.budgetPeriod ?? BudgetPeriod.perDay;
     _recalculate();
   }
 
@@ -134,17 +144,98 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
 
   double? _parse(TextEditingController c) => double.tryParse(c.text.trim());
 
+  String _budgetPeriodLabel(AppLocalizations l10n, BudgetPeriod period) {
+    switch (period) {
+      case BudgetPeriod.perMeal:
+        return l10n.nutritionBudgetPeriodMeal;
+      case BudgetPeriod.perDay:
+        return l10n.nutritionBudgetPeriodDay;
+      case BudgetPeriod.perWeek:
+        return l10n.nutritionBudgetPeriodWeek;
+      case BudgetPeriod.perMonth:
+        return l10n.nutritionBudgetPeriodMonth;
+    }
+  }
+
   bool get _blockAutoCalculation => shouldBlockAutomaticGoalCalculation(
         isUnder18: _isUnder18,
         isPregnantOrBreastfeeding: _isPregnant,
         hasMedicallyPrescribedDiet: _hasMedicalDiet,
       );
 
+  /// Null when valid (including "not entered yet", so a blank required
+  /// field before the user has typed anything doesn't flash an error) —
+  /// non-null is the message to show. These are the only gate against
+  /// physiologically impossible inputs (negative age, 0kg weight, a 999cm
+  /// height) reaching [calculateCalorieTarget], which has no bounds
+  /// checking of its own and will otherwise compute — and this screen will
+  /// happily save — a nonsense calorie target from nonsense inputs.
+  String? _ageError(AppLocalizations l10n) {
+    final text = _ageController.text.trim();
+    if (text.isEmpty) return null;
+    final age = int.tryParse(text);
+    if (age == null || age < NutritionConstants.profileMinAge || age > NutritionConstants.profileMaxAge) {
+      return l10n.nutritionAgeRangeError(NutritionConstants.profileMinAge, NutritionConstants.profileMaxAge);
+    }
+    return null;
+  }
+
+  String? _heightError(AppLocalizations l10n) {
+    final text = _heightController.text.trim();
+    if (text.isEmpty) return null;
+    final height = double.tryParse(text);
+    if (height == null ||
+        height < NutritionConstants.profileMinHeightCm ||
+        height > NutritionConstants.profileMaxHeightCm) {
+      return l10n.nutritionHeightRangeError(
+        NutritionConstants.profileMinHeightCm.round(),
+        NutritionConstants.profileMaxHeightCm.round(),
+      );
+    }
+    return null;
+  }
+
+  String? _weightError(AppLocalizations l10n, TextEditingController controller) {
+    final text = controller.text.trim();
+    if (text.isEmpty) return null;
+    final weight = double.tryParse(text);
+    if (weight == null ||
+        weight < NutritionConstants.profileMinWeightKg ||
+        weight > NutritionConstants.profileMaxWeightKg) {
+      return l10n.nutritionWeightRangeError(
+        NutritionConstants.profileMinWeightKg.round(),
+        NutritionConstants.profileMaxWeightKg.round(),
+      );
+    }
+    return null;
+  }
+
+  /// Gates the Save button — required fields must be both present and
+  /// in-range; the optional target weight only needs to be in-range if set.
+  bool get _isFormValid {
+    final l10n = AppLocalizations.of(context)!;
+    if (_ageController.text.trim().isEmpty ||
+        _heightController.text.trim().isEmpty ||
+        _weightController.text.trim().isEmpty) {
+      return false;
+    }
+    return _ageError(l10n) == null &&
+        _heightError(l10n) == null &&
+        _weightError(l10n, _weightController) == null &&
+        _weightError(l10n, _targetWeightController) == null;
+  }
+
   void _recalculate() {
+    final l10n = AppLocalizations.of(context)!;
     final age = int.tryParse(_ageController.text.trim());
     final height = _parse(_heightController);
     final weight = _parse(_weightController);
-    if (age == null || height == null || weight == null) {
+    if (age == null ||
+        height == null ||
+        weight == null ||
+        _ageError(l10n) != null ||
+        _heightError(l10n) != null ||
+        _weightError(l10n, _weightController) != null) {
       setState(() => _lastCalculation = null);
       return;
     }
@@ -180,6 +271,8 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
       sodiumLimitMg: _parse(_sodiumLimitController),
       sugarLimitG: _parse(_sugarLimitController),
       satFatLimitG: _parse(_satFatLimitController),
+      budgetAmountEgp: _parse(_budgetAmountController),
+      budgetPeriod: _parse(_budgetAmountController) != null ? _budgetPeriod : null,
     );
     final profile = NutritionProfile(
       age: int.tryParse(_ageController.text.trim()) ?? 0,
@@ -276,7 +369,11 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
 
   Future<void> _regeneratePlan(String uid, NutritionProfile profile) async {
     final meals = await ref.read(mealsProvider.future);
-    final generatedPlan = generatePersonalizedWeeklyPlan(meals: meals, profile: profile)
+    final generatedPlan = generatePersonalizedWeeklyPlan(
+      meals: meals,
+      profile: profile,
+      mealRatingWeights: ref.read(mealRatingWeightsProvider),
+    )
         .withGeneratedWeekStart(currentWeekStartId())
         .withGenerationContext(NutritionPlanGenerationContext.fromProfile(profile));
     await ref.read(planRepositoryProvider).save(uid, generatedPlan);
@@ -325,10 +422,30 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
               _disclaimerCard(l10n),
               const SizedBox(height: 20),
               _sectionCard(l10n.nutritionSectionBasicInfo, [
-                _numberField(_ageController, l10n.nutritionAge, onChanged: (_) => _recalculate()),
-                _numberField(_heightController, l10n.nutritionHeightCm, onChanged: (_) => _recalculate()),
-                _numberField(_weightController, l10n.nutritionCurrentWeightKg, onChanged: (_) => _recalculate()),
-                _numberField(_targetWeightController, l10n.nutritionTargetWeightKg),
+                _numberField(
+                  _ageController,
+                  l10n.nutritionAge,
+                  onChanged: (_) => _recalculate(),
+                  errorText: _ageError(l10n),
+                ),
+                _numberField(
+                  _heightController,
+                  l10n.nutritionHeightCm,
+                  onChanged: (_) => _recalculate(),
+                  errorText: _heightError(l10n),
+                ),
+                _numberField(
+                  _weightController,
+                  l10n.nutritionCurrentWeightKg,
+                  onChanged: (_) => _recalculate(),
+                  errorText: _weightError(l10n, _weightController),
+                ),
+                _numberField(
+                  _targetWeightController,
+                  l10n.nutritionTargetWeightKg,
+                  onChanged: (_) => setState(() {}),
+                  errorText: _weightError(l10n, _targetWeightController),
+                ),
                 const SizedBox(height: 8),
                 Text(l10n.nutritionSex, style: Theme.of(context).textTheme.labelLarge),
                 Text(l10n.nutritionSexNote, style: Theme.of(context).textTheme.bodySmall),
@@ -424,7 +541,12 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
                   ),
               ]),
               const SizedBox(height: 16),
-              if (_lastCalculation != null && !_blockAutoCalculation) _calculationExplanationCard(l10n),
+              if (_lastCalculation != null && !_blockAutoCalculation)
+                _collapsibleSectionCard(
+                  title: l10n.nutritionCalculationExplanationTitle,
+                  subtitle: l10n.nutritionSeeCalculationSubtitle,
+                  children: [_calculationExplanationBody(l10n)],
+                ),
               const SizedBox(height: 16),
               _sectionCard(l10n.nutritionCalculatedTargetTitle, [
                 SwitchListTile(
@@ -454,28 +576,122 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
                 _numberField(_carbsController, l10n.nutritionDailyCarbs),
                 _numberField(_fatController, l10n.nutritionDailyFat),
                 _numberField(_fiberController, l10n.nutritionDailyFiber),
-                _numberField(_sodiumLimitController, l10n.nutritionSodiumLimit),
-                _numberField(_sugarLimitController, l10n.nutritionSugarLimit),
-                _numberField(_satFatLimitController, l10n.nutritionSatFatLimit),
+                Theme(
+                  data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                  child: ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    childrenPadding: EdgeInsets.zero,
+                    title: Text(l10n.nutritionAdvancedLimitsTitle, style: Theme.of(context).textTheme.labelLarge),
+                    children: [
+                      _numberField(_sodiumLimitController, l10n.nutritionSodiumLimit),
+                      _numberField(_sugarLimitController, l10n.nutritionSugarLimit),
+                      _numberField(_satFatLimitController, l10n.nutritionSatFatLimit),
+                    ],
+                  ),
+                ),
                 Text(l10n.nutritionEstimateNotPrescription, style: Theme.of(context).textTheme.bodySmall),
               ]),
               const SizedBox(height: 16),
-              _sectionCard(l10n.nutritionAllergiesTitle, [
-                for (final allergy in AllergyOrIntolerance.values)
-                  _restrictionRow(_allergyLabel(l10n, allergy), allergy.name, _allergies, defaultStrict: true),
-              ]),
+              _collapsibleSectionCard(
+                title: l10n.nutritionBudgetSectionTitle,
+                subtitle: _parse(_budgetAmountController) == null
+                    ? l10n.nutritionNoneSelected
+                    : '${formatCostEgp(_parse(_budgetAmountController)!)} / ${_budgetPeriodLabel(l10n, _budgetPeriod)}',
+                initiallyExpanded: _budgetAmountController.text.isNotEmpty,
+                children: [
+                  Text(
+                    l10n.nutritionBudgetSubtitle,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodySmall
+                        ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  ),
+                  const SizedBox(height: 10),
+                  _numberField(_budgetAmountController, l10n.nutritionBudgetAmountLabel,
+                      onChanged: (_) => setState(() {})),
+                  Text(l10n.nutritionBudgetPeriodLabel, style: Theme.of(context).textTheme.labelLarge),
+                  const SizedBox(height: 8),
+                  SegmentedButton<BudgetPeriod>(
+                    segments: [
+                      for (final period in BudgetPeriod.values)
+                        ButtonSegment(value: period, label: Text(_budgetPeriodLabel(l10n, period))),
+                    ],
+                    selected: {_budgetPeriod},
+                    onSelectionChanged: (selected) => setState(() => _budgetPeriod = selected.first),
+                  ),
+                ],
+              ),
               const SizedBox(height: 16),
-              _sectionCard(l10n.nutritionPreferencesTitle, [
-                for (final kind in DietaryPreferenceKind.values)
-                  _restrictionRow(_preferenceLabel(l10n, kind), kind.name, _preferences, defaultStrict: false),
-              ]),
+              _collapsibleSectionCard(
+                title: l10n.nutritionAllergiesTitle,
+                subtitle: _allergies.isEmpty ? l10n.nutritionNoneSelected : l10n.nutritionSelectedCount(_allergies.length),
+                initiallyExpanded: _allergies.isNotEmpty,
+                children: [
+                  Text(
+                    l10n.nutritionAllergiesSubtitle,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodySmall
+                        ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  ),
+                  const SizedBox(height: 10),
+                  _chipWrap([
+                    for (final allergy in AllergyOrIntolerance.values)
+                      _restrictionChip(_allergyLabel(l10n, allergy), allergy.name, _allergies, defaultStrict: true),
+                  ]),
+                ],
+              ),
               const SizedBox(height: 16),
-              _sectionCard(l10n.nutritionReligiousTitle, [
-                for (final pref in ReligiousOrIngredientPreference.values)
-                  _restrictionRow(_religiousLabel(l10n, pref), pref.name, _religious, defaultStrict: true),
-              ]),
+              _collapsibleSectionCard(
+                title: l10n.nutritionPreferencesTitle,
+                subtitle:
+                    _preferences.isEmpty ? l10n.nutritionNoneSelected : l10n.nutritionSelectedCount(_preferences.length),
+                initiallyExpanded: _preferences.isNotEmpty,
+                children: [
+                  Text(
+                    l10n.nutritionPreferencesSubtitle,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodySmall
+                        ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  ),
+                  const SizedBox(height: 10),
+                  _chipWrap([
+                    for (final kind in DietaryPreferenceKind.values)
+                      _restrictionChip(_preferenceLabel(l10n, kind), kind.name, _preferences, defaultStrict: false),
+                  ]),
+                ],
+              ),
+              const SizedBox(height: 16),
+              _collapsibleSectionCard(
+                title: l10n.nutritionReligiousTitle,
+                subtitle: _religious.isEmpty ? l10n.nutritionNoneSelected : l10n.nutritionSelectedCount(_religious.length),
+                initiallyExpanded: _religious.isNotEmpty,
+                children: [
+                  Text(
+                    l10n.nutritionReligiousSubtitle,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodySmall
+                        ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  ),
+                  const SizedBox(height: 10),
+                  _chipWrap([
+                    for (final pref in ReligiousOrIngredientPreference.values)
+                      _restrictionChip(_religiousLabel(l10n, pref), pref.name, _religious, defaultStrict: true),
+                  ]),
+                ],
+              ),
               const SizedBox(height: 16),
               _sectionCard(l10n.nutritionExcludedIngredientsTitle, [
+                Text(
+                  l10n.nutritionExcludedIngredientsSubtitle,
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                ),
+                const SizedBox(height: 10),
                 _ingredientChipList(_excludedIngredientIds, ingredients, languageCode),
                 TextButton.icon(
                   icon: const Icon(Icons.add),
@@ -485,6 +701,14 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
               ]),
               const SizedBox(height: 16),
               _sectionCard(l10n.nutritionDislikedIngredientsTitle, [
+                Text(
+                  l10n.nutritionDislikedIngredientsSubtitle,
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                ),
+                const SizedBox(height: 10),
                 _ingredientChipList(_dislikedIngredientIds, ingredients, languageCode),
                 TextButton.icon(
                   icon: const Icon(Icons.add),
@@ -493,7 +717,7 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
                 ),
               ]),
               const SizedBox(height: 24),
-              FilledButton(onPressed: _isSaving ? null : _save, child: Text(l10n.nutritionSaveCta)),
+              FilledButton(onPressed: _isSaving || !_isFormValid ? null : _save, child: Text(l10n.nutritionSaveCta)),
               if (profile != null) ...[
                 const SizedBox(height: 8),
                 OutlinedButton(
@@ -543,41 +767,67 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
     );
   }
 
-  Widget _numberField(TextEditingController controller, String label, {ValueChanged<String>? onChanged}) {
+  Widget _numberField(
+    TextEditingController controller,
+    String label, {
+    ValueChanged<String>? onChanged,
+    String? errorText,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: TextField(
         controller: controller,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        decoration: InputDecoration(labelText: label),
+        decoration: InputDecoration(labelText: label, errorText: errorText),
         onChanged: onChanged,
       ),
     );
   }
 
-  Widget _calculationExplanationCard(AppLocalizations l10n) {
-    final result = _lastCalculation!;
+  /// A collapsed-by-default section — used for anything optional or
+  /// supplementary (an already-completed calculation's breakdown, a long
+  /// list of mostly-not-applicable choices) so a first-time visitor sees a
+  /// short one-line summary instead of the whole thing expanded. Defaults
+  /// open when [initiallyExpanded] is true, e.g. someone returning to a
+  /// section they've already made selections in.
+  Widget _collapsibleSectionCard({
+    required String title,
+    required String subtitle,
+    required List<Widget> children,
+    bool initiallyExpanded = false,
+  }) {
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.nutritionCalculationExplanationTitle,
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 8),
-            _explanationRow(l10n.nutritionRestingCalories, '${result.restingCalories.round()} kcal'),
-            _explanationRow(l10n.nutritionActivityAdjustment, '${result.activityAdjustedCalories.round()} kcal'),
-            _explanationRow(
-              l10n.nutritionGoalAdjustment,
-              '${result.goalAdjustmentKcal >= 0 ? '+' : ''}${result.goalAdjustmentKcal.round()} kcal',
-            ),
-            _explanationRow(l10n.nutritionFinalEstimate, '${result.recommendedCalories.round()} kcal'),
-          ],
+      clipBehavior: Clip.antiAlias,
+      child: Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          title: Text(title, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+          subtitle: Text(
+            subtitle,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+          ),
+          initiallyExpanded: initiallyExpanded,
+          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          expandedCrossAxisAlignment: CrossAxisAlignment.start,
+          children: children,
         ),
       ),
+    );
+  }
+
+  Widget _calculationExplanationBody(AppLocalizations l10n) {
+    final result = _lastCalculation!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _explanationRow(l10n.nutritionRestingCalories, '${result.restingCalories.round()} kcal'),
+        _explanationRow(l10n.nutritionActivityAdjustment, '${result.activityAdjustedCalories.round()} kcal'),
+        _explanationRow(
+          l10n.nutritionGoalAdjustment,
+          '${result.goalAdjustmentKcal >= 0 ? '+' : ''}${result.goalAdjustmentKcal.round()} kcal',
+        ),
+        _explanationRow(l10n.nutritionFinalEstimate, '${result.recommendedCalories.round()} kcal'),
+      ],
     );
   }
 
@@ -594,23 +844,20 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
     );
   }
 
-  Widget _restrictionRow(String label, String key, Map<String, bool> store, {required bool defaultStrict}) {
+  Widget _chipWrap(List<Widget> chips) => Wrap(spacing: 8, runSpacing: 8, children: chips);
+
+  Widget _restrictionChip(String label, String key, Map<String, bool> store, {required bool defaultStrict}) {
     final isSelected = store.containsKey(key);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
-      child: CheckboxListTile(
-        contentPadding: EdgeInsets.zero,
-        dense: true,
-        value: isSelected,
-        onChanged: (v) => setState(() {
-          if (v == true) {
-            store[key] = defaultStrict;
-          } else {
-            store.remove(key);
-          }
-        }),
-        title: Text(label),
-      ),
+    return FilterChip(
+      label: Text(label),
+      selected: isSelected,
+      onSelected: (selected) => setState(() {
+        if (selected) {
+          store[key] = defaultStrict;
+        } else {
+          store.remove(key);
+        }
+      }),
     );
   }
 
