@@ -18,7 +18,7 @@ final List<LegalSection> termsOfServiceSections = [
   const LegalSection(
     '1. The Service',
     'Molokheya lets you browse Egyptian recipes, build a weekly meal plan, and '
-        'generate a shopping list — free, for anyone with an account. Molokheya+ is '
+        'generate a shopping list, free for anyone with an account. Molokheya+ is '
         'an optional paid subscription that adds a personalized nutrition profile, '
         'calculated calorie and macro targets, an automatically generated and '
         'adaptive weekly meal plan, ingredient substitutions, and progress tracking.',
@@ -38,7 +38,7 @@ final List<LegalSection> termsOfServiceSections = [
         'Subscriptions renew automatically until cancelled; you can cancel anytime '
         'from your Google Play or App Store account settings, and your access '
         'continues until the end of the period you already paid for. Refunds are '
-        'handled by Google or Apple under their own refund policies — we do not '
+        'handled by Google or Apple under their own refund policies. We do not '
         'process payments or refunds directly and never see your card details.\n\n'
         'New accounts may be offered a one-time, no-payment-required 7-day free '
         'trial of Molokheya+; it does not auto-convert into a paid subscription and '
@@ -49,7 +49,7 @@ final List<LegalSection> termsOfServiceSections = [
   const LegalSection(
     '4. Not Medical or Dietary Advice',
     'Molokheya provides general nutrition estimates, meal suggestions, and '
-        'planning tools for everyday convenience — it is not medical advice, dietary '
+        'planning tools for everyday convenience. It is not medical advice, dietary '
         'advice from a licensed professional, or a treatment for any condition. '
         'Calorie and macro targets are calculated from formulas you provide inputs '
         'for (age, weight, height, activity level, goals) and are estimates, not '
@@ -58,11 +58,11 @@ final List<LegalSection> termsOfServiceSections = [
         'before relying on any plan or target the app produces.\n\n'
         'If you use the app\'s allergy or dietary-restriction filters, understand '
         'that they work from the ingredient tags in our recipe catalog and the '
-        'preferences you enter — they are a planning convenience, not a guarantee. '
+        'preferences you enter. They are a planning convenience, not a guarantee. '
         'They can be wrong if a recipe is tagged incorrectly or if you have an '
         'allergy or intolerance not covered by the app\'s categories. If you or '
         'anyone you cook for has a severe or life-threatening allergy, you must '
-        'independently check every ingredient yourself before eating — never rely '
+        'independently check every ingredient yourself before eating. Never rely '
         'on this app as your only safeguard.',
   ),
   const LegalSection(
@@ -85,7 +85,7 @@ final List<LegalSection> termsOfServiceSections = [
         'traditional, widely-known preparations; we do not claim ownership over the '
         'underlying traditional dishes themselves. We grant you a limited, '
         'non-exclusive, non-transferable license to use the app for your own '
-        'personal, non-commercial meal planning — nothing here transfers ownership '
+        'personal, non-commercial meal planning. Nothing here transfers ownership '
         'of the app or its content to you.',
   ),
   const LegalSection(
@@ -134,19 +134,19 @@ final List<LegalSection> privacyPolicySections = [
     '1. Information We Collect',
     'Account information: your email address and, if you sign in with Google, '
         'the name and email associated with that Google account. We use Firebase '
-        'Authentication to manage sign-in — we never see or store your password '
+        'Authentication to manage sign-in. We never see or store your password '
         'directly.\n\n'
         'Nutrition profile data (only if you create one, a Molokheya+ feature): '
         'age, sex, height, weight, activity level, and goal; allergies and '
         'intolerances; dietary and religious preferences; and any ingredients you '
         'mark as excluded or disliked. This is health-adjacent information you '
         'choose to provide so the app can calculate targets and build a plan around '
-        'it — we treat it as sensitive and it is never shared or sold.\n\n'
+        'it. We treat it as sensitive, and it is never shared or sold.\n\n'
         'Progress data (Molokheya+): weight entries you log over time.\n\n'
         'Plan and shopping data: your weekly meal plan, shopping list, and '
         'favorited recipes.\n\n'
         'Subscription status: whether your account is on the free plan or '
-        'Molokheya+, and its renewal date — supplied to us by Google Play or the '
+        'Molokheya+, and its renewal date, supplied to us by Google Play or the '
         'App Store. We never receive or store your payment card details; those stay '
         'with Google or Apple entirely.\n\n'
         'What we don\'t collect: we don\'t track your precise location, access your '
@@ -165,7 +165,7 @@ final List<LegalSection> privacyPolicySections = [
     '3. Where Your Data Is Stored',
     'Your data is stored in Firebase (Google Cloud), encrypted in transit. '
         'Access is restricted by server-side security rules so that only your own '
-        'signed-in account can read or write your data — no other user, and no '
+        'signed-in account can read or write your data. No other user, and no '
         'public listing, can see it. Firebase\'s infrastructure may process or store '
         'data in Google Cloud regions outside Egypt; by using the app, you consent '
         'to this transfer.',
@@ -184,11 +184,11 @@ final List<LegalSection> privacyPolicySections = [
     'You can access, correct, or export your profile, progress, and plan data '
         'directly in the app at any time. To request deletion of your account and '
         'all associated data, email us at $legalContactEmail from the address on '
-        'your account — we will delete it within a reasonable time, except where we '
+        'your account. We will delete it within a reasonable time, except where we '
         'must retain limited records to comply with the law. If you are in the '
         'European Economic Area or UK, you have the rights afforded under GDPR; if '
         'you are in Egypt, you have the rights afforded under the Personal Data '
-        'Protection Law (Law No. 151 of 2020) — both include the right to access, '
+        'Protection Law (Law No. 151 of 2020). Both include the right to access, '
         'correct, and delete your data as described above.',
   ),
   const LegalSection(
@@ -206,7 +206,7 @@ final List<LegalSection> privacyPolicySections = [
   const LegalSection(
     '8. Health Information Note',
     'Nutrition profile and progress data you enter is used only to power the '
-        'app\'s planning and tracking features described above — it is not reviewed '
+        'app\'s planning and tracking features described above. It is not reviewed '
         'by a medical professional, not used for any medical purpose, and not '
         'shared with insurers or employers. See our Terms of Service for the full '
         'nutrition/health disclaimer.',

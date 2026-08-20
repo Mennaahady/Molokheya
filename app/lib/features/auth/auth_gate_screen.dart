@@ -109,8 +109,8 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
         height: double.infinity,
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
             colors: [AppTheme.primaryGreen, AppTheme.darkColor],
           ),
         ),

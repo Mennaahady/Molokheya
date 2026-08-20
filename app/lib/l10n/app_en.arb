@@ -90,7 +90,7 @@
   "whatCanICookSubtitle": "Tell us what you have. We'll find the meal.",
   "whatCanICookCta": "Choose ingredients",
   "whatCanICookInstructions": "Select what you have, and we'll show meals you can make.",
-  "whatCanICookEmptyResults": "No matching meals yet — try selecting a few more ingredients.",
+  "whatCanICookEmptyResults": "No matching meals yet. Try selecting a few more ingredients.",
   "whatCanICookNoSelection": "Pick some ingredients to see meals you can make.",
   "surpriseRevealTitle": "We picked for you!",
   "surpriseViewMealCta": "Let's cook it!",
@@ -198,7 +198,7 @@
   "settingsTitle": "Settings",
   "languageSectionTitle": "Language",
   "aboutSectionTitle": "About",
-  "aboutBody": "Molokheya helps you plan a week of classic Egyptian meals and turns your plan into a shopping list automatically — no more standing in the kitchen wondering what's for dinner or what you're missing.",
+  "aboutBody": "Molokheya helps you plan a week of classic Egyptian meals and turns your plan into a shopping list automatically, so you're never standing in the kitchen wondering what's for dinner or what you're missing.",
   "aboutBodyPremium": "With Molokheya+, it goes further: tell us your goals and we build a personalized weekly nutrition plan with exact calories, macros, and portions for every meal, and keep it up to date as your needs change.",
   "aboutBodyPrivacy": "Every recipe is real home-style Egyptian cooking, never AI-generated. Your profile and progress data stay private to your account.",
 
@@ -245,7 +245,7 @@
   "nutritionAge": "Age",
   "nutritionHeightCm": "Height (cm)",
   "nutritionCurrentWeightKg": "Current weight (kg)",
-  "nutritionTargetWeightKg": "Target weight (kg) — optional",
+  "nutritionTargetWeightKg": "Target weight (kg, optional)",
   "nutritionFieldRequired": "Required",
   "nutritionAgeRangeError": "Enter an age between {min} and {max}",
   "@nutritionAgeRangeError": {
@@ -299,14 +299,14 @@
   "nutritionDailyCarbs": "Daily carbohydrates (g)",
   "nutritionDailyFat": "Daily fat (g)",
   "nutritionDailyFiber": "Daily fiber (g)",
-  "nutritionSodiumLimit": "Sodium limit (mg) — optional",
-  "nutritionSugarLimit": "Sugar limit (g) — optional",
-  "nutritionSatFatLimit": "Saturated fat limit (g) — optional",
+  "nutritionSodiumLimit": "Sodium limit (mg, optional)",
+  "nutritionSugarLimit": "Sugar limit (g, optional)",
+  "nutritionSatFatLimit": "Saturated fat limit (g, optional)",
 
   "nutritionAllergiesTitle": "Allergies & Intolerances",
-  "nutritionAllergiesSubtitle": "Tap anything you need to avoid — skip this if none apply.",
+  "nutritionAllergiesSubtitle": "Tap anything you need to avoid. Skip this if none apply.",
   "nutritionPreferencesTitle": "Dietary Preferences",
-  "nutritionPreferencesSubtitle": "Optional — pick any that match how you like to eat.",
+  "nutritionPreferencesSubtitle": "Optional: pick any that match how you like to eat.",
   "nutritionReligiousTitle": "Religious & Ingredient Preferences",
   "nutritionReligiousSubtitle": "Optional dietary rules some people follow.",
   "nutritionNoneSelected": "None selected",
@@ -348,7 +348,7 @@
   "nutritionExcludedIngredientsTitle": "Excluded Ingredients",
   "nutritionExcludedIngredientsSubtitle": "We'll never include these in your plan.",
   "nutritionDislikedIngredientsTitle": "Ingredients You Dislike",
-  "nutritionDislikedIngredientsSubtitle": "Also kept out of your plan — a separate list for things you'd simply rather not eat.",
+  "nutritionDislikedIngredientsSubtitle": "Also kept out of your plan, as a separate list for things you'd simply rather not eat.",
   "nutritionAddIngredient": "Add ingredient",
 
   "nutritionDisclaimerTitle": "Please note",
@@ -359,7 +359,7 @@
   "nutritionSafetyRedirectMessage": "Based on what you've told us, we recommend manual targets and a conversation with a qualified professional instead of an automatic calculation.",
 
   "nutritionNoProfileTitle": "Let's build your plan",
-  "nutritionNoProfileBody": "Tell us your goals, activity level, and any dietary needs — we'll turn it into a personalized weekly meal plan with exact calories, macros, and portions, ready in a couple of minutes.",
+  "nutritionNoProfileBody": "Tell us your goals, activity level, and any dietary needs, and we'll turn it into a personalized weekly meal plan with exact calories, macros, and portions, ready in a couple of minutes.",
 
   "nutritionSectionTitle": "Nutrition",
   "nutritionServingSize": "Serving size",
@@ -387,7 +387,7 @@
   "budgetMealFinderAmountLabel": "How much do you have? (EGP)",
   "budgetMealFinderCategoryLabel": "Meal type",
   "budgetMealFinderCategoryAny": "Any",
-  "budgetMealFinderEmptyResults": "No meals fit that budget yet — try a higher amount.",
+  "budgetMealFinderEmptyResults": "No meals fit that budget yet. Try a higher amount.",
   "budgetMealFinderNoInput": "Enter an amount to see meals you can afford.",
 
   "nutritionBudgetSectionTitle": "Budget (optional)",
@@ -446,7 +446,7 @@
 
   "subscriptionScreenTitle": "Molokheya+",
   "subscriptionHeroTitle": "Molokheya",
-  "subscriptionHeroTagline": "Your Egyptian diet, personalized — calories, macros, and meals picked to fit you.",
+  "subscriptionHeroTagline": "Your Egyptian diet, personalized: calories, macros, and meals picked to fit you.",
   "subscriptionBenefitsTitle": "What you get",
   "benefitNutritionProfile": "Personalized calorie & macro targets",
   "benefitSmartRecommendations": "Smart meal recommendations that fit your goals",
@@ -473,11 +473,11 @@
 
   "faqTitle": "Frequently Asked Questions",
   "faqQ1": "Can I cancel anytime?",
-  "faqA1": "Yes — cancel anytime from your device's subscription settings. You'll keep Molokheya+ until the current billing period ends.",
+  "faqA1": "Yes, cancel anytime from your device's subscription settings. You'll keep Molokheya+ until the current billing period ends.",
   "faqQ2": "What happens to my data if I cancel?",
-  "faqA2": "Nothing is deleted. Your nutrition profile, weekly plan, and saved preferences stay exactly as they are — premium features are simply paused until you subscribe again.",
+  "faqA2": "Nothing is deleted. Your nutrition profile, weekly plan, and saved preferences stay exactly as they are. Premium features are simply paused until you subscribe again.",
   "faqQ3": "Is this medical advice?",
-  "faqA3": "No. Molokheya+ gives general nutrition estimates for everyday planning, not medical advice — see the disclaimer on your nutrition profile.",
+  "faqA3": "No. Molokheya+ gives general nutrition estimates for everyday planning, not medical advice. See the disclaimer on your nutrition profile.",
   "faqQ4": "Which payment methods are supported?",
   "faqA4": "Whatever payment method is already on file with your Google Play or App Store account.",
 
@@ -531,7 +531,7 @@
   "promoCodeGenericError": "Something went wrong redeeming that code. Please try again.",
 
   "freeTrialCta": "Start your 7-day free trial",
-  "freeTrialDescription": "Try Molokheya+ free for 7 days — no payment required now.",
+  "freeTrialDescription": "Try Molokheya+ free for 7 days, no payment required now.",
   "freeTrialSuccess": "Your free trial has started! Molokheya+ is active for the next 7 days.",
   "freeTrialError": "Something went wrong starting your trial. Please try again.",
 
@@ -540,7 +540,7 @@
   "updatingPlanMessage": "Updating your plan…",
   "needsChangedMessage": "Your needs have changed. Updating your plan…",
   "planReadyTitle": "Your plan is ready",
-  "planGenerationErrorMessage": "We couldn't create your plan right now. Your profile was saved — please try again.",
+  "planGenerationErrorMessage": "We couldn't create your plan right now. Your profile was saved, please try again.",
   "retryCta": "Retry",
 
   "todaysMealsTitle": "Today's meals",
@@ -555,11 +555,11 @@
   "dailyTargetsSectionTitle": "What we're aiming for each day",
   "progressWeightLabel": "Weight (kg)",
   "progressMoreDetailsTitle": "More details (optional)",
-  "progressWaistLabel": "Waist (cm) — optional",
-  "progressBodyFatLabel": "Body fat % — optional",
-  "progressNoteLabel": "Note — optional",
+  "progressWaistLabel": "Waist (cm, optional)",
+  "progressBodyFatLabel": "Body fat % (optional)",
+  "progressNoteLabel": "Note (optional)",
   "progressSaveCta": "Save progress",
-  "progressEmptyMessage": "No progress logged yet — add your first entry to start tracking.",
+  "progressEmptyMessage": "No progress logged yet. Add your first entry to start tracking.",
   "startingWeightLabel": "Starting weight",
   "currentWeightSummaryLabel": "Current weight",
   "goalWeightLabel": "Goal weight",
@@ -571,7 +571,7 @@
   "@progressCloserToGoalMessage": {
     "placeholders": { "kg": { "type": "String" } }
   },
-  "progressSteadyMessage": "Nice and steady — right where you want to be.",
+  "progressSteadyMessage": "Nice and steady, right where you want to be.",
   "celebrationDismissCta": "Nice!",
 
   "dailyCalorieTargetLabel": "Daily calorie target",

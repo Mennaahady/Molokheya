@@ -13,7 +13,7 @@ Plan your week with real Egyptian recipes: shopping lists, nutrition & more.
 ## Full description (4000 characters max)
 
 ```
-Molokheya is a meal-planning app built around real, home-style Egyptian cooking — no AI-generated recipes, just the dishes you actually grew up eating.
+Molokheya is a meal-planning app built around real, home-style Egyptian cooking: no AI-generated recipes, just the dishes you actually grew up eating.
 
 FREE, FOR EVERYONE
 • Browse a real catalog of Egyptian recipes, organized by category
@@ -27,7 +27,7 @@ Subscribe for a nutrition plan built entirely around you:
 • Personalized calorie & macro targets, calculated from your age, weight, activity level, and goal
 • An automatically generated weekly meal plan that adapts as your targets change
 • Smart meal recommendations that fit your goals
-• Allergy & dietary restriction filtering — set it once, and every suggestion respects it
+• Allergy & dietary restriction filtering: set it once, and every suggestion respects it
 • A weekly nutrition dashboard with macro tracking
 • Ingredient substitutions when a recipe doesn't fit what's in your kitchen
 • Progress tracking with weight logging over time
@@ -35,7 +35,7 @@ Subscribe for a nutrition plan built entirely around you:
 
 Molokheya is bilingual (Arabic and English) from the ground up, not translated as an afterthought.
 
-Nutrition estimates in Molokheya are for general informational purposes only and are not medical advice — see the in-app disclaimer and our Privacy Policy for details.
+Nutrition estimates in Molokheya are for general informational purposes only and are not medical advice. See the in-app disclaimer and our Privacy Policy for details.
 ```
 
 ## Category

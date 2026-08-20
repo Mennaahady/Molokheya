@@ -216,7 +216,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatCanICookEmptyResults =>
-      'No matching meals yet — try selecting a few more ingredients.';
+      'No matching meals yet. Try selecting a few more ingredients.';
 
   @override
   String get whatCanICookNoSelection =>
@@ -476,7 +476,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'Molokheya helps you plan a week of classic Egyptian meals and turns your plan into a shopping list automatically — no more standing in the kitchen wondering what\'s for dinner or what you\'re missing.';
+      'Molokheya helps you plan a week of classic Egyptian meals and turns your plan into a shopping list automatically, so you\'re never standing in the kitchen wondering what\'s for dinner or what you\'re missing.';
 
   @override
   String get aboutBodyPremium =>
@@ -602,7 +602,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nutritionCurrentWeightKg => 'Current weight (kg)';
 
   @override
-  String get nutritionTargetWeightKg => 'Target weight (kg) — optional';
+  String get nutritionTargetWeightKg => 'Target weight (kg, optional)';
 
   @override
   String get nutritionFieldRequired => 'Required';
@@ -736,27 +736,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nutritionDailyFiber => 'Daily fiber (g)';
 
   @override
-  String get nutritionSodiumLimit => 'Sodium limit (mg) — optional';
+  String get nutritionSodiumLimit => 'Sodium limit (mg, optional)';
 
   @override
-  String get nutritionSugarLimit => 'Sugar limit (g) — optional';
+  String get nutritionSugarLimit => 'Sugar limit (g, optional)';
 
   @override
-  String get nutritionSatFatLimit => 'Saturated fat limit (g) — optional';
+  String get nutritionSatFatLimit => 'Saturated fat limit (g, optional)';
 
   @override
   String get nutritionAllergiesTitle => 'Allergies & Intolerances';
 
   @override
   String get nutritionAllergiesSubtitle =>
-      'Tap anything you need to avoid — skip this if none apply.';
+      'Tap anything you need to avoid. Skip this if none apply.';
 
   @override
   String get nutritionPreferencesTitle => 'Dietary Preferences';
 
   @override
   String get nutritionPreferencesSubtitle =>
-      'Optional — pick any that match how you like to eat.';
+      'Optional: pick any that match how you like to eat.';
 
   @override
   String get nutritionReligiousTitle => 'Religious & Ingredient Preferences';
@@ -866,7 +866,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nutritionDislikedIngredientsSubtitle =>
-      'Also kept out of your plan — a separate list for things you\'d simply rather not eat.';
+      'Also kept out of your plan, as a separate list for things you\'d simply rather not eat.';
 
   @override
   String get nutritionAddIngredient => 'Add ingredient';
@@ -897,7 +897,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nutritionNoProfileBody =>
-      'Tell us your goals, activity level, and any dietary needs — we\'ll turn it into a personalized weekly meal plan with exact calories, macros, and portions, ready in a couple of minutes.';
+      'Tell us your goals, activity level, and any dietary needs, and we\'ll turn it into a personalized weekly meal plan with exact calories, macros, and portions, ready in a couple of minutes.';
 
   @override
   String get nutritionSectionTitle => 'Nutrition';
@@ -976,7 +976,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetMealFinderEmptyResults =>
-      'No meals fit that budget yet — try a higher amount.';
+      'No meals fit that budget yet. Try a higher amount.';
 
   @override
   String get budgetMealFinderNoInput =>
@@ -1110,7 +1110,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subscriptionHeroTagline =>
-      'Your Egyptian diet, personalized — calories, macros, and meals picked to fit you.';
+      'Your Egyptian diet, personalized: calories, macros, and meals picked to fit you.';
 
   @override
   String get subscriptionBenefitsTitle => 'What you get';
@@ -1182,21 +1182,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA1 =>
-      'Yes — cancel anytime from your device\'s subscription settings. You\'ll keep Molokheya+ until the current billing period ends.';
+      'Yes, cancel anytime from your device\'s subscription settings. You\'ll keep Molokheya+ until the current billing period ends.';
 
   @override
   String get faqQ2 => 'What happens to my data if I cancel?';
 
   @override
   String get faqA2 =>
-      'Nothing is deleted. Your nutrition profile, weekly plan, and saved preferences stay exactly as they are — premium features are simply paused until you subscribe again.';
+      'Nothing is deleted. Your nutrition profile, weekly plan, and saved preferences stay exactly as they are. Premium features are simply paused until you subscribe again.';
 
   @override
   String get faqQ3 => 'Is this medical advice?';
 
   @override
   String get faqA3 =>
-      'No. Molokheya+ gives general nutrition estimates for everyday planning, not medical advice — see the disclaimer on your nutrition profile.';
+      'No. Molokheya+ gives general nutrition estimates for everyday planning, not medical advice. See the disclaimer on your nutrition profile.';
 
   @override
   String get faqQ4 => 'Which payment methods are supported?';
@@ -1337,7 +1337,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get freeTrialDescription =>
-      'Try Molokheya+ free for 7 days — no payment required now.';
+      'Try Molokheya+ free for 7 days, no payment required now.';
 
   @override
   String get freeTrialSuccess =>
@@ -1366,7 +1366,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planGenerationErrorMessage =>
-      'We couldn\'t create your plan right now. Your profile was saved — please try again.';
+      'We couldn\'t create your plan right now. Your profile was saved, please try again.';
 
   @override
   String get retryCta => 'Retry';
@@ -1405,20 +1405,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get progressMoreDetailsTitle => 'More details (optional)';
 
   @override
-  String get progressWaistLabel => 'Waist (cm) — optional';
+  String get progressWaistLabel => 'Waist (cm, optional)';
 
   @override
-  String get progressBodyFatLabel => 'Body fat % — optional';
+  String get progressBodyFatLabel => 'Body fat % (optional)';
 
   @override
-  String get progressNoteLabel => 'Note — optional';
+  String get progressNoteLabel => 'Note (optional)';
 
   @override
   String get progressSaveCta => 'Save progress';
 
   @override
   String get progressEmptyMessage =>
-      'No progress logged yet — add your first entry to start tracking.';
+      'No progress logged yet. Add your first entry to start tracking.';
 
   @override
   String get startingWeightLabel => 'Starting weight';
@@ -1445,7 +1445,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get progressSteadyMessage =>
-      'Nice and steady — right where you want to be.';
+      'Nice and steady, right where you want to be.';
 
   @override
   String get celebrationDismissCta => 'Nice!';

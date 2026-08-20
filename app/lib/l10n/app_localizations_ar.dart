@@ -43,7 +43,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get emptyFavoritesMessage =>
-      'لا توجد وجبات مفضلة بعد. اضغط على القلب في أي وجبة لحفظها هنا.';
+      'مفيش وجبات مفضلة لسه. دوس على القلب في أي وجبة عشان تحفظها هنا.';
 
   @override
   String get onboardingHeadline => 'ملوخية';
@@ -208,7 +208,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get whatCanICookEmptyResults =>
-      'لسه مفيش أكلات مطابقة — جرب تختار مكونات أكتر.';
+      'لسه مفيش أكلات مطابقة. جرب تختار مكونات أكتر.';
 
   @override
   String get whatCanICookNoSelection =>
@@ -271,23 +271,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authOrDivider => 'أو';
 
   @override
-  String get authNoAccountPrompt => 'ليس لديك حساب؟ سجّل الآن';
+  String get authNoAccountPrompt => 'معندكش حساب؟ سجّل دلوقتي';
 
   @override
-  String get authHaveAccountPrompt => 'لديك حساب بالفعل؟ سجّل الدخول';
+  String get authHaveAccountPrompt => 'عندك حساب بالفعل؟ سجّل دخول';
 
   @override
-  String get authPasswordMismatch => 'كلمتا المرور غير متطابقتين';
+  String get authPasswordMismatch => 'كلمة المرور مش متطابقة';
 
   @override
-  String get authInvalidEmail => 'من فضلك أدخلي بريدًا إلكترونيًا صحيحًا';
+  String get authInvalidEmail => 'اكتب إيميل صحيح من فضلك';
 
   @override
   String get authPasswordTooShort => 'كلمة المرور لازم تكون 6 أحرف على الأقل';
 
   @override
   String authGenericError(String message) {
-    return 'حدث خطأ: $message';
+    return 'حصل خطأ: $message';
   }
 
   @override
@@ -295,12 +295,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String settingsSignedInAs(String email) {
-    return 'مسجل الدخول باسم $email';
+    return 'مسجل دخول باسم $email';
   }
 
   @override
   String get emptyMealsMessage =>
-      'لا توجد وجبات بعد. ستظهر هنا بمجرد إعداد الكتالوج.';
+      'لسه مفيش وجبات. هتظهر هنا لما نجهز الكتالوج.';
 
   @override
   String get seeMore => 'عرض المزيد';
@@ -352,11 +352,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chooseDayTitle => 'أضف لأي يوم؟';
 
   @override
-  String get clearDay => 'إفراغ هذا اليوم';
+  String get clearDay => 'امسح اليوم ده';
 
   @override
   String mealAddedToDay(String day) {
-    return 'تمت الإضافة إلى $day';
+    return 'اتضافت ليوم $day';
   }
 
   @override
@@ -383,7 +383,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get emptyPlanMessage =>
-      'لا توجد وجبات مخططة بعد. اضغط على يوم لإضافة وجبة.';
+      'لسه مفيش وجبات مخططة. دوس على يوم عشان تضيف وجبة.';
 
   @override
   String get autoManagedPlanBanner =>
@@ -398,7 +398,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noSuitableMealForDayMessage =>
-      'لا توجد وجبة مناسبة لملفك في هذا اليوم.';
+      'مفيش وجبة مناسبة لملفك في اليوم ده.';
 
   @override
   String get rerollMealTooltip => 'اختار حاجة تانية';
@@ -427,7 +427,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get emptyShoppingListMessage =>
-      'قائمة التسوق فارغة. أنشئها من خطة الأسبوع.';
+      'قائمة التسوق فاضية. اعملها من خطة الأسبوع.';
 
   @override
   String get removeItem => 'إزالة';
@@ -446,13 +446,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get searchIngredientHint => 'اكتب اسم المكون…';
 
   @override
-  String get usuallyAvailableAt => 'متوفر عادة في';
+  String get usuallyAvailableAt => 'بيتلاقى عادة في';
 
   @override
-  String get noIngredientResults => 'لا توجد نتائج.';
+  String get noIngredientResults => 'مفيش نتائج.';
 
   @override
-  String get searchStartPrompt => 'ابدأ الكتابة للبحث عن مكون ومعرفة أين تجده.';
+  String get searchStartPrompt =>
+      'ابدأ الكتابة عشان تدور على مكون وتعرف تلاقيه فين.';
 
   @override
   String get openInMaps => 'فتح في الخرائط';
@@ -468,7 +469,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'يساعدك تطبيق ملوخية على تخطيط أسبوع كامل من أشهر الأكلات المصرية، وتحويل خطتك لقائمة تسوق أوتوماتيك — من غير ما تقف في المطبخ متسائل هتعمل إيه النهارده أو ناقصك إيه.';
+      'ملوخية بيساعدك تخطط أسبوع كامل من أشهر الأكلات المصرية، ويحوّل خطتك لقائمة تسوق أوتوماتيك، عشان متقفش في المطبخ متسائل هتعمل إيه النهارده أو ناقصك إيه.';
 
   @override
   String get aboutBodyPremium =>
@@ -576,7 +577,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nutritionDeleteConfirmMessage =>
-      'سيؤدي هذا إلى حذف ملفك الغذائي فقط. أكلك المحفوظ وخطة أسبوعك لن يتأثروا.';
+      'ده هيمسح ملفك الغذائي بس. أكلك المحفوظ وخطة أسبوعك مش هيتأثروا.';
 
   @override
   String get nutritionSaveCta => 'حفظ الملف';
@@ -594,31 +595,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nutritionCurrentWeightKg => 'الوزن الحالي (كجم)';
 
   @override
-  String get nutritionTargetWeightKg => 'الوزن المستهدف (كجم) — اختياري';
+  String get nutritionTargetWeightKg => 'الوزن المستهدف (كجم، اختياري)';
 
   @override
   String get nutritionFieldRequired => 'الحقل ده مطلوب';
 
   @override
   String nutritionAgeRangeError(int min, int max) {
-    return 'أدخلي عمر بين $min و $max';
+    return 'اكتب عمر ما بين $min و$max';
   }
 
   @override
   String nutritionHeightRangeError(int min, int max) {
-    return 'أدخلي طول بين $min و $max سم';
+    return 'اكتب طول ما بين $min و$max سم';
   }
 
   @override
   String nutritionWeightRangeError(int min, int max) {
-    return 'أدخلي وزن بين $min و $max كجم';
+    return 'اكتب وزن ما بين $min و$max كجم';
   }
 
   @override
   String get nutritionSex => 'الجنس البيولوجي';
 
   @override
-  String get nutritionSexNote => 'يُستخدم فقط لحساب السعرات الحرارية';
+  String get nutritionSexNote => 'بنستخدمه بس عشان نحسب السعرات';
 
   @override
   String get nutritionSexMale => 'ذكر';
@@ -639,27 +640,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activityLightlyActive => 'نشاط خفيف';
 
   @override
-  String get activityLightlyActiveDesc => 'تمرين خفيف من ١ إلى ٣ أيام أسبوعيًا';
+  String get activityLightlyActiveDesc => 'تمرين خفيف من 1 لـ3 أيام في الأسبوع';
 
   @override
   String get activityModeratelyActive => 'نشاط متوسط';
 
   @override
   String get activityModeratelyActiveDesc =>
-      'تمرين متوسط من ٣ إلى ٥ أيام أسبوعيًا';
+      'تمرين متوسط من 3 لـ5 أيام في الأسبوع';
 
   @override
   String get activityVeryActive => 'نشاط عالي';
 
   @override
-  String get activityVeryActiveDesc => 'تمرين شاق من ٦ إلى ٧ أيام أسبوعيًا';
+  String get activityVeryActiveDesc => 'تمرين شاق من 6 لـ7 أيام في الأسبوع';
 
   @override
   String get activityExtremelyActive => 'نشاط مكثف جدًا';
 
   @override
   String get activityExtremelyActiveDesc =>
-      'تدريب مكثف جدًا أو شغل مجهود بدني، وأحيانًا مرتين يوميًا';
+      'تدريب مكثف جدًا أو شغل مجهود بدني، وأحيانًا مرتين في اليوم';
 
   @override
   String get nutritionGoalTitle => 'هدفك';
@@ -703,11 +704,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nutritionBelowSafetyFloorWarning =>
-      'القيمة المحسوبة منخفضة جدًا، لذلك اقترحنا حدًا أدنى أكثر أمانًا بدلًا منها. يُفضل استخدام هدف يدوي أو استشارة أخصائي تغذية أو طبيب.';
+      'الرقم اللي طلع منخفض جدًا، فاقترحنا حد أدنى أأمن بدل منه. يا ريت تستخدم هدف يدوي أو تستشير أخصائي تغذية أو دكتور.';
 
   @override
   String get nutritionEstimateNotPrescription =>
-      'هذه تقديرات لأغراض معلوماتية عامة، وليست وصفة طبية.';
+      'دي تقديرات للمعلومات العامة بس، مش وصفة طبية.';
 
   @override
   String get nutritionManualModeToggle => 'أحدد أهدافي بنفسي يدويًا';
@@ -728,27 +729,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nutritionDailyFiber => 'الألياف اليومية (جم)';
 
   @override
-  String get nutritionSodiumLimit => 'حد الصوديوم (مجم) — اختياري';
+  String get nutritionSodiumLimit => 'حد الصوديوم (مجم، اختياري)';
 
   @override
-  String get nutritionSugarLimit => 'حد السكر (جم) — اختياري';
+  String get nutritionSugarLimit => 'حد السكر (جم، اختياري)';
 
   @override
-  String get nutritionSatFatLimit => 'حد الدهون المشبعة (جم) — اختياري';
+  String get nutritionSatFatLimit => 'حد الدهون المشبعة (جم، اختياري)';
 
   @override
   String get nutritionAllergiesTitle => 'الحساسية وعدم التحمل';
 
   @override
   String get nutritionAllergiesSubtitle =>
-      'اختار أي حاجة لازم تتجنبها — سيبها لو مفيش حاجة تنطبق عليك.';
+      'اختار أي حاجة لازم تتجنبها. سيبها لو مفيش حاجة تنطبق عليك.';
 
   @override
   String get nutritionPreferencesTitle => 'التفضيلات الغذائية';
 
   @override
   String get nutritionPreferencesSubtitle =>
-      'اختياري — اختار أي حاجة تشبه طريقتك في الأكل.';
+      'اختياري، اختار أي حاجة تشبه طريقتك في الأكل.';
 
   @override
   String get nutritionReligiousTitle => 'التفضيلات الدينية والمكونات';
@@ -758,11 +759,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'قواعد غذائية اختيارية بيتبعها بعض الناس.';
 
   @override
-  String get nutritionNoneSelected => 'لم يتم اختيار أي شيء';
+  String get nutritionNoneSelected => 'مفيش حاجة متختارة';
 
   @override
   String nutritionSelectedCount(int count) {
-    return 'تم اختيار $count';
+    return 'اتختار $count';
   }
 
   @override
@@ -857,7 +858,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nutritionDislikedIngredientsSubtitle =>
-      'برضه هتتشال من خطتك — قايمة منفصلة للحاجات اللي مش بتحبها بس.';
+      'برضه هتتشال من خطتك، دي قايمة منفصلة للحاجات اللي مش بتحبها بس.';
 
   @override
   String get nutritionAddIngredient => 'إضافة مكون';
@@ -867,27 +868,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nutritionDisclaimerBody =>
-      'القيم الغذائية والأهداف اليومية تقديرية ولأغراض المعلومات العامة فقط، ولا تُعد نصيحة طبية. يُنصح الأشخاص الذين لديهم حالات صحية أو حساسية غذائية أو حمل أو اضطرابات أكل أو احتياجات غذائية خاصة باستشارة مختص صحي مؤهل.';
+      'القيم الغذائية والأهداف اليومية دي تقديرات لأغراض المعلومات العامة بس، ومش نصيحة طبية. اللي عنده حالة صحية أو حساسية غذائية أو حمل أو اضطرابات أكل أو احتياجات غذائية خاصة يا ريت يستشير مختص صحي مؤهل.';
 
   @override
-  String get nutritionUnder18Label => 'عمري أقل من ١٨ سنة';
+  String get nutritionUnder18Label => 'عمري أقل من 18 سنة';
 
   @override
   String get nutritionPregnantLabel => 'أنا حامل أو مرضعة';
 
   @override
-  String get nutritionMedicalDietLabel => 'أتبع نظامًا غذائيًا موصوفًا طبيًا';
+  String get nutritionMedicalDietLabel => 'بتبع نظام غذائي موصوف طبيًا';
 
   @override
   String get nutritionSafetyRedirectMessage =>
-      'بناءً على ما أخبرتنا به، ننصح باستخدام أهداف يدوية واستشارة مختص مؤهل بدلًا من الحساب التلقائي.';
+      'بناءً على اللي قولته لنا، ننصحك تستخدم أهداف يدوية وتستشير مختص مؤهل بدل الحساب التلقائي.';
 
   @override
   String get nutritionNoProfileTitle => 'يلا نجهز خطتك';
 
   @override
   String get nutritionNoProfileBody =>
-      'قولنا هدفك، مستوى نشاطك، وأي احتياجات غذائية عندك — وهنحولها لخطة أسبوعية شخصية بسعرات وماكروز وكميات مظبوطة، جاهزة في دقيقتين.';
+      'قولنا هدفك، مستوى نشاطك، وأي احتياجات غذائية عندك، وهنحولها لخطة أسبوعية شخصية بسعرات وماكروز وكميات مظبوطة، جاهزة في دقيقتين.';
 
   @override
   String get nutritionSectionTitle => 'القيم الغذائية';
@@ -964,7 +965,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get budgetMealFinderEmptyResults =>
-      'مفيش أكلات في حدود المبلغ ده دلوقتي — جرّب مبلغ أكبر.';
+      'مفيش أكلات في حدود المبلغ ده دلوقتي. جرّب مبلغ أكبر.';
 
   @override
   String get budgetMealFinderNoInput =>
@@ -1000,10 +1001,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get allergenBannerCrossContamination =>
-      'قد يُحضَّر في نفس المطبخ أطباق أخرى تحتوي على مسببات حساسية غير مذكورة هنا.';
+      'ممكن يتحضر في نفس المطبخ أطباق تانية فيها مسببات حساسية مش مذكورة هنا.';
 
   @override
-  String get whyThisFitsYouTitle => 'لماذا تناسبك هذه الوجبة';
+  String get whyThisFitsYouTitle => 'ليه الوجبة دي تناسبك';
 
   @override
   String get doesNotFitProfileTitle => 'مش مناسبة لملفك الغذائي';
@@ -1096,7 +1097,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subscriptionHeroTagline =>
-      'نظامك الغذائي المصري، مخصص ليك — سعرات وماكروز ووجبات تناسبك بالظبط.';
+      'نظامك الغذائي المصري، مخصص ليك: سعرات وماكروز ووجبات تناسبك بالظبط.';
 
   @override
   String get subscriptionBenefitsTitle => 'هتاخد إيه';
@@ -1138,7 +1139,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get restorePurchasesCta => 'استعادة المشتريات';
 
   @override
-  String get restorePurchasesSuccess => 'تم استعادة مشترياتك.';
+  String get restorePurchasesSuccess => 'رجّعنا مشترياتك.';
 
   @override
   String get restorePurchasesNone => 'مفيش اشتراك سابق مرتبط بالحساب ده.';
@@ -1148,7 +1149,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'حصل خطأ في إتمام عملية الشراء، حاول تاني.';
 
   @override
-  String get purchaseInProgress => 'جاري المعالجة...';
+  String get purchaseInProgress => 'بنعالج طلبك...';
 
   @override
   String get termsOfServiceLabel => 'شروط الاستخدام';
@@ -1171,14 +1172,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get faqA2 =>
-      'مفيش حاجة هتتمسح. ملفك الغذائي وخطتك الأسبوعية وتفضيلاتك المحفوظة هتفضل زي ما هي — بس الميزات المدفوعة هتتوقف لحد ما تشترك تاني.';
+      'مفيش حاجة هتتمسح. ملفك الغذائي وخطتك الأسبوعية وتفضيلاتك المحفوظة هتفضل زي ما هي. الميزات المدفوعة بس هتتوقف لحد ما تشترك تاني.';
 
   @override
   String get faqQ3 => 'ده استشارة طبية؟';
 
   @override
   String get faqA3 =>
-      'لأ. ملوخية+ بيقدملك تقديرات غذائية عامة للتخطيط اليومي، مش استشارة طبية — شوف التنويه في ملفك الغذائي.';
+      'لأ. ملوخية+ بيقدملك تقديرات غذائية عامة للتخطيط اليومي، مش استشارة طبية. شوف التنويه في ملفك الغذائي.';
 
   @override
   String get faqQ4 => 'إيه طرق الدفع المتاحة؟';
@@ -1290,7 +1291,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String promoCodeSuccess(int days) {
-    return 'تم بنجاح! ملوخية+ مفعّلة لمدة $days يوم كمان.';
+    return 'تمام! ملوخية+ اتفعّلت لمدة $days يوم كمان.';
   }
 
   @override
@@ -1300,10 +1301,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get promoCodeInactive => 'الكود ده مش شغال دلوقتي.';
 
   @override
-  String get promoCodeExpired => 'الكود ده انتهت صلاحيته.';
+  String get promoCodeExpired => 'الكود ده خلصت صلاحيته.';
 
   @override
-  String get promoCodeLimitReached => 'الكود ده وصل لحد الاستخدام المسموح.';
+  String get promoCodeLimitReached => 'الكود ده وصل للحد الأقصى للاستخدام.';
 
   @override
   String get promoCodeAlreadyRedeemed => 'انت استخدمت الكود ده قبل كده.';
@@ -1316,7 +1317,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get freeTrialDescription =>
-      'جرب ملوخية+ مجانًا لمدة 7 أيام — من غير أي دفع دلوقتي.';
+      'جرب ملوخية+ مجانًا لمدة 7 أيام، من غير أي دفع دلوقتي.';
 
   @override
   String get freeTrialSuccess =>
@@ -1343,7 +1344,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get planGenerationErrorMessage =>
-      'معرفناش نجهز خطتك دلوقتي. بياناتك اتحفظت — حاول تاني.';
+      'معرفناش نجهز خطتك دلوقتي. بياناتك اتحفظت، حاول تاني.';
 
   @override
   String get retryCta => 'حاول تاني';
@@ -1382,20 +1383,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get progressMoreDetailsTitle => 'تفاصيل إضافية (اختياري)';
 
   @override
-  String get progressWaistLabel => 'محيط الخصر (سم) — اختياري';
+  String get progressWaistLabel => 'محيط الخصر (سم، اختياري)';
 
   @override
-  String get progressBodyFatLabel => 'نسبة الدهون % — اختياري';
+  String get progressBodyFatLabel => 'نسبة الدهون % (اختياري)';
 
   @override
-  String get progressNoteLabel => 'ملاحظة — اختياري';
+  String get progressNoteLabel => 'ملاحظة (اختياري)';
 
   @override
   String get progressSaveCta => 'حفظ التقدم';
 
   @override
   String get progressEmptyMessage =>
-      'لسه معملتش تسجيل للتقدم — سجّل أول قياس عشان تبدأ المتابعة.';
+      'لسه معملتش تسجيل للتقدم. سجّل أول قياس عشان تبدأ المتابعة.';
 
   @override
   String get startingWeightLabel => 'الوزن الأول';
@@ -1421,7 +1422,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get progressSteadyMessage => 'ثابت وبإتزان — بالظبط زي ما إنت عايز.';
+  String get progressSteadyMessage => 'ثابت وبإتزان، بالظبط زي ما إنت عايز.';
 
   @override
   String get celebrationDismissCta => 'تمام!';
@@ -1443,7 +1444,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get customTargetsExplanationNote =>
-      'الأهداف المخصصة يتم تحديدها يدويًا. تغيير الوزن أو النشاط لن يغيّر السعرات أو الماكروز تلقائيًا، لكن الحساسية والقيود الغذائية ستظل تحدّث خطة الوجبات.';
+      'الأهداف المخصصة بتتحدد يدويًا. تغيير الوزن أو النشاط مش هيغيّر السعرات أو الماكروز تلقائيًا، لكن الحساسية والقيود الغذائية هتفضل تحدّث خطة الوجبات.';
 
   @override
   String get markCookedCta => 'تحديد كمطبوخ';

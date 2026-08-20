@@ -473,7 +473,7 @@ abstract class AppLocalizations {
   /// No description provided for @whatCanICookEmptyResults.
   ///
   /// In en, this message translates to:
-  /// **'No matching meals yet — try selecting a few more ingredients.'**
+  /// **'No matching meals yet. Try selecting a few more ingredients.'**
   String get whatCanICookEmptyResults;
 
   /// No description provided for @whatCanICookNoSelection.
@@ -947,7 +947,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutBody.
   ///
   /// In en, this message translates to:
-  /// **'Molokheya helps you plan a week of classic Egyptian meals and turns your plan into a shopping list automatically — no more standing in the kitchen wondering what\'s for dinner or what you\'re missing.'**
+  /// **'Molokheya helps you plan a week of classic Egyptian meals and turns your plan into a shopping list automatically, so you\'re never standing in the kitchen wondering what\'s for dinner or what you\'re missing.'**
   String get aboutBody;
 
   /// No description provided for @aboutBodyPremium.
@@ -1193,7 +1193,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionTargetWeightKg.
   ///
   /// In en, this message translates to:
-  /// **'Target weight (kg) — optional'**
+  /// **'Target weight (kg, optional)'**
   String get nutritionTargetWeightKg;
 
   /// No description provided for @nutritionFieldRequired.
@@ -1439,19 +1439,19 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionSodiumLimit.
   ///
   /// In en, this message translates to:
-  /// **'Sodium limit (mg) — optional'**
+  /// **'Sodium limit (mg, optional)'**
   String get nutritionSodiumLimit;
 
   /// No description provided for @nutritionSugarLimit.
   ///
   /// In en, this message translates to:
-  /// **'Sugar limit (g) — optional'**
+  /// **'Sugar limit (g, optional)'**
   String get nutritionSugarLimit;
 
   /// No description provided for @nutritionSatFatLimit.
   ///
   /// In en, this message translates to:
-  /// **'Saturated fat limit (g) — optional'**
+  /// **'Saturated fat limit (g, optional)'**
   String get nutritionSatFatLimit;
 
   /// No description provided for @nutritionAllergiesTitle.
@@ -1463,7 +1463,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionAllergiesSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Tap anything you need to avoid — skip this if none apply.'**
+  /// **'Tap anything you need to avoid. Skip this if none apply.'**
   String get nutritionAllergiesSubtitle;
 
   /// No description provided for @nutritionPreferencesTitle.
@@ -1475,7 +1475,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionPreferencesSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Optional — pick any that match how you like to eat.'**
+  /// **'Optional: pick any that match how you like to eat.'**
   String get nutritionPreferencesSubtitle;
 
   /// No description provided for @nutritionReligiousTitle.
@@ -1685,7 +1685,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionDislikedIngredientsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Also kept out of your plan — a separate list for things you\'d simply rather not eat.'**
+  /// **'Also kept out of your plan, as a separate list for things you\'d simply rather not eat.'**
   String get nutritionDislikedIngredientsSubtitle;
 
   /// No description provided for @nutritionAddIngredient.
@@ -1739,7 +1739,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionNoProfileBody.
   ///
   /// In en, this message translates to:
-  /// **'Tell us your goals, activity level, and any dietary needs — we\'ll turn it into a personalized weekly meal plan with exact calories, macros, and portions, ready in a couple of minutes.'**
+  /// **'Tell us your goals, activity level, and any dietary needs, and we\'ll turn it into a personalized weekly meal plan with exact calories, macros, and portions, ready in a couple of minutes.'**
   String get nutritionNoProfileBody;
 
   /// No description provided for @nutritionSectionTitle.
@@ -1889,7 +1889,7 @@ abstract class AppLocalizations {
   /// No description provided for @budgetMealFinderEmptyResults.
   ///
   /// In en, this message translates to:
-  /// **'No meals fit that budget yet — try a higher amount.'**
+  /// **'No meals fit that budget yet. Try a higher amount.'**
   String get budgetMealFinderEmptyResults;
 
   /// No description provided for @budgetMealFinderNoInput.
@@ -2129,7 +2129,7 @@ abstract class AppLocalizations {
   /// No description provided for @subscriptionHeroTagline.
   ///
   /// In en, this message translates to:
-  /// **'Your Egyptian diet, personalized — calories, macros, and meals picked to fit you.'**
+  /// **'Your Egyptian diet, personalized: calories, macros, and meals picked to fit you.'**
   String get subscriptionHeroTagline;
 
   /// No description provided for @subscriptionBenefitsTitle.
@@ -2255,7 +2255,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA1.
   ///
   /// In en, this message translates to:
-  /// **'Yes — cancel anytime from your device\'s subscription settings. You\'ll keep Molokheya+ until the current billing period ends.'**
+  /// **'Yes, cancel anytime from your device\'s subscription settings. You\'ll keep Molokheya+ until the current billing period ends.'**
   String get faqA1;
 
   /// No description provided for @faqQ2.
@@ -2267,7 +2267,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA2.
   ///
   /// In en, this message translates to:
-  /// **'Nothing is deleted. Your nutrition profile, weekly plan, and saved preferences stay exactly as they are — premium features are simply paused until you subscribe again.'**
+  /// **'Nothing is deleted. Your nutrition profile, weekly plan, and saved preferences stay exactly as they are. Premium features are simply paused until you subscribe again.'**
   String get faqA2;
 
   /// No description provided for @faqQ3.
@@ -2279,7 +2279,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA3.
   ///
   /// In en, this message translates to:
-  /// **'No. Molokheya+ gives general nutrition estimates for everyday planning, not medical advice — see the disclaimer on your nutrition profile.'**
+  /// **'No. Molokheya+ gives general nutrition estimates for everyday planning, not medical advice. See the disclaimer on your nutrition profile.'**
   String get faqA3;
 
   /// No description provided for @faqQ4.
@@ -2543,7 +2543,7 @@ abstract class AppLocalizations {
   /// No description provided for @freeTrialDescription.
   ///
   /// In en, this message translates to:
-  /// **'Try Molokheya+ free for 7 days — no payment required now.'**
+  /// **'Try Molokheya+ free for 7 days, no payment required now.'**
   String get freeTrialDescription;
 
   /// No description provided for @freeTrialSuccess.
@@ -2591,7 +2591,7 @@ abstract class AppLocalizations {
   /// No description provided for @planGenerationErrorMessage.
   ///
   /// In en, this message translates to:
-  /// **'We couldn\'t create your plan right now. Your profile was saved — please try again.'**
+  /// **'We couldn\'t create your plan right now. Your profile was saved, please try again.'**
   String get planGenerationErrorMessage;
 
   /// No description provided for @retryCta.
@@ -2669,19 +2669,19 @@ abstract class AppLocalizations {
   /// No description provided for @progressWaistLabel.
   ///
   /// In en, this message translates to:
-  /// **'Waist (cm) — optional'**
+  /// **'Waist (cm, optional)'**
   String get progressWaistLabel;
 
   /// No description provided for @progressBodyFatLabel.
   ///
   /// In en, this message translates to:
-  /// **'Body fat % — optional'**
+  /// **'Body fat % (optional)'**
   String get progressBodyFatLabel;
 
   /// No description provided for @progressNoteLabel.
   ///
   /// In en, this message translates to:
-  /// **'Note — optional'**
+  /// **'Note (optional)'**
   String get progressNoteLabel;
 
   /// No description provided for @progressSaveCta.
@@ -2693,7 +2693,7 @@ abstract class AppLocalizations {
   /// No description provided for @progressEmptyMessage.
   ///
   /// In en, this message translates to:
-  /// **'No progress logged yet — add your first entry to start tracking.'**
+  /// **'No progress logged yet. Add your first entry to start tracking.'**
   String get progressEmptyMessage;
 
   /// No description provided for @startingWeightLabel.
@@ -2741,7 +2741,7 @@ abstract class AppLocalizations {
   /// No description provided for @progressSteadyMessage.
   ///
   /// In en, this message translates to:
-  /// **'Nice and steady — right where you want to be.'**
+  /// **'Nice and steady, right where you want to be.'**
   String get progressSteadyMessage;
 
   /// No description provided for @celebrationDismissCta.
