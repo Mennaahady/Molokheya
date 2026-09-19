@@ -17,7 +17,8 @@ The app and website share the exact same hex values — one palette, two files.
 
 | Name | Hex | Role |
 |---|---|---|
-| Primary green | `#1E8449` | Hero/brand color — app bars, primary buttons, main-dish category accent |
+| Primary green | `#1E8449` | Hero/brand color — app bars, gradients, primary buttons, icons. Fills and non-text only |
+| Green text | `#1C7A43` | **Text-only variant.** Anything green set as TEXT on a light surface uses this, never the primary |
 | Secondary green | `#2F6B3A` | Secondary accent — used often (FAB, highlights, side-dish category accent) |
 | Accent gold | `#F4C542` | Sparing accent only, never large fills — Molokheya+ badge, breakfast category accent, CTA highlights |
 | Cream | `#FFF8EE` | Background surface (both light backgrounds) |
@@ -31,11 +32,27 @@ Design intent (from the in-code comments): a **confident, vivid palette** — a 
 
 > **Note:** the hero green moved from `#1E4D2B` (deep forest) to `#1E8449` (bright emerald) in September 2026, a deliberate reversal of the earlier "deep, not vegetable-green" direction. Differentiation from copycat competitors was the driver. Gold-as-accent-only, Cairo typography and the rounded/soft-elevation shape language are unchanged.
 
+### The two greens
+
+`#1E8449` scores **4.47:1** on the cream background, just under the 4.5 AA
+floor for small text. So the palette carries a second, slightly darker green
+used *only* for type on light surfaces:
+
+- **Fills, gradients, app bars, icons** keep `#1E8449`. Icons are non-text and
+  need only 3.0:1, which it clears.
+- **Text on cream or white** uses `#1C7A43` (5.09:1).
+
+Both sides implement this: `--green-text` in `landing/index.html` and
+`legal.css`, `AppTheme.greenText` in the app. Adding green text anywhere
+should use the text variant, or it will fail AA.
+
 ## Typography
 
 - **Cairo** (Google Fonts) everywhere, both app and website — full Arabic + Latin support, chosen specifically so the app reads as bilingual-native rather than a Latin app with Arabic bolted on.
 - Weights actually loaded on the website: 400, 600, 700, 800.
 - In the app: `GoogleFonts.cairoTextTheme()` applied as the base Material text theme, with `GoogleFonts.cairo()` used directly for the app bar title (700 weight, 20px).
+- **Cairo only.** The app briefly used `GoogleFonts.changa` for the Featured heading and the roulette labels; both were removed on 2026-09-19. Nothing else should introduce a second family.
+- Headings carry real weight rather than Material's default medium, so a screen title does not read the same as its body copy: headlines w800, titles w700, body at 1.5 line height. Defined centrally in `app_theme.dart`'s text theme.
 
 ## Shape and elevation
 
@@ -46,13 +63,28 @@ Design intent (from the in-code comments): a **confident, vivid palette** — a 
 
 ## Category accent colors (app only — the website has no meal categories)
 
+One green stepped through lightness, not five competing hues. All five share
+the primary green's hue (145) and saturation (0.63) and differ only in
+lightness, so categories stay tellable apart while reading as one family.
+
 | Category | Color |
 |---|---|
-| Breakfast | Accent gold |
-| Main dish | Primary green |
-| Side | Secondary green |
-| Soup/stew | Terracotta |
-| Dessert | Berry |
+| Breakfast | `#1A7440` |
+| Main dish | `#176437` |
+| Side | `#13532E` |
+| Soup/stew | `#0F4225` |
+| Dessert | `#0B321C` |
+
+Every tone clears 4.5:1 **both** as a solid fill under white text (the
+category buttons) and as text or an icon on cream (the roulette discs, meal
+cards, the meal-detail medallion). A category colour is used in both places,
+so a tone that only passes one of the two is not usable.
+
+**Changed 2026-09-19.** The previous set was accent gold, primary green,
+secondary green, terracotta `#B5502E` and berry `#B5335C`. It read as a
+rainbow against the rest of the identity, and putting accent gold on a whole
+category contradicted the gold-is-a-small-accent rule below. Terracotta and
+berry are no longer used anywhere in the app.
 
 ## Iconography
 
