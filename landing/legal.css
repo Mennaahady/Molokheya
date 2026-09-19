@@ -1,5 +1,7 @@
 :root {
   --primary-green: #1E8449;
+  /* Text-only variant: #1E8449 is 4.47 on cream, under the 4.5 AA floor. */
+  --green-text: #1C7A43;
   --secondary-green: #2F6B3A;
   --accent-gold: #F4C542;
   --cream: #FFF8EE;
@@ -54,7 +56,7 @@ main {
 h1 {
   font-size: 26px;
   font-weight: 800;
-  color: var(--primary-green);
+  color: var(--green-text);
   margin: 0 0 6px;
 }
 

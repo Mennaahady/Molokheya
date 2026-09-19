@@ -39,6 +39,10 @@
   <style>
     :root {
       --primary-green: #1E8449;
+      /* Text-only variant of the brand green. #1E8449 scores 4.47 on cream,
+         just under the 4.5 AA floor for small text, so anything set in green
+         ON a light background uses this instead. Fills keep --primary-green. */
+      --green-text: #1C7A43;
       --secondary-green: #2F6B3A;
       --accent-gold: #F4C542;
       --cream: #FFF8EE;
@@ -102,7 +106,7 @@
 
     .section-head .ar {
       font-size: 16px;
-      color: #7a7364;
+      color: #766f60;
       direction: rtl;
       margin: 0;
     }
@@ -359,7 +363,7 @@
       max-width: 620px;
       margin: 0 auto 26px;
       font-size: 14px;
-      color: #8a8377;
+      color: #756f65;
       direction: rtl;
     }
     .dish-rotator {
@@ -388,7 +392,7 @@
     }
     .dish-rotator #dish-name {
       font-weight: 700;
-      color: var(--primary-green);
+      color: var(--green-text);
       display: inline-block;
       min-width: 130px;
       text-align: left;
@@ -723,7 +727,7 @@
       font-size: clamp(22px, 3.4vw, 28px);
       font-weight: 800;
       margin: 0 0 10px;
-      color: var(--primary-green);
+      color: var(--green-text);
     }
     .install-card > p {
       font-size: 15.5px;
@@ -757,7 +761,7 @@
       margin: 0 0 4px;
       font-size: 15px;
       font-weight: 700;
-      color: var(--primary-green);
+      color: var(--green-text);
     }
     .platform p {
       margin: 0;
