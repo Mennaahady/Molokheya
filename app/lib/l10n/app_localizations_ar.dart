@@ -52,7 +52,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingSubtitle => 'خطط أسبوعك بأشهر الأكلات المصرية.';
 
   @override
-  String get featuredMealsTitle => 'روليت الأكل 🎲';
+  String get featuredMealsTitle => 'روليت الأكل';
 
   @override
   String get featuredMealsSubtitle => 'هنختارلك!';
@@ -134,7 +134,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get suggestionNearRecipeSubtitle => 'هات اللي ناقصك وابدأ طبخ.';
 
   @override
-  String get suggestionFridayTitle => 'الجمعة عايزة أكلة تجمع العيلة ❤️';
+  String get suggestionFridayTitle => 'الجمعة عايزة أكلة تجمع العيلة';
 
   @override
   String get suggestionFridaySubtitle => 'اختار أكلة حلوة للّمة.';
@@ -182,7 +182,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get yourWeekTitle => 'أسبوعك';
 
   @override
-  String get yourWeekEmptyTitle => 'أسبوعك شكله جعان شوية 👀';
+  String get yourWeekEmptyTitle => 'أسبوعك شكله جعان شوية';
 
   @override
   String get yourWeekEmptySubtitle => 'خطط أكلك وسيب ملوخية تفكر معاك.';
@@ -1414,7 +1414,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recentEntriesTitle => 'آخر القياسات';
 
   @override
-  String get progressCelebrationTitle => 'تقدم رائع! 🎉';
+  String get progressCelebrationTitle => 'تقدم رائع!';
 
   @override
   String progressCloserToGoalMessage(String kg) {

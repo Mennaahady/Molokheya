@@ -77,8 +77,8 @@ class RecipeNutritionSection extends StatelessWidget {
             Text(
               value,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: AppTheme.primaryGreen,
+                    fontWeight: FontWeight.w700,
+                    color: AppTheme.greenText,
                   ),
             ),
           ],

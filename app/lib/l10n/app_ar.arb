@@ -16,7 +16,7 @@
 
   "onboardingHeadline": "ملوخية",
   "onboardingSubtitle": "خطط أسبوعك بأشهر الأكلات المصرية.",
-  "featuredMealsTitle": "روليت الأكل 🎲",
+"featuredMealsTitle":"روليت الأكل",
   "featuredMealsSubtitle": "هنختارلك!",
   "browseByCategoryTitle": "تصفح حسب القسم",
   "searchMealsHint": "دور على أكلة…",
@@ -45,7 +45,7 @@
   "suggestionNearRecipeTitle": "ناقصك {count} مكونات بس عشان تعمل {meal}.",
   "suggestionNearRecipeSubtitle": "هات اللي ناقصك وابدأ طبخ.",
 
-  "suggestionFridayTitle": "الجمعة عايزة أكلة تجمع العيلة ❤️",
+"suggestionFridayTitle":"الجمعة عايزة أكلة تجمع العيلة",
   "suggestionFridaySubtitle": "اختار أكلة حلوة للّمة.",
   "suggestionFridayCta": "شوف أكلات الجمعة",
 
@@ -66,7 +66,7 @@
   "suggestionDiscoveryCta": "استكشف",
 
   "yourWeekTitle": "أسبوعك",
-  "yourWeekEmptyTitle": "أسبوعك شكله جعان شوية 👀",
+"yourWeekEmptyTitle":"أسبوعك شكله جعان شوية",
   "yourWeekEmptySubtitle": "خطط أكلك وسيب ملوخية تفكر معاك.",
   "yourWeekPlanCta": "خطط أسبوعي",
   "yourWeekViewPlannerCta": "شوف الجدول",
@@ -530,7 +530,7 @@
   "weightChangeLabel": "التغيّر في الوزن",
   "recentEntriesTitle": "آخر القياسات",
 
-  "progressCelebrationTitle": "تقدم رائع! 🎉",
+"progressCelebrationTitle":"تقدم رائع!",
   "progressCloserToGoalMessage": "قربت {kg} كجم من هدفك.",
   "@progressCloserToGoalMessage": {
     "placeholders": { "kg": { "type": "String" } }

@@ -185,7 +185,7 @@ class _PremiumMealCardState extends State<PremiumMealCard> {
                                 '${step.order}',
                                 style: const TextStyle(
                                     fontSize: 10,
-                                    color: AppTheme.primaryGreen,
+                                    color: AppTheme.greenText,
                                     fontWeight: FontWeight.w700),
                               ),
                             ),

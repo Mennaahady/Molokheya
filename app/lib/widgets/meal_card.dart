@@ -11,7 +11,6 @@ import '../l10n/app_localizations.dart';
 import 'category_labels.dart';
 import 'fade_slide_in.dart';
 import 'format_cost.dart';
-import 'meal_medallion.dart';
 import 'mark_cooked_dialog.dart';
 
 /// A [ConsumerWidget] (not [StatelessWidget]) specifically so the heart
@@ -47,11 +46,6 @@ class MealCard extends ConsumerWidget {
                   padding: const EdgeInsets.all(16),
                   child: Row(
                     children: [
-                      Hero(
-                        tag: mealMedallionHeroTag(meal.id),
-                        child: MealMedallion(category: meal.category),
-                      ),
-                      const SizedBox(width: 16),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,

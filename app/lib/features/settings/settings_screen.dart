@@ -128,7 +128,7 @@ class _CurrentPlanCard extends ConsumerWidget {
                 const SizedBox(width: 8),
                 Text(
                   isPremium ? l10n.currentPlanPremiumTitle : l10n.currentPlanFreeTitle,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 if (isPremium) ...[
                   const SizedBox(width: 6),

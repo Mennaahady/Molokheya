@@ -118,7 +118,7 @@ class _UpcomingMealTile extends StatelessWidget {
               Text(
                 labelForDay(l10n, item.day),
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: AppTheme.primaryGreen,
+                      color: AppTheme.greenText,
                       fontWeight: FontWeight.w700,
                     ),
               ),

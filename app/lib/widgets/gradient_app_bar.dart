@@ -20,7 +20,32 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget title;
   final List<Widget>? actions;
 
-  const GradientAppBar({super.key, required this.title, this.actions});
+  /// Squares off the bottom so the bar merges into whatever green sits
+  /// directly beneath it (see [BrandHeaderBand]).
+  ///
+  /// The rounded bottom is right when cream content follows, but when the
+  /// next thing down is the same gradient, the curve just exposes two
+  /// cream wedges at the corners and the two greens read as separate
+  /// slabs instead of one field.
+  final bool flushBottom;
+
+  /// Draws a flat primaryGreen instead of the diagonal gradient, for
+  /// screens followed by a [BrandHeaderBand].
+  ///
+  /// The band's gradient starts at exactly primaryGreen along its whole
+  /// top edge, so a flat bar of the same colour continues into it with no
+  /// seam. An earlier attempt made the bar transparent and let the body
+  /// paint behind it, which looked right at the top of the page but let
+  /// content scroll underneath and collide with the title.
+  final bool transparentBackground;
+
+  const GradientAppBar({
+    super.key,
+    required this.title,
+    this.actions,
+    this.flushBottom = false,
+    this.transparentBackground = false,
+  });
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
@@ -28,15 +53,19 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
+      borderRadius: flushBottom
+          ? BorderRadius.zero
+          : const BorderRadius.vertical(bottom: Radius.circular(28)),
       child: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [AppTheme.primaryGreen, AppTheme.darkColor],
-          ),
-        ),
+        decoration: transparentBackground
+            ? const BoxDecoration(color: AppTheme.primaryGreen)
+            : const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [AppTheme.primaryGreen, AppTheme.darkColor],
+                ),
+              ),
         child: AppBar(
           title: Row(
             mainAxisSize: MainAxisSize.min,

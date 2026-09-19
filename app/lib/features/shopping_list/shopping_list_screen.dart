@@ -11,6 +11,7 @@ import '../../data/repositories/shopping_list_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/format_cost.dart';
 import '../../widgets/format_quantity.dart';
+import '../../widgets/brand_header_band.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/textured_scaffold.dart';
 
@@ -82,8 +83,23 @@ class ShoppingListScreen extends ConsumerWidget {
     final ingredientsById = {for (final i in ingredients) i.id: i};
 
     return TexturedScaffold(
+      band: BrandHeaderBand(
+        // Tighter than the default, which is sized for Home's greeting,
+        // subtitle and search field. With only a title in it, that padding
+        // left a tall empty green area above the heading.
+        padding: const EdgeInsets.fromLTRB(20, 2, 20, 16),
+        child: Text(
+          l10n.shoppingListTitle,
+          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+        ),
+      ),
       appBar: GradientAppBar(
-        title: Text(l10n.shoppingListTitle),
+        transparentBackground: true,
+        flushBottom: true,
+        title: Text(l10n.appTitle),
         actions: [
           IconButton(
             icon: const Icon(Icons.share_outlined),

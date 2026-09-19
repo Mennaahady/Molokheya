@@ -80,7 +80,7 @@ class _BrandedLoadingModalState extends State<BrandedLoadingModal> with SingleTi
               style: Theme.of(context)
                   .textTheme
                   .titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w700, color: AppTheme.primaryGreen),
+                  ?.copyWith(fontWeight: FontWeight.w700, color: AppTheme.greenText),
             ),
             if (widget.subtitle != null) ...[
               const SizedBox(height: 8),

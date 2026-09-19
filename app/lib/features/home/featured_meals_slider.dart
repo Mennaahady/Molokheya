@@ -67,7 +67,7 @@ class FeaturedMealsSlider extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: Theme.of(dialogContext).textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.bold,
-                      color: AppTheme.primaryGreen,
+                      color: AppTheme.greenText,
                     ),
               ),
               const SizedBox(height: 22),
@@ -235,15 +235,30 @@ class _MealBadgeState extends State<_MealBadge> with SingleTickerProviderStateMi
                     child: Ink(
                       width: _diameter,
                       height: _diameter,
+                      // Tinted disc with a coloured dice, the treatment the
+                      // marketing site uses for its feature icons. The old
+                      // saturated fill made these the loudest thing on the
+                      // screen. The dice stays: it is the roulette's action,
+                      // not a picture of food, and it keeps this row
+                      // distinct from the label-only Browse by Category
+                      // pills below.
+                      // Tinted disc with a coloured dice, the treatment the
+                      // marketing site uses for its feature icons. Gold was
+                      // tried here and reverted: solid gold was the only
+                      // legible way to do it, and five gold discs were too
+                      // much.
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: widget.color,
-                        border: Border.all(color: Colors.white, width: 3),
+                        color: widget.color.withValues(alpha: 0.16),
+                        border: Border.all(
+                          color: widget.color.withValues(alpha: 0.38),
+                          width: 2,
+                        ),
                       ),
                       child: InkResponse(
                         onTap: _handleTap,
                         customBorder: const CircleBorder(),
-                        child: const Icon(Icons.casino_outlined, color: Colors.white, size: 46),
+                        child: Icon(Icons.casino_outlined, color: widget.color, size: 44),
                       ),
                     ),
                   ),
@@ -255,7 +270,7 @@ class _MealBadgeState extends State<_MealBadge> with SingleTickerProviderStateMi
                 maxLines: 2,
                 textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.changa(fontSize: 14.5, fontWeight: FontWeight.w700),
+                style: GoogleFonts.ibmPlexSansArabic(fontSize: 14.5, fontWeight: FontWeight.w700),
               ),
             ],
           ),

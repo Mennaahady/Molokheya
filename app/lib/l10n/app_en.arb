@@ -16,7 +16,7 @@
 
   "onboardingHeadline": "Molokheya",
   "onboardingSubtitle": "Plan your week with classic Egyptian meals.",
-  "featuredMealsTitle": "Food Roulette 🎲",
+  "featuredMealsTitle": "Food Roulette",
   "featuredMealsSubtitle": "We'll pick for you!",
   "browseByCategoryTitle": "Browse by Category",
   "searchMealsHint": "Search meals…",
@@ -60,7 +60,7 @@
   },
   "suggestionNearRecipeSubtitle": "Find what you're missing and start cooking.",
 
-  "suggestionFridayTitle": "Friday calls for something special ❤️",
+"suggestionFridayTitle":"Friday calls for something special",
   "suggestionFridaySubtitle": "A meal made for the whole family.",
   "suggestionFridayCta": "See Friday favorites",
 
@@ -81,7 +81,7 @@
   "suggestionDiscoveryCta": "Explore",
 
   "yourWeekTitle": "Your Week",
-  "yourWeekEmptyTitle": "Your week is looking a little hungry 👀",
+"yourWeekEmptyTitle":"Your week is looking a little hungry",
   "yourWeekEmptySubtitle": "Plan your meals and let Molokheya do the thinking.",
   "yourWeekPlanCta": "Plan my week",
   "yourWeekViewPlannerCta": "View Planner",
@@ -566,7 +566,7 @@
   "weightChangeLabel": "Weight change",
   "recentEntriesTitle": "Recent entries",
 
-  "progressCelebrationTitle": "Amazing progress! 🎉",
+"progressCelebrationTitle":"Amazing progress!",
   "progressCloserToGoalMessage": "You're {kg} kg closer to your goal.",
   "@progressCloserToGoalMessage": {
     "placeholders": { "kg": { "type": "String" } }

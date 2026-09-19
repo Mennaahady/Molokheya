@@ -94,12 +94,14 @@ class _CategoryButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppTheme.cardRadius),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 12, 16, 12),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(iconForMealCategory(category), color: Colors.white, size: 22),
-              const SizedBox(width: 10),
+              // No food pictogram. Outlined or not, a coffee cup and an ice
+              // cream cone read as stickers next to the rest of the
+              // identity, which has no illustration anywhere. The label
+              // already says what the category is.
               Text(
                 label,
                 style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 15),

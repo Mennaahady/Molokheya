@@ -205,7 +205,7 @@ class _HeroSection extends StatelessWidget {
             children: [
               Text(
                 l10n.subscriptionHeroTitle,
-                style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w800, color: Colors.white),
+                style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: Colors.white),
               ),
               const SizedBox(width: 6),
               const GoldPlusBadge(size: 26),
@@ -428,14 +428,14 @@ class _PlanCard extends StatelessWidget {
                     if (badge != null)
                       Text(
                         badge!,
-                        style: const TextStyle(color: AppTheme.primaryGreen, fontWeight: FontWeight.w700),
+                        style: const TextStyle(color: AppTheme.greenText, fontWeight: FontWeight.w700),
                       ),
                   ],
                 ),
               ),
               Text(
                 price ?? '—',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
               ),
             ],
           ),

@@ -7,6 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../data/repositories/nutrition_profile_repository.dart';
 import '../../data/repositories/progress_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/brand_header_band.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/molokheya_logo.dart';
 import '../../widgets/premium_guard.dart';
@@ -35,7 +36,24 @@ class NutritionHubScreen extends ConsumerWidget {
     ref.watch(autoRegeneratePremiumPlanProvider);
 
     return TexturedScaffold(
-      appBar: GradientAppBar(title: Text(l10n.nutritionHubTitle)),
+      band: BrandHeaderBand(
+        // Tighter than the default, which is sized for Home's greeting,
+        // subtitle and search field. With only a title in it, that padding
+        // left a tall empty green area above the heading.
+        padding: const EdgeInsets.fromLTRB(20, 2, 20, 16),
+        child: Text(
+          l10n.nutritionHubTitle,
+          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+        ),
+      ),
+      appBar: GradientAppBar(
+        transparentBackground: true,
+        flushBottom: true,
+        title: Text(l10n.appTitle),
+      ),
       body: PremiumGuard(
         featureTitle: l10n.nutritionHubTitle,
         child: profile == null
@@ -90,7 +108,7 @@ class _EmptyProfileState extends StatelessWidget {
             Text(
               l10n.nutritionNoProfileTitle,
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+              style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 12),
             Text(

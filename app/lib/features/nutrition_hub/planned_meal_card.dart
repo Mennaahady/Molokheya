@@ -155,8 +155,8 @@ class PlannedMealCard extends ConsumerWidget {
       children: [
         Text(value,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  color: AppTheme.primaryGreen,
+                  fontWeight: FontWeight.w700,
+                  color: AppTheme.greenText,
                 )),
         Text(label, style: Theme.of(context).textTheme.labelSmall),
       ],

@@ -17,7 +17,11 @@ final heroPhraseIndexProvider = Provider<int>((ref) => Random().nextInt(10));
 /// `heroPhrase1`..`heroPhrase10`) plus a fixed supporting line. Replaces the
 /// old static "From the Egyptian kitchen to your home" tagline.
 class HomeHeroSection extends ConsumerWidget {
-  const HomeHeroSection({super.key});
+  /// Renders light-on-dark, for use inside [BrandHeaderBand]. The green
+  /// headline and muted subtitle only work on the cream background.
+  final bool onDark;
+
+  const HomeHeroSection({super.key, this.onDark = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -42,15 +46,17 @@ class HomeHeroSection extends ConsumerWidget {
         Text(
           phrases[phraseIndex],
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: AppTheme.primaryGreen,
+                fontWeight: FontWeight.w700,
+                color: onDark ? Colors.white : AppTheme.greenText,
               ),
         ),
         const SizedBox(height: 6),
         Text(
           l10n.heroSubtitle,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
+                color: onDark
+                    ? Colors.white.withValues(alpha: 0.82)
+                    : Theme.of(context).colorScheme.onSurfaceVariant,
               ),
         ),
       ],

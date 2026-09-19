@@ -28,6 +28,14 @@ class AppTheme {
   AppTheme._();
 
   static const Color primaryGreen = Color(0xFF1E8449);
+
+  /// Text-only variant of [primaryGreen], mirroring the marketing site's
+  /// `--green-text`. #1E8449 scores 4.47 against the cream background,
+  /// just under the 4.5 AA floor for small text, so anything set in green
+  /// ON a light surface uses this instead. Fills, gradients, app bars and
+  /// icons keep [primaryGreen]: the brand colour is unchanged, only type
+  /// on light backgrounds shifts.
+  static const Color greenText = Color(0xFF1C7A43);
   static const Color secondaryGreen = Color(0xFF2F6B3A);
   static const Color accentGold = Color(0xFFF4C542);
   static const Color cream = Color(0xFFFFF8EE);
@@ -35,11 +43,21 @@ class AppTheme {
   static const Color flagRed = Color(0xFFCE1126); // Egyptian flag red, kept for warnings/errors
 
   // Per-category accents (meal categories + a couple not otherwise covered).
-  static const Color categoryBreakfast = accentGold;
-  static const Color categoryMainDish = primaryGreen;
-  static const Color categorySide = secondaryGreen;
-  static const Color categorySoupStew = Color(0xFFB5502E); // warm terracotta
-  static const Color categoryDessert = Color(0xFFB5335C); // dusty rose/berry
+  // One green stepped through lightness, rather than five competing hues.
+  // The old set (gold, two greens, terracotta, berry) read as a rainbow,
+  // and putting accent gold on a whole category put it in large fills,
+  // which the brand reserves for small accents. These share the brand
+  // green's hue (145) and saturation (0.63) and differ only in lightness,
+  // so categories stay tellable apart while reading as one family.
+  //
+  // Every tone clears 4.5:1 both as a solid fill under white text (the
+  // category buttons) and as text or an icon on cream (the discs and
+  // cards), so the scale is safe wherever a category colour is used.
+  static const Color categoryBreakfast = Color(0xFF1A7440);
+  static const Color categoryMainDish = Color(0xFF176437);
+  static const Color categorySide = Color(0xFF13532E);
+  static const Color categorySoupStew = Color(0xFF0F4225);
+  static const Color categoryDessert = Color(0xFF0B321C);
 
   static const double cardRadius = 20;
   static const double inputRadius = 14;
@@ -65,22 +83,22 @@ class AppTheme {
     // brand voice (see the share card and the site hero) is a heavy name
     // over a lighter supporting line, and the default scale flattened that
     // so every screen's title read the same as its body copy.
-    final cairoTextTheme = GoogleFonts.cairoTextTheme(baseTextTheme).copyWith(
-      headlineLarge: GoogleFonts.cairo(
-          fontSize: 30, fontWeight: FontWeight.w800, color: darkColor),
-      headlineMedium: GoogleFonts.cairo(
-          fontSize: 25, fontWeight: FontWeight.w800, color: darkColor),
-      headlineSmall: GoogleFonts.cairo(
-          fontSize: 21, fontWeight: FontWeight.w800, color: darkColor),
-      titleLarge: GoogleFonts.cairo(
-          fontSize: 19, fontWeight: FontWeight.w800, color: darkColor),
-      titleMedium: GoogleFonts.cairo(
+    final cairoTextTheme = GoogleFonts.ibmPlexSansArabicTextTheme(baseTextTheme).copyWith(
+      headlineLarge: GoogleFonts.ibmPlexSansArabic(
+          fontSize: 30, fontWeight: FontWeight.w700, color: darkColor),
+      headlineMedium: GoogleFonts.ibmPlexSansArabic(
+          fontSize: 25, fontWeight: FontWeight.w700, color: darkColor),
+      headlineSmall: GoogleFonts.ibmPlexSansArabic(
+          fontSize: 21, fontWeight: FontWeight.w700, color: darkColor),
+      titleLarge: GoogleFonts.ibmPlexSansArabic(
+          fontSize: 19, fontWeight: FontWeight.w700, color: darkColor),
+      titleMedium: GoogleFonts.ibmPlexSansArabic(
           fontSize: 16.5, fontWeight: FontWeight.w700, color: darkColor),
-      titleSmall: GoogleFonts.cairo(
+      titleSmall: GoogleFonts.ibmPlexSansArabic(
           fontSize: 14.5, fontWeight: FontWeight.w700, color: darkColor),
-      bodyLarge: GoogleFonts.cairo(fontSize: 15.5, height: 1.5),
-      bodyMedium: GoogleFonts.cairo(fontSize: 14, height: 1.5),
-      labelLarge: GoogleFonts.cairo(
+      bodyLarge: GoogleFonts.ibmPlexSansArabic(fontSize: 15.5, height: 1.5),
+      bodyMedium: GoogleFonts.ibmPlexSansArabic(fontSize: 14, height: 1.5),
+      labelLarge: GoogleFonts.ibmPlexSansArabic(
           fontSize: 14, fontWeight: FontWeight.w700, letterSpacing: 0.2),
     );
 
@@ -94,7 +112,7 @@ class AppTheme {
         foregroundColor: colorScheme.onPrimary,
         elevation: 0,
         centerTitle: false,
-        titleTextStyle: GoogleFonts.cairo(
+        titleTextStyle: GoogleFonts.ibmPlexSansArabic(
           fontSize: 20,
           fontWeight: FontWeight.w700,
           color: colorScheme.onPrimary,
@@ -112,7 +130,7 @@ class AppTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: colorScheme.secondaryContainer,
-        labelStyle: GoogleFonts.cairo(color: colorScheme.onSecondaryContainer),
+        labelStyle: GoogleFonts.ibmPlexSansArabic(color: colorScheme.onSecondaryContainer),
         shape: const StadiumBorder(),
         side: BorderSide.none,
       ),
@@ -148,7 +166,7 @@ class AppTheme {
           minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 24),
           shape: const StadiumBorder(),
-          textStyle: GoogleFonts.cairo(fontSize: 15, fontWeight: FontWeight.w700),
+          textStyle: GoogleFonts.ibmPlexSansArabic(fontSize: 15, fontWeight: FontWeight.w700),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -160,7 +178,7 @@ class AppTheme {
           minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 24),
           shape: const StadiumBorder(),
-          textStyle: GoogleFonts.cairo(fontSize: 15, fontWeight: FontWeight.w700),
+          textStyle: GoogleFonts.ibmPlexSansArabic(fontSize: 15, fontWeight: FontWeight.w700),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -170,7 +188,7 @@ class AppTheme {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           side: BorderSide(color: primaryGreen.withValues(alpha: 0.45), width: 1.5),
           shape: const StadiumBorder(),
-          textStyle: GoogleFonts.cairo(fontSize: 15, fontWeight: FontWeight.w700),
+          textStyle: GoogleFonts.ibmPlexSansArabic(fontSize: 15, fontWeight: FontWeight.w700),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
@@ -178,7 +196,7 @@ class AppTheme {
           foregroundColor: primaryGreen,
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           shape: const StadiumBorder(),
-          textStyle: GoogleFonts.cairo(fontSize: 14, fontWeight: FontWeight.w700),
+          textStyle: GoogleFonts.ibmPlexSansArabic(fontSize: 14, fontWeight: FontWeight.w700),
         ),
       ),
       dividerTheme: DividerThemeData(
@@ -186,20 +204,35 @@ class AppTheme {
         thickness: 1,
         space: 1,
       ),
+      // Green bar, not cream. The app is framed in green at the top, so a
+      // pale strip along the bottom left the screen hanging. White on this
+      // green is 4.72:1, and the gold indicator is the one place gold acts
+      // as a fill, at a size small enough to stay an accent.
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: colorScheme.surface,
-        indicatorColor: accentGold.withValues(alpha: 0.28),
+        backgroundColor: primaryGreen,
+        indicatorColor: accentGold.withValues(alpha: 0.9),
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         height: 68,
         labelTextStyle: WidgetStateProperty.resolveWith(
-          (states) => GoogleFonts.cairo(
+          (states) => GoogleFonts.ibmPlexSansArabic(
             fontSize: 12,
             fontWeight: states.contains(WidgetState.selected)
                 ? FontWeight.w700
                 : FontWeight.w600,
             color: states.contains(WidgetState.selected)
-                ? primaryGreen
-                : primaryGreen.withValues(alpha: 0.65),
+                ? Colors.white
+                : Colors.white.withValues(alpha: 0.72),
+          ),
+        ),
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            size: 24,
+            // The selected icon sits on the gold pill, so it goes dark for
+            // contrast; the rest sit on green and stay white.
+            color: states.contains(WidgetState.selected)
+                ? darkColor
+                : Colors.white.withValues(alpha: 0.78),
           ),
         ),
       ),

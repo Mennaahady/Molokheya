@@ -16,6 +16,7 @@ import '../../data/repositories/nutrition_profile_repository.dart';
 import '../../data/repositories/plan_repository.dart';
 import '../../data/repositories/shopping_list_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/brand_header_band.dart';
 import '../../widgets/fade_slide_in.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/meal_card.dart';
@@ -102,6 +103,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   /// section's controller alive across rebuilds, so typing in the search
   /// field never replays the entrance. Clamped so the last section still
   /// lands under half a second.
+  /// Keeps the green field under a transparent app bar while the screen
+  /// has no band of its own yet (loading, error).
+  Widget _beforeContent(BuildContext context, bool bandLayout, Widget child) {
+    if (!bandLayout) return child;
+    return Column(
+      children: [
+        const BrandHeaderBand(child: SizedBox.shrink()),
+        Expanded(child: child),
+      ],
+    );
+  }
+
   Widget _section(String id, int step, Widget child) {
     return FadeSlideIn(
       key: ValueKey('home-section-$id'),
@@ -122,8 +135,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final nutritionProfile = ref.watch(nutritionProfileProvider).valueOrNull;
     final hasPersonalizedPlan = isPremium && nutritionProfile != null;
 
+    final bandLayout = !hasPersonalizedPlan;
+
     return TexturedScaffold(
       appBar: GradientAppBar(
+        flushBottom: bandLayout,
+        transparentBackground: bandLayout,
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -148,8 +165,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ],
       ),
       body: mealsAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) => Center(child: Text(error.toString())),
+        // These two need the green field as well: the app bar is
+        // transparent in this layout, so without it the title and icons
+        // would be white on cream and effectively invisible.
+        loading: () => _beforeContent(
+          context,
+          bandLayout,
+          const Center(child: CircularProgressIndicator()),
+        ),
+        error: (error, stackTrace) => _beforeContent(
+          context,
+          bandLayout,
+          Center(child: Text(error.toString())),
+        ),
         data: (meals) {
           final mealsById = {for (final m in meals) m.id: m};
 
@@ -188,21 +216,47 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               : meals.where((m) => m.name(languageCode).toLowerCase().contains(searchQuery)).toList();
 
           return ListView(
+            padding: EdgeInsets.zero,
             children: [
-              _section('hero', 0, const Padding(
-                padding: EdgeInsets.fromLTRB(20, 20, 20, 4),
-                child: HomeHeroSection(),
-              )),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
-                child: TextField(
-                  decoration: InputDecoration(
-                    hintText: l10n.searchMealsHint,
-                    prefixIcon: const Icon(Icons.search),
-                  ),
-                  onChanged: (value) => ref.read(_mealSearchQueryProvider.notifier).state = value,
+              // Greeting and search sit on the brand's green field rather
+              // than on cream, so the app opens on the same surface as the
+              // site and the share card. The search field is given an
+              // explicit light fill here: the themed one is a translucent
+              // tint meant for cream, and it disappears against green.
+              _section('hero', 0, BrandHeaderBand(
+                        child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const HomeHeroSection(onDark: true),
+                    const SizedBox(height: 16),
+                    TextField(
+                      decoration: InputDecoration(
+                        hintText: l10n.searchMealsHint,
+                        prefixIcon: const Icon(Icons.search, color: AppTheme.primaryGreen),
+                        filled: true,
+                        fillColor: Colors.white,
+                        hintStyle: TextStyle(color: AppTheme.darkColor.withValues(alpha: 0.45)),
+                        contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(AppTheme.inputRadius),
+                          borderSide: BorderSide.none,
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(AppTheme.inputRadius),
+                          borderSide: BorderSide.none,
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(AppTheme.inputRadius),
+                          borderSide: const BorderSide(color: AppTheme.accentGold, width: 2),
+                        ),
+                      ),
+                      style: const TextStyle(color: AppTheme.darkColor),
+                      onChanged: (value) =>
+                          ref.read(_mealSearchQueryProvider.notifier).state = value,
+                    ),
+                  ],
                 ),
-              ),
+              )),
               if (searchQuery.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
@@ -242,9 +296,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     children: [
                       Text(
                         l10n.featuredMealsTitle,
-                        style: GoogleFonts.changa(
+                        style: GoogleFonts.ibmPlexSansArabic(
                           fontSize: 22,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           color: AppTheme.primaryGreen,
                         ),
                       ),

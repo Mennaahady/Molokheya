@@ -128,7 +128,7 @@ class _PlannerNutritionSummaryState extends State<PlannerNutritionSummary> {
               children: [
                 TextSpan(
                   text: '${planned.round()}',
-                  style: const TextStyle(fontWeight: FontWeight.w800, color: AppTheme.primaryGreen, fontSize: 16),
+                  style: const TextStyle(fontWeight: FontWeight.w700, color: AppTheme.greenText, fontSize: 16),
                 ),
                 TextSpan(text: ' / ${target.round()} $unit'),
               ],

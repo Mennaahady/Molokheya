@@ -24,15 +24,15 @@ Color colorForMealCategory(MealCategory category) {
 IconData iconForMealCategory(MealCategory category) {
   switch (category) {
     case MealCategory.breakfast:
-      return Icons.free_breakfast;
+      return Icons.free_breakfast_outlined;
     case MealCategory.mainDish:
-      return Icons.dinner_dining;
+      return Icons.dinner_dining_outlined;
     case MealCategory.side:
-      return Icons.rice_bowl;
+      return Icons.rice_bowl_outlined;
     case MealCategory.soupStew:
-      return Icons.soup_kitchen;
+      return Icons.soup_kitchen_outlined;
     case MealCategory.dessert:
-      return Icons.icecream;
+      return Icons.icecream_outlined;
   }
 }
 

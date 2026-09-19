@@ -53,7 +53,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Plan your week with classic Egyptian meals.';
 
   @override
-  String get featuredMealsTitle => 'Food Roulette 🎲';
+  String get featuredMealsTitle => 'Food Roulette';
 
   @override
   String get featuredMealsSubtitle => 'We\'ll pick for you!';
@@ -136,7 +136,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Find what you\'re missing and start cooking.';
 
   @override
-  String get suggestionFridayTitle => 'Friday calls for something special ❤️';
+  String get suggestionFridayTitle => 'Friday calls for something special';
 
   @override
   String get suggestionFridaySubtitle => 'A meal made for the whole family.';
@@ -188,7 +188,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yourWeekTitle => 'Your Week';
 
   @override
-  String get yourWeekEmptyTitle => 'Your week is looking a little hungry 👀';
+  String get yourWeekEmptyTitle => 'Your week is looking a little hungry';
 
   @override
   String get yourWeekEmptySubtitle =>
@@ -1436,7 +1436,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recentEntriesTitle => 'Recent entries';
 
   @override
-  String get progressCelebrationTitle => 'Amazing progress! 🎉';
+  String get progressCelebrationTitle => 'Amazing progress!';
 
   @override
   String progressCloserToGoalMessage(String kg) {

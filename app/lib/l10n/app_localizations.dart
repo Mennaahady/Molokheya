@@ -185,7 +185,7 @@ abstract class AppLocalizations {
   /// No description provided for @featuredMealsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Food Roulette 🎲'**
+  /// **'Food Roulette'**
   String get featuredMealsTitle;
 
   /// No description provided for @featuredMealsSubtitle.
@@ -329,7 +329,7 @@ abstract class AppLocalizations {
   /// No description provided for @suggestionFridayTitle.
   ///
   /// In en, this message translates to:
-  /// **'Friday calls for something special ❤️'**
+  /// **'Friday calls for something special'**
   String get suggestionFridayTitle;
 
   /// No description provided for @suggestionFridaySubtitle.
@@ -425,7 +425,7 @@ abstract class AppLocalizations {
   /// No description provided for @yourWeekEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your week is looking a little hungry 👀'**
+  /// **'Your week is looking a little hungry'**
   String get yourWeekEmptyTitle;
 
   /// No description provided for @yourWeekEmptySubtitle.
@@ -2729,7 +2729,7 @@ abstract class AppLocalizations {
   /// No description provided for @progressCelebrationTitle.
   ///
   /// In en, this message translates to:
-  /// **'Amazing progress! 🎉'**
+  /// **'Amazing progress!'**
   String get progressCelebrationTitle;
 
   /// No description provided for @progressCloserToGoalMessage.

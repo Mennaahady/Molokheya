@@ -21,7 +21,6 @@ import '../../widgets/cooked_section.dart';
 import '../../widgets/day_labels.dart';
 import '../../widgets/format_quantity.dart';
 import '../../widgets/gradient_app_bar.dart';
-import '../../widgets/meal_medallion.dart';
 import '../../widgets/ingredient_substitution_button.dart';
 import '../../widgets/premium_guard.dart';
 import '../../widgets/recipe_cost_section.dart';
@@ -164,16 +163,9 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          // Landing spot for the medallion flying in from the meal card,
-          // and the screen's only visual anchor — before this the page
-          // opened straight into italic description text.
-          Center(
-            child: Hero(
-              tag: mealMedallionHeroTag(meal.id),
-              child: MealMedallion(category: meal.category, size: 112),
-            ),
-          ),
-          const SizedBox(height: 12),
+          // The category label alone opens the page. The round mark that
+          // used to sit above it was a food pictogram, which read as a
+          // sticker against an identity that has no illustration anywhere.
           Center(
             child: Text(
               labelForMealCategory(l10n, meal.category),
