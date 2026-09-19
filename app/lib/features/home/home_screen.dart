@@ -16,6 +16,7 @@ import '../../data/repositories/nutrition_profile_repository.dart';
 import '../../data/repositories/plan_repository.dart';
 import '../../data/repositories/shopping_list_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/fade_slide_in.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/meal_card.dart';
 import '../../widgets/molokheya_plus_icon.dart' show GoldPlusBadge;
@@ -91,6 +92,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     if (!changed && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.noAlternativeMealMessage)));
     }
+  }
+
+  /// Staggers the home sections in using the app's one standard arrival
+  /// motion ([FadeSlideIn]) rather than a second, competing one. The delay
+  /// comes from a fixed section index, not the child's position in the
+  /// list, so the conditional search-results block appearing mid-list
+  /// doesn't reshuffle everyone's timing. The [ValueKey] keeps each
+  /// section's controller alive across rebuilds, so typing in the search
+  /// field never replays the entrance. Clamped so the last section still
+  /// lands under half a second.
+  Widget _section(String id, int step, Widget child) {
+    return FadeSlideIn(
+      key: ValueKey('home-section-$id'),
+      delay: Duration(milliseconds: step.clamp(0, 8) * 55),
+      child: child,
+    );
   }
 
   @override
@@ -172,10 +189,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
           return ListView(
             children: [
-              const Padding(
+              _section('hero', 0, const Padding(
                 padding: EdgeInsets.fromLTRB(20, 20, 20, 4),
                 child: HomeHeroSection(),
-              ),
+              )),
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
                 child: TextField(
@@ -205,18 +222,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           ],
                         ),
                 ),
-              Padding(
+              _section('for-you-heading', 1, Padding(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
                 child: Text(l10n.forYouTodayTitle, style: Theme.of(context).textTheme.titleMedium),
-              ),
-              Padding(
+              )),
+              _section('today-suggestion', 2, Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: TodaySuggestionCard(
                   suggestion: suggestion,
                   relatedMeal: suggestion.mealId != null ? mealsById[suggestion.mealId] : null,
                   onCta: () => _openSuggestion(context, suggestion),
                 ),
-              ),
+              )),
               if (meals.isNotEmpty) ...[
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
@@ -245,15 +262,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   onMealTap: (meal) => context.push('/meal/${meal.id}'),
                 ),
               ],
-              Padding(
+              _section('budget-finder', 4, Padding(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
                 child: BudgetMealFinderCard(onTap: () => context.push('/budget-meal-finder')),
-              ),
-              Padding(
+              )),
+              _section('week-heading', 5, Padding(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
                 child: Text(l10n.yourWeekTitle, style: Theme.of(context).textTheme.titleMedium),
-              ),
-              Padding(
+              )),
+              _section('week-preview', 6, Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: WeekPlannerPreview(
                   upcoming: upcoming,
@@ -261,22 +278,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   onMealTap: (meal) => context.push('/meal/${meal.id}'),
                   onViewPlanner: () => context.go('/planner'),
                 ),
-              ),
-              Padding(
+              )),
+              _section('what-can-i-cook', 7, Padding(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
                 child: WhatCanICookCard(onTap: () => context.push('/what-can-i-cook')),
-              ),
-              Padding(
+              )),
+              _section('category-heading', 8, Padding(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
                 child: Text(l10n.browseByCategoryTitle, style: Theme.of(context).textTheme.titleMedium),
-              ),
-              Padding(
+              )),
+              _section('category-buttons', 9, Padding(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
                 child: CategoryBrowseButtons(
                   meals: meals,
                   onMealTap: (meal) => context.push('/meal/${meal.id}'),
                 ),
-              ),
+              )),
             ],
           );
         },

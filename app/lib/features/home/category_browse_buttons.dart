@@ -64,7 +64,6 @@ class CategoryBrowseButtons extends StatelessWidget {
             _CategoryButton(
               category: category,
               label: labelForMealCategory(l10n, category),
-              count: mealsByCategory[category]!.length,
               onTap: () => _openCategory(context, category, mealsByCategory[category]!),
             ),
       ],
@@ -75,13 +74,11 @@ class CategoryBrowseButtons extends StatelessWidget {
 class _CategoryButton extends StatelessWidget {
   final MealCategory category;
   final String label;
-  final int count;
   final VoidCallback onTap;
 
   const _CategoryButton({
     required this.category,
     required this.label,
-    required this.count,
     required this.onTap,
   });
 
@@ -106,18 +103,6 @@ class _CategoryButton extends StatelessWidget {
               Text(
                 label,
                 style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 15),
-              ),
-              const SizedBox(width: 8),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.25),
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Text(
-                  '$count',
-                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 12),
-                ),
               ),
             ],
           ),

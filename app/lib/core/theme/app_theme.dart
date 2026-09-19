@@ -61,7 +61,28 @@ class AppTheme {
     );
 
     final baseTextTheme = ThemeData(brightness: Brightness.light).textTheme;
-    final cairoTextTheme = GoogleFonts.cairoTextTheme(baseTextTheme);
+    // Headings carry real weight instead of Material's default medium: the
+    // brand voice (see the share card and the site hero) is a heavy name
+    // over a lighter supporting line, and the default scale flattened that
+    // so every screen's title read the same as its body copy.
+    final cairoTextTheme = GoogleFonts.cairoTextTheme(baseTextTheme).copyWith(
+      headlineLarge: GoogleFonts.cairo(
+          fontSize: 30, fontWeight: FontWeight.w800, color: darkColor),
+      headlineMedium: GoogleFonts.cairo(
+          fontSize: 25, fontWeight: FontWeight.w800, color: darkColor),
+      headlineSmall: GoogleFonts.cairo(
+          fontSize: 21, fontWeight: FontWeight.w800, color: darkColor),
+      titleLarge: GoogleFonts.cairo(
+          fontSize: 19, fontWeight: FontWeight.w800, color: darkColor),
+      titleMedium: GoogleFonts.cairo(
+          fontSize: 16.5, fontWeight: FontWeight.w700, color: darkColor),
+      titleSmall: GoogleFonts.cairo(
+          fontSize: 14.5, fontWeight: FontWeight.w700, color: darkColor),
+      bodyLarge: GoogleFonts.cairo(fontSize: 15.5, height: 1.5),
+      bodyMedium: GoogleFonts.cairo(fontSize: 14, height: 1.5),
+      labelLarge: GoogleFonts.cairo(
+          fontSize: 14, fontWeight: FontWeight.w700, letterSpacing: 0.2),
+    );
 
     return ThemeData(
       useMaterial3: true,
@@ -79,16 +100,21 @@ class AppTheme {
           color: colorScheme.onPrimary,
         ),
       ),
+      // Lower elevation with a wider, softer green-tinted shadow: the old
+      // elevation 3 drew a tight dark edge that read as a hard outline on
+      // the cream background. Same shape language, less weight.
       cardTheme: CardThemeData(
-        elevation: 3,
-        shadowColor: primaryGreen.withValues(alpha: 0.25),
+        elevation: 1.5,
+        shadowColor: primaryGreen.withValues(alpha: 0.18),
+        surfaceTintColor: Colors.transparent,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
       ),
       chipTheme: ChipThemeData(
         backgroundColor: colorScheme.secondaryContainer,
         labelStyle: GoogleFonts.cairo(color: colorScheme.onSecondaryContainer),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: const StadiumBorder(),
+        side: BorderSide.none,
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: colorScheme.secondary,
@@ -111,10 +137,71 @@ class AppTheme {
           borderSide: BorderSide(color: colorScheme.primary, width: 2),
         ),
       ),
+      // Buttons had no theme at all, so all 19 screens fell back to
+      // Material defaults while onboarding was hand-styled. These give the
+      // whole app one button language: pill-shaped, Cairo, a comfortable
+      // 48px minimum height for thumbs.
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: primaryGreen,
+          foregroundColor: Colors.white,
+          minimumSize: const Size(0, 48),
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          shape: const StadiumBorder(),
+          textStyle: GoogleFonts.cairo(fontSize: 15, fontWeight: FontWeight.w700),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: primaryGreen,
+          foregroundColor: Colors.white,
+          elevation: 1.5,
+          shadowColor: primaryGreen.withValues(alpha: 0.3),
+          minimumSize: const Size(0, 48),
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          shape: const StadiumBorder(),
+          textStyle: GoogleFonts.cairo(fontSize: 15, fontWeight: FontWeight.w700),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: primaryGreen,
+          minimumSize: const Size(0, 48),
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          side: BorderSide(color: primaryGreen.withValues(alpha: 0.45), width: 1.5),
+          shape: const StadiumBorder(),
+          textStyle: GoogleFonts.cairo(fontSize: 15, fontWeight: FontWeight.w700),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: primaryGreen,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          shape: const StadiumBorder(),
+          textStyle: GoogleFonts.cairo(fontSize: 14, fontWeight: FontWeight.w700),
+        ),
+      ),
+      dividerTheme: DividerThemeData(
+        color: primaryGreen.withValues(alpha: 0.12),
+        thickness: 1,
+        space: 1,
+      ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: colorScheme.surface,
-        indicatorColor: colorScheme.primaryContainer,
+        indicatorColor: accentGold.withValues(alpha: 0.28),
         elevation: 0,
+        height: 68,
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => GoogleFonts.cairo(
+            fontSize: 12,
+            fontWeight: states.contains(WidgetState.selected)
+                ? FontWeight.w700
+                : FontWeight.w600,
+            color: states.contains(WidgetState.selected)
+                ? primaryGreen
+                : primaryGreen.withValues(alpha: 0.65),
+          ),
+        ),
       ),
     );
   }

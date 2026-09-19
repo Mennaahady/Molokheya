@@ -12,19 +12,50 @@ import '../core/theme/app_theme.dart';
 class MolokheyaLogo extends StatelessWidget {
   final double size;
 
-  const MolokheyaLogo({super.key, this.size = 96});
+  /// Draws the mark as the rounded square it actually is, with a soft
+  /// drop shadow, instead of clipping it to a circle.
+  ///
+  /// This is the shape people already associate with the app: it's the
+  /// launcher icon on their home screen and the mark on the link preview
+  /// card when the site is shared. Circle-clipping made the in-app badge
+  /// the only place the logo looked different. Used on the brand moments
+  /// (onboarding, splash); small chrome like the app bar keeps the circle,
+  /// where a squircle reads as a stray rounded rectangle.
+  final bool rounded;
+
+  const MolokheyaLogo({super.key, this.size = 96, this.rounded = false});
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    final image = Image.asset('assets/icon/icon.png', fit: BoxFit.cover);
+
+    if (!rounded) {
+      return SizedBox(
+        width: size,
+        height: size,
+        child: ClipOval(child: image),
+      );
+    }
+
+    // Corner radius as a fraction of the size, so the curve stays visually
+    // identical whether the mark is 64px in a splash or 120px in onboarding.
+    final radius = size * 0.23;
+    return Container(
       width: size,
       height: size,
-      // The source file itself is a rounded square (used as-is for the
-      // Android/iOS/web icon files); clipped to a circle here so the
-      // in-app badge reads as a circular mark rather than showing the
-      // square's corners.
-      child: ClipOval(
-        child: Image.asset('assets/icon/icon.png', fit: BoxFit.cover),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(radius),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.28),
+            blurRadius: size * 0.18,
+            offset: Offset(0, size * 0.06),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: image,
       ),
     );
   }

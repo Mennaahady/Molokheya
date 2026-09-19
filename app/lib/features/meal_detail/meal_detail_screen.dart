@@ -21,6 +21,7 @@ import '../../widgets/cooked_section.dart';
 import '../../widgets/day_labels.dart';
 import '../../widgets/format_quantity.dart';
 import '../../widgets/gradient_app_bar.dart';
+import '../../widgets/meal_medallion.dart';
 import '../../widgets/ingredient_substitution_button.dart';
 import '../../widgets/premium_guard.dart';
 import '../../widgets/recipe_cost_section.dart';
@@ -163,6 +164,27 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          // Landing spot for the medallion flying in from the meal card,
+          // and the screen's only visual anchor — before this the page
+          // opened straight into italic description text.
+          Center(
+            child: Hero(
+              tag: mealMedallionHeroTag(meal.id),
+              child: MealMedallion(category: meal.category, size: 112),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Center(
+            child: Text(
+              labelForMealCategory(l10n, meal.category),
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: colorForMealCategory(meal.category),
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.6,
+                  ),
+            ),
+          ),
+          const SizedBox(height: 20),
           if (meal.description(languageCode).isNotEmpty) ...[
             Text(
               meal.description(languageCode),
