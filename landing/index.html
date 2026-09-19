@@ -3,9 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Molokheya: Coming Soon</title>
-  <meta name="description" content="Molokheya, your Egyptian meal-planning app. Coming soon.">
+  <title>Molokheya: Real Egyptian meal planning, on your phone</title>
+  <meta name="description" content="Plan your week with real Egyptian recipes. Weekly meal plans, automatic shopping lists, nutrition and cost estimates. Free to start, bilingual, and it installs straight to your home screen.">
+  <link rel="canonical" href="https://molokheya-landing.web.app/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta name="theme-color" content="#1E8449">
+
+  <!-- Social cards: links shared on WhatsApp / Facebook / X render with a preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Molokheya">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_EG">
+  <meta property="og:url" content="https://molokheya-landing.web.app/">
+  <meta property="og:title" content="Molokheya: Real Egyptian meal planning, on your phone">
+  <meta property="og:description" content="Real Egyptian recipes, weekly plans, and a shopping list that builds itself. Free to start. Install it on your home screen in seconds.">
+  <meta property="og:image" content="https://molokheya-landing.web.app/assets/icon.png">
+  <meta property="og:image:alt" content="Molokheya app icon">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Molokheya: Real Egyptian meal planning, on your phone">
+  <meta name="twitter:description" content="Real Egyptian recipes, weekly plans, and a shopping list that builds itself. Free to start. عربي &amp; English.">
+  <meta name="twitter:image" content="https://molokheya-landing.web.app/assets/icon.png">
 
   <!-- Google Analytics (GA4) — same property the app uses -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KWGSL5C8GG"></script>
@@ -21,7 +38,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary-green: #1E4D2B;
+      --primary-green: #1E8449;
       --secondary-green: #2F6B3A;
       --accent-gold: #F4C542;
       --cream: #FFF8EE;
@@ -178,7 +195,12 @@
     .nav-links a.active::after { width: 100%; }
 
     @media (max-width: 620px) {
-      .nav-links { display: none; }
+      /* Hide the section links on mobile, but keep the CTA: it is the only
+         persistent way back to the app once the hero scrolls out of view. */
+      .nav-links { display: flex; gap: 0; }
+      .nav-links li { display: none; }
+      .nav-links li.nav-cta-item { display: block; }
+      .nav-cta { font-size: 12px; padding: 7px 15px; }
     }
 
     /* ---------- hero ---------- */
@@ -287,6 +309,13 @@
       width: 24px;
       height: 1px;
       background: rgba(244, 197, 66, 0.5);
+    }
+    .hero-tagline {
+      font-size: clamp(16px, 2.3vw, 18px);
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 470px;
+      margin: 0 auto 30px;
     }
     .scroll-cue {
       display: inline-flex;
@@ -579,63 +608,188 @@
     }
     .plus-list .check svg { width: 11px; height: 11px; }
 
-    /* ---------- notify-me (small, inline in footer) ---------- */
-    .footer-notify {
-      display: flex;
+    /* ---------- buttons ---------- */
+    .btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .notify-form {
-      display: flex;
-      gap: 6px;
-    }
-    .notify-form input {
-      width: 150px;
-      padding: 5px 10px;
+      gap: 9px;
+      padding: 14px 26px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-      font-family: 'Cairo', sans-serif;
-      font-size: 11px;
-      outline: none;
-      transition: border-color 0.2s ease;
-    }
-    .notify-form input::placeholder { color: rgba(255, 255, 255, 0.45); }
-    .notify-form input:focus { border-color: var(--accent-gold); }
-    .notify-form button {
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: none;
-      background: var(--accent-gold);
-      color: var(--dark);
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
-      font-size: 11px;
+      font-size: 15px;
+      text-decoration: none;
       cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.16s ease, box-shadow 0.22s ease,
+                  background-color 0.22s ease, border-color 0.22s ease;
+    }
+    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .btn-primary {
+      background: var(--accent-gold);
+      color: var(--dark);
+      box-shadow: 0 10px 26px rgba(244, 197, 66, 0.28);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(244, 197, 66, 0.4);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-2px);
+    }
+    .btn-solid {
+      background: var(--primary-green);
+      color: var(--cream);
+      box-shadow: 0 10px 26px rgba(30, 77, 43, 0.28);
+    }
+    .btn-solid:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(30, 77, 43, 0.4);
+    }
+    .btn:focus-visible {
+      outline: 3px solid var(--accent-gold);
+      outline-offset: 3px;
+    }
+
+    /* ---------- hero call-to-action ---------- */
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 0 18px;
+    }
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 18px;
+      margin: 0 0 34px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .hero-trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-trust .tick {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+    }
+
+    /* ---------- nav CTA ---------- */
+    .nav-cta {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--accent-gold);
+      color: var(--dark) !important;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
       white-space: nowrap;
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      transition: transform 0.15s ease;
     }
-    .notify-form button:hover { transform: translateY(-1px); }
-    .notify-form button:disabled {
-      opacity: 0.6;
-      cursor: default;
-      transform: none;
+    .nav-cta:hover { transform: translateY(-1px); }
+
+    /* ---------- install / everywhere ---------- */
+    .install {
+      padding: 76px 24px;
+      background: var(--cream);
     }
-    .notify-status {
-      min-height: 14px;
-      font-size: 11px;
-      margin: -6px 0 12px;
+    .install-card {
+      max-width: 880px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 40px 34px;
       text-align: center;
-      color: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 10px 30px rgba(30, 77, 43, 0.1);
+      border: 1px solid rgba(30, 77, 43, 0.08);
     }
-    .notify-status.error { color: #ffb0a8; }
-    .notify-status.success { color: var(--accent-gold); font-weight: 700; }
-    @media (max-width: 380px) {
-      .footer-notify { flex-direction: column; }
-      .notify-form input { width: 200px; }
+    .install-card h2 {
+      font-size: clamp(22px, 3.4vw, 28px);
+      font-weight: 800;
+      margin: 0 0 10px;
+      color: var(--primary-green);
+    }
+    .install-card > p {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: rgba(18, 32, 22, 0.75);
+      max-width: 560px;
+      margin: 0 auto 30px;
+    }
+    .platforms {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      text-align: left;
+    }
+    .platform {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--cream);
+      border: 1px solid rgba(30, 77, 43, 0.1);
+    }
+    .platform svg {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .platform h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-green);
+    }
+    .platform p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: rgba(18, 32, 22, 0.7);
+    }
+
+    /* ---------- closing CTA ---------- */
+    .cta-final {
+      padding: 82px 24px;
+      text-align: center;
+      background: linear-gradient(160deg, var(--primary-green), var(--dark) 88%);
+      color: #ffffff;
+    }
+    .cta-final h2 {
+      font-size: clamp(24px, 4vw, 33px);
+      font-weight: 800;
+      margin: 0 0 10px;
+      max-width: 620px;
+      margin-inline: auto;
+    }
+    .cta-final .ar {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent-gold);
+      margin: 0 0 30px;
+    }
+    .cta-final .fine {
+      margin: 18px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.55);
     }
 
     /* ---------- footer ---------- */
@@ -711,6 +865,7 @@
       <li><a href="#features" data-nav="features">Features</a></li>
       <li><a href="#how-it-works" data-nav="how-it-works">How it works</a></li>
       <li><a href="#plus" data-nav="plus">Molokheya+</a></li>
+      <li class="nav-cta-item"><a href="https://molokheyaapp.web.app" class="nav-cta" data-cta="nav">Open app</a></li>
     </ul>
   </nav>
 
@@ -718,7 +873,7 @@
     <div class="hero-texture"></div>
     <div class="hero-glow"></div>
     <div class="hero-content">
-      <span class="badge">Coming Soon</span>
+      <span class="badge">Now live</span>
       <div class="logo-ring">
         <img src="assets/icon.png" alt="Molokheya logo">
       </div>
@@ -728,8 +883,24 @@
 
       <p class="hero-motto">Made in Egypt, for Egyptian kitchens</p>
 
+      <p class="hero-tagline">Plan your week around real Egyptian food, and let the shopping list write itself.</p>
+
+      <div class="hero-cta">
+        <a href="https://molokheyaapp.web.app" class="btn btn-primary" data-cta="hero-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Open Molokheya
+        </a>
+        <a href="#how-it-works" class="btn btn-ghost">See how it works</a>
+      </div>
+
+      <div class="hero-trust">
+        <span><i class="tick"></i>Free to start</span>
+        <span><i class="tick"></i>Apple &amp; Android</span>
+        <span><i class="tick"></i>عربي &amp; English</span>
+      </div>
+
       <a href="#intro" class="scroll-cue">
-        See what's coming
+        Take a look
         <span class="chevron"></span>
       </a>
     </div>
@@ -861,14 +1032,65 @@
     </div>
   </section>
 
-  <footer>
-    <div class="footer-notify">
-      <form class="notify-form" id="notify-form" novalidate>
-        <input type="email" id="notify-email" placeholder="you@example.com" autocomplete="email" required>
-        <button type="submit">Notify Me</button>
-      </form>
+  <section class="install" id="get">
+    <div class="install-card reveal">
+      <h2>Works on the phone you already have</h2>
+      <p>Install Molokheya straight from your browser. It sits on your home screen and opens full screen, like any other app. Takes a few seconds.</p>
+      <div class="platforms">
+        <div class="platform">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--secondary-green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M11 18h2"/>
+          </svg>
+          <div>
+            <h3>iPhone</h3>
+            <p>Open in Safari, tap Share, then <strong>Add to Home Screen</strong>.</p>
+          </div>
+        </div>
+        <div class="platform">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--secondary-green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M9 6h6"/>
+          </svg>
+          <div>
+            <h3>Android</h3>
+            <p>Open in Chrome, tap the menu, then <strong>Install app</strong>.</p>
+          </div>
+        </div>
+        <div class="platform">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--secondary-green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>
+          </svg>
+          <div>
+            <h3>Computer</h3>
+            <p>Just open the link. Your plan syncs to whatever you sign in on.</p>
+          </div>
+        </div>
+      </div>
+      <!--
+        PLAY STORE BADGE SLOT — enable the day the Play listing goes live.
+        Uncomment, drop the real listing URL in, and delete this comment.
+        Do not enable early: a dead store link costs more trust than no link.
+
+      <div class="hero-cta" style="margin-top: 30px;">
+        <a href="https://play.google.com/store/apps/details?id=com.molokheya.app"
+           class="btn btn-solid" data-cta="play-store">Get it on Google Play</a>
+      </div>
+      -->
     </div>
-    <p class="notify-status" id="notify-status" aria-live="polite"></p>
+  </section>
+
+  <section class="cta-final">
+    <h2>Your next week of meals is about ten minutes away.</h2>
+    <p class="ar">أكل أسبوعك كله متخطط في عشر دقايق</p>
+    <div class="hero-cta">
+      <a href="https://molokheyaapp.web.app" class="btn btn-primary" data-cta="footer-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Open Molokheya
+      </a>
+    </div>
+    <p class="fine">Free to start. Molokheya+ is an optional paid upgrade.</p>
+  </section>
+
+  <footer>
     <div class="footer-row">
       <div class="footer-links">
         <a href="mailto:support@molokheya-app.com" id="support-link">Support</a>
@@ -933,6 +1155,15 @@
       }, 260);
     }, 2400);
 
+    // ---- CTA click tracking (GA4) ----
+    document.querySelectorAll('[data-cta]').forEach((el) => {
+      el.addEventListener('click', () => {
+        if (typeof gtag === 'function') {
+          gtag('event', 'open_app_click', { placement: el.dataset.cta });
+        }
+      });
+    });
+
     // ---- support link: copy the address too, in case there's no default mail app ----
     const supportLink = document.getElementById('support-link');
     const toast = document.getElementById('toast');
@@ -959,50 +1190,5 @@
     }
   </script>
 
-  <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js';
-    import { getFirestore, collection, addDoc } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js';
-
-    const firebaseConfig = {
-      apiKey: 'AIzaSyCI2j2cokyvshgjQxueci49G3TYJod4Vh8',
-      authDomain: 'molokheyaapp.firebaseapp.com',
-      projectId: 'molokheyaapp',
-      storageBucket: 'molokheyaapp.firebasestorage.app',
-      messagingSenderId: '404650605740',
-      appId: '1:404650605740:web:aa4223908c81c51a87f309',
-    };
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    const notifyForm = document.getElementById('notify-form');
-    const emailInput = document.getElementById('notify-email');
-    const status = document.getElementById('notify-status');
-    const submitBtn = notifyForm.querySelector('button');
-    const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-
-    notifyForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = emailInput.value.trim();
-      if (!emailPattern.test(email)) {
-        status.textContent = 'Please enter a valid email address.';
-        status.className = 'notify-status error';
-        return;
-      }
-      submitBtn.disabled = true;
-      status.textContent = '';
-      status.className = 'notify-status';
-      try {
-        await addDoc(collection(db, 'waitlist'), { email, created_at: new Date().toISOString() });
-        notifyForm.reset();
-        status.textContent = "You're on the list. We'll email you at launch.";
-        status.className = 'notify-status success';
-        submitBtn.textContent = 'Added';
-      } catch (err) {
-        status.textContent = 'Something went wrong. Please try again.';
-        status.className = 'notify-status error';
-        submitBtn.disabled = false;
-      }
-    });
-  </script>
 </body>
 </html>

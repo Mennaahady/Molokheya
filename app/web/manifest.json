@@ -3,7 +3,7 @@
     "short_name": "Molokheya",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#FFF9EC",
+    "background_color": "#FFF8EE",
     "theme_color": "#1E8449",
     "description": "Weekly meal prep planner for common Egyptian meals.",
     "orientation": "portrait-primary",

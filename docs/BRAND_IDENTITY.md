@@ -17,7 +17,7 @@ The app and website share the exact same hex values — one palette, two files.
 
 | Name | Hex | Role |
 |---|---|---|
-| Primary green | `#1E4D2B` | Hero/brand color — app bars, primary buttons, main-dish category accent |
+| Primary green | `#1E8449` | Hero/brand color — app bars, primary buttons, main-dish category accent |
 | Secondary green | `#2F6B3A` | Secondary accent — used often (FAB, highlights, side-dish category accent) |
 | Accent gold | `#F4C542` | Sparing accent only, never large fills — Molokheya+ badge, breakfast category accent, CTA highlights |
 | Cream | `#FFF8EE` | Background surface (both light backgrounds) |
@@ -27,7 +27,9 @@ The app and website share the exact same hex values — one palette, two files.
 | Flag red | `#CE1126` | Errors/warnings only — taken from the Egyptian flag, not a general accent |
 | Blue | `#1C6EA4` | Defined on the website (`--blue`) but currently unused — reserved, not wired to anything yet |
 
-Design intent (from the in-code comments): a **premium, understated palette** — a deep richer green as the hero color rather than a bright "vegetable green," gold reserved for small sparing accents rather than big fills.
+Design intent (from the in-code comments): a **confident, vivid palette** — a bright emerald green as the hero color, chosen for distinctive on-screen presence and to stand apart from competitors trading on a similar deep forest green; gold reserved for small sparing accents rather than big fills.
+
+> **Note:** the hero green moved from `#1E4D2B` (deep forest) to `#1E8449` (bright emerald) in September 2026, a deliberate reversal of the earlier "deep, not vegetable-green" direction. Differentiation from copycat competitors was the driver. Gold-as-accent-only, Cairo typography and the rounded/soft-elevation shape language are unchanged.
 
 ## Typography
 
@@ -64,15 +66,15 @@ Design intent (from the in-code comments): a **premium, understated palette** �
 
 Paste the block below (plus this whole file) into a new Claude Code conversation to brief it on the identity before asking for UI/design work:
 
-> Molokheya is an Egyptian meal-planning app (free tier + a paid "Molokheya+" tier) built in Flutter, deployed to iOS, Android, and web. The brand identity is premium and understated, not playful or bright — think a deep, rich green rather than a "fresh vegetable" green, with gold used only as a sparing accent (badges, small highlights) and never as a large fill. Typography is Cairo everywhere (app and website), chosen for full native-quality Arabic + Latin support since the app is bilingual, not translated-as-an-afterthought.
+> Molokheya is an Egyptian meal-planning app (free tier + a paid "Molokheya+" tier) built in Flutter, deployed to iOS, Android, and web. The brand identity leads with a bright, confident emerald green chosen to be distinctive and hard to mistake for a competitor, with gold used only as a sparing accent (badges, small highlights) and never as a large fill. Typography is Cairo everywhere (app and website), chosen for full native-quality Arabic + Latin support since the app is bilingual, not translated-as-an-afterthought.
 >
-> The existing palette (already shared identically between the app and the marketing website) is: primary green `#1E4D2B`, secondary green `#2F6B3A`, accent gold `#F4C542`, cream `#FFF8EE` (background), dark `#122016` (deep contrast/text), terracotta `#B5502E` and berry `#B5335C` (used as meal-category accents), and flag red `#CE1126` reserved strictly for errors/warnings (pulled from the Egyptian flag, not a general-purpose color).
+> The existing palette (already shared identically between the app and the marketing website) is: primary green `#1E8449`, secondary green `#2F6B3A`, accent gold `#F4C542`, cream `#FFF8EE` (background), dark `#122016` (deep contrast/text), terracotta `#B5502E` and berry `#B5335C` (used as meal-category accents), and flag red `#CE1126` reserved strictly for errors/warnings (pulled from the Egyptian flag, not a general-purpose color).
 >
 > UI shape language: rounded cards (20px radius) and inputs (14px radius), soft elevation with a green-tinted shadow rather than flat/sharp edges, Material 3 as the component base on the app side.
 >
 > Because this is a single Flutter codebase, iOS and Android share one theme file (`app/lib/core/theme/app_theme.dart`) — there is no separate native styling to reconcile. The website (`landing/index.html`) is a self-contained static HTML file with the same palette as CSS custom properties.
 >
-> When proposing changes, keep: the deep-green-not-bright-green direction, gold as accent-only, Cairo typography, and the rounded/soft-elevation shape language — unless I explicitly ask you to change the brand direction itself rather than execute within it.
+> When proposing changes, keep: the bright-emerald hero green, gold as accent-only, Cairo typography, and the rounded/soft-elevation shape language — unless I explicitly ask you to change the brand direction itself rather than execute within it.
 
 ---
 

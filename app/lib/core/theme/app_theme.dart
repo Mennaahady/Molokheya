@@ -14,9 +14,10 @@ class AppScrollBehavior extends MaterialScrollBehavior {
       };
 }
 
-/// Premium, understated palette: a deep richer green (not the bright
-/// "vegetable green" of the original brand pass) as the hero color, a
-/// slightly lighter green as the secondary accent (used often — buttons,
+/// Confident, vivid palette: a bright emerald green as the hero color,
+/// chosen for distinctive on-screen presence and to stand apart from
+/// competitors trading on a similar deep forest green. A deeper green
+/// serves as the secondary accent (used often — buttons,
 /// FAB, highlights), and gold reserved for sparing accents rather than large
 /// fills. Typeface is Cairo (Google Fonts), which has full Arabic + Latin
 /// support and enough personality to not read as a default Material app.
@@ -26,7 +27,7 @@ class AppScrollBehavior extends MaterialScrollBehavior {
 class AppTheme {
   AppTheme._();
 
-  static const Color primaryGreen = Color(0xFF1E4D2B);
+  static const Color primaryGreen = Color(0xFF1E8449);
   static const Color secondaryGreen = Color(0xFF2F6B3A);
   static const Color accentGold = Color(0xFFF4C542);
   static const Color cream = Color(0xFFFFF8EE);
