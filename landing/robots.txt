@@ -1,0 +1,8 @@
+# Molokheya landing page
+# The app itself (molokheyaapp.web.app) is a Flutter SPA and carries its own
+# noindex: it renders to canvas, so there is nothing there for a crawler to read.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://molokheya-landing.web.app/sitemap.xml

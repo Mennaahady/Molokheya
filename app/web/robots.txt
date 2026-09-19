@@ -1,0 +1,6 @@
+# The app shell is deliberately noindex (see the robots meta tag in index.html):
+# Flutter renders to canvas, so a crawler sees an empty page.
+# Crawling is allowed on purpose, so that the noindex tag can actually be read.
+
+User-agent: *
+Allow: /

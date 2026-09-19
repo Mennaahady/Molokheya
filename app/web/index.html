@@ -20,6 +20,26 @@
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Weekly meal prep planner for common Egyptian meals.">
 
+  <!-- SEO: the app shell is deliberately noindex. Flutter renders to canvas, so
+       a crawler sees a blank page; indexing it would only put a thin, empty
+       result next to the landing page. Social scrapers ignore robots meta, so
+       the cards below still render when the app link is shared on WhatsApp. -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://molokheyaapp.web.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Molokheya">
+  <meta property="og:url" content="https://molokheyaapp.web.app/">
+  <meta property="og:title" content="Molokheya: Real Egyptian meal planning, on your phone">
+  <meta property="og:description" content="Real Egyptian recipes, weekly plans, and a shopping list that builds itself. Free to start. Install it on your home screen in seconds.">
+  <meta property="og:image" content="https://molokheya-landing.web.app/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Molokheya: real Egyptian meal planning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Molokheya: Real Egyptian meal planning, on your phone">
+  <meta name="twitter:description" content="Real Egyptian recipes, weekly plans, and a shopping list that builds itself. Free to start.">
+  <meta name="twitter:image" content="https://molokheya-landing.web.app/assets/og-card.png">
+
   <!-- Required by google_sign_in_web — without this, GoogleSignIn().signIn()
        throws "Null check operator used on a null value" on web. This is the
        auto-provisioned Web client id for this Firebase project (client_type

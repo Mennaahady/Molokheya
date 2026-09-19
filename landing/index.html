@@ -17,12 +17,17 @@
   <meta property="og:url" content="https://molokheya-landing.web.app/">
   <meta property="og:title" content="Molokheya: Real Egyptian meal planning, on your phone">
   <meta property="og:description" content="Real Egyptian recipes, weekly plans, and a shopping list that builds itself. Free to start. Install it on your home screen in seconds.">
-  <meta property="og:image" content="https://molokheya-landing.web.app/assets/icon.png">
-  <meta property="og:image:alt" content="Molokheya app icon">
+  <meta property="og:image" content="https://molokheya-landing.web.app/assets/og-card.png">
+  <meta property="og:image:secure_url" content="https://molokheya-landing.web.app/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Molokheya: real Egyptian meal planning">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Molokheya: Real Egyptian meal planning, on your phone">
   <meta name="twitter:description" content="Real Egyptian recipes, weekly plans, and a shopping list that builds itself. Free to start. عربي &amp; English.">
-  <meta name="twitter:image" content="https://molokheya-landing.web.app/assets/icon.png">
+  <meta name="twitter:image" content="https://molokheya-landing.web.app/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Molokheya: real Egyptian meal planning">
 
   <!-- Google Analytics (GA4) — same property the app uses -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KWGSL5C8GG"></script>
@@ -31,6 +36,71 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-KWGSL5C8GG');
+  </script>
+
+
+  <!-- Structured data: lets Google understand this is an app, not an article.
+       Deliberately no aggregateRating or review count, because there are none
+       yet and inventing them is a manual-action risk. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://molokheya-landing.web.app/#org",
+        "name": "Molokheya",
+        "alternateName": "ملوخية",
+        "url": "https://molokheya-landing.web.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://molokheya-landing.web.app/assets/icon.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://molokheya-landing.web.app/#website",
+        "url": "https://molokheya-landing.web.app/",
+        "name": "Molokheya",
+        "inLanguage": ["en", "ar-EG"],
+        "publisher": { "@id": "https://molokheya-landing.web.app/#org" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://molokheya-landing.web.app/#app",
+        "name": "Molokheya",
+        "alternateName": "ملوخية",
+        "url": "https://molokheyaapp.web.app",
+        "installUrl": "https://molokheyaapp.web.app",
+        "applicationCategory": "LifestyleApplication",
+        "applicationSubCategory": "Meal planning",
+        "operatingSystem": "Web, Android, iOS",
+        "browserRequirements": "Requires JavaScript.",
+        "inLanguage": ["en", "ar-EG"],
+        "description": "Plan your week around real Egyptian recipes. Weekly meal plans, automatic shopping lists, nutrition and cost estimates. Free to start, bilingual, and it installs to your home screen.",
+        "image": "https://molokheya-landing.web.app/assets/og-card.png",
+        "featureList": [
+          "Curated catalog of real Egyptian home recipes",
+          "Weekly meal plans",
+          "Shopping lists generated from your plan, scaled to your servings",
+          "Personalized calorie and macro targets",
+          "Cost estimates and budget-aware meal search",
+          "Arabic and English"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "name": "Molokheya",
+          "price": "0",
+          "priceCurrency": "EGP",
+          "availability": "https://schema.org/InStock",
+          "description": "Free to start. Molokheya+ is an optional paid upgrade."
+        },
+        "publisher": { "@id": "https://molokheya-landing.web.app/#org" }
+      }
+    ]
+  }
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
