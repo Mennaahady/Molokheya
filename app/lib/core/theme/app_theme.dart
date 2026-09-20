@@ -43,21 +43,15 @@ class AppTheme {
   static const Color flagRed = Color(0xFFCE1126); // Egyptian flag red, kept for warnings/errors
 
   // Per-category accents (meal categories + a couple not otherwise covered).
-  // One green stepped through lightness, rather than five competing hues.
-  // The old set (gold, two greens, terracotta, berry) read as a rainbow,
-  // and putting accent gold on a whole category put it in large fills,
-  // which the brand reserves for small accents. These share the brand
-  // green's hue (145) and saturation (0.63) and differ only in lightness,
-  // so categories stay tellable apart while reading as one family.
-  //
-  // Every tone clears 4.5:1 both as a solid fill under white text (the
-  // category buttons) and as text or an icon on cream (the discs and
-  // cards), so the scale is safe wherever a category colour is used.
-  static const Color categoryBreakfast = Color(0xFF1A7440);
-  static const Color categoryMainDish = Color(0xFF176437);
-  static const Color categorySide = Color(0xFF13532E);
-  static const Color categorySoupStew = Color(0xFF0F4225);
-  static const Color categoryDessert = Color(0xFF0B321C);
+  // Every category is the brand green. A five tone scale was tried and
+  // dropped: it read as five different greens on a phone, and the site has
+  // exactly three greens in total. Categories are told apart by their
+  // labels, not by colour.
+  static const Color categoryBreakfast = primaryGreen;
+  static const Color categoryMainDish = primaryGreen;
+  static const Color categorySide = primaryGreen;
+  static const Color categorySoupStew = primaryGreen;
+  static const Color categoryDessert = primaryGreen;
 
   static const double cardRadius = 20;
   static const double inputRadius = 14;
@@ -76,6 +70,21 @@ class AppTheme {
       error: flagRed,
       onError: Colors.white,
       surface: cream,
+      // ColorScheme.fromSeed derives a whole tonal palette from the brand
+      // green, which is where the app's stray greens came from: every one
+      // of these slots was a slightly different algorithmic green, and
+      // onSurfaceVariant alone is used in 53 places. Pinned to the site's
+      // own neutrals so secondary text, fills and rules are warm greys on
+      // cream rather than yet more greens.
+      onSurfaceVariant: const Color(0xFF6B6558),
+      surfaceContainerHighest: const Color(0xFFF3EADA),
+      secondaryContainer: const Color(0xFFEFE7D7),
+      onSecondaryContainer: darkColor,
+      primaryContainer: primaryGreen,
+      onPrimaryContainer: Colors.white,
+      outline: const Color(0xFFD8CBB0),
+      outlineVariant: const Color(0xFFE7DCC6),
+      onSurface: darkColor,
     );
 
     final baseTextTheme = ThemeData(brightness: Brightness.light).textTheme;
