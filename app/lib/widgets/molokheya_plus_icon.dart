@@ -20,7 +20,9 @@ class GoldPlusBadge extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: const BoxDecoration(color: AppTheme.accentGold, shape: BoxShape.circle),
+      // The sheen, not flat gold, so every "+" in the app matches the one on
+      // the Molokheya+ card. Dark on it holds 6.27:1 at worst.
+      decoration: const BoxDecoration(gradient: AppTheme.goldSheen, shape: BoxShape.circle),
       child: Icon(Icons.add, size: size * 0.65, color: AppTheme.darkColor),
     );
   }

@@ -93,9 +93,30 @@ class PremiumGuard extends ConsumerWidget {
                     ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
               const SizedBox(height: 16),
-              FilledButton(
-                onPressed: () => context.go('/subscription'),
-                child: Text(l10n.premiumUnlockCta),
+              // Gold, not the app's green. Every other primary action in the
+              // app is green; this one is the only thing on the screen that
+              // costs money, and a green button made it read as one more
+              // ordinary action. Dark type on the sheen holds between 6.27:1
+              // and 13.43:1, so it is legible wherever the highlight falls.
+              //
+              // Ink carries the gradient and the button keeps its own
+              // semantics on top of it, so this is still a real button to a
+              // screen reader rather than a tappable decoration.
+              Ink(
+                decoration: const BoxDecoration(
+                  gradient: AppTheme.goldSheen,
+                  borderRadius: BorderRadius.all(Radius.circular(999)),
+                ),
+                child: FilledButton(
+                  onPressed: () => context.go('/subscription'),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.transparent,
+                    shadowColor: Colors.transparent,
+                    foregroundColor: AppTheme.darkColor,
+                    shape: const StadiumBorder(),
+                  ),
+                  child: Text(l10n.premiumUnlockCta),
+                ),
               ),
             ],
           ),
