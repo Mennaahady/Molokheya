@@ -55,7 +55,19 @@ Nutrition estimates are for general information only and are not medical advice.
 
 ## Graphics
 
-- **App icon (512x512):** `app/assets/icon/icon.png`, already the right size.
+- **App icon (512x512):** upload `app/web/icons/Icon-512.png`.
+
+  Not `app/assets/icon/icon.png`, which is **1254x1254**: that one is the
+  master that `flutter_launcher_icons` resizes from, not an upload.
+
+  And not `app/web/icons/Icon-maskable-512.png`, which is the right size but
+  has **fully transparent corners**. It is the PWA maskable variant, meant to
+  be cropped by the browser. Play applies its own rounding and masking, so a
+  pre-masked icon gets masked twice and lands looking shrunken with odd edges.
+
+  The file named above is fully opaque with square corners, alpha 255
+  throughout, which is exactly what Play wants. `landing/assets/icon.png` is
+  byte-identical if you need a second copy.
 - **Feature graphic (1024x500):** generate with
   `python tools/store_assets/feature_graphic.py`. Output is gitignored.
 - **Phone screenshots:** 2 to 8, **16:9 or 9:16**, each side 320 to 3840 px.
