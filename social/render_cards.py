@@ -118,20 +118,32 @@ def qty_text(q, unit, t):
 
 # Fats that can be a cooking medium rather than something eaten. A recipe listing
 # a cup or more of these is frying, and counting the whole amount inflates its
-# calories: Ta'meya reads 1304 kcal/serving because 436 g of frying oil is scored
-# in full, when food absorbs only 10 to 15 percent of it. A card puts that number
-# in front of strangers who will check it, so those recipes do not render.
+# calories: Ta'meya once read 1304 kcal/serving because 436 g of frying oil was
+# scored in full, when food absorbs only 10 to 15 percent of it. A card puts that
+# number in front of strangers who will check it, so those recipes do not render.
 #
-# The rule cannot tell a frying bath from a genuinely fat-rich dough, so baked
-# goods land here too. Once a recipe's figure has been verified by hand, add its
-# id to REVIEWED_FAT_OK with a note and it renders again.
+# A fat carrying `consumed_fraction` has already had that judgement made in the
+# seed data -- the share of the listed quantity that reaches the plate -- and the
+# app's nutrition scores only that share. So this weighs only that share too, and
+# Ta'meya's bath counts as the 65 g eaten rather than the 436 g poured. Nothing
+# here needs a list of which recipes were fixed: the next fried recipe is covered
+# the day its fraction is written down.
+#
+# What that leaves held back is fat listed by the cup with nothing saying it is
+# poured away -- Ghorayebah and Kahk, whose ghee is in the dough and is genuinely
+# eaten. Their figures are real, and still deserve a human look before they go on
+# a public card. Once one has been verified, add its id to REVIEWED_FAT_OK.
 FRYING_FATS = {"vegetable_oil", "ghee_samna"}
 FRYING_BATH_GRAMS = 200  # a cup or more is a bath, not a dressing
-REVIEWED_FAT_OK = set()  # e.g. "kahk": butter is in the dough and is eaten
+REVIEWED_FAT_OK = set()  # e.g. "kahk": ghee is in the dough and is eaten
 
 
 def frying_fat_grams(meal, ing_index):
-    """Largest single quantity of a cooking fat in the recipe, in grams."""
+    """Largest single quantity of a cooking fat that is eaten, in grams.
+
+    `consumed_fraction` is absent on nearly every ingredient and means "all of
+    it" when it is, so it reads with a default of 1.0.
+    """
     worst = 0
     for item in meal["ingredients"]:
         if item["ingredient_id"] not in FRYING_FATS:
@@ -139,7 +151,8 @@ def frying_fat_grams(meal, ing_index):
         ing = ing_index[item["ingredient_id"]]
         per_unit = ing.get("grams_per_unit", {}).get(item["unit"],
                                                      1 if item["unit"] == "g" else 0)
-        worst = max(worst, item["quantity"] * per_unit)
+        eaten = item["quantity"] * per_unit * item.get("consumed_fraction", 1.0)
+        worst = max(worst, eaten)
     return worst
 
 
