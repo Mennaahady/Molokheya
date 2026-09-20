@@ -1,113 +1,162 @@
-# Molokheya — Brand Identity Reference
+# Molokheya: brand identity reference
 
-This is the source-of-truth summary for Molokheya's visual identity, plus the exact files that hold it in code. Hand this whole file to another Claude session to work on UI/identity — it's self-contained.
+Regenerated 2026-09-20 from `app/lib/core/theme/app_theme.dart`, `app/pubspec.yaml` and
+`landing/index.html`. Hand this whole file to another Claude session to work on UI or
+identity; it is self-contained.
 
-## Important: iOS and Android share one file
+> **This doc lags the code, and has twice been wrong enough to cause damage.** On
+> 2026-09-20 it still said "Cairo only" six commits after the typeface changed, and it
+> described a five-tone category ramp that the app had already tried and deleted. A session
+> reading it nearly reintroduced five greens to the site on the day the app removed them.
+>
+> **When this file and the code disagree, the code is right.** Open
+> `app/lib/core/theme/app_theme.dart`. Regenerate this doc rather than hand-editing it.
 
-Molokheya's app is built with **Flutter**, a single codebase that renders natively on both iOS and Android. There is no separate iOS theme file and Android theme file — **one Dart file controls color/typography/shape for both platforms simultaneously**:
+## One file controls iOS and Android
 
-- **App (iOS + Android)**: [`app/lib/core/theme/app_theme.dart`](../app/lib/core/theme/app_theme.dart)
-- **Website**: [`landing/index.html`](../landing/index.html) — colors are CSS custom properties in the `:root` block near the top of the `<style>` section (around line 23)
+Molokheya is Flutter: one codebase, rendering natively on both. There is no separate iOS
+theme and Android theme.
 
-Editing `app_theme.dart` changes the look on both iOS and Android at once. There's no third file to find.
+- **App, both platforms:** [`app/lib/core/theme/app_theme.dart`](../app/lib/core/theme/app_theme.dart)
+- **Website:** [`landing/index.html`](../landing/index.html), CSS custom properties in the
+  `:root` block; and [`landing/legal.css`](../landing/legal.css) for privacy and terms
+- **Social cards:** [`social/brand.py`](../social/brand.py), which reads the app's own font
+  files rather than keeping a copy
 
-## Color palette
+## Colour
 
-The app and website share the exact same hex values — one palette, two files.
-
-| Name | Hex | Role |
+| Token | Hex | Role |
 |---|---|---|
-| Primary green | `#1E8449` | Hero/brand color — app bars, gradients, primary buttons, icons. Fills and non-text only |
-| Green text | `#1C7A43` | **Text-only variant.** Anything green set as TEXT on a light surface uses this, never the primary |
-| Secondary green | `#2F6B3A` | Secondary accent — used often (FAB, highlights, side-dish category accent) |
-| Accent gold | `#F4C542` | Sparing accent only, never large fills — Molokheya+ badge, breakfast category accent, CTA highlights |
-| Cream | `#FFF8EE` | Background surface (both light backgrounds) |
-| Dark | `#122016` | Deep text/background contrast color, gradient endpoints |
-| Terracotta | `#B5502E` | Soup/stew category accent (warm, food-adjacent) |
-| Berry | `#B5335C` | Dessert category accent (dusty rose/berry) |
-| Flag red | `#CE1126` | Errors/warnings only — taken from the Egyptian flag, not a general accent |
-| Blue | `#1C6EA4` | Defined on the website (`--blue`) but currently unused — reserved, not wired to anything yet |
+| `primaryGreen` / `--primary-green` | `#1E8449` | The brand. Fills, gradients, app bars, icons. **Never type on a light surface.** |
+| `greenText` / `--green-text` | `#1C7A43` | **Type only.** Green words on a light surface use this. |
+| `secondaryGreen` / `--secondary-green` | `#2F6B3A` | Secondary accent |
+| `accentGold` / `--accent-gold` | `#F4C542` | The one accent. Small marks only |
+| `surfaceLight` / `--surface` | `#FBF6EF` | The light page background |
+| `cream` / `--cream` | `#FFF8EE` | **Not a background any more.** See below |
+| `darkColor` / `--dark` | `#122016` | Deep contrast, type, gradient endpoint |
+| `flagRed` / `--flag-red` | `#CE1126` | Errors and warnings only. From the Egyptian flag, not a general accent |
 
-Design intent (from the in-code comments): a **confident, vivid palette** — a bright emerald green as the hero color, chosen for distinctive on-screen presence and to stand apart from competitors trading on a similar deep forest green; gold reserved for small sparing accents rather than big fills.
+**The brand has exactly three greens.** A five-tone category ramp was built and dropped: it
+read as five different greens on a phone. Every meal category is now `primaryGreen`, and
+categories are told apart by their labels rather than by colour.
 
-> **Note:** the hero green moved from `#1E4D2B` (deep forest) to `#1E8449` (bright emerald) in September 2026, a deliberate reversal of the earlier "deep, not vegetable-green" direction. Differentiation from copycat competitors was the driver. Gold-as-accent-only, Cairo typography and the rounded/soft-elevation shape language are unchanged.
+**Terracotta `#B5502E` and berry `#B5335C` are gone.** Together with the greens they read as
+a rainbow. Removed from the app in September and from the site on 2026-09-20. Do not
+reintroduce them.
 
 ### The two greens
 
-`#1E8449` scores **4.47:1** on the cream background, just under the 4.5 AA
-floor for small text. So the palette carries a second, slightly darker green
-used *only* for type on light surfaces:
+`#1E8449` scores **4.47** on the light background, just under the 4.5 AA floor for small
+text. So green *type* on a light surface uses `#1C7A43` instead. Fills, gradients, app bars
+and icons keep `#1E8449`: icons are non-text and need only 3.0.
 
-- **Fills, gradients, app bars, icons** keep `#1E8449`. Icons are non-text and
-  need only 3.0:1, which it clears.
-- **Text on cream or white** uses `#1C7A43` (5.09:1).
+Adding green type anywhere without the text variant fails AA.
 
-Both sides implement this: `--green-text` in `landing/index.html` and
-`legal.css`, `AppTheme.greenText` in the app. Adding green text anywhere
-should use the text variant, or it will fail AA.
+### cream is a foreground now
+
+`cream` used to be the light background. It is not any more, but the token still exists,
+because the **premium dark theme uses it as a foreground**: `onSurface`,
+`onSecondaryContainer` and the whole dark text theme. Repointing the token would repaint
+type on the premium screens. The site has the same trap: `--cream` is the text colour on
+the green buttons and the floating scroll cue.
+
+`#FFF8EE` sits at 100% saturation, which is what made it read as artisan-food beige. The
+background is `#FBF6EF`: still warm, far less yellow.
+
+### Cards are white
+
+Cards take an explicit `Colors.white`. They used to fall through to `colorScheme.surface`,
+so a card and the page behind it were the same colour, separated only by a shadow. Nothing
+layered, and screens leaned on green bands to supply structure the surfaces should have.
+
+Contrast on the background: muted `#6B6558` 5.38, `greenText` 4.99, `darkColor` 15.70. On
+the white cards: 5.79, 5.37, 16.88.
+
+**`surfaceContainerHighest` `#F3EADA` and `secondaryContainer` `#EFE7D7` are not card
+colours**, whatever the names suggest. They fill chips, unselected pills, photo fallbacks
+and tinted blocks. Whitening them erases all of those.
+
+### The gold sheen
+
+`AppTheme.goldSheen`, a diagonal highlight band through the gold, so a Molokheya+ mark reads
+as struck metal rather than a flat swatch. Stops `#D9A520`, `#FBE58F`, `#F4C542`, `#C9951A`.
+
+**Gold carries the surface and dark carries the type, never the reverse.** Gold *as type*
+scores 1.54:1 on a light card and never clears 3.93:1 on any brand green, so there is
+nowhere light it can legibly sit. Dark on the sheen holds 6.27:1 to 13.43:1 wherever the
+highlight falls.
+
+Used by `GoldPlusBadge`, so every "+" in the app matches, and by the Molokheya+ upsell CTA.
+The site has its own animated version on `.plus-badge`.
+
+**Still an accent, not a fill: small marks, a badge or a pill, never a panel.** The upsell
+CTA is the single sanctioned exception, because selling the tier is that card's whole job.
+If gold appears as a fill where a paid tier is not the subject, the rule wins.
+
+### Gradients
+
+| Token | Shape |
+|---|---|
+| `brandGradient` | The site's hero exactly. Full-screen brand surfaces: splash, auth gate, onboarding |
+| `brandGradientVertical` | Same tones, strictly vertical, for `BrandHeaderBand` so the flat app bar above continues with no seam |
+| `premiumGradientVertical` | `#1B4A2E` into `premiumSurface`, for subscriber-only headers |
+
+All three stop at 0.85, so the last 15% is flat dark rather than still transitioning. That
+is what gives the hero its weight, and it matters as much as the angle.
+
+### Premium dark
+
+`premiumSurface` `#122016`, `premiumCard` `#1B2E22`, with `cream` as the foreground and gold
+as type, where it reaches 10.38:1.
 
 ## Typography
 
-- **Cairo** (Google Fonts) everywhere, both app and website — full Arabic + Latin support, chosen specifically so the app reads as bilingual-native rather than a Latin app with Arabic bolted on.
-- Weights actually loaded on the website: 400, 600, 700, 800.
-- In the app: `GoogleFonts.cairoTextTheme()` applied as the base Material text theme, with `GoogleFonts.cairo()` used directly for the app bar title (700 weight, 20px).
-- **Cairo only.** The app briefly used `GoogleFonts.changa` for the Featured heading and the roulette labels; both were removed on 2026-09-19. Nothing else should introduce a second family.
-- Headings carry real weight rather than Material's default medium, so a screen title does not read the same as its body copy: headlines w800, titles w700, body at 1.5 line height. Defined centrally in `app_theme.dart`'s text theme.
+**IBM Plex Sans Arabic**, bundled at `app/assets/fonts/`, not fetched. Weights **400, 500,
+600, 700**. There is no 800: a request for one snaps to Bold.
 
-## Shape and elevation
+It replaced Cairo in September. Cairo also lacked the isolated Arabic presentation forms,
+which silently rendered empty boxes in the card renderer; IBM Plex carries 336 forms.
 
-- Card corner radius: **20px** (`AppTheme.cardRadius`)
-- Input/chip corner radius: **14px** (`AppTheme.inputRadius`)
-- Cards lean rounded with soft elevation (elevation 3, shadow tinted with primary green at 25% opacity) rather than flat or sharp-cornered.
-- Material 3 (`useMaterial3: true`) as the base component system.
+Headings carry real weight so a screen title does not read like its body copy:
 
-## Category accent colors (app only — the website has no meal categories)
+| Style | Size | Weight |
+|---|---|---|
+| headlineLarge / Medium / Small | 30 / 25 / 21 | 700 |
+| titleLarge / Medium / Small | 19 / 16.5 / 14.5 | 700 |
+| labelLarge | 14 | 700 |
+| bodyLarge / Medium | 15.5 / 14 | 400, line height 1.5 |
 
-One green stepped through lightness, not five competing hues. All five share
-the primary green's hue (145) and saturation (0.63) and differ only in
-lightness, so categories stay tellable apart while reading as one family.
+The site loads the same family from Google Fonts at the same four weights.
 
-| Category | Color |
-|---|---|
-| Breakfast | `#1A7440` |
-| Main dish | `#176437` |
-| Side | `#13532E` |
-| Soup/stew | `#0F4225` |
-| Dessert | `#0B321C` |
+## Shape
 
-Every tone clears 4.5:1 **both** as a solid fill under white text (the
-category buttons) and as text or an icon on cream (the roulette discs, meal
-cards, the meal-detail medallion). A category colour is used in both places,
-so a tone that only passes one of the two is not usable.
+- Card radius **20** (`cardRadius`), input and chip radius **14** (`inputRadius`)
+- Cards: elevation 1.5 with a wide, soft green-tinted shadow, not a tight dark edge
+- Material 3
 
-**Changed 2026-09-19.** The previous set was accent gold, primary green,
-secondary green, terracotta `#B5502E` and berry `#B5335C`. It read as a
-rainbow against the rest of the identity, and putting accent gold on a whole
-category contradicted the gold-is-a-small-accent rule below. Terracotta and
-berry are no longer used anywhere in the app.
+## Copy rules
 
-## Iconography
+These are not style preferences; each was a deliberate fix.
 
-- App icon source: `app/assets/icon/icon.png` (generated into platform icons via `flutter_launcher_icons`).
-- Molokheya+ (paid tier) mark: a gold circular "+" badge — see `app/lib/widgets/molokheya_plus_icon.dart`. The convention across the app is *word + gold-circle-plus*, never a standalone "Member" label.
-- Meal categories each get a Material icon paired with their accent color (see `app/lib/widgets/category_labels.dart`) rather than custom illustration — breakfast/main-dish/side/soup/dessert.
+- **No em dashes.** Commit `eff1bae` stripped them. Titles use a colon.
+- **"Free to start", never "free."** Molokheya+ is paid.
+- **Never claim there is nothing to install.** The PWA installs to the home screen.
+- **Money follows the reader's language:** `جنيه` in Arabic, `EGP` in English, via
+  `formatCostEgp`. Hard-coding the Latin unit put it in front of its own number under RTL.
+- **Mixed fractions are decimals in Arabic.** `1½` is laid out reading `½1`, because the
+  fraction glyphs are bidi class ON. See `formatCookingQuantity`.
 
----
+## Imagery
 
-## Prompt for a Claude design session
+**There is no food photography, and generated art is not the answer.** Three attempts were
+built and abandoned: `dish_illustration.dart`, `meal_medallion.dart`, and a procedural motif
+generator rejected on 2026-09-20 for reading as AI. The first two were deleted in `cea2b83`.
 
-Paste the block below (plus this whole file) into a new Claude Code conversation to brief it on the identity before asking for UI/design work:
+The objection is to the whole category, so a better generator does not help. An empty state
+uses type, category colour or space. Real photographs are coming from users, attached to the
+cooked-meal log.
 
-> Molokheya is an Egyptian meal-planning app (free tier + a paid "Molokheya+" tier) built in Flutter, deployed to iOS, Android, and web. The brand identity leads with a bright, confident emerald green chosen to be distinctive and hard to mistake for a competitor, with gold used only as a sparing accent (badges, small highlights) and never as a large fill. Typography is Cairo everywhere (app and website), chosen for full native-quality Arabic + Latin support since the app is bilingual, not translated-as-an-afterthought.
->
-> The existing palette (already shared identically between the app and the marketing website) is: primary green `#1E8449`, secondary green `#2F6B3A`, accent gold `#F4C542`, cream `#FFF8EE` (background), dark `#122016` (deep contrast/text), terracotta `#B5502E` and berry `#B5335C` (used as meal-category accents), and flag red `#CE1126` reserved strictly for errors/warnings (pulled from the Egyptian flag, not a general-purpose color).
->
-> UI shape language: rounded cards (20px radius) and inputs (14px radius), soft elevation with a green-tinted shadow rather than flat/sharp edges, Material 3 as the component base on the app side.
->
-> Because this is a single Flutter codebase, iOS and Android share one theme file (`app/lib/core/theme/app_theme.dart`) — there is no separate native styling to reconcile. The website (`landing/index.html`) is a self-contained static HTML file with the same palette as CSS custom properties.
->
-> When proposing changes, keep: the bright-emerald hero green, gold as accent-only, Cairo typography, and the rounded/soft-elevation shape language — unless I explicitly ask you to change the brand direction itself rather than execute within it.
+## Loose ends
 
----
-
-*Generated from the current state of `app/lib/core/theme/app_theme.dart` and `landing/index.html`. If either file changes, re-generate this doc rather than hand-editing it out of sync.*
+- `--blue: #1C6EA4` is defined on the site and used nowhere.
+- The site has five feature cards in a two-column grid, so the fifth sits alone on desktop.

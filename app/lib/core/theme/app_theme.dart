@@ -16,13 +16,22 @@ class AppScrollBehavior extends MaterialScrollBehavior {
 /// Confident, vivid palette: a bright emerald green as the hero color,
 /// chosen for distinctive on-screen presence and to stand apart from
 /// competitors trading on a similar deep forest green. A deeper green
-/// serves as the secondary accent (used often — buttons,
-/// FAB, highlights), and gold reserved for sparing accents rather than large
-/// fills. Typeface is Cairo (Google Fonts), which has full Arabic + Latin
-/// support and enough personality to not read as a default Material app.
-/// Cards/inputs lean rounded with soft elevation rather than flat/sharp, and
-/// each meal category gets its own accent color so the catalog doesn't read
-/// as one uniform block.
+/// serves as the secondary accent (buttons, FAB, highlights), and gold is
+/// reserved for sparing accents rather than large fills.
+///
+/// Typeface is IBM Plex Sans Arabic, bundled in assets/fonts rather than
+/// fetched, at weights 400/500/600/700. There is no 800. It replaced Cairo
+/// in September.
+///
+/// Cards and inputs lean rounded with soft elevation rather than flat or
+/// sharp, and sit as white on a warm background rather than taking the
+/// background's own colour.
+///
+/// Every meal category is the brand green. A per-category accent was tried
+/// and dropped; see the note on the category constants below.
+///
+/// This comment is what docs/BRAND_IDENTITY.md is regenerated from, so it
+/// being wrong makes that doc wrong. It has already happened twice.
 class AppTheme {
   AppTheme._();
 
