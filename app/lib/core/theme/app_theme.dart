@@ -38,6 +38,19 @@ class AppTheme {
   static const Color secondaryGreen = Color(0xFF2F6B3A);
   static const Color accentGold = Color(0xFFF4C542);
   static const Color cream = Color(0xFFFFF8EE);
+
+  /// The light background. Warmer than white but far less yellow than
+  /// [cream], which sits at 100% saturation and reads as the 2010s
+  /// artisan-food beige.
+  ///
+  /// Cards are white on top of this. They used to take [cream] too, by
+  /// falling through to colorScheme.surface, so a card and the page
+  /// behind it were the same colour and only a soft shadow held them
+  /// apart. Nothing layered, and every screen leaned on green bands and
+  /// green pills to supply structure the surfaces should have supplied.
+  ///
+  /// [cream] is unchanged and still the premium dark theme's foreground.
+  static const Color surfaceLight = Color(0xFFFBF6EF);
   static const Color darkColor = Color(0xFF122016);
   static const Color flagRed = Color(0xFFCE1126); // Egyptian flag red, kept for warnings/errors
 
@@ -194,7 +207,7 @@ class AppTheme {
       onTertiary: darkColor,
       error: flagRed,
       onError: Colors.white,
-      surface: cream,
+      surface: surfaceLight,
       // ColorScheme.fromSeed derives a whole tonal palette from the brand
       // green, which is where the app's stray greens came from: every one
       // of these slots was a slightly different algorithmic green, and
@@ -261,6 +274,9 @@ class AppTheme {
       // elevation 3 drew a tight dark edge that read as a hard outline on
       // the cream background. Same shape language, less weight.
       cardTheme: CardThemeData(
+        // Explicit, rather than falling through to colorScheme.surface,
+        // which is what made a card indistinguishable from its page.
+        color: Colors.white,
         elevation: 1.5,
         shadowColor: primaryGreen.withValues(alpha: 0.18),
         surfaceTintColor: Colors.transparent,
