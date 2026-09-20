@@ -138,7 +138,7 @@ class PlannedMealCard extends ConsumerWidget {
                           l10n.nutritionFat),
                       if (cost != null)
                         _macro(
-                            context, formatCostEgp(cost.egp), l10n.costLabel),
+                            context, formatCostEgp(l10n, cost.egp), l10n.costLabel),
                     ],
                   ),
                 ],

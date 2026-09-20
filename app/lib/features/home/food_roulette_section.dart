@@ -106,7 +106,7 @@ class _FoodRouletteSectionState extends ConsumerState<FoodRouletteSection> {
           content: Text(
             _maxCostEgp == null
                 ? l10n.surpriseNoMatchMessage
-                : l10n.rouletteNoMatchForBudget(formatCostEgp(_maxCostEgp!)),
+                : l10n.rouletteNoMatchForBudget(formatCostEgp(l10n, _maxCostEgp!)),
           ),
         ),
       );
@@ -342,7 +342,7 @@ class _BudgetChip extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
     final active = maxCostEgp != null;
-    final label = active ? l10n.rouletteUnderPrice(formatCostEgp(maxCostEgp!)) : l10n.rouletteAnyPrice;
+    final label = active ? l10n.rouletteUnderPrice(formatCostEgp(l10n, maxCostEgp!)) : l10n.rouletteAnyPrice;
 
     return PopupMenuButton<double?>(
       tooltip: l10n.rouletteBudgetTooltip,
@@ -354,7 +354,7 @@ class _BudgetChip extends StatelessWidget {
         for (final cap in rouletteBudgetCapsEgp)
           PopupMenuItem<double?>(
             value: cap,
-            child: Text(l10n.rouletteUnderPrice(formatCostEgp(cap))),
+            child: Text(l10n.rouletteUnderPrice(formatCostEgp(l10n, cap))),
           ),
       ],
       child: Container(
@@ -626,7 +626,7 @@ class _ReasonPill extends StatelessWidget {
         ),
       RouletteReasonKind.cheapPerServing => (
           Icons.savings_outlined,
-          l10n.rouletteReasonCheap(formatCostEgp(reason.egp ?? 0)),
+          l10n.rouletteReasonCheap(formatCostEgp(l10n, reason.egp ?? 0)),
         ),
     };
 

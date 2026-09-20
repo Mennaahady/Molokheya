@@ -215,7 +215,7 @@ class _ShoppingListCostSummary extends StatelessWidget {
               children: [
                 Text(l10n.shoppingListEstimatedTotalLabel, style: Theme.of(context).textTheme.titleSmall),
                 Text(
-                  formatCostEgp(result.totalEgp),
+                  formatCostEgp(l10n, result.totalEgp),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
                 ),
               ],
@@ -315,10 +315,11 @@ class _ShoppingListRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final subtitleText = item.isCustom
         ? null
         : costEgp != null
-            ? '${formatCookingQuantity(item.quantity)} ${item.unit} · ${formatCostEgp(costEgp!)}'
+            ? '${formatCookingQuantity(item.quantity)} ${item.unit} · ${formatCostEgp(l10n, costEgp!)}'
             : '${formatCookingQuantity(item.quantity)} ${item.unit}';
 
     return ListTile(

@@ -112,7 +112,15 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.textContaining('16 EGP'), findsOneWidget);
+      // The Arabic unit, not EGP. This assertion used to read '16 EGP',
+      // which pinned the bug in place: formatCostEgp hard-coded the Latin
+      // unit, and a Latin run after a number inside an RTL paragraph is
+      // reordered by bidi, so Arabic rendered the unit ahead of its own
+      // number. Asserting the Arabic unit is what keeps it from returning.
+      // The space stays non-breaking: CostFigure substitutes one so the
+      // amount and its unit can never be split across lines.
+      expect(find.textContaining('16 جنيه'), findsOneWidget);
+      expect(find.textContaining('EGP'), findsNothing);
       expect(tester.takeException(), isNull);
     });
   });

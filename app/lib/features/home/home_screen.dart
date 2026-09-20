@@ -410,8 +410,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           // row holds — the "so far" wording at a larger
                           // text scale, where it does still wrap.
                           weekCost.isComplete
-                              ? l10n.homeWeekCostLine(_nbsp(formatCostEgp(weekCost.totalEgp)))
-                              : l10n.homeWeekCostPartial(_nbsp(formatCostEgp(weekCost.totalEgp))),
+                              ? l10n.homeWeekCostLine(_nbsp(formatCostEgp(l10n, weekCost.totalEgp)))
+                              : l10n.homeWeekCostPartial(_nbsp(formatCostEgp(l10n, weekCost.totalEgp))),
                           textAlign: TextAlign.end,
                           style: Theme.of(context).textTheme.labelMedium?.copyWith(
                                 color: AppTheme.greenText,

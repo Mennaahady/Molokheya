@@ -9,6 +9,7 @@ import '../../core/theme/app_theme.dart';
 import '../../data/repositories/nutrition_profile_repository.dart';
 import '../../data/repositories/promo_code_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/format_cost.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/molokheya_logo.dart';
 import '../../widgets/molokheya_plus_icon.dart' show GoldPlusBadge;
@@ -343,8 +344,9 @@ class _PlanPickerSection extends StatelessWidget {
     // available.
     final monthlyPrice = monthly?.rawPrice ?? SubscriptionConfig.referenceMonthlyPriceEgp;
     final yearlyPrice = yearly?.rawPrice ?? SubscriptionConfig.referenceYearlyPriceEgp;
-    final monthlyDisplay = monthly?.price ?? '${monthlyPrice.toStringAsFixed(0)} EGP';
-    final yearlyDisplay = yearly?.price ?? '${yearlyPrice.toStringAsFixed(0)} EGP';
+    final l10n = AppLocalizations.of(context)!;
+    final monthlyDisplay = monthly?.price ?? formatCostEgp(l10n, monthlyPrice);
+    final yearlyDisplay = yearly?.price ?? formatCostEgp(l10n, yearlyPrice);
     final savings = _savingsPercent(monthlyPrice, yearlyPrice);
 
     return Column(

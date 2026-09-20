@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/theme/app_theme.dart';
+import '../l10n/app_localizations.dart';
 import 'format_cost.dart';
 
 /// The app's cost-per-serving treatment, in one place so every surface
@@ -51,6 +52,7 @@ class CostFigure extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
     final amountStyle = switch (size) {
       CostFigureSize.hero => textTheme.headlineSmall,
@@ -59,7 +61,7 @@ class CostFigure extends StatelessWidget {
 
     final amount = Text(
       // Non-breaking space between amount and currency.
-      formatCostEgp(egp).replaceAll(' ', ' '),
+      formatCostEgp(l10n, egp).replaceAll(' ', ' '),
       style: amountStyle?.copyWith(
         // greenText, not primaryGreen: #1E8449 scores 4.47 against the
         // cream background, just under the AA floor for small text, so

@@ -596,7 +596,7 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
                 title: l10n.nutritionBudgetSectionTitle,
                 subtitle: _parse(_budgetAmountController) == null
                     ? l10n.nutritionNoneSelected
-                    : '${formatCostEgp(_parse(_budgetAmountController)!)} / ${_budgetPeriodLabel(l10n, _budgetPeriod)}',
+                    : '${formatCostEgp(l10n, _parse(_budgetAmountController)!)} / ${_budgetPeriodLabel(l10n, _budgetPeriod)}',
                 initiallyExpanded: _budgetAmountController.text.isNotEmpty,
                 children: [
                   Text(
