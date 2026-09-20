@@ -52,18 +52,35 @@ service cloud.firestore {
         allow write: if isOwner(uid) && isValidShoppingList();
       }
 
+      // Same delete bug as progressEntries had, except this one was
+      // reachable: nutrition_profile_screen.dart offers "delete my nutrition
+      // profile" behind a confirmation, and NutritionProfileRepository.delete
+      // calls delete() on this doc. request.resource is null there, so
+      // isValidNutritionProfile denied it and the profile survived a deletion
+      // the user had just confirmed. This is age, sex, weight history,
+      // allergies and religious dietary preferences, so failing to delete it
+      // on request is the worst version of this bug in the file.
       match /nutritionProfile/{docId} {
         allow read: if isOwner(uid);
-        allow write: if isOwner(uid) && isValidNutritionProfile();
+        allow create, update: if isOwner(uid) && isValidNutritionProfile();
+        allow delete: if isOwner(uid);
       }
 
       // A real multi-doc collection (unlike the singleton docs elsewhere in
       // this file) — one doc per logged measurement. Update/delete allowed
       // so a user can correct or remove a mis-entered reading; nothing else
       // in the app relies on entries being immutable.
+      //
+      // That comment was a lie until 2026-09-20: a single "allow write"
+      // covers delete too, and on a delete request.resource is null, so
+      // isValidProgressEntry failed on its first field access and denied
+      // every removal. Latent rather than visible, because no client code
+      // deletes a reading yet; it would have failed with an opaque
+      // permission error the first time someone built that button.
       match /progressEntries/{docId} {
         allow read: if isOwner(uid);
-        allow write: if isOwner(uid) && isValidProgressEntry();
+        allow create, update: if isOwner(uid) && isValidProgressEntry();
+        allow delete: if isOwner(uid);
       }
 
       // A free feature — favoriting is not gated by subscription tier.
