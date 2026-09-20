@@ -24,6 +24,15 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<!-- The languages the App Store shows this app as available in, and the
+	     set iOS picks from when localising the permission prompts below.
+	     Without this key the store lists English only, whatever ar.lproj
+	     contains. -->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>ar</string>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>
@@ -53,18 +62,13 @@
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
+	<!-- Portrait only. Every screen in the app is laid out for phone width
+	     (see the recipe and cost cards); rotating produced a stretched,
+	     unusable layout, and App Review checks rotation. Widen this again
+	     once the layouts actually respond to it. -->
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
-	</array>
-	<key>UISupportedInterfaceOrientations~ipad</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationPortraitUpsideDown</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<!-- Google Sign-In callback. Without this the sign-in sheet opens and
 	     never returns control to the app on iOS. See docs/SETUP.md.
@@ -83,5 +87,21 @@
 			</array>
 		</dict>
 	</array>
+	<!-- image_picker. iOS terminates the app on the spot if either of these
+	     is missing when the picker is presented: it is a crash, not a denied
+	     permission, and it is the single most common cause of a first
+	     TestFlight build dying instantly. The English copy lives here; ar
+	     and en overrides are in *.lproj/InfoPlist.strings. -->
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Molokheya asks for your photo library so you can attach a photo of a meal you cooked to your own cooking log.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Molokheya asks for your camera so you can photograph a meal you just cooked and add it to your own cooking log.</string>
+	<!-- Molokheya uses only HTTPS and the standard iOS keychain/crypto, all
+	     of which are exempt. Declaring it here stops App Store Connect
+	     asking the export-compliance question on every single upload, which
+	     otherwise blocks each build from reaching TestFlight until answered
+	     by hand. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>

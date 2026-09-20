@@ -9,6 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
+import '../../firebase_options.dart';
+
 /// Real accounts (email/password, Google, and Apple on Apple platforms) so
 /// each person's weekly plan and
 /// shopping list are tied to them, not to a single device. The rest of the
@@ -16,7 +18,20 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 /// signed in with.
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
-  final GoogleSignIn _googleSignIn = GoogleSignIn();
+  // The iOS client id is passed explicitly rather than left for the plugin
+  // to read out of GoogleService-Info.plist. That file is gitignored, so it
+  // is simply absent on the cloud Mac that builds our IPAs — and the plugin
+  // does not fail loudly when it cannot find it: sign-in just never returns.
+  // firebase_options.dart already carries the same id, and it is a public
+  // client identifier, not a secret.
+  //
+  // Android reads its id from google-services.json at build time and web is
+  // configured in index.html, so both must be left null here.
+  final GoogleSignIn _googleSignIn = GoogleSignIn(
+    clientId: !kIsWeb && Platform.isIOS
+        ? DefaultFirebaseOptions.ios.iosClientId
+        : null,
+  );
 
   Stream<User?> get authStateChanges => _auth.authStateChanges();
 

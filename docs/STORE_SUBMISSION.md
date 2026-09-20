@@ -1,5 +1,12 @@
 # Store Submission — Molokheya
 
+> **iOS: read `docs/IOS_LAUNCH.md` instead.** It supersedes the iOS half of
+> this file. The build path is settled (Codemagic, configured in
+> `codemagic.yaml` at the repo root), Sign in with Apple is implemented, and
+> the listing copy, privacy manifest, App Privacy answers and review notes
+> are all written. The Google Play half of this file is still current.
+
+
 Account creation, payments, and the actual submission are things you do
 yourself (developer account sign-up and app-store payments aren't actions I
 can take on your behalf). This doc is the checklist and the "what happens at
@@ -12,7 +19,11 @@ compress no matter how fast the code is ready.
 - **Apple Developer Program**: $99/year.
 - **Google Play Developer account**: $25 one-time.
 
-## iOS build path (pick one — this Windows machine can't build iOS directly)
+## iOS build path — SETTLED, see `docs/IOS_LAUNCH.md`
+
+_Kept for the reasoning; Option B is the one we took._
+
+### Original options
 
 **Option A — you have access to a Mac**: install Xcode, run
 `flutterfire configure` and `flutter create` steps from `SETUP.md` there (or
@@ -29,7 +40,12 @@ enough for occasional builds; costs scale with build minutes.
 Either way, you'll need an Apple Developer Program membership first — Xcode
 and Codemagic both gate signing/upload on it.
 
-## Sign in with Apple — required if you keep Google Sign-In on iOS
+## Sign in with Apple — DONE (commit `d29eb6d`)
+
+_Implemented in the app. The remaining half is the capability toggle on the
+Apple Developer portal, covered in `docs/IOS_LAUNCH.md` step 3._
+
+### Why it is required
 
 The app offers Google Sign-In and requires an account to use its core
 features (planning meals, shopping lists). Apple's App Store Review
@@ -38,11 +54,15 @@ those conditions, you must **also** offer **Sign in with Apple** as an
 equivalent option — App Review can and does reject submissions over this.
 Email/password alone wouldn't trigger this requirement, but since Google
 Sign-In is in the app, Sign in with Apple needs to be added (via
-`firebase_auth`'s `AppleAuthProvider` + the `sign_in_with_apple` package, an
-Xcode capability toggle, and an App ID configuration in the Apple Developer
-portal) before iOS submission specifically. This isn't needed for the
-Android/Play Store side. Ask me to add this when you're ready to build for
-iOS — it needs a Mac/Xcode to configure the capability either way.
+`firebase_auth`'s `AppleAuthProvider` + the `sign_in_with_apple` package, the
+`com.apple.developer.applesignin` entitlement, and an App ID configuration in
+the Apple Developer portal) before iOS submission specifically. This isn't
+needed for the Android/Play Store side.
+
+The claim that this "needs a Mac/Xcode either way" was wrong: the entitlement
+is a file in the repo (`app/ios/Runner/Runner.entitlements`, already
+committed) and the App ID capability is a checkbox on developer.apple.com.
+Neither needs Xcode.
 
 ## Apple App Store
 
@@ -51,12 +71,13 @@ iOS — it needs a Mac/Xcode to configure the capability either way.
    `com.molokheya.app` (set in `SETUP.md` step 2).
 3. Fill in the store listing: name, subtitle, description, category (Food &
    Drink), screenshots per required device size, keywords.
-4. **App Privacy** section (required): declare **Contact Info → Email
-   Address** as collected and linked to the user's identity (used for
-   account creation/sign-in via email/password or Google), and **Identifiers
-   → User ID** (the Firebase uid, used to store each account's weekly plan
-   and shopping list). Declare that none of it is used for tracking across
-   other companies' apps/websites, and none is sold.
+4. **App Privacy** section (required). **This list is out of date — use the
+   table in `docs/APP_STORE_LISTING.md`.** Email and uid are only part of
+   it: Molokheya+ also collects health data (age, sex, height, weight,
+   allergies, weight logging) and religious dietary preferences, which Apple
+   counts as sensitive information, plus purchase history and cooked-meal
+   photos. Under-declaring health or sensitive data gets an app pulled
+   rather than merely rejected.
 5. Add **Sign in with Apple** first (see above) — required given Google
    Sign-In is offered.
 6. **Privacy Policy URL** (required) — see "Privacy policy" below.
@@ -75,6 +96,11 @@ iOS — it needs a Mac/Xcode to configure the capability either way.
    declare **email address** (collected, used for account functionality,
    not shared with third parties) and **user IDs** (the Firebase uid, used
    for app functionality — storing each account's plan/shopping list).
+   **This is also incomplete.** Play's Data safety form has a Health and
+   fitness category, and Molokheya+ collects exactly that, plus photos and
+   in-app purchase state. Work from the table in
+   `docs/APP_STORE_LISTING.md` and map it onto Play's categories; the
+   underlying facts are the same for both stores.
 5. Build a release artifact: `flutter build appbundle` from `app/` produces
    an `.aab`. Let Google **Play App Signing** manage the signing key (default,
    recommended) rather than self-managing a keystore.

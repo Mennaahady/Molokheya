@@ -1,0 +1,7 @@
+# Holds a live Firebase auth session after `capture.py --setup`.
+# Never commit this.
+.chrome-profile/
+
+# Generated screenshots. Regenerate rather than version them: they go stale
+# the moment a screen changes, and they are large binaries.
+out/

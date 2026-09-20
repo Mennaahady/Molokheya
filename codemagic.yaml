@@ -1,0 +1,179 @@
+# Molokheya iOS builds — on a cloud Mac, because there is no Mac here.
+#
+# The point of this file: every Apple artefact Molokheya needs (signing
+# certificate, provisioning profile, the .ipa itself, the TestFlight upload)
+# is produced from an App Store Connect API key. Nothing is exported from
+# somebody's Keychain, so no Mac is ever involved — not even once. That is
+# the reason this is Codemagic rather than a GitHub Actions macOS runner:
+# the GitHub path still needs a Mac the first time to produce a .p12.
+#
+# What you must set up in the Codemagic UI before the first run — see
+# docs/IOS_LAUNCH.md for the click-by-click version:
+#
+#   1. Teams → Integrations → Apple Developer Portal → connect an App Store
+#      Connect API key (Admin or App Manager role). Name it exactly
+#      "molokheya_app_store_connect" so the reference below resolves.
+#   2. Nothing else. No certificates to upload, no profiles to manage.
+#
+# Deliberately not here: GoogleService-Info.plist. lib/main.dart passes
+# DefaultFirebaseOptions explicitly and AuthService passes the Google client
+# id explicitly, so the iOS build needs no Firebase plist at all and there is
+# no secret to inject.
+
+definitions:
+  flutter_app: &flutter_app
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+
+workflows:
+  ios-testflight:
+    <<: *flutter_app
+    name: iOS — build and ship to TestFlight
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        # Codemagic creates the distribution certificate and the provisioning
+        # profile from the API key if they do not exist yet, which is what
+        # makes the no-Mac path work.
+        distribution_type: app_store
+        bundle_identifier: com.molokheya.app
+      vars:
+        BUNDLE_ID: com.molokheya.app
+        APP_STORE_APPLE_ID: 0000000000 # replace once the App Store Connect record exists
+      integrations:
+        app_store_connect: molokheya_app_store_connect
+
+    triggering:
+      # Manual by default. Shipping a TestFlight build on every push to main
+      # burns build minutes and floods testers with builds nobody asked for.
+      # Flip this to `events: [push]` with `branch_patterns` once the cadence
+      # is worth it.
+      events: []
+
+    scripts:
+      - name: Work out the next build number
+        script: |
+          set -e
+          # CFBundleVersion must strictly increase for every upload or App
+          # Store Connect rejects the binary. Asking TestFlight what it
+          # already has is the only source of truth that survives someone
+          # uploading from elsewhere.
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo "0")
+          echo "BUILD_NUMBER=$(( LATEST + 1 ))" >> $CM_ENV
+          echo "Latest on TestFlight: $LATEST → building $(( LATEST + 1 ))"
+
+      - name: Fetch packages
+        script: |
+          set -e
+          cd app
+          flutter pub get
+
+      - name: Analyze
+        script: |
+          set -e
+          cd app
+          # A build that ships analyzer errors to TestFlight wastes a review
+          # cycle, and review cycles are the slow part of this whole process.
+          flutter analyze
+
+      - name: Test
+        script: |
+          set -e
+          cd app
+          flutter test
+
+      - name: Install pods
+        script: |
+          set -e
+          cd app/ios
+          # `flutter build ipa` would do this, but running it separately means
+          # a CocoaPods failure is reported as a CocoaPods failure rather than
+          # buried a hundred lines into an Xcode log.
+          pod install --repo-update
+
+      - name: Set up code signing
+        script: |
+          set -e
+          keychain initialize
+          # Creates the cert and profile on the Apple side if missing. This is
+          # the step that replaces a Mac.
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --create
+          keychain add-certificates
+          # Rewrites the Xcode project to use the profile we just fetched, and
+          # writes the export options plist the build step needs.
+          cd app/ios
+          xcode-project use-profiles
+
+      - name: Build IPA
+        script: |
+          set -e
+          cd app
+          flutter build ipa \
+            --release \
+            --build-number=$BUILD_NUMBER \
+            --export-options-plist=/Users/builder/export_options.plist
+
+    artifacts:
+      - app/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - app/build/ios/archive/*.xcarchive
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        # TestFlight only. Promoting to App Store review stays a deliberate
+        # act in the App Store Connect UI — an automated submission is not
+        # something you want firing off a git push.
+        submit_to_testflight: true
+        submit_to_app_store: false
+      email:
+        recipients:
+          - mennaadel62@gmail.com
+        notify:
+          success: true
+          failure: true
+
+  # Builds an .ipa and stops. Use this to prove the pipeline works before you
+  # have an App Store Connect app record to upload into — which you will not
+  # have until enrolment finishes.
+  ios-build-only:
+    <<: *flutter_app
+    name: iOS — build only, no upload
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    triggering:
+      events: []
+    scripts:
+      - name: Fetch packages
+        script: |
+          set -e
+          cd app
+          flutter pub get
+      - name: Analyze and test
+        script: |
+          set -e
+          cd app
+          flutter analyze
+          flutter test
+      - name: Build unsigned IPA
+        script: |
+          set -e
+          cd app
+          # --no-codesign needs no Apple account at all, so this workflow is
+          # runnable the day you connect the repo. It proves the Podfile, the
+          # deployment target, the plugins and the Swift build all hold
+          # together; it just cannot be installed on a device.
+          flutter build ios --release --no-codesign
+    artifacts:
+      - app/build/ios/iphoneos/*.app
+      - /tmp/xcodebuild_logs/*.log
