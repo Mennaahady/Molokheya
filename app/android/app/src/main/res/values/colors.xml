@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The top stop of the brand gradient. The native splash cannot draw a
+         gradient (Android 12+ only accepts a solid windowSplashScreenBackground),
+         so it takes the colour the Flutter gradient starts from and the app bar
+         uses, and the gradient continues from there once Flutter paints. -->
+    <color name="brand_green">#1E8449</color>
+    <color name="brand_dark">#122016</color>
+</resources>
