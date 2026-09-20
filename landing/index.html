@@ -116,6 +116,12 @@
       --secondary-green: #2F6B3A;
       --accent-gold: #F4C542;
       --cream: #FFF8EE;
+      /* The page background. Warmer than white but far less yellow than
+         --cream, which sits at 100% saturation. --cream is NOT changed: it
+         is also the text colour on the green buttons and the floating
+         scroll cue, so repointing it would repaint type as well as
+         surfaces. Matches AppTheme.surfaceLight in the app. */
+      --surface: #FBF6EF;
       --dark: #122016;
       --terracotta: #B5502E;
       --berry: #B5335C;
@@ -137,7 +143,7 @@
 
     body {
       font-family: 'IBM Plex Sans Arabic', sans-serif;
-      background: var(--cream);
+      background: var(--surface);
       color: var(--dark);
     }
     a { color: inherit; }
@@ -420,7 +426,7 @@
     .intro {
       padding: 56px 24px;
       text-align: center;
-      background: var(--cream);
+      background: var(--surface);
     }
     .intro p {
       max-width: 620px;
@@ -477,7 +483,7 @@
     /* ---------- features ---------- */
     .features {
       padding: 90px 24px 100px;
-      background: var(--cream);
+      background: var(--surface);
     }
     .feature-grid {
       display: grid;
@@ -781,7 +787,7 @@
     /* ---------- install / everywhere ---------- */
     .install {
       padding: 76px 24px;
-      background: var(--cream);
+      background: var(--surface);
     }
     .install-card {
       max-width: 880px;
@@ -818,7 +824,7 @@
       align-items: flex-start;
       padding: 18px;
       border-radius: 14px;
-      background: var(--cream);
+      background: var(--surface);
       border: 1px solid rgba(30, 77, 43, 0.1);
     }
     .platform svg {

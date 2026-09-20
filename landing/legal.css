@@ -5,6 +5,9 @@
   --secondary-green: #2F6B3A;
   --accent-gold: #F4C542;
   --cream: #FFF8EE;
+  /* Page background, matching index.html and AppTheme.surfaceLight.
+     --cream stays as it is for anything set as type on green. */
+  --surface: #FBF6EF;
   --dark: #122016;
 }
 
@@ -17,7 +20,7 @@ html, body {
 
 body {
   font-family: 'IBM Plex Sans Arabic', sans-serif;
-  background: var(--cream);
+  background: var(--surface);
   color: var(--dark);
   min-height: 100vh;
 }
