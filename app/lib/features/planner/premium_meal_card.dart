@@ -9,6 +9,7 @@ import '../../widgets/category_labels.dart';
 import '../../widgets/cost_figure.dart';
 import '../../widgets/fade_slide_in.dart';
 import '../../widgets/format_quantity.dart';
+import '../../widgets/format_unit.dart';
 
 /// The Plus/premium planner row — a collapsed summary (name, time,
 /// servings) that expands in place to the same ingredients + steps detail
@@ -166,7 +167,7 @@ class _PremiumMealCardState extends State<PremiumMealCard> {
                               ),
                             ),
                             Text(
-                              '${formatCookingQuantity(ref.quantity, Directionality.of(context))} ${ref.unit}',
+                              '${formatCookingQuantity(ref.quantity, Directionality.of(context))} ${localizedUnit(Localizations.localeOf(context).languageCode, ref.unit, ref.quantity)}',
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall

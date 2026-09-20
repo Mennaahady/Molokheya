@@ -20,6 +20,7 @@ import '../../widgets/category_labels.dart';
 import '../../widgets/cooked_section.dart';
 import '../../widgets/day_labels.dart';
 import '../../widgets/format_quantity.dart';
+import '../../widgets/format_unit.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/ingredient_substitution_button.dart';
 import '../../widgets/premium_guard.dart';
@@ -277,7 +278,10 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
                   Text(
                     '${formatCookingQuantity(
                         ingredientRef.quantity * servings / meal.servingsDefault,
-                        Directionality.of(context))} ${ingredientRef.unit}',
+                        Directionality.of(context))} ${localizedUnit(
+                        languageCode,
+                        ingredientRef.unit,
+                        ingredientRef.quantity * servings / meal.servingsDefault)}',
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                   ),
                   if (isPremium)
