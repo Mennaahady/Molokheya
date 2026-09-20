@@ -66,5 +66,22 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<!-- Google Sign-In callback. Without this the sign-in sheet opens and
+	     never returns control to the app on iOS. See docs/SETUP.md.
+	     This is the iOS OAuth client id from firebase_options.dart with its
+	     dot-separated segments reversed, which is exactly what Firebase
+	     writes as REVERSED_CLIENT_ID. It is a public client identifier,
+	     not a secret. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.404650605740-6kminh4je510dmchacf5o7dl7cm5lm4o</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

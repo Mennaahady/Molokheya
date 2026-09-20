@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
-import '../../data/repositories/plan_repository.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
+
+import '../../data/services/auth_service.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/molokheya_logo.dart';
 
@@ -83,6 +85,27 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
     });
     try {
       await ref.read(authServiceProvider).signInWithGoogle();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _errorMessage = l10n.authGenericError(_messageFor(e)));
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
+  }
+
+  Future<void> _submitApple() async {
+    final l10n = AppLocalizations.of(context)!;
+    setState(() {
+      _isSubmitting = true;
+      _errorMessage = null;
+    });
+    try {
+      await ref.read(authServiceProvider).signInWithApple();
+    } on SignInWithAppleAuthorizationException catch (e) {
+      // Cancelling the sheet is not an error worth showing.
+      if (e.code == AuthorizationErrorCode.canceled) return;
+      if (!mounted) return;
+      setState(() => _errorMessage = l10n.authGenericError(_messageFor(e)));
     } catch (e) {
       if (!mounted) return;
       setState(() => _errorMessage = l10n.authGenericError(_messageFor(e)));
@@ -215,6 +238,23 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                                 child: Text(l10n.authContinueWithGoogle),
                               ),
                             ),
+                            // Apple platforms only: the flow cannot complete
+                            // anywhere else, so offering it would be a dead
+                            // button. Styled identically to the Google one so
+                            // the two read as equal options, which is also
+                            // what guideline 4.8 expects.
+                            if (AuthService.supportsAppleSignIn) ...[
+                              const SizedBox(height: 8),
+                              OutlinedButton.icon(
+                                onPressed: _isSubmitting ? null : _submitApple,
+                                icon: const Icon(Icons.apple),
+                                label: Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 8),
+                                  child: Text(l10n.authContinueWithApple),
+                                ),
+                              ),
+                            ],
                           ],
                         ),
                       ),

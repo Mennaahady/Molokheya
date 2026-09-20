@@ -268,6 +268,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authContinueWithGoogle => 'المتابعة باستخدام Google';
 
   @override
+  String get authContinueWithApple => 'المتابعة باستخدام Apple';
+
+  @override
   String get authOrDivider => 'أو';
 
   @override

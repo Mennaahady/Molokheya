@@ -96,6 +96,7 @@
   "authSignInButton": "تسجيل الدخول",
   "authSignUpButton": "إنشاء حساب",
   "authContinueWithGoogle": "المتابعة باستخدام Google",
+  "authContinueWithApple": "المتابعة باستخدام Apple",
   "authOrDivider": "أو",
   "authNoAccountPrompt": "معندكش حساب؟ سجّل دلوقتي",
   "authHaveAccountPrompt": "عندك حساب بالفعل؟ سجّل دخول",

@@ -114,6 +114,7 @@
   "authSignInButton": "Sign In",
   "authSignUpButton": "Create Account",
   "authContinueWithGoogle": "Continue with Google",
+  "authContinueWithApple": "Continue with Apple",
   "authOrDivider": "or",
   "authNoAccountPrompt": "Don't have an account? Sign up",
   "authHaveAccountPrompt": "Already have an account? Sign in",

@@ -1,8 +1,16 @@
+import 'dart:convert';
+import 'dart:io' show Platform;
+import 'dart:math';
+
+import 'package:crypto/crypto.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
-/// Real accounts (email/password + Google) so each person's weekly plan and
+/// Real accounts (email/password, Google, and Apple on Apple platforms) so
+/// each person's weekly plan and
 /// shopping list are tied to them, not to a single device. The rest of the
 /// app treats `currentUid` as opaque — it doesn't care which provider a user
 /// signed in with.
@@ -39,6 +47,61 @@ class AuthService {
       idToken: googleAuth.idToken,
     );
     await _auth.signInWithCredential(credential);
+  }
+
+  /// Sign in with Apple.
+  ///
+  /// Required rather than optional: App Review guideline 4.8 says an app
+  /// offering a third-party login and requiring an account must also offer
+  /// this, and Molokheya does both. Only reachable on Apple platforms, see
+  /// [supportsAppleSignIn].
+  ///
+  /// The nonce dance is Apple's, not ours: it wants a SHA-256 hash of a
+  /// random string, then returns the raw string in the identity token so
+  /// Firebase can verify the credential was minted for this request and
+  /// not replayed. Firebase needs the unhashed value, Apple gets the hash.
+  Future<void> signInWithApple() async {
+    final rawNonce = _randomNonce();
+    final credential = await SignInWithApple.getAppleIDCredential(
+      scopes: [
+        AppleIDAuthorizationScopes.email,
+        AppleIDAuthorizationScopes.fullName,
+      ],
+      nonce: sha256.convert(utf8.encode(rawNonce)).toString(),
+    );
+
+    final oauth = OAuthProvider('apple.com').credential(
+      idToken: credential.identityToken,
+      rawNonce: rawNonce,
+    );
+    final result = await _auth.signInWithCredential(oauth);
+
+    // Apple sends the name only on the very first authorisation, and never
+    // again. Firebase does not store it for us, so if we do not capture it
+    // here the account is permanently nameless.
+    final given = credential.givenName;
+    final family = credential.familyName;
+    if ((result.additionalUserInfo?.isNewUser ?? false) &&
+        (given != null || family != null)) {
+      final name = [given, family].whereType<String>().join(' ').trim();
+      if (name.isNotEmpty) {
+        await result.user?.updateDisplayName(name);
+      }
+    }
+  }
+
+  /// Apple's flow only exists on Apple platforms. Showing the button
+  /// anywhere else would offer a sign-in that cannot complete.
+  static bool get supportsAppleSignIn =>
+      !kIsWeb && (Platform.isIOS || Platform.isMacOS);
+
+  /// A cryptographically random string for [signInWithApple]'s nonce.
+  String _randomNonce([int length = 32]) {
+    const chars =
+        '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-._';
+    final rand = Random.secure();
+    return List.generate(length, (_) => chars[rand.nextInt(chars.length)])
+        .join();
   }
 
   Future<void> signOut() async {
