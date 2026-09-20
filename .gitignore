@@ -32,3 +32,7 @@ app/ios/Runner/GoogleService-Info.plist
 
 # Stale early scaffold, superseded by app/ — kept on disk, never committed.
 molokheya/
+
+# Generated social cards - re-runnable from seed data, never committed
+social/out/
+social/__pycache__/
