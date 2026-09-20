@@ -1952,6 +1952,12 @@ abstract class AppLocalizations {
   /// **'per serving'**
   String get costPerServingShortCaption;
 
+  /// No description provided for @costAmountEgp.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} EGP'**
+  String costAmountEgp(String amount);
+
   /// No description provided for @weekCostTitle.
   ///
   /// In en, this message translates to:

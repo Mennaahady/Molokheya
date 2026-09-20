@@ -1018,6 +1018,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get costPerServingShortCaption => 'per serving';
 
   @override
+  String costAmountEgp(String amount) {
+    return '$amount EGP';
+  }
+
+  @override
   String get weekCostTitle => 'This week\'s plan';
 
   @override

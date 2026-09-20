@@ -412,6 +412,10 @@
   "costDataIncomplete": "Cost estimate not yet available for this recipe.",
   "costPerServingCaption": "per serving, estimated",
   "costPerServingShortCaption": "per serving",
+  "costAmountEgp": "{amount} EGP",
+  "@costAmountEgp": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
 
   "weekCostTitle": "This week's plan",
   "weekCostCaption": "estimated, whole dishes",

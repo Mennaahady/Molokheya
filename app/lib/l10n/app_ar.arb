@@ -361,6 +361,7 @@
   "costDataIncomplete": "تكلفة الوصفة لسه مش متاحة.",
   "costPerServingCaption": "للحصة، تقريبًا",
   "costPerServingShortCaption": "للحصة",
+  "costAmountEgp": "{amount} جنيه",
 
   "weekCostTitle": "خطة الأسبوع",
   "weekCostCaption": "تقريبًا، بالأكلة كاملة",
