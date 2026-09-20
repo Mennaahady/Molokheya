@@ -1,10 +1,16 @@
 import 'legal_document_screen.dart';
 
-/// The real contact address for legal/privacy requests — a placeholder
-/// until a real support inbox is set up. Replace this before the app (or
-/// the hosted copies of these documents) goes live; a legal document with
-/// a fake contact address isn't a usable one.
-const String legalContactEmail = 'support@molokheya-app.com';
+/// The contact address for legal and privacy requests.
+///
+/// TEMPORARY. This is Menna's personal inbox, used because the previous
+/// value, support@molokheya-app.com, cannot receive mail: that domain is
+/// suspended on a registrant-contact hold, so it has no MX record. A legal
+/// document whose deletion route goes nowhere is not a usable one, and
+/// under GDPR and Egypt's PDPL that route has to work.
+///
+/// Replace with the app's own address as soon as one exists. It must NOT be
+/// a personal address on the Play listing, which Google displays publicly.
+const String legalContactEmail = 'mennaadel62@gmail.com';
 
 const String legalLastUpdated = 'Last updated: July 25, 2026';
 

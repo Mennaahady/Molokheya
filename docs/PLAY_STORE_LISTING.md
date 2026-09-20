@@ -44,7 +44,20 @@ Food & Drink
 
 ## Contact email (for the Play Console listing)
 
-support@molokheya-app.com — swap for your real support inbox before submitting.
+**Not decided yet, and it blocks submission.**
+
+`support@molokheya-app.com` is dead: the domain is suspended on a
+registrant-contact hold, so it has no MX record and receives nothing.
+
+**Do not put a personal address here.** Google Play displays the developer
+contact email publicly on the store listing, so whatever goes in this field is
+visible to everyone who views the app. The site and the in-app legal documents
+temporarily point at a personal inbox so that deletion requests reach someone,
+but that is a stopgap for a page almost nobody reads yet, not a decision about
+a public store listing.
+
+What this needs: one address that belongs to the app rather than to a person,
+forwarding wherever Menna actually reads mail.
 
 ## Privacy Policy URL (for the Data Safety section)
 
