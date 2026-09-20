@@ -379,21 +379,36 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   crossAxisAlignment: CrossAxisAlignment.baseline,
                   textBaseline: TextBaseline.alphabetic,
                   children: [
-                    Expanded(
-                      child: Text(l10n.yourWeekTitle, style: Theme.of(context).textTheme.titleMedium),
-                    ),
+                    // Non-flex, so it takes only the ~85 logical pixels it
+                    // needs. It used to be Expanded, which with a Flexible
+                    // beside it split the row evenly and forced this short
+                    // heading to sit on half of it doing nothing.
+                    Text(l10n.yourWeekTitle, style: Theme.of(context).textTheme.titleMedium),
                     // What the week costs, sitting on the heading itself
                     // rather than buried in the preview below it. Hidden
                     // entirely when nothing is planned or nothing is
                     // priced, so the line never appears as "about 0 EGP".
                     if (!weekCost.isEmpty && weekCost.pricedMealCount > 0) ...[
                       const SizedBox(width: 12),
-                      Flexible(
+                      // The variable-length side gets all the slack: the
+                      // heading is measured first, so this takes the whole
+                      // remainder — about 238 pixels at 375 width, against
+                      // the ~195 that "This week costs about 1103 EGP"
+                      // needs. Under the old even split it had ~160 and a
+                      // four-figure week wrapped, stranding the amount on a
+                      // line of its own.
+                      //
+                      // Expanded rather than Flexible so it still ends
+                      // flush with the right margin: a loose fit would
+                      // shrink to the text and leave a gap after it, since
+                      // nothing else in the row expands any more.
+                      Expanded(
                         child: Text(
                           // The amount is joined with a non-breaking space
                           // before it goes into the sentence, so "120 EGP"
-                          // can never split across the wrap this row is
-                          // tight enough to hit at 375 width.
+                          // can never split even in the longest case this
+                          // row holds — the "so far" wording at a larger
+                          // text scale, where it does still wrap.
                           weekCost.isComplete
                               ? l10n.homeWeekCostLine(_nbsp(formatCostEgp(weekCost.totalEgp)))
                               : l10n.homeWeekCostPartial(_nbsp(formatCostEgp(weekCost.totalEgp))),
