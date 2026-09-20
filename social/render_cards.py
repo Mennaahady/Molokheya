@@ -107,11 +107,30 @@ def load():
 
 
 def qty_text(q, unit, t):
-    """1.5 -> '1 1/2' using fraction glyphs. Western digits: standard in Egyptian usage."""
+    """0.5 -> the half glyph, 1.5 -> '1 1/2' or '1.5'. Western digits throughout,
+    which is standard in Egyptian usage.
+
+    A mixed number keeps its fraction glyph only in a left-to-right layout. The
+    glyphs U+00BC to U+00BE carry bidi class ON, not EN, so inside a right-to-left
+    paragraph the neutral resolves to the paragraph direction and swaps with the
+    digit beside it: "1 1/2 kob" comes out reading "1/2 1 kob". A pure fraction is
+    unaffected, since it has no digit to swap with, so it keeps the glyph in both
+    directions. The glyph check cannot catch this, because every codepoint is
+    present and covered and only the order is wrong.
+
+    A decimal is used in the mixed right-to-left case instead. Every character in
+    it is EN or CS, so nothing is left for the bidi algorithm to reorder.
+    """
     whole, frac = int(q), round(q - int(q), 2)
-    num = (str(whole) if whole else "") + FRACTIONS.get(frac, "")
+    glyph = FRACTIONS.get(frac, "")
+
+    if whole and glyph and t["rtl"]:
+        num = ("%g" % q)          # 1.5, not the reordering 1 + half glyph
+    else:
+        num = (str(whole) if whole else "") + glyph
     if not num:
         num = "%g" % q
+
     label = t["plural"].get(unit, t["units"][unit]) if q > 1 and not t["rtl"] else t["units"][unit]
     return "%s %s" % (num, label)
 
@@ -416,6 +435,38 @@ def contact_sheet(meal_ids, meals_by_id, lang, outdir, cols=4):
     return p
 
 
+def check_quantity_order():
+    """Catch a quantity whose digits come out reordered in a right-to-left layout.
+
+    check_glyphs() cannot see this. Every codepoint is present and covered; only
+    the order is wrong, so the card renders a plausible-looking "1/2 1" that a
+    reader takes as the wrong amount. Walks every quantity that appears in the
+    catalogue and asserts the digits survive shaping in the order they were
+    written.
+    """
+    meals, ing_index = load()
+    quantities = sorted({item["quantity"] for m in meals for item in m["ingredients"]})
+    units = sorted({item["unit"] for m in meals for item in m["ingredients"]})
+
+    broken = []
+    for lang, t in L10N.items():
+        for q in quantities:
+            for unit in units:
+                logical = qty_text(q, unit, t)
+                visual = shape(logical)
+                want = [c for c in logical if c.isdigit() or c in FRACTIONS.values()]
+                got = [c for c in visual if c.isdigit() or c in FRACTIONS.values()]
+                if want != got:
+                    broken.append((lang, q, unit, logical, visual))
+
+    if broken:
+        for lang, q, unit, logical, visual in broken[:10]:
+            print("  %s %-5s %-5s wrote %r, reads %r" % (lang, q, unit, logical, visual))
+        sys.exit("%d quantity string(s) reorder under bidi" % len(broken))
+    print("quantity order: %d quantities x %d units x %d languages, all read as written"
+          % (len(quantities), len(units), len(L10N)))
+
+
 def check_glyphs():
     """Fail loudly if any string we draw would render as tofu.
 
@@ -475,6 +526,7 @@ def main():
 
     if args.check:
         check_glyphs()
+        check_quantity_order()
         suspect = [(m["id"], unverified_nutrition(m, ing_index)) for m in meals]
         suspect = [(i, g) for i, g in suspect if g]
         if suspect:
