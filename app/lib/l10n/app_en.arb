@@ -94,6 +94,7 @@
   "whatCanICookNoSelection": "Pick some ingredients to see meals you can make.",
   "surpriseRevealTitle": "We picked for you!",
   "surpriseViewMealCta": "Let's cook it!",
+  "surpriseNoMatchMessage": "Nothing here fits your profile. Try another category.",
   "whatCanICookReadyBadge": "Ready to cook",
   "whatCanICookMissingBadge": "{count} missing",
   "@whatCanICookMissingBadge": {

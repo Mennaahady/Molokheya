@@ -229,6 +229,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get surpriseViewMealCta => 'Let\'s cook it!';
 
   @override
+  String get surpriseNoMatchMessage =>
+      'Nothing here fits your profile. Try another category.';
+
+  @override
   String get whatCanICookReadyBadge => 'Ready to cook';
 
   @override

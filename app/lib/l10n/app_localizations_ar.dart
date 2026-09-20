@@ -221,6 +221,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get surpriseViewMealCta => 'يلا نطبخها!';
 
   @override
+  String get surpriseNoMatchMessage =>
+      'لا يوجد طبق هنا يناسب ملفك. جرّب قسمًا آخر.';
+
+  @override
   String get whatCanICookReadyBadge => 'جاهزة للطبخ';
 
   @override

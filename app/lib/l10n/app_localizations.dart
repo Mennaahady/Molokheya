@@ -494,6 +494,12 @@ abstract class AppLocalizations {
   /// **'Let\'s cook it!'**
   String get surpriseViewMealCta;
 
+  /// No description provided for @surpriseNoMatchMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here fits your profile. Try another category.'**
+  String get surpriseNoMatchMessage;
+
   /// No description provided for @whatCanICookReadyBadge.
   ///
   /// In en, this message translates to:

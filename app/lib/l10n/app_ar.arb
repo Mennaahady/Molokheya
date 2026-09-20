@@ -79,6 +79,7 @@
   "whatCanICookNoSelection": "اختار بعض المكونات عشان تشوف الأكلات اللي تقدر تعملها.",
   "surpriseRevealTitle": "اخترنا لك!",
   "surpriseViewMealCta": "يلا نطبخها!",
+  "surpriseNoMatchMessage": "لا يوجد طبق هنا يناسب ملفك. جرّب قسمًا آخر.",
   "whatCanICookReadyBadge": "جاهزة للطبخ",
   "whatCanICookMissingBadge": "ناقصها {count}",
   "chooseLanguage": "اختر لغتك",

@@ -362,6 +362,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 FeaturedMealsSlider(
                   allMeals: meals,
                   onMealTap: (meal) => context.push('/meal/${meal.id}'),
+                  // Already watched above for the plan card. The roulette
+                  // used to pick uniformly over the category and could hand
+                  // someone a dish containing an allergen they declared
+                  // strict at onboarding; it filters on this now.
+                  nutritionProfile: nutritionProfile,
                 ),
               ],
               _section('budget-finder', 4, Padding(

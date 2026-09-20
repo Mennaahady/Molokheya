@@ -2,9 +2,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/nutrition/meal_randomizer.dart';
+import '../../core/nutrition/roulette_picker.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/models/enums.dart';
 import '../../data/models/meal.dart';
+import '../../data/models/nutrition_profile.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/category_labels.dart';
 import '../../widgets/meals_by_category_list.dart' show mealCategoryOrder;
@@ -33,12 +36,37 @@ class FeaturedMealsSlider extends StatelessWidget {
   final List<Meal> allMeals;
   final ValueChanged<Meal> onMealTap;
 
-  const FeaturedMealsSlider({super.key, required this.allMeals, required this.onMealTap});
+  /// The user's profile, or null when they never set one up. Passed in
+  /// rather than watched here so the pick stays a pure function of its
+  /// inputs and this widget stays a [StatelessWidget].
+  final NutritionProfile? nutritionProfile;
+
+  /// Injectable so a test can seed it and get a reproducible spin.
+  final MealRandomizer randomizer;
+
+  FeaturedMealsSlider({
+    super.key,
+    required this.allMeals,
+    required this.onMealTap,
+    this.nutritionProfile,
+    MealRandomizer? randomizer,
+  }) : randomizer = randomizer ?? MealRandomizer();
 
   void _revealRouletteMeal(BuildContext context, List<Meal> pool) {
     final l10n = AppLocalizations.of(context)!;
     final languageCode = Localizations.localeOf(context).languageCode;
-    final meal = pool[math.Random().nextInt(pool.length)];
+    final meal = pickRouletteMeal(pool: pool, profile: nutritionProfile, randomizer: randomizer);
+
+    // Every dish in this category breaks a restriction the user marked
+    // strict. Saying so beats both a silent no-op and — far worse — a
+    // "surprise" that is an allergen.
+    if (meal == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.surpriseNoMatchMessage)),
+      );
+      return;
+    }
+
     final categoryColor = colorForMealCategory(meal.category);
 
     showDialog<void>(
