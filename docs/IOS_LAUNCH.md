@@ -245,6 +245,8 @@ Then, in App Store Connect → TestFlight:
   Google, add a cooked-meal photo (this is what exercises the camera and
   photo-library permission strings), redeem `MOLOKHEYA-TEST`, and buy a
   subscription with a **Sandbox** account.
+  (The photo step is impossible while `kCookedPhotosEnabled` is `false`. See
+  the warning under "What still needs a decision from you".)
 
 ---
 
@@ -290,6 +292,30 @@ The most likely rejection reasons for this app specifically, in order:
 - `codemagic.yaml` — new.
 
 ## What still needs a decision from you
+
+> **Photos are currently switched OFF, and that has to be resolved before you
+> submit.** `kCookedPhotosEnabled` in
+> `app/lib/data/services/cooked_photo_storage.dart` is `false`, because
+> Firebase Storage has never been provisioned on the project, so an upload
+> would fail and blame the user. Everything below that mentions photos assumes
+> it is back on.
+>
+> Two ways to resolve it, and either is fine, but doing neither is not:
+>
+> 1. **Provision Storage, flip the flag to `true`, deploy `storage.rules`.**
+>    Everything below then stands as written.
+> 2. **Submit without photos.** Then remove the photo row from the App Privacy
+>    table, delete the PHOTOS paragraph from the review notes, drop
+>    `NSPrivacyCollectedDataTypePhotosorVideos` from
+>    `app/ios/Runner/PrivacyInfo.xcprivacy`, and skip the photo step in the
+>    TestFlight pass. The camera and photo-library usage strings in
+>    `Info.plist` can stay; unused strings are harmless.
+>
+> The reason this matters more than an over-declaration: the review notes tell
+> the reviewer the app does photos. A reviewer who goes looking for a button
+> that is not there files **"does not function as described"**, which is a
+> rejection rather than a question.
+
 
 - `APP_STORE_APPLE_ID` in `codemagic.yaml` (after step 7).
 - The demo account credentials in `docs/APP_STORE_LISTING.md`.

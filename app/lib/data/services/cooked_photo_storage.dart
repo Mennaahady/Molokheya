@@ -23,6 +23,13 @@ import '../models/cooked_meal_entry.dart';
 /// bucket starts permissive and `storage.rules` is default-deny, so the two
 /// belong together. Nothing else needs changing; no data has been written
 /// that this hides, because none can exist yet.
+///
+/// BEFORE ANY APP STORE SUBMISSION: this flag and the store declarations must
+/// agree. `PrivacyInfo.xcprivacy` declares PhotosorVideos, the App Privacy
+/// table in docs/APP_STORE_LISTING.md has a photo row, and the review notes
+/// tell the reviewer the app does photos. A reviewer looking for a button
+/// that is not there files "does not function as described". See the warning
+/// at the top of docs/IOS_LAUNCH.md's decisions section.
 const bool kCookedPhotosEnabled = false;
 
 /// The only thing in this app that touches Firebase Storage.

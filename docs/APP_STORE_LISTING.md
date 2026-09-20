@@ -209,6 +209,29 @@ Every item below is **linked to the user's identity**, because all of it is
 stored in Firestore under the Firebase uid, and every purpose is **App
 Functionality** only.
 
+> **Photos are currently switched OFF, and that has to be resolved before you
+> submit.** `kCookedPhotosEnabled` in
+> `app/lib/data/services/cooked_photo_storage.dart` is `false`, because
+> Firebase Storage has never been provisioned on the project, so an upload
+> would fail and blame the user. Everything below that mentions photos assumes
+> it is back on.
+>
+> Two ways to resolve it, and either is fine, but doing neither is not:
+>
+> 1. **Provision Storage, flip the flag to `true`, deploy `storage.rules`.**
+>    Everything below then stands as written.
+> 2. **Submit without photos.** Then remove the photo row from the App Privacy
+>    table, delete the PHOTOS paragraph from the review notes, drop
+>    `NSPrivacyCollectedDataTypePhotosorVideos` from
+>    `app/ios/Runner/PrivacyInfo.xcprivacy`, and skip the photo step in the
+>    TestFlight pass. The camera and photo-library usage strings in
+>    `Info.plist` can stay; unused strings are harmless.
+>
+> The reason this matters more than an over-declaration: the review notes tell
+> the reviewer the app does photos. A reviewer who goes looking for a button
+> that is not there files **"does not function as described"**, which is a
+> rejection rather than a question.
+
 | Apple category | Type | Why Molokheya collects it |
 |---|---|---|
 | Contact Info | Email Address | Account creation and sign-in, via email, Google or Apple |
