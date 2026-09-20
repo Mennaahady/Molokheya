@@ -339,7 +339,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authInvalidEmail => 'اكتب إيميل صحيح من فضلك';
 
   @override
-  String get authPasswordTooShort => 'كلمة المرور لازم تكون 6 أحرف على الأقل';
+  String get authPasswordTooShort => 'كلمة المرور لازم تكون 8 أحرف على الأقل';
+
+  @override
+  String get authPasswordNeedsLetterAndNumber =>
+      'كلمة المرور لازم تحتوي على حرف ورقم';
+
+  @override
+  String get authAcceptTermsLead => 'موافق على';
+
+  @override
+  String get authTermsLink => 'شروط الاستخدام';
+
+  @override
+  String get authAcceptTermsAnd => 'و';
+
+  @override
+  String get authPrivacyLink => 'سياسة الخصوصية';
+
+  @override
+  String get authMustAcceptTerms =>
+      'لازم الموافقة على الشروط وسياسة الخصوصية قبل إنشاء الحساب';
+
+  @override
+  String get legalContactCta => 'تواصل معنا';
+
+  @override
+  String get authMarketingOptIn =>
+      'ابعتولي إيميلات من وقت للتاني عن وصفات ومميزات جديدة. اختياري، وتقدري توقفيها في أي وقت.';
 
   @override
   String authGenericError(String message) {

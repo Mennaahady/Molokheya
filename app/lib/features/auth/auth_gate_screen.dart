@@ -4,9 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_theme.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
+import '../../data/repositories/meal_repository.dart';
 import '../../data/services/auth_service.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/molokheya_logo.dart';
+import '../legal/privacy_policy_screen.dart';
+import '../legal/terms_of_service_screen.dart';
 
 class AuthGateScreen extends ConsumerStatefulWidget {
   const AuthGateScreen({super.key});
@@ -22,6 +25,8 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
 
   bool _isSignUp = false;
   bool _isSubmitting = false;
+  bool _acceptedTerms = false;
+  bool _marketingOptIn = false;
   String? _errorMessage;
 
   @override
@@ -33,19 +38,134 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
   }
 
   static final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+  static final _hasLetter = RegExp(r'[A-Za-z]');
+  static final _hasDigit = RegExp(r'\d');
+
+  /// Minimum password length on sign-up. Firebase enforces 6 and nothing
+  /// else, which is below what an account holding someone's plan, budget
+  /// and health targets should sit behind.
+  static const int _minPasswordLength = 8;
+
+  /// Writes the sign-up agreement once the account exists.
+  ///
+  /// Deliberately swallowed on failure. By this point the account has been
+  /// created and the user is about to land in the app; blocking them on a
+  /// record of consent they just gave would be the wrong trade. Worst case
+  /// the document is missing and the next release can backfill it.
+  Future<void> _recordConsent() async {
+    if (!_isSignUp) return;
+    try {
+      final uid = ref.read(authServiceProvider).currentUid;
+      await ref
+          .read(firestoreServiceProvider)
+          .recordSignUpConsent(uid: uid, marketingOptIn: _marketingOptIn);
+    } catch (_) {
+      // Non-fatal, see above.
+    }
+  }
+
+  /// Marketing consent, deliberately a separate unticked box.
+  ///
+  /// Bundling it into the terms tick would make it worthless: consent to
+  /// be emailed has to be freely given and separable from the agreement
+  /// needed to use the service at all, both under GDPR and under Egypt's
+  /// PDPL (Law 151 of 2020). Nothing sends mail today, so this only
+  /// records permission for when something does.
+  Widget _marketingCheckbox(BuildContext context, AppLocalizations l10n) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Checkbox(
+          value: _marketingOptIn,
+          onChanged: _isSubmitting
+              ? null
+              : (v) => setState(() => _marketingOptIn = v ?? false),
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: Text(
+              l10n.authMarketingOptIn,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// The consent row. The links open the same screens the Profile tab
+  /// does, pushed with [Navigator] rather than the router: this screen is
+  /// rendered by app.dart above the GoRouter, so `context.push` has no
+  /// route to push onto here.
+  Widget _termsCheckbox(BuildContext context, AppLocalizations l10n) {
+    final linkStyle = Theme.of(context).textTheme.bodySmall?.copyWith(
+          color: AppTheme.greenText,
+          fontWeight: FontWeight.w700,
+          decoration: TextDecoration.underline,
+        );
+    final bodyStyle = Theme.of(context).textTheme.bodySmall;
+
+    Widget link(String label, Widget screen) => InkWell(
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => screen),
+          ),
+          child: Text(label, style: linkStyle),
+        );
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Checkbox(
+          value: _acceptedTerms,
+          onChanged: _isSubmitting
+              ? null
+              : (v) => setState(() {
+                    _acceptedTerms = v ?? false;
+                    if (_acceptedTerms) _errorMessage = null;
+                  }),
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 4,
+              runSpacing: 2,
+              children: [
+                Text(l10n.authAcceptTermsLead, style: bodyStyle),
+                link(l10n.authTermsLink, const TermsOfServiceScreen()),
+                Text(l10n.authAcceptTermsAnd, style: bodyStyle),
+                link(l10n.authPrivacyLink, const PrivacyPolicyScreen()),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 
   Future<void> _submitEmailForm() async {
     final l10n = AppLocalizations.of(context)!;
+    final password = _passwordController.text;
     if (!_emailPattern.hasMatch(_emailController.text.trim())) {
       setState(() => _errorMessage = l10n.authInvalidEmail);
       return;
     }
-    if (_isSignUp && _passwordController.text.length < 6) {
+    if (_isSignUp && password.length < _minPasswordLength) {
       setState(() => _errorMessage = l10n.authPasswordTooShort);
       return;
     }
-    if (_isSignUp && _passwordController.text != _confirmPasswordController.text) {
+    if (_isSignUp && !(_hasLetter.hasMatch(password) && _hasDigit.hasMatch(password))) {
+      setState(() => _errorMessage = l10n.authPasswordNeedsLetterAndNumber);
+      return;
+    }
+    if (_isSignUp && password != _confirmPasswordController.text) {
       setState(() => _errorMessage = l10n.authPasswordMismatch);
+      return;
+    }
+    if (_isSignUp && !_acceptedTerms) {
+      setState(() => _errorMessage = l10n.authMustAcceptTerms);
       return;
     }
 
@@ -67,6 +187,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
           password: _passwordController.text,
         );
       }
+      await _recordConsent();
       // On success, currentUserProvider emits the new user and app.dart
       // swaps to the main shell automatically — nothing else to do here.
     } catch (e) {
@@ -77,14 +198,25 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
     }
   }
 
+  /// Sign-up has to be gated on the checkbox however the account is made,
+  /// so the social buttons run the same guard as the email form. Signing
+  /// *in* is left alone: that account agreed on the way through already.
+  bool _blockedByTerms() {
+    if (!_isSignUp || _acceptedTerms) return false;
+    setState(() => _errorMessage = AppLocalizations.of(context)!.authMustAcceptTerms);
+    return true;
+  }
+
   Future<void> _submitGoogle() async {
     final l10n = AppLocalizations.of(context)!;
+    if (_blockedByTerms()) return;
     setState(() {
       _isSubmitting = true;
       _errorMessage = null;
     });
     try {
       await ref.read(authServiceProvider).signInWithGoogle();
+      await _recordConsent();
     } catch (e) {
       if (!mounted) return;
       setState(() => _errorMessage = l10n.authGenericError(_messageFor(e)));
@@ -95,12 +227,14 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
 
   Future<void> _submitApple() async {
     final l10n = AppLocalizations.of(context)!;
+    if (_blockedByTerms()) return;
     setState(() {
       _isSubmitting = true;
       _errorMessage = null;
     });
     try {
       await ref.read(authServiceProvider).signInWithApple();
+      await _recordConsent();
     } on SignInWithAppleAuthorizationException catch (e) {
       // Cancelling the sheet is not an error worth showing.
       if (e.code == AuthorizationErrorCode.canceled) return;
@@ -185,6 +319,9 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                                   border: const OutlineInputBorder(),
                                 ),
                               ),
+                              const SizedBox(height: 4),
+                              _termsCheckbox(context, l10n),
+                              _marketingCheckbox(context, l10n),
                             ],
                             if (_errorMessage != null) ...[
                               const SizedBox(height: 12),

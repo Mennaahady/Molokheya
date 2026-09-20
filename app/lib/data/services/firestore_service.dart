@@ -131,4 +131,31 @@ class FirestoreService {
         fromFirestore: CookedMealEntry.fromFirestore,
         toFirestore: CookedMealEntry.toFirestore,
       );
+
+  /// What this account agreed to at sign-up. Raw map, same reasoning as
+  /// [favoritesDoc]: three flat fields do not earn a model.
+  ///
+  /// Dates are ISO-8601 strings rather than Timestamps, matching how
+  /// [Entitlement] stores `expires_at` — the promo-code work already
+  /// established that a date this app compares client-side is a string.
+  DocumentReference<Map<String, dynamic>> consentDoc(String uid) =>
+      _db.collection('users').doc(uid).collection('consent').doc('current');
+
+  /// Records the sign-up agreement. Called once, right after the account
+  /// is created, for every route into an account (email, Google, Apple).
+  ///
+  /// A failure here must never block sign-up: the account exists by this
+  /// point, and a user who cannot get past a consent write they already
+  /// gave is worse off than one whose record lands a moment late.
+  Future<void> recordSignUpConsent({
+    required String uid,
+    required bool marketingOptIn,
+  }) async {
+    final now = DateTime.now().toUtc().toIso8601String();
+    await consentDoc(uid).set({
+      'terms_accepted_at': now,
+      'marketing_opt_in': marketingOptIn,
+      if (marketingOptIn) 'marketing_opt_in_at': now,
+    });
+  }
 }

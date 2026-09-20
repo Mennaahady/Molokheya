@@ -707,8 +707,56 @@ abstract class AppLocalizations {
   /// No description provided for @authPasswordTooShort.
   ///
   /// In en, this message translates to:
-  /// **'Password must be at least 6 characters'**
+  /// **'Password must be at least 8 characters'**
   String get authPasswordTooShort;
+
+  /// No description provided for @authPasswordNeedsLetterAndNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must include a letter and a number'**
+  String get authPasswordNeedsLetterAndNumber;
+
+  /// No description provided for @authAcceptTermsLead.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the'**
+  String get authAcceptTermsLead;
+
+  /// No description provided for @authTermsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get authTermsLink;
+
+  /// No description provided for @authAcceptTermsAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'and the'**
+  String get authAcceptTermsAnd;
+
+  /// No description provided for @authPrivacyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get authPrivacyLink;
+
+  /// No description provided for @authMustAcceptTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept the Terms and the Privacy Policy to create an account'**
+  String get authMustAcceptTerms;
+
+  /// No description provided for @legalContactCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact us'**
+  String get legalContactCta;
+
+  /// No description provided for @authMarketingOptIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Send me occasional emails about new recipes and features. Optional, and you can stop any time.'**
+  String get authMarketingOptIn;
 
   /// No description provided for @authGenericError.
   ///

@@ -149,7 +149,15 @@
   "authHaveAccountPrompt": "Already have an account? Sign in",
   "authPasswordMismatch": "Passwords don't match",
   "authInvalidEmail": "Please enter a valid email address",
-  "authPasswordTooShort": "Password must be at least 6 characters",
+  "authPasswordTooShort": "Password must be at least 8 characters",
+  "authPasswordNeedsLetterAndNumber": "Password must include a letter and a number",
+  "authAcceptTermsLead": "I agree to the",
+  "authTermsLink": "Terms of Service",
+  "authAcceptTermsAnd": "and the",
+  "authPrivacyLink": "Privacy Policy",
+  "authMustAcceptTerms": "Please accept the Terms and the Privacy Policy to create an account",
+  "legalContactCta": "Contact us",
+  "authMarketingOptIn": "Send me occasional emails about new recipes and features. Optional, and you can stop any time.",
   "authGenericError": "Something went wrong: {message}",
   "@authGenericError": {
     "placeholders": { "message": { "type": "String" } }

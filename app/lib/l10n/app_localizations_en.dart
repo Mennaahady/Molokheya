@@ -347,7 +347,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authInvalidEmail => 'Please enter a valid email address';
 
   @override
-  String get authPasswordTooShort => 'Password must be at least 6 characters';
+  String get authPasswordTooShort => 'Password must be at least 8 characters';
+
+  @override
+  String get authPasswordNeedsLetterAndNumber =>
+      'Password must include a letter and a number';
+
+  @override
+  String get authAcceptTermsLead => 'I agree to the';
+
+  @override
+  String get authTermsLink => 'Terms of Service';
+
+  @override
+  String get authAcceptTermsAnd => 'and the';
+
+  @override
+  String get authPrivacyLink => 'Privacy Policy';
+
+  @override
+  String get authMustAcceptTerms =>
+      'Please accept the Terms and the Privacy Policy to create an account';
+
+  @override
+  String get legalContactCta => 'Contact us';
+
+  @override
+  String get authMarketingOptIn =>
+      'Send me occasional emails about new recipes and features. Optional, and you can stop any time.';
 
   @override
   String authGenericError(String message) {
