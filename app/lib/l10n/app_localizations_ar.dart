@@ -52,10 +52,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingSubtitle => 'خطط أسبوعك بأشهر الأكلات المصرية.';
 
   @override
-  String get featuredMealsTitle => 'روليت الأكل';
+  String get featuredMealsTitle => 'الاختيار صعب؟';
 
   @override
-  String get featuredMealsSubtitle => 'هنختارلك!';
+  String get featuredMealsSubtitle => 'هنختارلك طبق يناسبك.';
 
   @override
   String get browseByCategoryTitle => 'تصفح حسب القسم';
@@ -215,14 +215,63 @@ class AppLocalizationsAr extends AppLocalizations {
       'اختار بعض المكونات عشان تشوف الأكلات اللي تقدر تعملها.';
 
   @override
-  String get surpriseRevealTitle => 'اخترنا لك!';
+  String get surpriseRevealTitle => 'اختيار النهاردة';
 
   @override
-  String get surpriseViewMealCta => 'يلا نطبخها!';
+  String get surpriseViewMealCta => 'يلا نطبخها';
 
   @override
   String get surpriseNoMatchMessage =>
       'لا يوجد طبق هنا يناسب ملفك. جرّب قسمًا آخر.';
+
+  @override
+  String get rouletteSpinCta => 'اختارلي';
+
+  @override
+  String get rouletteSpinningLabel => 'بنختار';
+
+  @override
+  String get rouletteSpinAgainCta => 'جرّب تاني';
+
+  @override
+  String get rouletteAnyCategory => 'أي حاجة';
+
+  @override
+  String get rouletteAnyPrice => 'أي سعر';
+
+  @override
+  String rouletteUnderPrice(String amount) {
+    return 'أقل من $amount';
+  }
+
+  @override
+  String get rouletteBudgetTooltip => 'حدد أقصى سعر للطبق';
+
+  @override
+  String get rouletteReasonNeverCooked => 'لسه ما عملتهاش قبل كده';
+
+  @override
+  String rouletteReasonNotCookedInAWhile(int weeks) {
+    return 'بقالك $weeks أسابيع ما عملتهاش';
+  }
+
+  @override
+  String rouletteReasonRatedHighly(int stars) {
+    return 'إديتها $stars نجوم';
+  }
+
+  @override
+  String get rouletteReasonFavorite => 'من أطباقك المفضلة';
+
+  @override
+  String rouletteReasonCheap(String cost) {
+    return '$cost للطبق';
+  }
+
+  @override
+  String rouletteNoMatchForBudget(String amount) {
+    return 'مفيش هنا أقل من $amount. جرّب سعر أعلى.';
+  }
 
   @override
   String get whatCanICookReadyBadge => 'جاهزة للطبخ';
@@ -1531,4 +1580,43 @@ class AppLocalizationsAr extends AppLocalizations {
   String ratingStarSemanticLabel(int rating) {
     return '$rating من 5 نجوم';
   }
+
+  @override
+  String get addPhotoCta => 'أضف صورة';
+
+  @override
+  String get changePhotoCta => 'غيّر الصورة';
+
+  @override
+  String get takePhotoCta => 'صوّر دلوقتي';
+
+  @override
+  String get choosePhotoCta => 'اختار من الصور';
+
+  @override
+  String get photoPrivateNote => 'صورك مش هيشوفها غيرك.';
+
+  @override
+  String get photoUploadingLabel => 'بنضيف صورتك';
+
+  @override
+  String get photoUploadFailedMessage => 'الأكلة اتسجلت. الصورة مرفعتش.';
+
+  @override
+  String get photoUnreadableMessage => 'الملف ده مش صورة نقدر نقراها.';
+
+  @override
+  String get cookedPhotoSemanticLabel => 'صورة الأكلة اللي طبختها';
+
+  @override
+  String get deleteEntryCta => 'امسح السجل';
+
+  @override
+  String get deleteEntryTitle => 'تمسح السجل ده؟';
+
+  @override
+  String get deleteEntryMessage => 'ده هيشيل الأكلة من سجلك، ومعاها صورتها.';
+
+  @override
+  String get entryOptionsSemanticLabel => 'خيارات السجل ده';
 }

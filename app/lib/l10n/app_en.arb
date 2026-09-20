@@ -16,8 +16,8 @@
 
   "onboardingHeadline": "Molokheya",
   "onboardingSubtitle": "Plan your week with classic Egyptian meals.",
-  "featuredMealsTitle": "Food Roulette",
-  "featuredMealsSubtitle": "We'll pick for you!",
+  "featuredMealsTitle": "Can't decide?",
+  "featuredMealsSubtitle": "We'll pick a dish that fits you.",
   "browseByCategoryTitle": "Browse by Category",
   "searchMealsHint": "Search meals…",
   "noMealSearchResults": "No meals match your search.",
@@ -92,9 +92,37 @@
   "whatCanICookInstructions": "Select what you have, and we'll show meals you can make.",
   "whatCanICookEmptyResults": "No matching meals yet. Try selecting a few more ingredients.",
   "whatCanICookNoSelection": "Pick some ingredients to see meals you can make.",
-  "surpriseRevealTitle": "We picked for you!",
-  "surpriseViewMealCta": "Let's cook it!",
+  "surpriseRevealTitle": "Tonight's pick",
+  "surpriseViewMealCta": "Let's cook it",
   "surpriseNoMatchMessage": "Nothing here fits your profile. Try another category.",
+  "rouletteSpinCta": "Surprise me",
+  "rouletteSpinningLabel": "Picking",
+  "rouletteSpinAgainCta": "Spin again",
+  "rouletteAnyCategory": "Anything",
+  "rouletteAnyPrice": "Any price",
+  "rouletteUnderPrice": "Under {amount}",
+  "@rouletteUnderPrice": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "rouletteBudgetTooltip": "Cap the price per serving",
+  "rouletteReasonNeverCooked": "You haven't made this one yet",
+  "rouletteReasonNotCookedInAWhile": "You haven't made this in {weeks} weeks",
+  "@rouletteReasonNotCookedInAWhile": {
+    "placeholders": { "weeks": { "type": "int" } }
+  },
+  "rouletteReasonRatedHighly": "You rated this {stars} stars",
+  "@rouletteReasonRatedHighly": {
+    "placeholders": { "stars": { "type": "int" } }
+  },
+  "rouletteReasonFavorite": "One of your favorites",
+  "rouletteReasonCheap": "{cost} a serving",
+  "@rouletteReasonCheap": {
+    "placeholders": { "cost": { "type": "String" } }
+  },
+  "rouletteNoMatchForBudget": "Nothing here under {amount}. Try a higher cap.",
+  "@rouletteNoMatchForBudget": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
   "whatCanICookReadyBadge": "Ready to cook",
   "whatCanICookMissingBadge": "{count} missing",
   "@whatCanICookMissingBadge": {
@@ -621,5 +649,18 @@
   "ratingStarSemanticLabel": "{rating} out of 5 stars",
   "@ratingStarSemanticLabel": {
     "placeholders": { "rating": { "type": "int" } }
-  }
+  },
+  "addPhotoCta": "Add a photo",
+  "changePhotoCta": "Change photo",
+  "takePhotoCta": "Take a photo",
+  "choosePhotoCta": "Choose from gallery",
+  "photoPrivateNote": "Only you can see your photos.",
+  "photoUploadingLabel": "Adding your photo",
+  "photoUploadFailedMessage": "Your cook is saved. The photo did not upload.",
+  "photoUnreadableMessage": "That file could not be read as a photo.",
+  "cookedPhotoSemanticLabel": "Photo of the meal you cooked",
+  "deleteEntryCta": "Delete entry",
+  "deleteEntryTitle": "Delete this entry?",
+  "deleteEntryMessage": "This removes the cook from your history, along with its photo.",
+  "entryOptionsSemanticLabel": "Options for this entry"
 }

@@ -53,10 +53,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Plan your week with classic Egyptian meals.';
 
   @override
-  String get featuredMealsTitle => 'Food Roulette';
+  String get featuredMealsTitle => 'Can\'t decide?';
 
   @override
-  String get featuredMealsSubtitle => 'We\'ll pick for you!';
+  String get featuredMealsSubtitle => 'We\'ll pick a dish that fits you.';
 
   @override
   String get browseByCategoryTitle => 'Browse by Category';
@@ -223,14 +223,63 @@ class AppLocalizationsEn extends AppLocalizations {
       'Pick some ingredients to see meals you can make.';
 
   @override
-  String get surpriseRevealTitle => 'We picked for you!';
+  String get surpriseRevealTitle => 'Tonight\'s pick';
 
   @override
-  String get surpriseViewMealCta => 'Let\'s cook it!';
+  String get surpriseViewMealCta => 'Let\'s cook it';
 
   @override
   String get surpriseNoMatchMessage =>
       'Nothing here fits your profile. Try another category.';
+
+  @override
+  String get rouletteSpinCta => 'Surprise me';
+
+  @override
+  String get rouletteSpinningLabel => 'Picking';
+
+  @override
+  String get rouletteSpinAgainCta => 'Spin again';
+
+  @override
+  String get rouletteAnyCategory => 'Anything';
+
+  @override
+  String get rouletteAnyPrice => 'Any price';
+
+  @override
+  String rouletteUnderPrice(String amount) {
+    return 'Under $amount';
+  }
+
+  @override
+  String get rouletteBudgetTooltip => 'Cap the price per serving';
+
+  @override
+  String get rouletteReasonNeverCooked => 'You haven\'t made this one yet';
+
+  @override
+  String rouletteReasonNotCookedInAWhile(int weeks) {
+    return 'You haven\'t made this in $weeks weeks';
+  }
+
+  @override
+  String rouletteReasonRatedHighly(int stars) {
+    return 'You rated this $stars stars';
+  }
+
+  @override
+  String get rouletteReasonFavorite => 'One of your favorites';
+
+  @override
+  String rouletteReasonCheap(String cost) {
+    return '$cost a serving';
+  }
+
+  @override
+  String rouletteNoMatchForBudget(String amount) {
+    return 'Nothing here under $amount. Try a higher cap.';
+  }
 
   @override
   String get whatCanICookReadyBadge => 'Ready to cook';
@@ -1554,4 +1603,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String ratingStarSemanticLabel(int rating) {
     return '$rating out of 5 stars';
   }
+
+  @override
+  String get addPhotoCta => 'Add a photo';
+
+  @override
+  String get changePhotoCta => 'Change photo';
+
+  @override
+  String get takePhotoCta => 'Take a photo';
+
+  @override
+  String get choosePhotoCta => 'Choose from gallery';
+
+  @override
+  String get photoPrivateNote => 'Only you can see your photos.';
+
+  @override
+  String get photoUploadingLabel => 'Adding your photo';
+
+  @override
+  String get photoUploadFailedMessage =>
+      'Your cook is saved. The photo did not upload.';
+
+  @override
+  String get photoUnreadableMessage =>
+      'That file could not be read as a photo.';
+
+  @override
+  String get cookedPhotoSemanticLabel => 'Photo of the meal you cooked';
+
+  @override
+  String get deleteEntryCta => 'Delete entry';
+
+  @override
+  String get deleteEntryTitle => 'Delete this entry?';
+
+  @override
+  String get deleteEntryMessage =>
+      'This removes the cook from your history, along with its photo.';
+
+  @override
+  String get entryOptionsSemanticLabel => 'Options for this entry';
 }

@@ -185,13 +185,13 @@ abstract class AppLocalizations {
   /// No description provided for @featuredMealsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Food Roulette'**
+  /// **'Can\'t decide?'**
   String get featuredMealsTitle;
 
   /// No description provided for @featuredMealsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'We\'ll pick for you!'**
+  /// **'We\'ll pick a dish that fits you.'**
   String get featuredMealsSubtitle;
 
   /// No description provided for @browseByCategoryTitle.
@@ -485,13 +485,13 @@ abstract class AppLocalizations {
   /// No description provided for @surpriseRevealTitle.
   ///
   /// In en, this message translates to:
-  /// **'We picked for you!'**
+  /// **'Tonight\'s pick'**
   String get surpriseRevealTitle;
 
   /// No description provided for @surpriseViewMealCta.
   ///
   /// In en, this message translates to:
-  /// **'Let\'s cook it!'**
+  /// **'Let\'s cook it'**
   String get surpriseViewMealCta;
 
   /// No description provided for @surpriseNoMatchMessage.
@@ -499,6 +499,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing here fits your profile. Try another category.'**
   String get surpriseNoMatchMessage;
+
+  /// No description provided for @rouletteSpinCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Surprise me'**
+  String get rouletteSpinCta;
+
+  /// No description provided for @rouletteSpinningLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Picking'**
+  String get rouletteSpinningLabel;
+
+  /// No description provided for @rouletteSpinAgainCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Spin again'**
+  String get rouletteSpinAgainCta;
+
+  /// No description provided for @rouletteAnyCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything'**
+  String get rouletteAnyCategory;
+
+  /// No description provided for @rouletteAnyPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Any price'**
+  String get rouletteAnyPrice;
+
+  /// No description provided for @rouletteUnderPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Under {amount}'**
+  String rouletteUnderPrice(String amount);
+
+  /// No description provided for @rouletteBudgetTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Cap the price per serving'**
+  String get rouletteBudgetTooltip;
+
+  /// No description provided for @rouletteReasonNeverCooked.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t made this one yet'**
+  String get rouletteReasonNeverCooked;
+
+  /// No description provided for @rouletteReasonNotCookedInAWhile.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t made this in {weeks} weeks'**
+  String rouletteReasonNotCookedInAWhile(int weeks);
+
+  /// No description provided for @rouletteReasonRatedHighly.
+  ///
+  /// In en, this message translates to:
+  /// **'You rated this {stars} stars'**
+  String rouletteReasonRatedHighly(int stars);
+
+  /// No description provided for @rouletteReasonFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'One of your favorites'**
+  String get rouletteReasonFavorite;
+
+  /// No description provided for @rouletteReasonCheap.
+  ///
+  /// In en, this message translates to:
+  /// **'{cost} a serving'**
+  String rouletteReasonCheap(String cost);
+
+  /// No description provided for @rouletteNoMatchForBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here under {amount}. Try a higher cap.'**
+  String rouletteNoMatchForBudget(String amount);
 
   /// No description provided for @whatCanICookReadyBadge.
   ///
@@ -2929,6 +3007,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{rating} out of 5 stars'**
   String ratingStarSemanticLabel(int rating);
+
+  /// No description provided for @addPhotoCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get addPhotoCta;
+
+  /// No description provided for @changePhotoCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get changePhotoCta;
+
+  /// No description provided for @takePhotoCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get takePhotoCta;
+
+  /// No description provided for @choosePhotoCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get choosePhotoCta;
+
+  /// No description provided for @photoPrivateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see your photos.'**
+  String get photoPrivateNote;
+
+  /// No description provided for @photoUploadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding your photo'**
+  String get photoUploadingLabel;
+
+  /// No description provided for @photoUploadFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cook is saved. The photo did not upload.'**
+  String get photoUploadFailedMessage;
+
+  /// No description provided for @photoUnreadableMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'That file could not be read as a photo.'**
+  String get photoUnreadableMessage;
+
+  /// No description provided for @cookedPhotoSemanticLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the meal you cooked'**
+  String get cookedPhotoSemanticLabel;
+
+  /// No description provided for @deleteEntryCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete entry'**
+  String get deleteEntryCta;
+
+  /// No description provided for @deleteEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry?'**
+  String get deleteEntryTitle;
+
+  /// No description provided for @deleteEntryMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the cook from your history, along with its photo.'**
+  String get deleteEntryMessage;
+
+  /// No description provided for @entryOptionsSemanticLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Options for this entry'**
+  String get entryOptionsSemanticLabel;
 }
 
 class _AppLocalizationsDelegate
