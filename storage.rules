@@ -1,0 +1,63 @@
+rules_version = '2';
+
+// Cooked-meal photos, and nothing else. This bucket had no rules file at all
+// before this feature existed, so everything here is new: the default is deny,
+// and the only writable path in the whole bucket is a user's own cooked/ folder.
+//
+// Stage one is deliberately private: a photo is readable only by the uid that
+// uploaded it, exactly like the cookedMeals documents that point at it. There
+// is no public surface, no shared read and no signed-link path, because
+// landing/terms.html currently grants no right to display or reuse a user's
+// photo. Nothing here should be loosened until that clause exists and has been
+// accepted, and until moderation and reporting are in place.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // One object per cooked-meal entry: users/{uid}/cooked/{entryId}.jpg.
+    // The entry id in the name is what makes deletion possible without
+    // storing a second pointer, and what lets firestore.rules check that a
+    // cookedMeals doc can only ever name its own photo.
+    match /users/{uid}/cooked/{fileName} {
+      allow read: if isOwner(uid);
+
+      // create and update rather than write, because on a delete
+      // request.resource is null and every check below would fail closed,
+      // making a photo impossible to remove.
+      allow create, update: if isOwner(uid) && isValidCookedPhoto(fileName);
+
+      // Orphaned objects are worse than deleted ones: a photo nobody can see
+      // still bills, so the client must always be able to clean up after
+      // itself when its entry goes.
+      allow delete: if isOwner(uid);
+    }
+
+    // Everything else in the bucket, stated rather than left implicit. Rule
+    // matches are OR'd, so this cannot revoke the allows above; it is here so
+    // that a future path is a deliberate addition and not an accident.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+
+  function isOwner(uid) {
+    return request.auth != null && request.auth.uid == uid;
+  }
+
+  // Server-side enforcement of the two things the client also does, because a
+  // client is not trusted: an image content type, and a size cap.
+  // CookedPhotoProcessor aims at a few hundred KB, so 2 MB is generous headroom
+  // for a busy photo at the bottom of its quality ladder while still ruling out
+  // someone parking a camera original (or a video renamed to .jpg) in the
+  // bucket. Egress is billed on the way back out, so this is a cost control as
+  // much as an abuse one.
+  //
+  // What this cannot check is that the bytes are really a JPEG, or that EXIF
+  // was stripped. Storage rules see only metadata. The metadata guarantee is
+  // structural on the client instead: see CookedPhotoProcessor, which decodes
+  // to pixels and re-encodes so nothing else can survive.
+  function isValidCookedPhoto(fileName) {
+    return request.resource.size < 2 * 1024 * 1024
+      && request.resource.contentType == 'image/jpeg'
+      && fileName.matches('^[A-Za-z0-9_-]{1,64}[.]jpg$');
+  }
+}

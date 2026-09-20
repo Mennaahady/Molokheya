@@ -30,6 +30,14 @@ dependencies:
   crypto: ^3.0.6
   in_app_purchase: ^3.2.0
   intl: ^0.20.2
+  firebase_storage: ^12.3.0
+  image_picker: ^1.1.2
+  # Pure-Dart decode/resize/encode. Deliberately not a native compressor:
+  # cooked photos are taken inside people's homes, so the pipeline has to
+  # guarantee no EXIF (GPS above all) survives, and decoding to pixels and
+  # re-encoding is a structural guarantee rather than a plugin flag we'd be
+  # trusting. See core/images/cooked_photo_processor.dart.
+  image: ^4.2.0
 
 dev_dependencies:
   flutter_test:

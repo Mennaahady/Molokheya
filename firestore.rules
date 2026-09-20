@@ -77,7 +77,13 @@ service cloud.firestore {
       // multiple times. Also a free feature, not gated by subscription tier.
       match /cookedMeals/{docId} {
         allow read: if isOwner(uid);
-        allow write: if isOwner(uid) && isValidCookedMeal();
+        // create/update rather than write: on a delete request.resource is
+        // null, so isValidCookedMeal would fail closed on every field access
+        // and an entry could never be removed. Removing one has to work,
+        // because deleting the entry is also what deletes its photo out of
+        // Storage, and a photo nobody can see still costs money.
+        allow create, update: if isOwner(uid) && isValidCookedMeal(uid, docId);
+        allow delete: if isOwner(uid);
       }
 
       match /subscription/{docId} {
@@ -184,13 +190,18 @@ service cloud.firestore {
     }
 
     // rating is optional (a cook can be logged before it's rated) but must
-    // be a 1-5 number when present.
-    function isValidCookedMeal() {
+    // be a 1-5 number when present. photo_path is optional in exactly the
+    // same way, since plenty of cooks get logged with no photo, and when it
+    // is present it must be *this* entry's own object in *this* user's own
+    // folder, so an entry can never be made to point at somebody else's
+    // photo. See storage.rules, which owns the other half of that path.
+    function isValidCookedMeal(uid, docId) {
       let data = request.resource.data;
       return data.keys().hasAll(['meal_id', 'cooked_at'])
         && data.meal_id is string
         && data.cooked_at is string
-        && (!('rating' in data) || (data.rating is number && data.rating >= 1 && data.rating <= 5));
+        && (!('rating' in data) || (data.rating is number && data.rating >= 1 && data.rating <= 5))
+        && (!('photo_path' in data) || data.photo_path == 'users/' + uid + '/cooked/' + docId + '.jpg');
     }
 
     function isValidFreeTrialMarker() {
