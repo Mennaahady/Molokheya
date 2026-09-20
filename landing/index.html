@@ -128,7 +128,6 @@
          and app_theme.dart now says the brand has exactly three greens in
          total, with categories told apart by their labels rather than by
          colour. Gold stays as the one accent. */
-      --blue: #1C6EA4;
       --flag-red: #CE1126;
     }
 
@@ -495,6 +494,29 @@
     }
     @media (max-width: 680px) {
       .feature-grid { grid-template-columns: 1fr; }
+    }
+    /* Five cards in two columns leaves the fifth alone on its own row. It
+       spans the full width instead, and cost is the right one to hand the
+       extra room to: no other Egyptian recipe app publishes cost per
+       serving, so it is the strongest claim on this page rather than the
+       leftover. Laid out as icon beside text, since a full-width card with
+       the icon stacked above would just be a wide short box.
+
+       Grid rather than flex because the card's children are a sibling icon,
+       h3 and p with no wrapper, so the icon has to span two rows instead of
+       the three of them sharing one row. No markup change needed. */
+    @media (min-width: 681px) {
+      .feature-card:last-child {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 22px;
+        align-items: start;
+      }
+      .feature-card:last-child .feature-icon {
+        grid-row: 1 / span 2;
+        margin-bottom: 0;
+      }
     }
     .feature-card {
       background: #ffffff;
