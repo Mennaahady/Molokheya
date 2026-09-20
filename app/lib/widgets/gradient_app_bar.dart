@@ -11,6 +11,12 @@ import 'molokheya_logo.dart';
 /// using a plain AppBar directly instead of this widget will look broken
 /// (invisible background), so use this everywhere.
 ///
+/// A title too long for the space is scaled down to fit, never truncated
+/// — so callers can pass a real screen name without counting characters.
+/// Every title is laid out on one line; a caller wanting the name in the
+/// body instead can pass an empty widget (see MealDetailScreen, where the
+/// dish name is the page heading).
+///
 /// Always appends a compact [LanguageToggleButton] and a settings icon
 /// after any screen-specific actions — both are common enough to want
 /// reachable from every screen. The settings icon opens the same Settings
@@ -68,7 +74,20 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
                 padding: EdgeInsetsDirectional.only(end: 8),
                 child: MolokheyaLogo(size: 28),
               ),
-              Flexible(child: title),
+              // Scales a long title down rather than cutting it off.
+              // Between the logo, the back arrow and the two standing
+              // actions, the bar leaves roughly 195 logical pixels at 375
+              // width, and "Meals within your budget" wants about 265 of
+              // them — so it used to render as "Meals within your ...".
+              // A title that already fits is untouched; only one that
+              // would overflow shrinks, and only as far as it must.
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: title,
+                ),
+              ),
             ],
           ),
           actions: [
