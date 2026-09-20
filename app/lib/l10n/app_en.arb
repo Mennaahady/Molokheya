@@ -381,6 +381,24 @@
   "costSectionTitle": "Estimated Cost",
   "costForYourServing": "For your serving",
   "costDataIncomplete": "Cost estimate not yet available for this recipe.",
+  "costPerServingCaption": "per serving, estimated",
+  "costPerServingShortCaption": "per serving",
+
+  "weekCostTitle": "This week's plan",
+  "weekCostCaption": "estimated, whole dishes",
+  "weekCostPartialNote": "{priced} of {planned} planned meals have a price so far, so this is a partial estimate.",
+  "@weekCostPartialNote": {
+    "placeholders": { "priced": { "type": "int" }, "planned": { "type": "int" } }
+  },
+  "weekCostNonePriced": "None of this week's meals have a cost estimate yet.",
+  "homeWeekCostLine": "This week costs about {amount}",
+  "@homeWeekCostLine": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "homeWeekCostPartial": "This week costs about {amount} so far",
+  "@homeWeekCostPartial": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
 
   "budgetMealFinderTitle": "Meals within your budget",
   "budgetMealFinderSubtitle": "Tell us what you have to spend, and we'll find meals that fit.",
@@ -390,6 +408,7 @@
   "budgetMealFinderCategoryAny": "Any",
   "budgetMealFinderEmptyResults": "No meals fit that budget yet. Try a higher amount.",
   "budgetMealFinderNoInput": "Enter an amount to see meals you can afford.",
+  "budgetMealFinderCostNote": "Every recipe shows its estimated cost per serving, free to start.",
 
   "nutritionBudgetSectionTitle": "Budget (optional)",
   "nutritionBudgetSubtitle": "Set a spending limit and we'll keep your plan within it.",

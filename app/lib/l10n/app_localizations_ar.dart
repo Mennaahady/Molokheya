@@ -948,6 +948,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String get costDataIncomplete => 'تكلفة الوصفة لسه مش متاحة.';
 
   @override
+  String get costPerServingCaption => 'للحصة، تقريبًا';
+
+  @override
+  String get costPerServingShortCaption => 'للحصة';
+
+  @override
+  String get weekCostTitle => 'خطة الأسبوع';
+
+  @override
+  String get weekCostCaption => 'تقريبًا، بالأكلة كاملة';
+
+  @override
+  String weekCostPartialNote(int priced, int planned) {
+    return '$priced من $planned أكلات متسعّرة لحد دلوقتي، يعني ده تقدير مبدئي.';
+  }
+
+  @override
+  String get weekCostNonePriced =>
+      'مفيش ولا أكلة من أكلات الأسبوع ده ليها تقدير تكلفة لحد دلوقتي.';
+
+  @override
+  String homeWeekCostLine(String amount) {
+    return 'أسبوعك تكلفته حوالي $amount';
+  }
+
+  @override
+  String homeWeekCostPartial(String amount) {
+    return 'أسبوعك تكلفته حوالي $amount لحد دلوقتي';
+  }
+
+  @override
   String get budgetMealFinderTitle => 'أكلات في حدود ميزانيتك';
 
   @override
@@ -973,6 +1004,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get budgetMealFinderNoInput =>
       'اكتب مبلغ عشان نوريك الأكلات اللي في حدوده.';
+
+  @override
+  String get budgetMealFinderCostNote =>
+      'كل وصفة مكتوب عليها تكلفة الحصة التقريبية، ومجانًا في البداية.';
 
   @override
   String get nutritionBudgetSectionTitle => 'الميزانية (اختياري)';

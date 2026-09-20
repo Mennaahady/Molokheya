@@ -9,9 +9,10 @@ import '../data/repositories/favorites_repository.dart';
 import '../data/repositories/plan_repository.dart' show currentUidProvider;
 import '../l10n/app_localizations.dart';
 import 'category_labels.dart';
+import 'cost_figure.dart';
 import 'fade_slide_in.dart';
-import 'format_cost.dart';
 import 'mark_cooked_dialog.dart';
+import 'meta_line.dart';
 
 /// A [ConsumerWidget] (not [StatelessWidget]) specifically so the heart
 /// toggle works everywhere this card is already used — every call site
@@ -40,7 +41,10 @@ class MealCard extends ConsumerWidget {
           onTap: onTap,
           child: Row(
             children: [
-              Container(width: 6, height: 84, color: categoryColor),
+              // Stretches instead of holding a fixed 84, so the strip
+              // still runs the full height now that the cost figure adds
+              // a line to the column beside it.
+              Container(width: 6, color: categoryColor),
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
@@ -56,15 +60,39 @@ class MealCard extends ConsumerWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              meal.costPerServing != null
-                                  ? '${l10n.prepTimeMinutes(meal.prepTimeMin)} · ${l10n.cookTimeMinutes(meal.cookTimeMin)} · ${formatCostEgp(meal.costPerServing!.egp)}'
-                                  : '${l10n.prepTimeMinutes(meal.prepTimeMin)} · ${l10n.cookTimeMinutes(meal.cookTimeMin)}',
+                              metaLine([
+                                l10n.prepTimeMinutes(meal.prepTimeMin),
+                                l10n.cookTimeMinutes(meal.cookTimeMin),
+                              ]),
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall
                                   ?.copyWith(
                                       color: colorScheme.onSurfaceVariant),
                             ),
+                            // Cost gets its own line below the timings
+                            // rather than a third slot in the grey run
+                            // above. It is the one number no competing
+                            // Egyptian recipe app publishes, and read as
+                            // "20 min prep · 50 min cook · 64 EGP" it was
+                            // indistinguishable from a cook time.
+                            //
+                            // Below rather than beside: the row already
+                            // spends its width on two icon buttons and a
+                            // chevron, so a second column would squeeze
+                            // the meal name at 375, where names like
+                            // "Alexandrian Oil Molokheya" are already
+                            // wrapping. A line costs height, which this
+                            // card has to spare.
+                            if (meal.costPerServing != null) ...[
+                              const SizedBox(height: 2),
+                              CostFigure(
+                                egp: meal.costPerServing!.egp,
+                                layout: CostFigureLayout.inline,
+                                alignment: CrossAxisAlignment.start,
+                                caption: l10n.costPerServingShortCaption,
+                              ),
+                            ],
                           ],
                         ),
                       ),

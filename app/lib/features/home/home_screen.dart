@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/budget/weekly_plan_cost_calculator.dart';
 import '../../core/nutrition/reroll_meal_action.dart';
 import '../../core/services/home_recommendation_service.dart';
 import '../../core/subscription/subscription_service.dart';
@@ -17,6 +18,7 @@ import '../../data/repositories/shopping_list_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/brand_header_band.dart';
 import '../../widgets/fade_slide_in.dart';
+import '../../widgets/format_cost.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/meal_card.dart';
 import '../../widgets/molokheya_plus_icon.dart' show GoldPlusBadge;
@@ -36,6 +38,13 @@ import 'what_can_i_cook_card.dart';
 /// mealsProvider itself) so it's trivial to reset and doesn't affect any
 /// other screen watching the meal list.
 final _mealSearchQueryProvider = StateProvider<String>((ref) => '');
+
+/// Binds an amount to its currency with a non-breaking space before it is
+/// interpolated into a sentence, so "120 EGP" cannot be split by a wrap.
+/// Same reason as meal_card.dart's `_metaLine` and [CostFigure]: at 375
+/// width these lines sit close enough to the edge that Flutter breaks at
+/// the last ordinary space and strands "EGP" on its own.
+String _nbsp(String amount) => amount.replaceAll(' ', ' ');
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -243,6 +252,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             now: now,
           );
           final upcoming = upcomingPlannedMeals(plan, now);
+          // The whole current week, not just the upcoming days the
+          // preview below shows, and the same call the planner makes,
+          // so Home and the planner can never quote two different
+          // numbers for the same week.
+          final weekCost = calculateWeeklyPlanCost(plan: plan, mealsById: mealsById);
           final languageCode = Localizations.localeOf(context).languageCode;
           final searchQuery = ref.watch(_mealSearchQueryProvider).trim().toLowerCase();
           final searchResults = searchQuery.isEmpty
@@ -356,7 +370,38 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               )),
               _section('week-heading', 5, Padding(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
-                child: Text(l10n.yourWeekTitle, style: Theme.of(context).textTheme.titleMedium),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    Expanded(
+                      child: Text(l10n.yourWeekTitle, style: Theme.of(context).textTheme.titleMedium),
+                    ),
+                    // What the week costs, sitting on the heading itself
+                    // rather than buried in the preview below it. Hidden
+                    // entirely when nothing is planned or nothing is
+                    // priced, so the line never appears as "about 0 EGP".
+                    if (!weekCost.isEmpty && weekCost.pricedMealCount > 0) ...[
+                      const SizedBox(width: 12),
+                      Flexible(
+                        child: Text(
+                          // The amount is joined with a non-breaking space
+                          // before it goes into the sentence, so "120 EGP"
+                          // can never split across the wrap this row is
+                          // tight enough to hit at 375 width.
+                          weekCost.isComplete
+                              ? l10n.homeWeekCostLine(_nbsp(formatCostEgp(weekCost.totalEgp)))
+                              : l10n.homeWeekCostPartial(_nbsp(formatCostEgp(weekCost.totalEgp))),
+                          textAlign: TextAlign.end,
+                          style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                                color: AppTheme.greenText,
+                                fontWeight: FontWeight.w700,
+                              ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
               )),
               _section('week-preview', 6, Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),

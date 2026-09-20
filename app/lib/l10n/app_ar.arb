@@ -345,6 +345,24 @@
   "costSectionTitle": "التكلفة التقريبية",
   "costForYourServing": "لحصتك المختارة",
   "costDataIncomplete": "تكلفة الوصفة لسه مش متاحة.",
+  "costPerServingCaption": "للحصة، تقريبًا",
+  "costPerServingShortCaption": "للحصة",
+
+  "weekCostTitle": "خطة الأسبوع",
+  "weekCostCaption": "تقريبًا، بالأكلة كاملة",
+  "weekCostPartialNote": "{priced} من {planned} أكلات متسعّرة لحد دلوقتي، يعني ده تقدير مبدئي.",
+  "@weekCostPartialNote": {
+    "placeholders": { "priced": { "type": "int" }, "planned": { "type": "int" } }
+  },
+  "weekCostNonePriced": "مفيش ولا أكلة من أكلات الأسبوع ده ليها تقدير تكلفة لحد دلوقتي.",
+  "homeWeekCostLine": "أسبوعك تكلفته حوالي {amount}",
+  "@homeWeekCostLine": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "homeWeekCostPartial": "أسبوعك تكلفته حوالي {amount} لحد دلوقتي",
+  "@homeWeekCostPartial": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
 
   "budgetMealFinderTitle": "أكلات في حدود ميزانيتك",
   "budgetMealFinderSubtitle": "قولنا معاك كام، وهنجيبلك أكلات تناسب المبلغ ده.",
@@ -354,6 +372,7 @@
   "budgetMealFinderCategoryAny": "أي نوع",
   "budgetMealFinderEmptyResults": "مفيش أكلات في حدود المبلغ ده دلوقتي. جرّب مبلغ أكبر.",
   "budgetMealFinderNoInput": "اكتب مبلغ عشان نوريك الأكلات اللي في حدوده.",
+  "budgetMealFinderCostNote": "كل وصفة مكتوب عليها تكلفة الحصة التقريبية، ومجانًا في البداية.",
 
   "nutritionBudgetSectionTitle": "الميزانية (اختياري)",
   "nutritionBudgetSubtitle": "حدد سقف مصاريف، وهنحافظ على خطتك في حدوده.",

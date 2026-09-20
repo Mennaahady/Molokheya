@@ -55,6 +55,28 @@ class BudgetMealFinderCard extends StatelessWidget {
                 ),
               ],
             ),
+            const SizedBox(height: 10),
+            // Spells out the link between budget search and the cost
+            // figure now on every meal card. The two features answer the
+            // same question from opposite ends (filter by what you can
+            // spend / see what a dish costs) and nothing previously said
+            // so on this card.
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Icons.sell_outlined, size: 15, color: AppTheme.greenText),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    l10n.budgetMealFinderCostNote,
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: AppTheme.greenText,
+                          fontWeight: FontWeight.w600,
+                        ),
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 12),
             Align(
               alignment: AlignmentDirectional.centerEnd,

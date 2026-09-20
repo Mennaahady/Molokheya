@@ -6,8 +6,8 @@ import '../../data/models/ingredient.dart';
 import '../../data/models/meal.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/category_labels.dart';
+import '../../widgets/cost_figure.dart';
 import '../../widgets/fade_slide_in.dart';
-import '../../widgets/format_cost.dart';
 import '../../widgets/format_quantity.dart';
 
 /// The Plus/premium planner row — a collapsed summary (name, time,
@@ -88,13 +88,26 @@ class _PremiumMealCardState extends State<PremiumMealCard> {
                           ),
                           Text(
                             '${l10n.prepTimeMinutes(meal.prepTimeMin)} · ${l10n.cookTimeMinutes(meal.cookTimeMin)} · '
-                            '${l10n.servingsLabel} ${meal.servingsDefault}'
-                            '${cost != null ? ' · ${formatCostEgp(cost.egp)}' : ''}',
+                            '${l10n.servingsLabel} ${meal.servingsDefault}',
                             style: Theme.of(context)
                                 .textTheme
                                 .labelSmall
                                 ?.copyWith(color: colorScheme.onSurfaceVariant),
                           ),
+                          // Out of the grey run and onto its own line, the
+                          // same move MealCard makes. Left uncaptioned on
+                          // purpose: this is a whole-dish figure, like the
+                          // planner's free rows and its weekly total, and
+                          // the total card at the top of the screen labels
+                          // that unit once for all of them rather than
+                          // repeating "whole dishes" on every card.
+                          if (cost != null && meal.costDataComplete) ...[
+                            const SizedBox(height: 2),
+                            CostFigure(
+                              egp: cost.egp,
+                              alignment: CrossAxisAlignment.start,
+                            ),
+                          ],
                         ],
                       ),
                     ),
@@ -153,7 +166,7 @@ class _PremiumMealCardState extends State<PremiumMealCard> {
                               ),
                             ),
                             Text(
-                              '${formatQuantity(ref.quantity)} ${ref.unit}',
+                              '${formatCookingQuantity(ref.quantity)} ${ref.unit}',
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall

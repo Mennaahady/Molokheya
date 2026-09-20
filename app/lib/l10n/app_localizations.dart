@@ -1856,6 +1856,54 @@ abstract class AppLocalizations {
   /// **'Cost estimate not yet available for this recipe.'**
   String get costDataIncomplete;
 
+  /// No description provided for @costPerServingCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'per serving, estimated'**
+  String get costPerServingCaption;
+
+  /// No description provided for @costPerServingShortCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'per serving'**
+  String get costPerServingShortCaption;
+
+  /// No description provided for @weekCostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This week\'s plan'**
+  String get weekCostTitle;
+
+  /// No description provided for @weekCostCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'estimated, whole dishes'**
+  String get weekCostCaption;
+
+  /// No description provided for @weekCostPartialNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{priced} of {planned} planned meals have a price so far, so this is a partial estimate.'**
+  String weekCostPartialNote(int priced, int planned);
+
+  /// No description provided for @weekCostNonePriced.
+  ///
+  /// In en, this message translates to:
+  /// **'None of this week\'s meals have a cost estimate yet.'**
+  String get weekCostNonePriced;
+
+  /// No description provided for @homeWeekCostLine.
+  ///
+  /// In en, this message translates to:
+  /// **'This week costs about {amount}'**
+  String homeWeekCostLine(String amount);
+
+  /// No description provided for @homeWeekCostPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'This week costs about {amount} so far'**
+  String homeWeekCostPartial(String amount);
+
   /// No description provided for @budgetMealFinderTitle.
   ///
   /// In en, this message translates to:
@@ -1903,6 +1951,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter an amount to see meals you can afford.'**
   String get budgetMealFinderNoInput;
+
+  /// No description provided for @budgetMealFinderCostNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Every recipe shows its estimated cost per serving, free to start.'**
+  String get budgetMealFinderCostNote;
 
   /// No description provided for @nutritionBudgetSectionTitle.
   ///

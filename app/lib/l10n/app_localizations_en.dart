@@ -959,6 +959,37 @@ class AppLocalizationsEn extends AppLocalizations {
       'Cost estimate not yet available for this recipe.';
 
   @override
+  String get costPerServingCaption => 'per serving, estimated';
+
+  @override
+  String get costPerServingShortCaption => 'per serving';
+
+  @override
+  String get weekCostTitle => 'This week\'s plan';
+
+  @override
+  String get weekCostCaption => 'estimated, whole dishes';
+
+  @override
+  String weekCostPartialNote(int priced, int planned) {
+    return '$priced of $planned planned meals have a price so far, so this is a partial estimate.';
+  }
+
+  @override
+  String get weekCostNonePriced =>
+      'None of this week\'s meals have a cost estimate yet.';
+
+  @override
+  String homeWeekCostLine(String amount) {
+    return 'This week costs about $amount';
+  }
+
+  @override
+  String homeWeekCostPartial(String amount) {
+    return 'This week costs about $amount so far';
+  }
+
+  @override
   String get budgetMealFinderTitle => 'Meals within your budget';
 
   @override
@@ -984,6 +1015,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get budgetMealFinderNoInput =>
       'Enter an amount to see meals you can afford.';
+
+  @override
+  String get budgetMealFinderCostNote =>
+      'Every recipe shows its estimated cost per serving, free to start.';
 
   @override
   String get nutritionBudgetSectionTitle => 'Budget (optional)';

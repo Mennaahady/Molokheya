@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/budget/weekly_plan_cost_calculator.dart';
 import '../../core/nutrition/auto_regenerate_premium_plan.dart';
 import '../../core/nutrition/meal_rating_service.dart';
 import '../../core/nutrition/personalized_weekly_plan_generator.dart';
@@ -17,8 +18,8 @@ import '../../data/repositories/nutrition_profile_repository.dart';
 import '../../data/repositories/plan_repository.dart';
 import '../../data/repositories/shopping_list_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/cost_figure.dart';
 import '../../widgets/day_labels.dart';
-import '../../widgets/format_cost.dart';
 import '../../widgets/brand_header_band.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/meal_hover_preview.dart';
@@ -166,9 +167,17 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
           final hasSelectedMeal = _selectedDays.any((day) => (plan.days[day] ?? const []).isNotEmpty);
           final allSelected = _selectedDays.length == weekDayOrder.length;
           final noneSelected = _selectedDays.isEmpty;
+          // Recomputed on every build, so it tracks adds, removes and
+          // rerolls without any state of its own to keep in sync.
+          final weekCost = calculateWeeklyPlanCost(plan: plan, mealsById: mealsById);
 
           return Column(
             children: [
+              if (!weekCost.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                  child: _WeekCostCard(result: weekCost),
+                ),
               if (isAutoManaged)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
@@ -299,18 +308,31 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
                                     dense: true,
                                     contentPadding: const EdgeInsetsDirectional.only(start: 16, end: 4),
                                     title: Text(mealsById[mealId]?.name(languageCode) ?? mealId),
-                                    subtitle: mealsById[mealId]?.costPerServing != null
-                                        ? Text(formatCostEgp(
-                                            mealsById[mealId]!
+                                    // Cost moves out of the subtitle and up
+                                    // beside the remove button, in the same
+                                    // green figure the total above uses, so
+                                    // the rows visibly add up to the
+                                    // headline rather than reading as
+                                    // unrelated grey captions. Whole dishes
+                                    // here too, which the card above labels
+                                    // once for the whole screen.
+                                    trailing: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        if (mealsById[mealId]?.costPerServing != null &&
+                                            mealsById[mealId]!.costDataComplete)
+                                          CostFigure(
+                                            egp: mealsById[mealId]!
                                                 .costPerServing!
                                                 .scaledBy(mealsById[mealId]!.servingsDefault)
                                                 .egp,
-                                          ))
-                                        : null,
-                                    trailing: IconButton(
-                                      icon: const Icon(Icons.close, size: 20),
-                                      tooltip: l10n.removeItem,
-                                      onPressed: () => _removeMeal(day, mealId),
+                                          ),
+                                        IconButton(
+                                          icon: const Icon(Icons.close, size: 20),
+                                          tooltip: l10n.removeItem,
+                                          onPressed: () => _removeMeal(day, mealId),
+                                        ),
+                                      ],
                                     ),
                                     onTap: () => context.push('/meal/$mealId'),
                                   ),
@@ -336,6 +358,85 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+/// The running total at the top of the planner: what this week's plan
+/// costs to cook, recomputed from the plan on every build.
+///
+/// Given a card and a headline figure rather than a quiet summary line
+/// because it is the number nothing else in the category shows. Honesty
+/// rules on it are strict: it says "estimated", it says the figures are
+/// whole dishes rather than servings, and when some planned meals have no
+/// price yet it says how many so the total is never mistaken for a
+/// complete one.
+class _WeekCostCard extends StatelessWidget {
+  final WeeklyPlanCostResult result;
+
+  const _WeekCostCard({required this.result});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colorScheme = Theme.of(context).colorScheme;
+    final nonePriced = result.pricedMealCount == 0;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.weekCostTitle,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                if (!nonePriced) ...[
+                  const SizedBox(width: 12),
+                  // Flexible so the caption, which is longer than the
+                  // amount above it and longer again in Arabic, gives way
+                  // rather than pushing the row past the card edge.
+                  Flexible(
+                    child: CostFigure(
+                      egp: result.totalEgp,
+                      size: CostFigureSize.hero,
+                      caption: l10n.weekCostCaption,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+            if (nonePriced)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  l10n.weekCostNonePriced,
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.copyWith(color: colorScheme.onSurfaceVariant),
+                ),
+              )
+            else if (!result.isComplete)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  l10n.weekCostPartialNote(result.pricedMealCount, result.plannedMealCount),
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.copyWith(color: colorScheme.onSurfaceVariant),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
