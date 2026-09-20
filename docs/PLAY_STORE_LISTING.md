@@ -5,38 +5,63 @@ Ready to paste directly into Play Console's store listing fields.
 ## Short description (80 characters max)
 
 ```
-Plan your week with real Egyptian recipes: shopping lists, nutrition & more.
+Real Egyptian recipes, weekly plans, shopping lists, and what each meal costs.
 ```
 
-(77 characters)
+(77 characters. Leads on cost: no competing Egyptian recipe app publishes it,
+and this line is the one people actually read.)
 
 ## Full description (4000 characters max)
+
+> **Corrected 2026-09-20.** The previous draft listed "See basic nutrition info
+> for every recipe" under the free tier. Per-recipe nutrition is behind
+> `PremiumGuard` (meal_detail_screen.dart), so that was advertising a paid
+> feature as free. It also never mentioned cost per serving, which IS free, is
+> the only thing no competing Egyptian recipe app publishes, and is now the most
+> prominent figure on a recipe.
+>
+> Behind Molokheya+: per-recipe nutrition, the nutrition hub, the nutrition
+> profile. Everything else, including all cost and budget features, is free.
+
 
 ```
 Molokheya is a meal-planning app built around real, home-style Egyptian cooking: no AI-generated recipes, just the dishes you actually grew up eating.
 
-FREE, FOR EVERYONE
-• Browse a real catalog of Egyptian recipes, organized by category
+FREE TO START
+• A real catalog of Egyptian recipes, organized by category, not by algorithm
+• See what each recipe costs to make, per serving, in Egyptian pounds
+• Search for meals that fit exactly what you have to spend
 • Build your own weekly meal plan
-• Generate a shopping list automatically from your plan
-• Save your favorite recipes
-• See basic nutrition info for every recipe
+• A shopping list generated from your plan, with quantities scaled to your servings
+• See what your whole week costs before you shop
+• Save your favourites, and keep a log of what you have cooked
 
 MOLOKHEYA+
-Subscribe for a nutrition plan built entirely around you:
-• Personalized calorie & macro targets, calculated from your age, weight, activity level, and goal
-• An automatically generated weekly meal plan that adapts as your targets change
-• Smart meal recommendations that fit your goals
-• Allergy & dietary restriction filtering: set it once, and every suggestion respects it
+An optional subscription that turns Molokheya from a recipe box into a nutrition plan built around you:
+• Personalized calorie and macro targets, calculated from your age, weight, activity level and goal
+• Full nutrition on every recipe
+• An automatically generated weekly plan that adapts as your targets change
+• Allergy and dietary filtering: set it once, and every suggestion respects it
 • A weekly nutrition dashboard with macro tracking
-• Ingredient substitutions when a recipe doesn't fit what's in your kitchen
+• Ingredient substitutions when a recipe does not fit what is in your kitchen
 • Progress tracking with weight logging over time
-• Not happy with a suggested meal? Pick something different with one tap
+• Not happy with a suggested meal? Swap it with one tap
 
-Molokheya is bilingual (Arabic and English) from the ground up, not translated as an afterthought.
+Molokheya is bilingual, Arabic and English, from the ground up rather than translated as an afterthought.
 
-Nutrition estimates in Molokheya are for general informational purposes only and are not medical advice. See the in-app disclaimer and our Privacy Policy for details.
+Nutrition estimates are for general information only and are not medical advice. Cost figures are estimates. See the in-app disclaimer and our Privacy Policy.
 ```
+
+
+## Graphics
+
+- **App icon (512x512):** `app/assets/icon/icon.png`, already the right size.
+- **Feature graphic (1024x500):** generate with
+  `python tools/store_assets/feature_graphic.py`. Output is gitignored.
+- **Phone screenshots:** 2 to 8, **16:9 or 9:16**, each side 320 to 3840 px.
+  Note that `tools/ios_screenshots/capture.py` produces 1290x2796 for Apple,
+  which is 9:19.5 and MORE elongated than Play's limit, so those files cannot
+  be reused here. Play needs its own run at something like 1080x1920.
 
 ## Category
 
@@ -63,4 +88,9 @@ forwarding wherever Menna actually reads mail.
 
 https://molokheya-landing.web.app/privacy.html
 
-(Will become `https://molokheya.app/privacy.html` once the domain is connected — the Play Console listing URL will need updating at that point too.)
+Verified serving 200 on 2026-09-20. Use this one.
+
+`molokheya.app` is **lost** and is not coming back, so the old note pointing
+there was wrong. The domain that exists is `molokheya-app.com`, and it is
+suspended on a registrant-contact hold, so it resolves to nothing. Whenever
+that clears, this URL and the Play Console field both need updating together.
