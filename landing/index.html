@@ -123,8 +123,11 @@
          surfaces. Matches AppTheme.surfaceLight in the app. */
       --surface: #FBF6EF;
       --dark: #122016;
-      --terracotta: #B5502E;
-      --berry: #B5335C;
+      /* --terracotta and --berry were removed. The app dropped both in
+         September because together with the greens they read as a rainbow,
+         and app_theme.dart now says the brand has exactly three greens in
+         total, with categories told apart by their labels rather than by
+         colour. Gold stays as the one accent. */
       --blue: #1C6EA4;
       --flag-red: #CE1126;
     }
@@ -577,7 +580,6 @@
       z-index: 1;
     }
     .step:nth-child(2) .num { background: var(--secondary-green); }
-    .step:nth-child(3) .num { background: var(--terracotta); }
     .step h3 {
       font-size: 17px;
       font-weight: 700;
@@ -1036,8 +1038,8 @@
           <p>Build your own week or let Molokheya+ generate one that fits your goals automatically.</p>
         </div>
         <div class="feature-card reveal">
-          <div class="feature-icon" style="background: rgba(181,80,46,0.12);">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <div class="feature-icon" style="background: rgba(47,107,58,0.12);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--secondary-green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 8h16l-1.5 11a2 2 0 0 1-2 1.7H7.5a2 2 0 0 1-2-1.7L4 8Z"/>
               <path d="M8 8V6a4 4 0 0 1 8 0v2"/>
             </svg>
@@ -1046,8 +1048,8 @@
           <p>Generated straight from your plan, with quantities scaled to your servings. Nothing to tally by hand.</p>
         </div>
         <div class="feature-card reveal">
-          <div class="feature-icon" style="background: rgba(181,51,92,0.12);">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--berry)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <div class="feature-icon" style="background: rgba(30,132,73,0.12);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 21s-7.5-4.6-10-9.3C.5 8 2.3 4.5 6 4c2-.3 3.6.6 6 3 2.4-2.4 4-3.3 6-3 3.7.5 5.5 4 4 7.7C19.5 16.4 12 21 12 21Z"/>
             </svg>
           </div>
@@ -1055,7 +1057,7 @@
           <p>Molokheya+ calculates your calorie and macro targets, and steers your plan around them.</p>
         </div>
         <div class="feature-card reveal">
-          <div class="feature-icon" style="background: rgba(30,77,43,0.12);">
+          <div class="feature-icon" style="background: rgba(30,132,73,0.12);">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/>
               <circle cx="7.5" cy="7.5" r="1.5" fill="var(--primary-green)" stroke="none"/>
