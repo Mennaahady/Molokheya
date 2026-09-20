@@ -54,15 +54,28 @@ class PremiumGuard extends ConsumerWidget {
             children: [
               const MolokheyaLogo(size: 44),
               const SizedBox(height: 10),
-              Text(
-                l10n.premiumLockedTitle,
-                // greenText, not accentGold. This card is light, and gold on a
-                // light surface scores 1.54:1, which is not a style preference
-                // but an unreadable label. Gold stays right where the brand puts
-                // it, as a small accent and as type on the premium dark theme,
-                // where it reaches 10.38:1.
-                style: const TextStyle(color: AppTheme.greenText, fontWeight: FontWeight.w700, fontSize: 12),
-                textAlign: TextAlign.center,
+              // The Molokheya+ mark, and the one gold thing on an otherwise
+              // free screen, so it should read as struck metal rather than as
+              // a flat swatch.
+              //
+              // Gold carries the pill and dark carries the type, not the other
+              // way round: gold as type scored 1.54:1 on this light card and
+              // never clears 3.93:1 on any brand green, while dark on the sheen
+              // holds between 6.27:1 and 13.43:1 wherever the highlight falls.
+              DecoratedBox(
+                decoration: const BoxDecoration(
+                  gradient: AppTheme.goldSheen,
+                  borderRadius: BorderRadius.all(Radius.circular(999)),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 5),
+                  child: Text(
+                    l10n.premiumLockedTitle,
+                    style: const TextStyle(
+                        color: AppTheme.darkColor, fontWeight: FontWeight.w700, fontSize: 12),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
               ),
               const SizedBox(height: 4),
               Text(

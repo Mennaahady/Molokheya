@@ -37,6 +37,24 @@ class AppTheme {
   static const Color greenText = Color(0xFF1C7A43);
   static const Color secondaryGreen = Color(0xFF2F6B3A);
   static const Color accentGold = Color(0xFFF4C542);
+
+  /// The Molokheya+ sheen: gold with a highlight band running through it, so
+  /// the mark reads as struck metal rather than as a flat swatch.
+  ///
+  /// Dark type clears AA on every stop, from 13.43:1 on the highlight down to
+  /// 6.27:1 at the deepest, so a label on it is legible wherever the sheen
+  /// happens to fall. That is the whole reason the gold carries the badge and
+  /// dark carries the text, rather than the other way round: gold as *type*
+  /// scores 1.54:1 on a light card and never clears 3.93:1 on any brand green.
+  ///
+  /// Still an accent and not a fill. It belongs on small marks, a badge or a
+  /// pill, never a panel.
+  static const LinearGradient goldSheen = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFFD9A520), Color(0xFFFBE58F), accentGold, Color(0xFFC9951A)],
+    stops: [0.0, 0.28, 0.55, 1.0],
+  );
   static const Color cream = Color(0xFFFFF8EE);
 
   /// The light background. Warmer than white but far less yellow than
