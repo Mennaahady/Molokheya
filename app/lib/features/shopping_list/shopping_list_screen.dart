@@ -68,7 +68,7 @@ class ShoppingListScreen extends ConsumerWidget {
   void _shareList(List<ShoppingListItem> items, String languageCode) {
     final lines = items.map((item) {
       final quantityPart =
-          item.isCustom ? '' : '${formatQuantity(item.quantity)} ${item.unit} — ';
+          item.isCustom ? '' : '${formatCookingQuantity(item.quantity)} ${item.unit} — ';
       return '• $quantityPart${item.name(languageCode)}';
     });
     SharePlus.instance.share(ShareParams(text: lines.join('\n')));
@@ -318,8 +318,8 @@ class _ShoppingListRow extends StatelessWidget {
     final subtitleText = item.isCustom
         ? null
         : costEgp != null
-            ? '${formatQuantity(item.quantity)} ${item.unit} · ${formatCostEgp(costEgp!)}'
-            : '${formatQuantity(item.quantity)} ${item.unit}';
+            ? '${formatCookingQuantity(item.quantity)} ${item.unit} · ${formatCostEgp(costEgp!)}'
+            : '${formatCookingQuantity(item.quantity)} ${item.unit}';
 
     return ListTile(
       contentPadding: EdgeInsets.zero,

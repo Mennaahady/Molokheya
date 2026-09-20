@@ -6,9 +6,10 @@ import '../../data/models/meal.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/day_labels.dart';
 
-/// The "Your Week" preview: the next few planned meals as compact cards, or
-/// an empty-state prompt to plan the week — both driven by real data from
-/// [WeeklyPlan] (via [upcomingPlannedMeals]), never fake placeholders.
+/// The "Your Week" preview: the next few planned days as a compact stacked
+/// list — one meal each — or an empty-state prompt to plan the week. Both
+/// are driven by real data from [WeeklyPlan] (via [upcomingPlannedMeals]),
+/// never fake placeholders.
 class WeekPlannerPreview extends StatelessWidget {
   final List<UpcomingPlannedMeal> upcoming;
   final Map<String, Meal> mealsById;
@@ -63,21 +64,19 @@ class WeekPlannerPreview extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (var i = 0; i < upcoming.length; i++) ...[
-                  if (i > 0) const SizedBox(width: 10),
-                  Expanded(
-                    child: _UpcomingMealTile(
-                      item: upcoming[i],
-                      meal: mealsById[upcoming[i].mealId],
-                      onTap: onMealTap,
-                    ),
-                  ),
-                ],
-              ],
-            ),
+            // Stacked, not three across. Three tiles side by side leave
+            // each name about 70 logical pixels at 375 width — narrower
+            // than the single word "Alexandrian", so names broke mid-word
+            // into "Alexandria / n Oil Mol...". One per row gives a name
+            // the full width of the card and it wraps between words.
+            for (var i = 0; i < upcoming.length; i++) ...[
+              if (i > 0) const SizedBox(height: 8),
+              _UpcomingMealTile(
+                item: upcoming[i],
+                meal: mealsById[upcoming[i].mealId],
+                onTap: onMealTap,
+              ),
+            ],
             const SizedBox(height: 8),
             Align(
               alignment: AlignmentDirectional.centerEnd,
@@ -111,23 +110,31 @@ class _UpcomingMealTile extends StatelessWidget {
       child: InkWell(
         onTap: currentMeal == null ? null : () => onTap(currentMeal),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-          child: Column(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                labelForDay(l10n, item.day),
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: AppTheme.greenText,
-                      fontWeight: FontWeight.w700,
-                    ),
+              // A fixed column for the day keeps the names left-aligned
+              // with each other down the card. It is wide enough for the
+              // longest English and Arabic day labels at this size.
+              SizedBox(
+                width: 76,
+                child: Text(
+                  labelForDay(l10n, item.day),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: AppTheme.greenText,
+                        fontWeight: FontWeight.w700,
+                      ),
+                ),
               ),
-              const SizedBox(height: 4),
-              Text(
-                currentMeal?.name(languageCode) ?? item.mealId,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.labelLarge,
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  currentMeal?.name(languageCode) ?? item.mealId,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
               ),
             ],
           ),

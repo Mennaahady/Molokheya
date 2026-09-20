@@ -27,9 +27,15 @@ class UpcomingPlannedMeal {
   const UpcomingPlannedMeal({required this.day, required this.mealId});
 }
 
-/// The next few planned meals starting today, in day order, for the "Your
-/// Week" preview. Days with multiple meals contribute them in the order
-/// they were added.
+/// The next few planned *days* starting today, in day order, for the "Your
+/// Week" preview — the first meal of each day, never two from the same one.
+///
+/// A generated plan gives every day a breakfast, a main and often a side
+/// (see personalized_weekly_plan_generator.dart), so walking meal by meal
+/// filled all three preview slots from today alone: three cards that all
+/// read "Sunday". The preview is called Your Week and has room for three
+/// things, so it spends them on three different days and the full plan
+/// stays one tap away in the Planner.
 List<UpcomingPlannedMeal> upcomingPlannedMeals(
   WeeklyPlan plan,
   DateTime now, {
@@ -37,10 +43,10 @@ List<UpcomingPlannedMeal> upcomingPlannedMeals(
 }) {
   final result = <UpcomingPlannedMeal>[];
   for (final day in upcomingDayOrder(now)) {
-    for (final mealId in plan.days[day] ?? const <String>[]) {
-      result.add(UpcomingPlannedMeal(day: day, mealId: mealId));
-      if (result.length >= limit) return result;
-    }
+    final mealIds = plan.days[day] ?? const <String>[];
+    if (mealIds.isEmpty) continue;
+    result.add(UpcomingPlannedMeal(day: day, mealId: mealIds.first));
+    if (result.length >= limit) return result;
   }
   return result;
 }

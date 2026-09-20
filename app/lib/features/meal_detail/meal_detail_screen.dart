@@ -136,11 +136,13 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
     // the same as the Planner tab's own manual controls.
     final isAutoManagedPlan = isPremium && profile != null;
 
-    // Starts at 1 serving regardless of the recipe's own batch size — the
-    // ingredient list below already scales by servings/servingsDefault, so
-    // this correctly shows a single portion's worth by default; the
-    // stepper lets them scale up from there.
-    final servings = _servings ??= 1;
+    // Opens at the recipe's own batch size, so the ingredient list below
+    // (which scales by servings/servingsDefault) first shows the amounts
+    // exactly as the recipe writes them. Opening at 1 instead scaled every
+    // quantity down by a quarter, which is where "0.25 piece" of an onion
+    // came from — a fraction of an onion nobody would write down. The
+    // stepper still takes it anywhere from a single portion upwards.
+    final servings = _servings ??= meal.servingsDefault > 0 ? meal.servingsDefault : 1;
     final ingredientsById = <String, Ingredient>{
       for (final ingredient in ingredientsAsync.asData?.value ?? const <Ingredient>[]) ingredient.id: ingredient,
     };
@@ -148,7 +150,13 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
 
     return TexturedScaffold(
       appBar: GradientAppBar(
-        title: Text(meal.name(languageCode)),
+        // The name lives in the body as the page heading, not up here.
+        // Between the logo, the back arrow and three actions, the bar has
+        // roughly 150 logical pixels left at 375 width, which cut the one
+        // label that matters most down to "Okra in ..." — so the bar keeps
+        // the logo and the actions, and the full name is always readable
+        // below it.
+        title: const SizedBox.shrink(),
         actions: [
           IconButton(
             icon: Icon(
@@ -179,6 +187,12 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
                   ),
             ),
           ),
+          const SizedBox(height: 6),
+          Text(
+            meal.name(languageCode),
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+          ),
           const SizedBox(height: 20),
           if (meal.description(languageCode).isNotEmpty) ...[
             Text(
@@ -195,12 +209,6 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
           RecipeCostSection(meal: effectiveMeal, servings: servings),
           const SizedBox(height: 16),
           CookedSection(mealId: widget.mealId),
-          const SizedBox(height: 16),
-          PremiumGuard(
-            featureTitle: l10n.nutritionSectionTitle,
-            showBlurredPreview: false,
-            child: RecipeNutritionSection(meal: effectiveMeal, servings: servings),
-          ),
           const SizedBox(height: 16),
           if (profile != null && isPremium) ...[
             RecipeSuitabilitySection(
@@ -267,7 +275,7 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
                     ),
                   ),
                   Text(
-                    '${formatQuantity(ingredientRef.quantity * servings / meal.servingsDefault)} ${ingredientRef.unit}',
+                    '${formatCookingQuantity(ingredientRef.quantity * servings / meal.servingsDefault)} ${ingredientRef.unit}',
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                   ),
                   if (isPremium)
@@ -302,6 +310,17 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
                 ],
               ),
             ),
+          // Nutrition sits after the steps rather than between the
+          // description and the ingredients. For a free user this section
+          // is a full-height "Unlock with Molokheya+" card, and in its old
+          // slot it pushed the ingredients off the first screen — the
+          // upsell interrupted the recipe it was selling.
+          const SizedBox(height: 16),
+          PremiumGuard(
+            featureTitle: l10n.nutritionSectionTitle,
+            showBlurredPreview: false,
+            child: RecipeNutritionSection(meal: effectiveMeal, servings: servings),
+          ),
           if (!isAutoManagedPlan) ...[
             const SizedBox(height: 24),
             FilledButton.icon(
