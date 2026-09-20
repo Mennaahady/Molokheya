@@ -19,10 +19,15 @@ class BrandHeaderBand extends StatelessWidget {
   final Widget child;
   final EdgeInsets padding;
 
+  /// Resolves into the premium dark surface instead of the usual field,
+  /// for the screens wrapped in [AppTheme.premiumDark].
+  final bool premium;
+
   const BrandHeaderBand({
     super.key,
     required this.child,
     this.padding = const EdgeInsets.fromLTRB(20, 18, 20, 24),
+    this.premium = false,
   });
 
   @override
@@ -30,17 +35,13 @@ class BrandHeaderBand extends StatelessWidget {
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(bottom: Radius.circular(26)),
       child: DecoratedBox(
-        decoration: const BoxDecoration(
-          // Vertical, not diagonal. A diagonal gradient's top edge runs
-          // from primaryGreen to something darker across the width, so
-          // nothing above it can match. Vertical means the whole top edge
-          // is exactly primaryGreen, which a solid primaryGreen app bar
-          // continues seamlessly, at any scroll position.
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppTheme.primaryGreen, AppTheme.darkColor],
-          ),
+        decoration: BoxDecoration(
+          // The vertical variant, not the leaning one: this band's whole
+          // top edge has to be exactly primaryGreen so the flat app bar
+          // above continues into it with no seam.
+          gradient: premium
+              ? AppTheme.premiumGradientVertical
+              : AppTheme.brandGradientVertical,
         ),
         child: Stack(
           children: [

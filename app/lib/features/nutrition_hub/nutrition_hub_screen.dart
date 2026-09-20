@@ -37,6 +37,7 @@ class NutritionHubScreen extends ConsumerWidget {
 
     return TexturedScaffold(
       band: BrandHeaderBand(
+        premium: true,
         // Tighter than the default, which is sized for Home's greeting,
         // subtitle and search field. With only a title in it, that padding
         // left a tall empty green area above the heading.
@@ -54,11 +55,17 @@ class NutritionHubScreen extends ConsumerWidget {
         flushBottom: true,
         title: Text(l10n.appTitle),
       ),
+      // Subscriber-only screen, so it carries the Molokheya+ treatment.
+      // PremiumGuard itself stays outside the wrap: a free user seeing the
+      // upsell should see it in the normal light theme, not a dark screen
+      // for a thing they do not have.
       body: PremiumGuard(
         featureTitle: l10n.nutritionHubTitle,
         child: profile == null
             ? const _EmptyProfileState()
-            : ListView(
+            : Theme(
+              data: AppTheme.premiumDark(),
+              child: ListView(
                 padding: const EdgeInsets.all(20),
                 children: [
                   Align(
@@ -74,6 +81,7 @@ class NutritionHubScreen extends ConsumerWidget {
                   ProgressSection(profile: profile, entries: progressEntries),
                 ],
               ),
+            ),
       ),
     );
   }

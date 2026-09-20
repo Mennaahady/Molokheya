@@ -186,11 +186,7 @@ class _HeroSection extends StatelessWidget {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppTheme.cardRadius),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [AppTheme.primaryGreen, AppTheme.darkColor],
-        ),
+        gradient: AppTheme.brandGradient,
       ),
       child: Column(
         children: [

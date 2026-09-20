@@ -59,13 +59,7 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
       child: Container(
         decoration: transparentBackground
             ? const BoxDecoration(color: AppTheme.primaryGreen)
-            : const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [AppTheme.primaryGreen, AppTheme.darkColor],
-                ),
-              ),
+            : const BoxDecoration(gradient: AppTheme.brandGradient),
         child: AppBar(
           title: Row(
             mainAxisSize: MainAxisSize.min,

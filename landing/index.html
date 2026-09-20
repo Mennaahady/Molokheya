@@ -844,7 +844,13 @@
     .cta-final {
       padding: 82px 24px;
       text-align: center;
-      background: linear-gradient(160deg, var(--primary-green), var(--dark) 88%);
+      /* Vertical, unlike the hero's 160deg. This section sits directly on
+         top of the footer, and a leaning gradient's bottom edge is not one
+         colour: it runs lighter on one side and darker on the other, so the
+         footer's flat --dark met it at a visible diagonal seam. Vertical
+         means the whole bottom edge is exactly --dark, which the footer
+         continues with nothing to see. */
+      background: linear-gradient(180deg, var(--primary-green), var(--dark) 88%);
       color: #ffffff;
     }
     .cta-final h2 {

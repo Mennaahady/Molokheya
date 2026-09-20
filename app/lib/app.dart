@@ -101,11 +101,7 @@ class _SplashScreen extends StatelessWidget {
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppTheme.primaryGreen, AppTheme.darkColor],
-          ),
+          gradient: AppTheme.brandGradient,
         ),
         child: Center(
           child: Column(

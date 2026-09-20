@@ -1,6 +1,5 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// Flutter's default [MaterialScrollBehavior] only treats touch/stylus as
 /// drag gestures — a mouse click-drag on a horizontal list (e.g. the Food
@@ -53,8 +52,134 @@ class AppTheme {
   static const Color categorySoupStew = primaryGreen;
   static const Color categoryDessert = primaryGreen;
 
+  /// The brand's green field, matching the marketing site's hero exactly:
+  /// `linear-gradient(160deg, var(--primary-green), var(--dark) 85%)`.
+  ///
+  /// Use this for full-screen brand surfaces (splash, auth gate, onboarding,
+  /// the Molokheya+ card). Before it existed the app had three different
+  /// gradient directions across six surfaces, so the same two colours
+  /// rendered as visibly different greens depending on the screen.
+  ///
+  /// CSS 160deg is mostly vertical with a slight lean, which the alignment
+  /// pair reproduces (tan 20 degrees is about 0.36). The 0.85 stop matters
+  /// as much as the angle: the last 15% is flat dark rather than still
+  /// transitioning, which is what gives the site's hero its weight.
+  static const LinearGradient brandGradient = LinearGradient(
+    begin: Alignment(-0.36, -1.0),
+    end: Alignment(0.36, 1.0),
+    colors: [primaryGreen, darkColor],
+    stops: [0.0, 0.85],
+  );
+
+  /// Same tones and the same 85% stop, but strictly vertical.
+  ///
+  /// For [BrandHeaderBand] only, which needs its entire top edge to be
+  /// exactly [primaryGreen] so the flat app bar above continues into it
+  /// with no seam. A leaning gradient's top edge is not one colour, so
+  /// nothing above it can match.
+  static const LinearGradient brandGradientVertical = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [primaryGreen, darkColor],
+    stops: [0.0, 0.85],
+  );
+
+  /// The header band for subscriber-only screens: the same shape as
+  /// [brandGradientVertical] but resolving into the premium dark surface,
+  /// so the band and the dark content below it are one field.
+  static const LinearGradient premiumGradientVertical = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF1B4A2E), premiumSurface],
+    stops: [0.0, 0.85],
+  );
+
   static const double cardRadius = 20;
   static const double inputRadius = 14;
+
+  /// Dark surface for the parts of the app only a subscriber sees.
+  static const Color premiumSurface = Color(0xFF122016);
+  static const Color premiumCard = Color(0xFF1B2E22);
+
+  /// The Molokheya+ theme: the same shapes and typography as [light], on a
+  /// dark field with gold as the accent.
+  ///
+  /// Scoped deliberately. It is wrapped around the handful of screens that
+  /// only exist for subscribers (the personalised Home branch, the
+  /// nutrition hub) rather than swapped in globally, so the shared screens
+  /// every user sees stay light and none of the light-mode contrast work
+  /// has to be redone. Paying for the app should look like something; it
+  /// should not mean a second copy of every screen.
+  ///
+  /// Contrast on these surfaces: cream on the base 16.0, cream on a card
+  /// 13.6, gold on the base 10.4, gold on a card 8.8, and dark text on a
+  /// gold fill 10.4. Cards sit only 1.17 against the base, which is too
+  /// close to read as a separate surface, so they carry a hairline border
+  /// rather than relying on the fill alone. Brand green is 3.58 here:
+  /// usable for icons, never for text.
+  static ThemeData premiumDark() {
+    final base = light();
+    final scheme = base.colorScheme.copyWith(
+      brightness: Brightness.dark,
+      surface: premiumSurface,
+      onSurface: cream,
+      onSurfaceVariant: const Color(0xFFBFC9BF),
+      primary: accentGold,
+      onPrimary: darkColor,
+      primaryContainer: accentGold,
+      onPrimaryContainer: darkColor,
+      secondary: accentGold,
+      onSecondary: darkColor,
+      secondaryContainer: premiumCard,
+      onSecondaryContainer: cream,
+      outline: const Color(0xFF34503C),
+      outlineVariant: const Color(0xFF263C2C),
+    );
+    return base.copyWith(
+      brightness: Brightness.dark,
+      colorScheme: scheme,
+      scaffoldBackgroundColor: premiumSurface,
+      textTheme: base.textTheme.apply(bodyColor: cream, displayColor: cream),
+      cardTheme: base.cardTheme.copyWith(
+        color: premiumCard,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(cardRadius),
+          side: BorderSide(color: accentGold.withValues(alpha: 0.16)),
+        ),
+      ),
+      dividerTheme: DividerThemeData(
+        color: accentGold.withValues(alpha: 0.14),
+        thickness: 1,
+        space: 1,
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: accentGold,
+          foregroundColor: darkColor,
+          minimumSize: const Size(0, 48),
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          shape: const StadiumBorder(),
+          textStyle: const TextStyle(
+              fontFamily: 'IBM Plex Sans Arabic',
+              fontSize: 15,
+              fontWeight: FontWeight.w700),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: accentGold,
+          minimumSize: const Size(0, 48),
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          side: BorderSide(color: accentGold.withValues(alpha: 0.55), width: 1.5),
+          shape: const StadiumBorder(),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(foregroundColor: accentGold),
+      ),
+    );
+  }
 
   static ThemeData light() {
     final colorScheme = ColorScheme.fromSeed(
@@ -92,22 +217,26 @@ class AppTheme {
     // brand voice (see the share card and the site hero) is a heavy name
     // over a lighter supporting line, and the default scale flattened that
     // so every screen's title read the same as its body copy.
-    final cairoTextTheme = GoogleFonts.ibmPlexSansArabicTextTheme(baseTextTheme).copyWith(
-      headlineLarge: GoogleFonts.ibmPlexSansArabic(
+    // apply(), not GoogleFonts' text theme: the family is bundled now, so
+    // nothing is fetched and nothing can silently fall back.
+    final cairoTextTheme = baseTextTheme
+        .apply(fontFamily: 'IBM Plex Sans Arabic')
+        .copyWith(
+      headlineLarge: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', 
           fontSize: 30, fontWeight: FontWeight.w700, color: darkColor),
-      headlineMedium: GoogleFonts.ibmPlexSansArabic(
+      headlineMedium: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', 
           fontSize: 25, fontWeight: FontWeight.w700, color: darkColor),
-      headlineSmall: GoogleFonts.ibmPlexSansArabic(
+      headlineSmall: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', 
           fontSize: 21, fontWeight: FontWeight.w700, color: darkColor),
-      titleLarge: GoogleFonts.ibmPlexSansArabic(
+      titleLarge: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', 
           fontSize: 19, fontWeight: FontWeight.w700, color: darkColor),
-      titleMedium: GoogleFonts.ibmPlexSansArabic(
+      titleMedium: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', 
           fontSize: 16.5, fontWeight: FontWeight.w700, color: darkColor),
-      titleSmall: GoogleFonts.ibmPlexSansArabic(
+      titleSmall: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', 
           fontSize: 14.5, fontWeight: FontWeight.w700, color: darkColor),
-      bodyLarge: GoogleFonts.ibmPlexSansArabic(fontSize: 15.5, height: 1.5),
-      bodyMedium: GoogleFonts.ibmPlexSansArabic(fontSize: 14, height: 1.5),
-      labelLarge: GoogleFonts.ibmPlexSansArabic(
+      bodyLarge: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', fontSize: 15.5, height: 1.5),
+      bodyMedium: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', fontSize: 14, height: 1.5),
+      labelLarge: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', 
           fontSize: 14, fontWeight: FontWeight.w700, letterSpacing: 0.2),
     );
 
@@ -121,7 +250,8 @@ class AppTheme {
         foregroundColor: colorScheme.onPrimary,
         elevation: 0,
         centerTitle: false,
-        titleTextStyle: GoogleFonts.ibmPlexSansArabic(
+        titleTextStyle: TextStyle(
+          fontFamily: 'IBM Plex Sans Arabic',
           fontSize: 20,
           fontWeight: FontWeight.w700,
           color: colorScheme.onPrimary,
@@ -139,7 +269,7 @@ class AppTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: colorScheme.secondaryContainer,
-        labelStyle: GoogleFonts.ibmPlexSansArabic(color: colorScheme.onSecondaryContainer),
+        labelStyle: TextStyle(fontFamily: 'IBM Plex Sans Arabic', color: colorScheme.onSecondaryContainer),
         shape: const StadiumBorder(),
         side: BorderSide.none,
       ),
@@ -175,7 +305,7 @@ class AppTheme {
           minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 24),
           shape: const StadiumBorder(),
-          textStyle: GoogleFonts.ibmPlexSansArabic(fontSize: 15, fontWeight: FontWeight.w700),
+          textStyle: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', fontSize: 15, fontWeight: FontWeight.w700),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -187,7 +317,7 @@ class AppTheme {
           minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 24),
           shape: const StadiumBorder(),
-          textStyle: GoogleFonts.ibmPlexSansArabic(fontSize: 15, fontWeight: FontWeight.w700),
+          textStyle: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', fontSize: 15, fontWeight: FontWeight.w700),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -197,7 +327,7 @@ class AppTheme {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           side: BorderSide(color: primaryGreen.withValues(alpha: 0.45), width: 1.5),
           shape: const StadiumBorder(),
-          textStyle: GoogleFonts.ibmPlexSansArabic(fontSize: 15, fontWeight: FontWeight.w700),
+          textStyle: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', fontSize: 15, fontWeight: FontWeight.w700),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
@@ -205,7 +335,7 @@ class AppTheme {
           foregroundColor: primaryGreen,
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           shape: const StadiumBorder(),
-          textStyle: GoogleFonts.ibmPlexSansArabic(fontSize: 14, fontWeight: FontWeight.w700),
+          textStyle: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', fontSize: 14, fontWeight: FontWeight.w700),
         ),
       ),
       dividerTheme: DividerThemeData(
@@ -224,7 +354,8 @@ class AppTheme {
         elevation: 0,
         height: 68,
         labelTextStyle: WidgetStateProperty.resolveWith(
-          (states) => GoogleFonts.ibmPlexSansArabic(
+          (states) => TextStyle(fontFamily: 'IBM Plex Sans Arabic',
+            
             fontSize: 12,
             fontWeight: states.contains(WidgetState.selected)
                 ? FontWeight.w700

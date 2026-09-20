@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../data/models/enums.dart';
@@ -270,7 +269,7 @@ class _MealBadgeState extends State<_MealBadge> with SingleTickerProviderStateMi
                 maxLines: 2,
                 textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.ibmPlexSansArabic(fontSize: 14.5, fontWeight: FontWeight.w700),
+                style: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', fontSize: 14.5, fontWeight: FontWeight.w700),
               ),
             ],
           ),

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/nutrition/reroll_meal_action.dart';
 import '../../core/services/home_recommendation_service.dart';
@@ -135,7 +134,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final nutritionProfile = ref.watch(nutritionProfileProvider).valueOrNull;
     final hasPersonalizedPlan = isPremium && nutritionProfile != null;
 
-    final bandLayout = !hasPersonalizedPlan;
+    // Both branches have a band now. Subscribers used to get neither band
+    // nor flat bar, so paying for the app made Home look plainer than the
+    // free version.
+    const bandLayout = true;
 
     return TexturedScaffold(
       appBar: GradientAppBar(
@@ -182,9 +184,37 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           final mealsById = {for (final m in meals) m.id: m};
 
           if (hasPersonalizedPlan) {
-            return ListView(
-              padding: const EdgeInsets.all(20),
+            // Scoped to this branch only: the shared screens stay light.
+            return Theme(
+              data: AppTheme.premiumDark(),
+              child: ListView(
+              padding: EdgeInsets.zero,
               children: [
+                BrandHeaderBand(
+                  premium: true,
+                  padding: const EdgeInsets.fromLTRB(20, 2, 20, 18),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l10n.appTitle,
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineSmall
+                              ?.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: Colors.white,
+                              ),
+                        ),
+                      ),
+                      const GoldPlusBadge(size: 22),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(children: [
                 TodayMealsSection(
                   plan: plan,
                   mealsById: mealsById,
@@ -197,7 +227,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   targets: nutritionProfile.targets,
                   onReroll: (day, mealId) => _rerollMeal(context, day, mealId),
                 ),
+                  ]),
+                ),
+                const SizedBox(height: 20),
               ],
+              ),
             );
           }
 
@@ -296,7 +330,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     children: [
                       Text(
                         l10n.featuredMealsTitle,
-                        style: GoogleFonts.ibmPlexSansArabic(
+                        style: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', 
                           fontSize: 22,
                           fontWeight: FontWeight.w700,
                           color: AppTheme.primaryGreen,

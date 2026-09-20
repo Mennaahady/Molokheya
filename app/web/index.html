@@ -68,7 +68,12 @@
       align-items: center;
       justify-content: center;
       gap: 20px;
-      background: linear-gradient(135deg, #1E8449, #122016);
+      /* Matches the marketing site's hero exactly, and AppTheme.brandGradient
+         inside the app: 160deg with the dark reached at 85%, not 135deg
+         running all the way to 100%. The old angle put far more of a tall
+         phone screen into the dark end, so the loading screen read as a
+         noticeably darker green than the site it was launched from. */
+      background: linear-gradient(160deg, #1E8449, #122016 85%);
       z-index: 9999;
     }
     #molokheya-splash img {

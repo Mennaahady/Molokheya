@@ -33,6 +33,23 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  # Bundled, not fetched. google_fonts pulls families from fonts.gstatic.com
+  # at runtime and falls back silently when it cannot: the app rendered
+  # Roboto and Noto Sans Arabic for months while the theme said otherwise,
+  # with no error and a clean analyze. Bundling also means the first launch
+  # does not block on a font download, and the app works offline.
+  fonts:
+    - family: IBM Plex Sans Arabic
+      fonts:
+        - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexSansArabic-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSansArabic-Bold.ttf
+          weight: 700
   generate: true
   assets:
     - assets/icon/icon.png
