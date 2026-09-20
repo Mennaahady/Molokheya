@@ -27,25 +27,50 @@ class MealStep {
 
 class MealIngredientRef {
   final String ingredientId;
+
+  /// How much of this ingredient the recipe calls for — the amount the cook
+  /// buys and puts in the kitchen, which is what the shopping list and the
+  /// cost calculation use. Not necessarily the amount that ends up eaten:
+  /// see [consumedFraction].
   final num quantity;
   final String unit;
+
+  /// The fraction of [quantity] that actually ends up in the finished dish,
+  /// in the range 0 < f <= 1. Defaults to 1.0, which is right for almost
+  /// every ingredient — you eat all of the rice.
+  ///
+  /// It exists for cooking *media*: a deep-frying bath, where the recipe
+  /// needs two cups of oil in the pot but the food only absorbs a fraction
+  /// of it and the rest is poured off. Counting the whole bath as eaten
+  /// inflated Ta'meya to 1304 kcal/serving, 74% of it from oil the diner
+  /// never touches.
+  ///
+  /// Only nutrition honours this. Cost, the shopping list, and the recipe
+  /// text all deliberately use the full [quantity] — you buy and pour the
+  /// whole two cups regardless of how much of it you swallow. That
+  /// asymmetry is the point of having a separate field rather than just
+  /// writing a smaller [quantity].
+  final double consumedFraction;
 
   const MealIngredientRef({
     required this.ingredientId,
     required this.quantity,
     required this.unit,
+    this.consumedFraction = 1.0,
   });
 
   factory MealIngredientRef.fromJson(Map<String, dynamic> json) => MealIngredientRef(
         ingredientId: json['ingredient_id'] as String,
         quantity: json['quantity'] as num,
         unit: json['unit'] as String,
+        consumedFraction: (json['consumed_fraction'] as num?)?.toDouble() ?? 1.0,
       );
 
   Map<String, dynamic> toJson() => {
         'ingredient_id': ingredientId,
         'quantity': quantity,
         'unit': unit,
+        if (consumedFraction != 1.0) 'consumed_fraction': consumedFraction,
       };
 }
 

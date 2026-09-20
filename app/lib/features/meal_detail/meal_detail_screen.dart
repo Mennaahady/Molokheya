@@ -57,6 +57,9 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
                 ingredientId: _substitutions[ref.ingredientId]!,
                 quantity: ref.quantity,
                 unit: ref.unit,
+                // A swapped frying oil is still a frying bath, so the
+                // eaten share carries over to the substitute.
+                consumedFraction: ref.consumedFraction,
               )
             : ref,
     ];

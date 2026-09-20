@@ -137,4 +137,57 @@ void main() {
     expect(result.perServing, isNull);
     expect(result.isComplete, isFalse);
   });
+
+  group('consumedFraction (frying oil that is poured off, not eaten)', () {
+    final oil = _ingredient(
+      'oil',
+      gramsPerUnit: {'cup': 200},
+      nutritionPer100g: const IngredientNutritionPer100g(
+        calories: 884,
+        proteinGrams: 0,
+        carbsGrams: 0,
+        fatGrams: 100,
+        satFatGrams: 13,
+        fiberGrams: 0,
+        sugarGrams: 0,
+        sodiumMg: 0,
+      ),
+    );
+
+    test('only the absorbed share counts towards macros and serving weight', () {
+      final meal = _meal(
+        [const MealIngredientRef(ingredientId: 'oil', quantity: 1, unit: 'cup', consumedFraction: 0.15)],
+        servingsDefault: 1,
+      );
+
+      final perServing = calculateRecipeNutrition(meal: meal, ingredientsById: {'oil': oil}).perServing!;
+
+      // 200 g bath, 30 g absorbed: 265.2 kcal and 30 g of fat, not 1768.
+      expect(perServing.calories, closeTo(265.2, 0.01));
+      expect(perServing.fatGrams, closeTo(30, 0.01));
+      expect(perServing.servingSizeGrams, closeTo(30, 0.01));
+    });
+
+    test('defaults to the whole quantity when the recipe does not say otherwise', () {
+      final meal = _meal(
+        [const MealIngredientRef(ingredientId: 'oil', quantity: 1, unit: 'cup')],
+        servingsDefault: 1,
+      );
+
+      final perServing = calculateRecipeNutrition(meal: meal, ingredientsById: {'oil': oil}).perServing!;
+
+      expect(perServing.calories, closeTo(1768, 0.01));
+      expect(perServing.servingSizeGrams, closeTo(200, 0.01));
+    });
+
+    test('survives a JSON round trip, and is omitted when it is the 1.0 default', () {
+      const fried = MealIngredientRef(ingredientId: 'oil', quantity: 2, unit: 'cup', consumedFraction: 0.15);
+      expect(fried.toJson()['consumed_fraction'], 0.15);
+      expect(MealIngredientRef.fromJson(fried.toJson()).consumedFraction, 0.15);
+
+      const eaten = MealIngredientRef(ingredientId: 'rice', quantity: 1, unit: 'cup');
+      expect(eaten.toJson().containsKey('consumed_fraction'), isFalse);
+      expect(MealIngredientRef.fromJson(eaten.toJson()).consumedFraction, 1.0);
+    });
+  });
 }

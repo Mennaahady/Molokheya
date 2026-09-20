@@ -11,6 +11,38 @@
 // Requires `flutter test` (not `dart run`) for consistency with the other
 // tool_*.dart scripts in this folder, even though this one doesn't touch
 // dart:ui.
+//
+// ---------------------------------------------------------------------------
+// Deep-frying oil: why four recipes carry a `consumed_fraction`
+//
+// A recipe that deep-fries needs a whole bath of oil in the pot, but the food
+// absorbs only a slice of it and the rest is poured away. Summing the full
+// bath put Ta'meya at 1304 kcal/serving with 74% of it from oil nobody eats.
+// So the frying oil in those recipes carries a `consumed_fraction` — the
+// share of the listed quantity that actually ends up on the plate (see
+// MealIngredientRef.consumedFraction; cost deliberately ignores it, because
+// the whole bottle is still bought).
+//
+// Each factor below is set from how much oil the *fried item* takes up —
+// roughly 10-16% of its own weight for deep-fried food, higher for small or
+// porous shapes — converted into a share of that recipe's bath:
+//
+//   taameya        0.15  436 g bath, ~595 g of patty mix: ~65 g absorbed,
+//                        about 11% of the mix. Lands at 485 kcal/serving.
+//   zalabya        0.18  436 g bath, small porous batter balls — the most
+//                        absorbent shape here, ~78 g absorbed.
+//   balah_el_sham  0.15  436 g bath, piped choux fingers: less surface area
+//                        per gram than zalabya's balls.
+//   koshari        0.12  218 g bath, and only the 220 g of onions (plus the
+//                        garlic) are fried in it, not the rice/pasta/lentils
+//                        — ~26 g absorbed by the crisp onion topping.
+//
+// Recipes where a fat is genuinely eaten are deliberately NOT tagged: the
+// ghee in Kahk and Ghorayebah is in the dough, and an oil-dressed salad's
+// oil goes in your mouth. tool_nutrition_data_quality.dart reports every
+// recipe whose calories are >35% added fat, so new ones get this judgement
+// call made explicitly rather than by accident.
+// ---------------------------------------------------------------------------
 
 import 'dart:convert';
 import 'dart:io';

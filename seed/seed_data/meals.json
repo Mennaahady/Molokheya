@@ -131,7 +131,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -201,7 +201,8 @@
       {
         "ingredient_id": "vegetable_oil",
         "quantity": 2,
-        "unit": "cup"
+        "unit": "cup",
+        "consumed_fraction": 0.15
       }
     ],
     "steps": [
@@ -252,15 +253,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 1304.2150000000001,
+      "calories": 485.1890000000001,
       "protein_g": 25.34,
       "carbs_g": 59.03625,
-      "fat_g": 110.81300000000002,
-      "sat_fat_g": 14.368750000000002,
+      "fat_g": 18.162999999999997,
+      "sat_fat_g": 2.4168999999999996,
       "fiber_g": 24.448749999999997,
       "sugar_g": 6.586750000000001,
       "sodium_mg": 608.88,
-      "serving_size_g": 257.75
+      "serving_size_g": 165.1
     },
     "tags": {
       "contains_milk": false,
@@ -284,7 +285,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -427,7 +428,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -497,7 +498,8 @@
       {
         "ingredient_id": "vegetable_oil",
         "quantity": 1,
-        "unit": "cup"
+        "unit": "cup",
+        "consumed_fraction": 0.12
       },
       {
         "ingredient_id": "cumin",
@@ -573,15 +575,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 1140.6475,
+      "calories": 716.6811000000001,
       "protein_g": 27.987249999999992,
       "carbs_g": 129.5925,
-      "fat_g": 57.81125000000001,
-      "sat_fat_g": 7.526500000000001,
+      "fat_g": 9.85125,
+      "sat_fat_g": 1.3396599999999999,
       "fiber_g": 13.713749999999997,
       "sugar_g": 10.475750000000001,
       "sodium_mg": 747.6875,
-      "serving_size_g": 400.25
+      "serving_size_g": 352.29
     },
     "tags": {
       "contains_milk": false,
@@ -605,7 +607,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -758,7 +760,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -926,7 +928,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -1084,7 +1086,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -1242,7 +1244,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -1390,7 +1392,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -1543,7 +1545,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -1691,7 +1693,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -1839,7 +1841,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -1982,7 +1984,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -2150,7 +2152,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -2308,7 +2310,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -2451,7 +2453,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -2599,7 +2601,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -2717,7 +2719,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -2850,7 +2852,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -2968,7 +2970,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -3111,7 +3113,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -3249,7 +3251,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -3392,7 +3394,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -3510,7 +3512,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -3623,7 +3625,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -3761,7 +3763,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -3884,7 +3886,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4017,7 +4019,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4130,7 +4132,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4278,7 +4280,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4416,7 +4418,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4549,7 +4551,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4687,7 +4689,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4835,7 +4837,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4973,7 +4975,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -5111,7 +5113,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -5249,7 +5251,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -5387,7 +5389,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -5520,7 +5522,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -5663,7 +5665,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -5791,7 +5793,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -5934,7 +5936,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -6072,7 +6074,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -6225,7 +6227,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -6368,7 +6370,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -6511,7 +6513,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -6649,7 +6651,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -6787,7 +6789,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -6910,7 +6912,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -7038,7 +7040,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -7156,7 +7158,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -7284,7 +7286,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -7412,7 +7414,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -7540,7 +7542,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -7683,7 +7685,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -7723,7 +7725,8 @@
       {
         "ingredient_id": "vegetable_oil",
         "quantity": 2,
-        "unit": "cup"
+        "unit": "cup",
+        "consumed_fraction": 0.18
       },
       {
         "ingredient_id": "lemon",
@@ -7784,15 +7787,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 927.4683333333332,
+      "calories": 400.7222000000001,
       "protein_g": 4.598,
       "carbs_g": 66.23,
-      "fat_g": 73.15033333333334,
-      "sat_fat_g": 9.462833333333334,
+      "fat_g": 13.563666666666668,
+      "sat_fat_g": 1.7761533333333335,
       "fiber_g": 1.530166666666667,
       "sugar_g": 33.699999999999996,
       "sodium_mg": 1.2816666666666667,
-      "serving_size_g": 157.83333333333334
+      "serving_size_g": 98.24666666666667
     },
     "tags": {
       "contains_milk": false,
@@ -7816,7 +7819,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -7861,7 +7864,8 @@
       {
         "ingredient_id": "vegetable_oil",
         "quantity": 2,
-        "unit": "cup"
+        "unit": "cup",
+        "consumed_fraction": 0.15
       },
       {
         "ingredient_id": "lemon",
@@ -7922,15 +7926,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 1011.7833333333333,
+      "calories": 465.766,
       "protein_g": 7.611,
       "carbs_g": 66.206,
-      "fat_g": 81.16433333333335,
-      "sat_fat_g": 13.830333333333334,
+      "fat_g": 19.397666666666666,
+      "sat_fat_g": 5.862433333333333,
       "fiber_g": 1.3956666666666668,
       "sugar_g": 33.806999999999995,
       "sodium_mg": 37.29666666666667,
-      "serving_size_g": 189.33333333333334
+      "serving_size_g": 127.56666666666666
     },
     "tags": {
       "contains_milk": true,
@@ -7954,7 +7958,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -8077,7 +8081,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -8205,7 +8209,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -8328,7 +8332,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -8476,7 +8480,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -8629,7 +8633,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -8772,7 +8776,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -8910,7 +8914,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -9048,7 +9052,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -9176,7 +9180,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -9324,7 +9328,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -9467,7 +9471,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -9615,7 +9619,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -9773,7 +9777,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -9906,7 +9910,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -10049,7 +10053,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -10207,7 +10211,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -10355,7 +10359,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -10488,7 +10492,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -10611,7 +10615,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -10729,7 +10733,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -10867,7 +10871,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -10990,7 +10994,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -11118,7 +11122,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -11231,7 +11235,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -11379,7 +11383,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -11522,7 +11526,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -11660,7 +11664,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -11798,7 +11802,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -11941,7 +11945,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -12084,7 +12088,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -12232,7 +12236,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -12350,7 +12354,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -12468,7 +12472,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -12591,7 +12595,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -12734,7 +12738,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -12847,7 +12851,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -12980,7 +12984,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -13113,7 +13117,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-07-21",
+    "nutrition_reviewed_date": "2026-09-20",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {

@@ -27,6 +27,12 @@ class RecipeCostResult {
 /// future runtime recalculation (e.g. after a substitution) both call this
 /// same function, so there's one source of truth for the math. Mirrors
 /// calculateRecipeNutrition's shape exactly.
+///
+/// One deliberate difference: this uses each ingredient's full quantity and
+/// ignores [MealIngredientRef.consumedFraction]. You buy and pour two whole
+/// cups of frying oil even though the food only absorbs a fraction of it,
+/// so the full amount is the honest cost — while only the absorbed part is
+/// honest nutrition. Do not "fix" this to match the nutrition calculator.
 RecipeCostResult calculateRecipeCost({
   required Meal meal,
   required Map<String, Ingredient> ingredientsById,
@@ -46,6 +52,7 @@ RecipeCostResult calculateRecipeCost({
       continue;
     }
 
+    // Full quantity on purpose — consumedFraction is nutrition-only.
     egp += ingredient.priceEgpPer100g! * (grams / 100);
   }
 

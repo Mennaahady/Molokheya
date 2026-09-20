@@ -97,4 +97,21 @@ void main() {
     expect(result.perServing, isNull);
     expect(result.isComplete, isFalse);
   });
+
+  test('consumedFraction does not discount cost - you buy the whole frying bath', () {
+    final oil = _ingredient('oil', gramsPerUnit: {'cup': 200}, priceEgpPer100g: 7.0);
+    final fried = _meal(
+      [const MealIngredientRef(ingredientId: 'oil', quantity: 1, unit: 'cup', consumedFraction: 0.15)],
+      servingsDefault: 1,
+    );
+    final eaten = _meal(
+      [const MealIngredientRef(ingredientId: 'oil', quantity: 1, unit: 'cup')],
+      servingsDefault: 1,
+    );
+
+    // 200 g at 7 EGP/100 g = 14 EGP either way: the cook pours the whole cup
+    // in the pot whether or not the food absorbs it.
+    expect(calculateRecipeCost(meal: fried, ingredientsById: {'oil': oil}).perServing!.egp, closeTo(14, 0.001));
+    expect(calculateRecipeCost(meal: eaten, ingredientsById: {'oil': oil}).perServing!.egp, closeTo(14, 0.001));
+  });
 }

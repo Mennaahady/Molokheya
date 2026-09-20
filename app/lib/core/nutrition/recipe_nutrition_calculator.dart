@@ -26,6 +26,12 @@ class RecipeNutritionResult {
 /// is computed — the seed pipeline (test/tool_compute_nutrition.dart) and
 /// any future runtime recalculation (e.g. after a substitution) both call
 /// this same function, so there's one source of truth for the math.
+///
+/// Each ingredient contributes only the share of its quantity that gets
+/// eaten ([MealIngredientRef.consumedFraction], 1.0 for all but frying
+/// media), because nutrition is about what reaches the plate rather than
+/// what goes in the pot. Cost deliberately does not do this — see
+/// calculateRecipeCost.
 RecipeNutritionResult calculateRecipeNutrition({
   required Meal meal,
   required Map<String, Ingredient> ingredientsById,
@@ -39,11 +45,14 @@ RecipeNutritionResult calculateRecipeNutrition({
       missing.add(ref.ingredientId);
       continue;
     }
-    final grams = convertToGrams(ingredient: ingredient, quantity: ref.quantity, unit: ref.unit);
-    if (grams == null) {
+    final purchasedGrams = convertToGrams(ingredient: ingredient, quantity: ref.quantity, unit: ref.unit);
+    if (purchasedGrams == null) {
       missing.add(ref.ingredientId);
       continue;
     }
+    // Only the eaten share counts, both towards the macros and towards the
+    // serving weight — a serving of ta'meya does not weigh the frying bath.
+    final grams = purchasedGrams * ref.consumedFraction;
 
     final factor = grams / 100;
     final n = ingredient.nutritionPer100g!;

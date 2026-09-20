@@ -30,6 +30,27 @@ const double _implausibleServingCalories = 1500;
 /// around 900 kcal/100g, so anything above this is suspect.
 const double _implausibleIngredientCalories = 900;
 
+/// An ingredient with at least this share of its own calories from fat is a
+/// near-pure fat — oil, ghee, butter — as opposed to a food that merely
+/// contains fat. Derived from the nutrition data rather than a hand-kept
+/// list of ingredient ids, so a new oil is covered the day it is added.
+const double _pureFatCalorieShare = 0.85;
+
+/// When near-pure fats together supply more than this share of a recipe's
+/// calories, the recipe is worth a human look. Not automatically wrong —
+/// Kahk really is mostly ghee and an oil-dressed salad really is mostly
+/// oil, because that fat is eaten — but it is the signature of a *cooking
+/// medium* being counted as eaten, the bug that had Ta'meya at 74% oil and
+/// 1304 kcal/serving. Anything listed here needs either a
+/// `consumed_fraction` on the frying oil or a deliberate decision that the
+/// fat really does end up on the plate.
+///
+/// Deliberately narrow: an earlier version of this check flagged *any*
+/// dominant ingredient and matched 46 of 95 recipes (chicken dominating a
+/// chicken dish), which is noise nobody reads. Fat is the only thing in
+/// this catalogue that gets used as a medium and then poured away.
+const double _suspiciousFatCalorieShare = 0.35;
+
 void main() {
   test('nutrition data quality report', () async {
     final ingredientsRaw = jsonDecode(await File(_ingredientsPath).readAsString()) as List<dynamic>;
@@ -56,6 +77,8 @@ void main() {
       'Meals referencing an unknown ingredient id': [],
       'Meals with negative nutrition values': [],
       'Meals with implausible per-serving calories (>$_implausibleServingCalories kcal)': [],
+      'Meals where added fats exceed '
+          '${(_suspiciousFatCalorieShare * 100).round()}% of calories - check the fat is eaten, not a frying medium': [],
       'Meals not yet reviewed (draft/calculated status)': [],
     };
 
@@ -84,6 +107,13 @@ void main() {
         issues['Meals with zero or missing servings']!.add(meal.id);
       }
 
+      // Calorie contributions on the same eaten basis the nutrition
+      // calculator uses, split into near-pure fats and everything else, so
+      // a correctly-tagged frying bath no longer looks dominant.
+      var totalCalories = 0.0;
+      var fatCalories = 0.0;
+      final fatIngredientIds = <String>[];
+
       final seenIngredientIds = <String>{};
       for (final ref in meal.ingredients) {
         if (!seenIngredientIds.add(ref.ingredientId)) {
@@ -102,7 +132,23 @@ void main() {
         final grams = convertToGrams(ingredient: ingredient, quantity: ref.quantity, unit: ref.unit);
         if (grams == null) {
           issues['Meals with a missing unit conversion']!.add('${meal.id} (${ref.ingredientId} / ${ref.unit})');
+          continue;
         }
+
+        final n = ingredient.nutritionPer100g!;
+        final eatenCalories = n.calories * (grams * ref.consumedFraction) / 100;
+        totalCalories += eatenCalories;
+        if (n.calories > 0 && (n.fatGrams * 9) / n.calories >= _pureFatCalorieShare) {
+          fatCalories += eatenCalories;
+          fatIngredientIds.add(ref.ingredientId);
+        }
+      }
+
+      if (totalCalories > 0 && fatCalories / totalCalories > _suspiciousFatCalorieShare) {
+        issues['Meals where added fats exceed '
+                '${(_suspiciousFatCalorieShare * 100).round()}% of calories - check the fat is eaten, not a frying medium']!
+            .add('${meal.id} (${fatIngredientIds.join(" + ")} '
+                '${(fatCalories / totalCalories * 100).round()}%)');
       }
 
       final n = meal.nutritionPerServing;
