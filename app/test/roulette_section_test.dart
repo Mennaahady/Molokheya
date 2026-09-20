@@ -9,7 +9,7 @@ import 'package:molokheya/data/models/ingredient.dart';
 import 'package:molokheya/data/models/meal.dart';
 import 'package:molokheya/data/repositories/cooked_meal_repository.dart';
 import 'package:molokheya/data/repositories/favorites_repository.dart';
-import 'package:molokheya/features/home/featured_meals_slider.dart';
+import 'package:molokheya/features/home/food_roulette_section.dart';
 import 'package:molokheya/l10n/app_localizations.dart';
 
 Meal _meal(String id, String nameEn, MealCategory category, {double? egp}) => Meal(
@@ -58,7 +58,7 @@ Future<void> _pumpSection(
       ],
       home: Scaffold(
         body: SingleChildScrollView(
-          child: FeaturedMealsSlider(
+          child: FoodRouletteSection(
             allMeals: meals ?? _meals,
             onMealTap: (_) {},
             randomizer: MealRandomizer.seeded(4),

@@ -27,7 +27,7 @@ import '../nutrition_hub/planner_nutrition_summary.dart';
 import '../nutrition_hub/today_meals_section.dart';
 import 'budget_meal_finder_card.dart';
 import 'category_browse_buttons.dart';
-import 'featured_meals_slider.dart';
+import 'food_roulette_section.dart';
 import 'home_hero_section.dart';
 import 'today_suggestion_card.dart';
 import 'week_planner_preview.dart';
@@ -359,7 +359,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ],
                   ),
                 ),
-                FeaturedMealsSlider(
+                FoodRouletteSection(
                   allMeals: meals,
                   onMealTap: (meal) => context.push('/meal/${meal.id}'),
                   // Already watched above for the plan card. The roulette

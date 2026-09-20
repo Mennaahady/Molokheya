@@ -20,23 +20,6 @@ import '../../widgets/format_cost.dart';
 import '../../widgets/meals_by_category_list.dart' show mealCategoryOrder;
 import '../../widgets/meta_line.dart';
 
-/// A curated, fixed set of well-known dishes — used by
-/// [home_recommendation_service.dart]'s discovery fallback, which wants a
-/// small, stable "safe bet" list. Not used by the roulette itself: the
-/// roulette picks from the whole catalogue.
-const List<String> featuredMealIds = [
-  'koshari',
-  'molokhia_chicken',
-  'ful_medames',
-  'sayadeya',
-  'taameya',
-  'hawawshi',
-  'salata_baladi',
-  'shorbet_ads',
-  'om_ali',
-  'basbousa',
-];
-
 /// The price caps offered by the budget chip. Round numbers a shopper
 /// already thinks in rather than a slider: cost is the strongest hook in
 /// this market, and three taps beat typing on a phone.
@@ -52,12 +35,7 @@ const List<double> rouletteBudgetCapsEgp = [20, 40, 60];
 /// there is a single confident action and the category is a compact
 /// secondary control, which is the shape the decision actually has — you
 /// want dinner, not a category.
-///
-/// The class keeps its old name because `home_screen.dart` is held by
-/// another session right now and a rename would mean editing it again.
-/// It should become `FoodRouletteSection` in a follow-up; nothing here is
-/// a slider any more.
-class FeaturedMealsSlider extends ConsumerStatefulWidget {
+class FoodRouletteSection extends ConsumerStatefulWidget {
   final List<Meal> allMeals;
   final ValueChanged<Meal> onMealTap;
 
@@ -69,7 +47,7 @@ class FeaturedMealsSlider extends ConsumerStatefulWidget {
   /// Injectable so a test can seed it and get a reproducible spin.
   final MealRandomizer randomizer;
 
-  FeaturedMealsSlider({
+  FoodRouletteSection({
     super.key,
     required this.allMeals,
     required this.onMealTap,
@@ -78,10 +56,10 @@ class FeaturedMealsSlider extends ConsumerStatefulWidget {
   }) : randomizer = randomizer ?? MealRandomizer();
 
   @override
-  ConsumerState<FeaturedMealsSlider> createState() => _FeaturedMealsSliderState();
+  ConsumerState<FoodRouletteSection> createState() => _FoodRouletteSectionState();
 }
 
-class _FeaturedMealsSliderState extends ConsumerState<FeaturedMealsSlider> {
+class _FoodRouletteSectionState extends ConsumerState<FoodRouletteSection> {
   /// Null means "Anything", which is the default on purpose: the whole
   /// point is to not make the user choose first.
   MealCategory? _category;

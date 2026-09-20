@@ -2,10 +2,25 @@ import '../../data/models/meal.dart';
 import '../../data/models/shopping_list_item.dart';
 import '../../data/models/today_suggestion.dart';
 import '../../data/models/weekly_plan.dart';
-import '../../features/home/featured_meals_slider.dart' show featuredMealIds;
+
+/// A curated, fixed set of well-known dishes for [_discoveryMealId], which
+/// wants a small, stable "safe bet" list. Nothing to do with the Food
+/// Roulette, which picks from the whole catalogue.
+const List<String> _featuredMealIds = [
+  'koshari',
+  'molokhia_chicken',
+  'ful_medames',
+  'sayadeya',
+  'taameya',
+  'hawawshi',
+  'salata_baladi',
+  'shorbet_ads',
+  'om_ali',
+  'basbousa',
+];
 
 /// Meals that read as an especially good "gather the family" Friday pick.
-/// A small curated subset (like [featuredMealIds]) rather than a random
+/// A small curated subset (like [_featuredMealIds]) rather than a random
 /// main dish, so the suggestion stays recognizably special.
 const List<String> _fridayFamilyMealIds = ['molokhia_chicken', 'sayadeya', 'hawawshi'];
 
@@ -79,7 +94,7 @@ Meal? _quickMeal(List<Meal> meals) {
 }
 
 String? _discoveryMealId(DateTime now, List<Meal> meals) {
-  final available = featuredMealIds.where((id) => meals.any((m) => m.id == id)).toList();
+  final available = _featuredMealIds.where((id) => meals.any((m) => m.id == id)).toList();
   if (available.isEmpty) return meals.isNotEmpty ? meals.first.id : null;
   return available[now.weekday % available.length];
 }
