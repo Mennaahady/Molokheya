@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import '../core/images/cooked_photo_processor.dart';
 import '../data/repositories/cooked_meal_repository.dart';
 import '../data/repositories/plan_repository.dart';
+import '../data/services/cooked_photo_storage.dart';
 import '../l10n/app_localizations.dart';
 import 'cooked_photo.dart';
 import 'star_rating.dart';
@@ -123,10 +124,14 @@ class _MarkCookedDialogState extends ConsumerState<MarkCookedDialog> {
             initialRating: _selected,
             onRatingSelected: (rating) => setState(() => _selected = rating),
           ),
-          const SizedBox(height: 16),
-          const Divider(height: 1),
-          const SizedBox(height: 12),
-          _buildPhotoRow(context, l10n, theme),
+          // The divider goes with it, or an empty rule sits under the stars
+          // pointing at nothing.
+          if (kCookedPhotosEnabled) ...[
+            const SizedBox(height: 16),
+            const Divider(height: 1),
+            const SizedBox(height: 12),
+            _buildPhotoRow(context, l10n, theme),
+          ],
         ],
       ),
       actions: [

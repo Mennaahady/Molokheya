@@ -5,6 +5,26 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/cooked_meal_entry.dart';
 
+/// Whether the app offers to attach a photo to a cooked meal.
+///
+/// False because Firebase Storage has never been provisioned on the
+/// `molokheyaapp` project: there is no bucket, so every upload fails and the
+/// user is shown a generic "upload failed" that reads like their fault. The
+/// feature itself is finished and tested; only the bucket is missing, and
+/// creating it is a console action with a permanent region choice that only
+/// the project owner can make.
+///
+/// Offering something that cannot work is worse than not offering it, so the
+/// prompt is withheld until it can. Logging a cook and rating it are
+/// untouched, which is everything that dialog did before photos existed.
+///
+/// To turn it on: create the bucket, then flip this to true and run
+/// `npx firebase-tools deploy --only storage` in the same pass. A fresh
+/// bucket starts permissive and `storage.rules` is default-deny, so the two
+/// belong together. Nothing else needs changing; no data has been written
+/// that this hides, because none can exist yet.
+const bool kCookedPhotosEnabled = false;
+
 /// The only thing in this app that touches Firebase Storage.
 ///
 /// Reads go through [Reference.getData] rather than [Reference.getDownloadURL]
