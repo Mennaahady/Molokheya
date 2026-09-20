@@ -166,7 +166,7 @@ class _PremiumMealCardState extends State<PremiumMealCard> {
                               ),
                             ),
                             Text(
-                              '${formatCookingQuantity(ref.quantity)} ${ref.unit}',
+                              '${formatCookingQuantity(ref.quantity, Directionality.of(context))} ${ref.unit}',
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall

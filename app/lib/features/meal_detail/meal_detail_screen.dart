@@ -275,7 +275,9 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
                     ),
                   ),
                   Text(
-                    '${formatCookingQuantity(ingredientRef.quantity * servings / meal.servingsDefault)} ${ingredientRef.unit}',
+                    '${formatCookingQuantity(
+                        ingredientRef.quantity * servings / meal.servingsDefault,
+                        Directionality.of(context))} ${ingredientRef.unit}',
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                   ),
                   if (isPremium)

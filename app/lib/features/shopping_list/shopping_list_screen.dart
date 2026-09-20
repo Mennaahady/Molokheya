@@ -66,9 +66,13 @@ class ShoppingListScreen extends ConsumerWidget {
   }
 
   void _shareList(List<ShoppingListItem> items, String languageCode) {
+    // Shared text lands in another app, which runs its own bidi over it,
+    // so the same reordering applies here as on screen.
+    final direction = languageCode == 'ar' ? TextDirection.rtl : TextDirection.ltr;
     final lines = items.map((item) {
-      final quantityPart =
-          item.isCustom ? '' : '${formatCookingQuantity(item.quantity)} ${item.unit} — ';
+      final quantityPart = item.isCustom
+          ? ''
+          : '${formatCookingQuantity(item.quantity, direction)} ${item.unit} — ';
       return '• $quantityPart${item.name(languageCode)}';
     });
     SharePlus.instance.share(ShareParams(text: lines.join('\n')));
@@ -319,8 +323,8 @@ class _ShoppingListRow extends StatelessWidget {
     final subtitleText = item.isCustom
         ? null
         : costEgp != null
-            ? '${formatCookingQuantity(item.quantity)} ${item.unit} · ${formatCostEgp(l10n, costEgp!)}'
-            : '${formatCookingQuantity(item.quantity)} ${item.unit}';
+            ? '${formatCookingQuantity(item.quantity, Directionality.of(context))} ${item.unit} · ${formatCostEgp(l10n, costEgp!)}'
+            : '${formatCookingQuantity(item.quantity, Directionality.of(context))} ${item.unit}';
 
     return ListTile(
       contentPadding: EdgeInsets.zero,
