@@ -103,7 +103,15 @@ class _SplashScreen extends StatelessWidget {
         decoration: const BoxDecoration(
           gradient: AppTheme.brandGradient,
         ),
-        child: Center(
+        // The gradient on its own is not the brand field: the site's hero
+        // and every other green screen here carry the gold dot grid and
+        // corner glow over it, and without them the same colours read
+        // darker and flatter. The splash was the only green surface
+        // missing it.
+        child: Stack(
+          children: [
+            const Positioned.fill(child: MolokheyaTexture()),
+            Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -118,6 +126,8 @@ class _SplashScreen extends StatelessWidget {
                 ),
             ],
           ),
+        ),
+          ],
         ),
       ),
     );

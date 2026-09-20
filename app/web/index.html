@@ -74,6 +74,17 @@
          phone screen into the dark end, so the loading screen read as a
          noticeably darker green than the site it was launched from. */
       background: linear-gradient(160deg, #1E8449, #122016 85%);
+      /* The gradient alone is not the brand field. The site's hero carries
+         two gold layers over it, and without them the same colours read
+         darker and flatter: a tiled dot grid, and a large soft glow
+         bleeding in from the top right. Matching them here so the splash
+         and the page someone arrived from look like one product. */
+      background-image:
+        radial-gradient(circle at calc(100% + 180px) -220px,
+          rgba(244, 197, 66, 0.16) 0, transparent 310px),
+        radial-gradient(circle, rgba(244, 197, 66, 0.09) 1.5px, transparent 1.5px),
+        linear-gradient(160deg, #1E8449, #122016 85%);
+      background-size: auto, 34px 34px, auto;
       z-index: 9999;
     }
     #molokheya-splash img {
