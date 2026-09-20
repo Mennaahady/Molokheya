@@ -143,10 +143,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final nutritionProfile = ref.watch(nutritionProfileProvider).valueOrNull;
     final hasPersonalizedPlan = isPremium && nutritionProfile != null;
 
-    // Both branches have a band now. Subscribers used to get neither band
-    // nor flat bar, so paying for the app made Home look plainer than the
-    // free version.
-    const bandLayout = true;
+    // The free branch opens on a band holding the greeting and search, so
+    // its app bar runs flush into it. The subscriber branch has no band:
+    // its only content was the title and the plus badge, which the app bar
+    // already carries, and stacking the two read as the same bar twice.
+    // Without this, loading would paint a band that then vanished.
+    final bandLayout = !hasPersonalizedPlan;
 
     return TexturedScaffold(
       appBar: GradientAppBar(
@@ -193,33 +195,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           final mealsById = {for (final m in meals) m.id: m};
 
           if (hasPersonalizedPlan) {
-            // Scoped to this branch only: the shared screens stay light.
-            return Theme(
-              data: AppTheme.premiumDark(),
-              child: ListView(
+            // Molokheya+ is the same cream app as the free tier. A dark
+            // subscriber theme was built and rejected: dark green against a
+            // brand green that is already a bright accent reads as mud, and
+            // the paid feel comes from gold fills instead (see
+            // AppTheme.goldPill and the gold cost figure below).
+            // No header band on this branch. It carried only the app title
+            // and the plus badge, both of which the green app bar directly
+            // above already shows, so it read as the same bar twice.
+            return ListView(
               padding: EdgeInsets.zero,
               children: [
-                BrandHeaderBand(
-                  premium: true,
-                  padding: const EdgeInsets.fromLTRB(20, 2, 20, 18),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          l10n.appTitle,
-                          style: Theme.of(context)
-                              .textTheme
-                              .headlineSmall
-                              ?.copyWith(
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white,
-                              ),
-                        ),
-                      ),
-                      const GoldPlusBadge(size: 22),
-                    ],
-                  ),
-                ),
                 const SizedBox(height: 20),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -240,7 +226,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
                 const SizedBox(height: 20),
               ],
-              ),
             );
           }
 

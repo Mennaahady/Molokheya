@@ -37,7 +37,6 @@ class NutritionHubScreen extends ConsumerWidget {
 
     return TexturedScaffold(
       band: BrandHeaderBand(
-        premium: true,
         // Tighter than the default, which is sized for Home's greeting,
         // subtitle and search field. With only a title in it, that padding
         // left a tall empty green area above the heading.
@@ -63,9 +62,7 @@ class NutritionHubScreen extends ConsumerWidget {
         featureTitle: l10n.nutritionHubTitle,
         child: profile == null
             ? const _EmptyProfileState()
-            : Theme(
-              data: AppTheme.premiumDark(),
-              child: ListView(
+            : ListView(
                 padding: const EdgeInsets.all(20),
                 children: [
                   Align(
@@ -81,7 +78,6 @@ class NutritionHubScreen extends ConsumerWidget {
                   ProgressSection(profile: profile, entries: progressEntries),
                 ],
               ),
-            ),
       ),
     );
   }

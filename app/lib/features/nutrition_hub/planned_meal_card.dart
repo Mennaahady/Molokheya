@@ -104,12 +104,16 @@ class PlannedMealCard extends ConsumerWidget {
                     ),
                     if (onReroll != null)
                       TextButton.icon(
-                        icon: const Icon(Icons.refresh, size: 18),
+                        icon: const Icon(Icons.refresh, size: 16),
                         label: Text(l10n.changeMealCta),
                         style: TextButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          backgroundColor: AppTheme.accentGold,
+                          foregroundColor: AppTheme.darkColor,
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                           visualDensity: VisualDensity.compact,
                           minimumSize: Size.zero,
+                          shape: const StadiumBorder(),
+                          textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
                         ),
                         onPressed: onReroll,
                       ),
@@ -137,7 +141,7 @@ class PlannedMealCard extends ConsumerWidget {
                       _macro(context, '${nutrition.fatGrams.round()}g',
                           l10n.nutritionFat),
                       if (cost != null)
-                        _macro(
+                        _goldMacro(
                             context, formatCostEgp(l10n, cost.egp), l10n.costLabel),
                     ],
                   ),
@@ -147,6 +151,36 @@ class PlannedMealCard extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+
+  /// Cost, the one figure Molokheya competes on, carried in a gold fill.
+  ///
+  /// Gold is a fill here and never the ink: #F4C542 on cream scores 1.54,
+  /// which fails even the 3.0 floor for non-text, so gold lettering and
+  /// gold hairlines are both off the table. Dark text on a gold block
+  /// scores 8.48 and is the only way gold can carry emphasis on this
+  /// surface.
+  Widget _goldMacro(BuildContext context, String value, String label) {
+    return Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+          decoration: BoxDecoration(
+            gradient: AppTheme.goldSheen,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Text(
+            value,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: AppTheme.darkColor,
+                ),
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(label, style: Theme.of(context).textTheme.labelSmall),
+      ],
     );
   }
 

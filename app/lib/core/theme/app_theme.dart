@@ -27,6 +27,13 @@ class AppScrollBehavior extends MaterialScrollBehavior {
 /// sharp, and sit as white on a warm background rather than taking the
 /// background's own colour.
 ///
+/// There is one theme. A dark green theme for Molokheya+ was built and
+/// removed on 2026-09-20: a dark tint of a colour that is already the
+/// brand's bright accent has nowhere to go, and the result read as a
+/// single muddy field with the bright green nav bar fighting it. Paying
+/// shows up as [goldSheen] fills on small marks, on the same cream app
+/// everyone else uses.
+///
 /// Every meal category is the brand green. A per-category accent was tried
 /// and dropped; see the note on the category constants below.
 ///
@@ -76,7 +83,8 @@ class AppTheme {
   /// apart. Nothing layered, and every screen leaned on green bands and
   /// green pills to supply structure the surfaces should have supplied.
   ///
-  /// [cream] is unchanged and still the premium dark theme's foreground.
+  /// [cream] is unchanged and still the foreground on the brand's green
+  /// fields (the splash, the auth gate, the header bands).
   static const Color surfaceLight = Color(0xFFFBF6EF);
   static const Color darkColor = Color(0xFF122016);
   static const Color flagRed = Color(0xFFCE1126); // Egyptian flag red, kept for warnings/errors
@@ -100,13 +108,21 @@ class AppTheme {
   /// gradient directions across six surfaces, so the same two colours
   /// rendered as visibly different greens depending on the screen.
   ///
-  /// CSS 160deg is mostly vertical with a slight lean, which the alignment
-  /// pair reproduces (tan 20 degrees is about 0.36). The 0.85 stop matters
-  /// as much as the angle: the last 15% is flat dark rather than still
-  /// transitioning, which is what gives the site's hero its weight.
+  /// CSS 160deg is mostly vertical with a slight lean. The x offset is not
+  /// tan(20 degrees): Alignment is normalised per axis, so an offset of
+  /// 0.36 on a 375x812 phone yields a 9.4 degree lean, not 20, and the
+  /// gradient then runs almost straight down and reaches full dark far too
+  /// early. The offset has to be scaled by the aspect ratio,
+  /// tan(20) * 812/375 = 0.79, which is what actually reproduces the site's
+  /// hero on a phone. This is why the splash kept reading as darker green
+  /// than the landing page.
+  ///
+  /// The 0.85 stop matters as much as the angle: the last 15% is flat dark
+  /// rather than still transitioning, which is what gives the hero its
+  /// weight.
   static const LinearGradient brandGradient = LinearGradient(
-    begin: Alignment(-0.36, -1.0),
-    end: Alignment(0.36, 1.0),
+    begin: Alignment(-0.79, -1.0),
+    end: Alignment(0.79, 1.0),
     colors: [primaryGreen, darkColor],
     stops: [0.0, 0.85],
   );
@@ -124,102 +140,8 @@ class AppTheme {
     stops: [0.0, 0.85],
   );
 
-  /// The header band for subscriber-only screens: the same shape as
-  /// [brandGradientVertical] but resolving into the premium dark surface,
-  /// so the band and the dark content below it are one field.
-  static const LinearGradient premiumGradientVertical = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [Color(0xFF1B4A2E), premiumSurface],
-    stops: [0.0, 0.85],
-  );
-
   static const double cardRadius = 20;
   static const double inputRadius = 14;
-
-  /// Dark surface for the parts of the app only a subscriber sees.
-  static const Color premiumSurface = Color(0xFF122016);
-  static const Color premiumCard = Color(0xFF1B2E22);
-
-  /// The Molokheya+ theme: the same shapes and typography as [light], on a
-  /// dark field with gold as the accent.
-  ///
-  /// Scoped deliberately. It is wrapped around the handful of screens that
-  /// only exist for subscribers (the personalised Home branch, the
-  /// nutrition hub) rather than swapped in globally, so the shared screens
-  /// every user sees stay light and none of the light-mode contrast work
-  /// has to be redone. Paying for the app should look like something; it
-  /// should not mean a second copy of every screen.
-  ///
-  /// Contrast on these surfaces: cream on the base 16.0, cream on a card
-  /// 13.6, gold on the base 10.4, gold on a card 8.8, and dark text on a
-  /// gold fill 10.4. Cards sit only 1.17 against the base, which is too
-  /// close to read as a separate surface, so they carry a hairline border
-  /// rather than relying on the fill alone. Brand green is 3.58 here:
-  /// usable for icons, never for text.
-  static ThemeData premiumDark() {
-    final base = light();
-    final scheme = base.colorScheme.copyWith(
-      brightness: Brightness.dark,
-      surface: premiumSurface,
-      onSurface: cream,
-      onSurfaceVariant: const Color(0xFFBFC9BF),
-      primary: accentGold,
-      onPrimary: darkColor,
-      primaryContainer: accentGold,
-      onPrimaryContainer: darkColor,
-      secondary: accentGold,
-      onSecondary: darkColor,
-      secondaryContainer: premiumCard,
-      onSecondaryContainer: cream,
-      outline: const Color(0xFF34503C),
-      outlineVariant: const Color(0xFF263C2C),
-    );
-    return base.copyWith(
-      brightness: Brightness.dark,
-      colorScheme: scheme,
-      scaffoldBackgroundColor: premiumSurface,
-      textTheme: base.textTheme.apply(bodyColor: cream, displayColor: cream),
-      cardTheme: base.cardTheme.copyWith(
-        color: premiumCard,
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(cardRadius),
-          side: BorderSide(color: accentGold.withValues(alpha: 0.16)),
-        ),
-      ),
-      dividerTheme: DividerThemeData(
-        color: accentGold.withValues(alpha: 0.14),
-        thickness: 1,
-        space: 1,
-      ),
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          backgroundColor: accentGold,
-          foregroundColor: darkColor,
-          minimumSize: const Size(0, 48),
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          shape: const StadiumBorder(),
-          textStyle: const TextStyle(
-              fontFamily: 'IBM Plex Sans Arabic',
-              fontSize: 15,
-              fontWeight: FontWeight.w700),
-        ),
-      ),
-      outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          foregroundColor: accentGold,
-          minimumSize: const Size(0, 48),
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          side: BorderSide(color: accentGold.withValues(alpha: 0.55), width: 1.5),
-          shape: const StadiumBorder(),
-        ),
-      ),
-      textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(foregroundColor: accentGold),
-      ),
-    );
-  }
 
   static ThemeData light() {
     final colorScheme = ColorScheme.fromSeed(
