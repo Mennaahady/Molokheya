@@ -36,3 +36,6 @@ molokheya/
 # Generated social cards - re-runnable from seed data, never committed
 social/out/
 social/__pycache__/
+
+# The Instagram access token. Never committed.
+social/.env

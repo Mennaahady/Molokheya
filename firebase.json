@@ -55,6 +55,20 @@
           "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }]
         }
       ]
+    },
+    {
+      "target": "media",
+      "public": "social/out/media",
+      "ignore": ["firebase.json", "**/.*"],
+      "headers": [
+        {
+          "source": "**/*.jpg",
+          "headers": [
+            { "key": "Cache-Control", "value": "public, max-age=3600" },
+            { "key": "X-Robots-Tag", "value": "noindex" }
+          ]
+        }
+      ]
     }
   ]
 }

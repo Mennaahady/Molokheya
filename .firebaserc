@@ -10,6 +10,9 @@
         ],
         "landing": [
           "molokheya-landing"
+        ],
+        "media": [
+          "molokheya-media"
         ]
       }
     }
