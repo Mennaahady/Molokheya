@@ -14,6 +14,8 @@ class PrivacyPolicyScreen extends StatelessWidget {
       title: l10n.privacyPolicyLabel,
       lastUpdated: legalLastUpdated,
       intro: privacyPolicyIntro,
+      contactEmail: legalContactEmail,
+      contactLabel: l10n.legalContactCta,
       sections: privacyPolicySections,
     );
   }

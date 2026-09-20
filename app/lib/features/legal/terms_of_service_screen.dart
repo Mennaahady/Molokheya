@@ -14,6 +14,8 @@ class TermsOfServiceScreen extends StatelessWidget {
       title: l10n.termsOfServiceLabel,
       lastUpdated: legalLastUpdated,
       intro: termsOfServiceIntro,
+      contactEmail: legalContactEmail,
+      contactLabel: l10n.legalContactCta,
       sections: termsOfServiceSections,
     );
   }

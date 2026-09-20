@@ -12,13 +12,22 @@ import 'legal_document_screen.dart';
 /// a personal address on the Play listing, which Google displays publicly.
 const String legalContactEmail = 'mennaadel62@gmail.com';
 
-const String legalLastUpdated = 'Last updated: July 25, 2026';
+/// The Arabic here is Modern Standard, not the Egyptian dialect the rest of
+/// the app's copy uses. Dialect is right for a recipe step or a caption and
+/// wrong for a contract: these clauses have to read as binding, and a
+/// reader comparing them against the English needs the register to match.
+String legalLastUpdated(String languageCode) =>
+    languageCode == 'ar' ? 'آخر تحديث: 25 يوليو 2026' : 'Last updated: July 25, 2026';
 
-const String termsOfServiceIntro =
-    'These Terms of Service ("Terms") govern your use of Molokheya, an Egyptian '
-    'meal-planning app, including its free features and the optional Molokheya+ '
-    'subscription. By creating an account or using the app, you agree to these '
-    'Terms. If you do not agree, please do not use the app.';
+String termsOfServiceIntro(String languageCode) => languageCode == 'ar'
+    ? 'تحكم شروط الاستخدام هذه ("الشروط") استخدامك لتطبيق ملوخية، وهو تطبيق مصري '
+        'للتخطيط للوجبات، بما في ذلك مميزاته المجانية واشتراك ملوخية+ الاختياري. '
+        'بإنشائك حسابًا أو باستخدامك التطبيق، فإنك توافق على هذه الشروط. إذا كنت لا '
+        'توافق عليها، فيرجى عدم استخدام التطبيق.'
+    : 'These Terms of Service ("Terms") govern your use of Molokheya, an Egyptian '
+        'meal-planning app, including its free features and the optional Molokheya+ '
+        'subscription. By creating an account or using the app, you agree to these '
+        'Terms. If you do not agree, please do not use the app.';
 
 final List<LegalSection> termsOfServiceSections = [
   const LegalSection(
@@ -28,14 +37,24 @@ final List<LegalSection> termsOfServiceSections = [
         'an optional paid subscription that adds a personalized nutrition profile, '
         'calculated calorie and macro targets, an automatically generated and '
         'adaptive weekly meal plan, ingredient substitutions, and progress tracking.',
+    '١. الخدمة',
+    'يتيح لك ملوخية تصفح وصفات مصرية، وبناء خطة وجبات أسبوعية، وإنشاء قائمة تسوق، '
+        'وذلك مجانًا لأي شخص لديه حساب. أما ملوخية+ فهو اشتراك مدفوع اختياري يضيف '
+        'ملفًا غذائيًا مخصصًا، وأهدافًا محسوبة للسعرات والعناصر الغذائية، وخطة وجبات '
+        'أسبوعية تُنشأ تلقائيًا وتتكيف معك، وبدائل للمكونات، وتتبعًا للتقدم.',
   ),
   const LegalSection(
     '2. Eligibility and Accounts',
     'You must be at least 16 years old to create a Molokheya account. You create '
         'an account with an email address and password, or by signing in with '
-        'Google. You are responsible for keeping your login credentials secure and '
-        'for all activity under your account. Each account is for one person\'s '
-        'personal use.',
+        'Google or Apple. You are responsible for keeping your login credentials '
+        'secure and for all activity under your account. Each account is for one '
+        'person\'s personal use.',
+    '٢. الأهلية والحسابات',
+    'يجب ألا يقل عمرك عن ١٦ عامًا لإنشاء حساب في ملوخية. يمكنك إنشاء حساب باستخدام '
+        'بريد إلكتروني وكلمة مرور، أو بتسجيل الدخول عبر جوجل أو أبل. أنت مسؤول عن '
+        'الحفاظ على سرية بيانات دخولك وعن كل نشاط يتم من خلال حسابك. كل حساب مخصص '
+        'للاستخدام الشخصي لفرد واحد.',
   ),
   const LegalSection(
     '3. Molokheya+ Subscriptions and Billing',
@@ -51,6 +70,18 @@ final List<LegalSection> termsOfServiceSections = [
         'simply ends after 7 days. Promotional codes, where offered, grant a fixed '
         'number of days of Molokheya+ access to the redeeming account and cannot be '
         'resold, transferred, or exchanged for cash.',
+    '٣. اشتراكات ملوخية+ والدفع',
+    'تتم فوترة ملوخية+ بشكل متكرر شهريًا أو سنويًا من خلال جوجل بلاي أو متجر تطبيقات '
+        'أبل، بالسعر المعروض وقت الشراء. تتجدد الاشتراكات تلقائيًا حتى إلغائها، '
+        'ويمكنك الإلغاء في أي وقت من إعدادات حسابك في جوجل بلاي أو متجر أبل، ويستمر '
+        'وصولك حتى نهاية المدة التي دفعت ثمنها بالفعل. تتم معالجة المبالغ المستردة '
+        'عن طريق جوجل أو أبل وفقًا لسياسات الاسترداد الخاصة بهما. نحن لا نعالج '
+        'المدفوعات أو المبالغ المستردة مباشرةً ولا نطلع أبدًا على بيانات بطاقتك.\n\n'
+        'قد يُعرض على الحسابات الجديدة تجربة مجانية لمدة ٧ أيام لملوخية+، لمرة واحدة '
+        'ودون الحاجة إلى دفع؛ وهي لا تتحول تلقائيًا إلى اشتراك مدفوع بل تنتهي ببساطة '
+        'بعد ٧ أيام. أما الأكواد الترويجية، حيثما تُتاح، فتمنح الحساب الذي يستخدمها '
+        'عددًا محددًا من أيام ملوخية+، ولا يجوز إعادة بيعها أو نقلها أو استبدالها '
+        'بمقابل نقدي.',
   ),
   const LegalSection(
     '4. Not Medical or Dietary Advice',
@@ -70,12 +101,31 @@ final List<LegalSection> termsOfServiceSections = [
         'anyone you cook for has a severe or life-threatening allergy, you must '
         'independently check every ingredient yourself before eating. Never rely '
         'on this app as your only safeguard.',
+    '٤. ليست استشارة طبية أو غذائية',
+    'يقدم ملوخية تقديرات غذائية عامة واقتراحات للوجبات وأدوات للتخطيط تيسيرًا '
+        'للاستخدام اليومي. وهو ليس استشارة طبية، ولا استشارة غذائية من مختص مرخّص، '
+        'ولا علاجًا لأي حالة. تُحسب أهداف السعرات والعناصر الغذائية من معادلات تُدخل '
+        'أنت بياناتها (العمر والوزن والطول ومستوى النشاط والأهداف)، وهي تقديرات وليست '
+        'وصفات علاجية. إذا كنت تعاني من حالة طبية، أو كنتِ حاملًا أو مرضعة، أو كانت '
+        'لديك احتياجات غذائية خاصة، فاستشر طبيبًا أو أخصائي تغذية مسجلًا قبل الاعتماد '
+        'على أي خطة أو هدف ينتجه التطبيق.\n\n'
+        'إذا استخدمت مرشحات الحساسية أو القيود الغذائية في التطبيق، فاعلم أنها تعمل '
+        'اعتمادًا على وسوم المكونات في كتالوج الوصفات لدينا وعلى التفضيلات التي '
+        'تدخلها. وهي وسيلة تيسير للتخطيط وليست ضمانًا. وقد تكون غير دقيقة إذا وُسمت '
+        'وصفة بشكل خاطئ، أو إذا كانت لديك حساسية أو عدم تحمّل لا تغطيه فئات التطبيق. '
+        'إذا كنت أنت أو أي شخص تطهو له مصابًا بحساسية شديدة أو مهددة للحياة، فيجب '
+        'عليك التحقق بنفسك من كل مكون قبل تناول الطعام. لا تعتمد أبدًا على هذا '
+        'التطبيق بوصفه وسيلة الحماية الوحيدة لديك.',
   ),
   const LegalSection(
     '5. Your Content and Data',
     'You are responsible for the accuracy of the information you enter (profile '
         'details, weight log entries, preferences). We use it only to power the '
         'features you\'ve chosen to use, as described in our Privacy Policy.',
+    '٥. المحتوى والبيانات الخاصة بك',
+    'أنت مسؤول عن دقة المعلومات التي تدخلها (بيانات الملف الشخصي، وسجلات الوزن، '
+        'والتفضيلات). ونحن نستخدمها فقط لتشغيل المميزات التي اخترت استخدامها، على '
+        'النحو الموضح في سياسة الخصوصية.',
   ),
   const LegalSection(
     '6. Acceptable Use',
@@ -83,6 +133,11 @@ final List<LegalSection> termsOfServiceSections = [
         'unauthorized access to other users\' accounts or data; reverse-engineer, '
         'scrape, or bulk-extract the recipe catalog or app code; impersonate '
         'another person; or interfere with the app\'s normal operation.',
+    '٦. الاستخدام المقبول',
+    'أنت توافق على ألا: تستخدم التطبيق لأي غرض غير قانوني؛ أو تحاول الوصول دون '
+        'تصريح إلى حسابات أو بيانات مستخدمين آخرين؛ أو تعكس هندسة كتالوج الوصفات أو '
+        'كود التطبيق أو تكشطه أو تستخرجه بالجملة؛ أو تنتحل شخصية شخص آخر؛ أو تتدخل '
+        'في التشغيل الطبيعي للتطبيق.',
   ),
   const LegalSection(
     '7. Intellectual Property',
@@ -93,19 +148,32 @@ final List<LegalSection> termsOfServiceSections = [
         'non-exclusive, non-transferable license to use the app for your own '
         'personal, non-commercial meal planning. Nothing here transfers ownership '
         'of the app or its content to you.',
+    '٧. الملكية الفكرية',
+    'اسم ملوخية وشعاره وتصميم التطبيق والرسوم الأصلية ملك لنا. أما محتوى الوصفات '
+        'فهو إما مكتوب أصلًا لهذا التطبيق أو مبني على تحضيرات تقليدية معروفة على نطاق '
+        'واسع؛ ونحن لا ندعي ملكية الأطباق التقليدية نفسها. نمنحك ترخيصًا محدودًا وغير '
+        'حصري وغير قابل للنقل لاستخدام التطبيق للتخطيط الشخصي غير التجاري لوجباتك. '
+        'ولا ينقل أي مما ورد هنا ملكية التطبيق أو محتواه إليك.',
   ),
   const LegalSection(
     '8. Third-Party Services',
     'The app relies on Firebase (a Google service) to store your account data, '
-        'and on Google Sign-In, Google Play, and the Apple App Store for '
-        'authentication and payment. Your use of those services is also governed by '
-        'their own terms and privacy policies.',
+        'and on Google Sign-In, Sign in with Apple, Google Play, and the Apple App '
+        'Store for authentication and payment. Your use of those services is also '
+        'governed by their own terms and privacy policies.',
+    '٨. خدمات الأطراف الثالثة',
+    'يعتمد التطبيق على Firebase (وهي خدمة من جوجل) لتخزين بيانات حسابك، وعلى تسجيل '
+        'الدخول بجوجل، وتسجيل الدخول بأبل، وجوجل بلاي، ومتجر تطبيقات أبل للمصادقة '
+        'والدفع. ويخضع استخدامك لتلك الخدمات أيضًا لشروطها وسياسات الخصوصية الخاصة بها.',
   ),
   const LegalSection(
     '9. Termination',
     'You may stop using the app and request deletion of your account at any time '
         '(see our Privacy Policy for how). We may suspend or terminate an account '
         'that violates these Terms.',
+    '٩. إنهاء الخدمة',
+    'يمكنك التوقف عن استخدام التطبيق وطلب حذف حسابك في أي وقت (راجع سياسة الخصوصية '
+        'لمعرفة الطريقة). ويجوز لنا تعليق أو إنهاء أي حساب يخالف هذه الشروط.',
   ),
   const LegalSection(
     '10. Disclaimers and Limitation of Liability',
@@ -115,33 +183,57 @@ final List<LegalSection> termsOfServiceSections = [
         'not liable for any indirect, incidental, or consequential damages arising '
         'from your use of the app, including any health-related outcome. Nothing in '
         'these Terms limits liability that cannot be limited under applicable law.',
+    '١٠. إخلاء المسؤولية وحدودها',
+    'يُقدَّم التطبيق "كما هو"، دون أي ضمانات من أي نوع، صريحة كانت أم ضمنية، بما في '
+        'ذلك ما يتعلق بدقة أو اكتمال البيانات الغذائية أو الوصفات أو الخطط المُنشأة. '
+        'وإلى أقصى حد يسمح به القانون، لا نتحمل المسؤولية عن أي أضرار غير مباشرة أو '
+        'عرضية أو تبعية تنشأ عن استخدامك للتطبيق، بما في ذلك أي نتيجة متعلقة بالصحة. '
+        'ولا يحد أي مما ورد في هذه الشروط من مسؤولية لا يمكن الحد منها بموجب القانون '
+        'الواجب التطبيق.',
   ),
   const LegalSection(
     '11. Governing Law',
     'These Terms are governed by the laws of the Arab Republic of Egypt, without '
         'regard to conflict-of-law principles.',
+    '١١. القانون الواجب التطبيق',
+    'تخضع هذه الشروط لقوانين جمهورية مصر العربية، دون اعتبار لمبادئ تنازع القوانين.',
   ),
   const LegalSection(
     '12. Changes to These Terms',
     'We may update these Terms from time to time. If we make material changes, '
         'we\'ll update the "Last updated" date above; continuing to use the app '
         'after a change means you accept the updated Terms.',
+    '١٢. التغييرات على هذه الشروط',
+    'قد نحدّث هذه الشروط من وقت لآخر. وإذا أجرينا تغييرات جوهرية فسنحدّث تاريخ "آخر '
+        'تحديث" أعلاه؛ واستمرارك في استخدام التطبيق بعد التغيير يعني قبولك للشروط '
+        'المحدّثة.',
   ),
-  const LegalSection('13. Contact', 'Questions about these Terms? Contact us at $legalContactEmail.'),
+  const LegalSection(
+    '13. Contact',
+    'Questions about these Terms? Use the contact button below.',
+    '١٣. التواصل',
+    'هل لديك أسئلة حول هذه الشروط؟ استخدم زر التواصل بالأسفل.',
+  ),
 ];
 
-const String privacyPolicyIntro =
-    'This Privacy Policy explains what information Molokheya collects, why, and '
-    'how it\'s handled. Molokheya is built on Firebase; we don\'t use advertising '
-    'networks or third-party analytics, and we never sell your data.';
+String privacyPolicyIntro(String languageCode) => languageCode == 'ar'
+    ? 'توضح سياسة الخصوصية هذه ما تجمعه ملوخية من معلومات، ولماذا، وكيف يتم '
+        'التعامل معها. ملوخية مبني على Firebase؛ ونحن لا نستخدم شبكات إعلانية ولا '
+        'أدوات تحليلات من أطراف ثالثة، ولا نبيع بياناتك أبدًا.'
+    : 'This Privacy Policy explains what information Molokheya collects, why, and '
+        'how it\'s handled. Molokheya is built on Firebase; we don\'t use advertising '
+        'networks or third-party analytics, and we never sell your data.';
 
 final List<LegalSection> privacyPolicySections = [
   const LegalSection(
     '1. Information We Collect',
-    'Account information: your email address and, if you sign in with Google, '
-        'the name and email associated with that Google account. We use Firebase '
+    'Account information: your email address and, if you sign in with Google or '
+        'Apple, the name and email associated with that account. We use Firebase '
         'Authentication to manage sign-in. We never see or store your password '
         'directly.\n\n'
+        'Consent records: whether you accepted the Terms and Privacy Policy at '
+        'sign-up, the date you did, and whether you opted in to receive email '
+        'about new recipes and features.\n\n'
         'Nutrition profile data (only if you create one, a Molokheya+ feature): '
         'age, sex, height, weight, activity level, and goal; allergies and '
         'intolerances; dietary and religious preferences; and any ingredients you '
@@ -158,6 +250,28 @@ final List<LegalSection> privacyPolicySections = [
         'What we don\'t collect: we don\'t track your precise location, access your '
         'contacts or camera, or use any advertising or analytics SDK to track your '
         'behavior in the app or across other apps and websites.',
+    '١. المعلومات التي نجمعها',
+    'معلومات الحساب: بريدك الإلكتروني، وإذا سجلت الدخول بجوجل أو أبل فالاسم والبريد '
+        'المرتبطان بذلك الحساب. نستخدم Firebase Authentication لإدارة تسجيل الدخول، '
+        'ولا نطلع أبدًا على كلمة مرورك ولا نخزّنها مباشرةً.\n\n'
+        'سجلات الموافقة: ما إذا كنت قد وافقت على الشروط وسياسة الخصوصية عند إنشاء '
+        'الحساب، وتاريخ موافقتك، وما إذا كنت قد اخترت تلقي رسائل بريدية عن وصفات '
+        'ومميزات جديدة.\n\n'
+        'بيانات الملف الغذائي (فقط إذا أنشأت واحدًا، وهي ميزة في ملوخية+): العمر، '
+        'والجنس، والطول، والوزن، ومستوى النشاط، والهدف؛ والحساسيات وحالات عدم '
+        'التحمّل؛ والتفضيلات الغذائية والدينية؛ وأي مكونات تحددها كمستبعدة أو غير '
+        'مرغوبة. هذه معلومات ذات صلة بالصحة تختار أنت تقديمها كي يتمكن التطبيق من '
+        'حساب الأهداف وبناء خطة حولها. ونتعامل معها بوصفها معلومات حساسة، ولا تتم '
+        'مشاركتها أو بيعها أبدًا.\n\n'
+        'بيانات التقدم (ملوخية+): سجلات الوزن التي تدوّنها مع الوقت.\n\n'
+        'بيانات الخطة والتسوق: خطة وجباتك الأسبوعية، وقائمة التسوق، والوصفات '
+        'المفضلة لديك.\n\n'
+        'حالة الاشتراك: ما إذا كان حسابك على الخطة المجانية أم على ملوخية+، وتاريخ '
+        'التجديد، وتصلنا من جوجل بلاي أو متجر أبل. ولا نتلقى أو نخزّن بيانات بطاقة '
+        'الدفع الخاصة بك أبدًا؛ فهي تبقى لدى جوجل أو أبل بالكامل.\n\n'
+        'ما لا نجمعه: لا نتتبع موقعك الدقيق، ولا نصل إلى جهات اتصالك أو الكاميرا، '
+        'ولا نستخدم أي أدوات إعلانية أو تحليلية لتتبع سلوكك داخل التطبيق أو عبر '
+        'تطبيقات ومواقع أخرى.',
   ),
   const LegalSection(
     '2. How We Use Your Information',
@@ -165,7 +279,16 @@ final List<LegalSection> privacyPolicySections = [
         'shopping list across your devices, calculate your nutrition targets, '
         'generate and adapt your weekly plan, track your progress, and manage your '
         'Molokheya+ subscription status. We also use your email address to respond '
-        'if you contact us for support.',
+        'if you contact us for support, and, only if you opted in, to send you '
+        'occasional email about new recipes and features. You can withdraw that '
+        'permission at any time without affecting your account.',
+    '٢. كيف نستخدم معلوماتك',
+    'لتوفير المميزات التي تستخدمها: تسجيل دخولك، وحفظ خطتك وقائمة تسوقك ومزامنتهما '
+        'عبر أجهزتك، وحساب أهدافك الغذائية، وإنشاء خطتك الأسبوعية وتكييفها، وتتبع '
+        'تقدمك، وإدارة حالة اشتراكك في ملوخية+. كما نستخدم بريدك الإلكتروني للرد '
+        'عليك إذا تواصلت معنا للدعم، وكذلك — فقط إذا اخترت ذلك — لإرسال رسائل من وقت '
+        'لآخر عن وصفات ومميزات جديدة. ويمكنك سحب هذا الإذن في أي وقت دون أن يؤثر ذلك '
+        'على حسابك.',
   ),
   const LegalSection(
     '3. Where Your Data Is Stored',
@@ -175,39 +298,70 @@ final List<LegalSection> privacyPolicySections = [
         'public listing, can see it. Firebase\'s infrastructure may process or store '
         'data in Google Cloud regions outside Egypt; by using the app, you consent '
         'to this transfer.',
+    '٣. أين تُخزَّن بياناتك',
+    'تُخزَّن بياناتك في Firebase (سحابة جوجل)، ومشفّرة أثناء النقل. والوصول إليها '
+        'مقيّد بقواعد أمان على الخادم بحيث لا يستطيع قراءتها أو الكتابة فيها سوى '
+        'حسابك أنت بعد تسجيل الدخول. ولا يمكن لأي مستخدم آخر ولا لأي قائمة عامة '
+        'الاطلاع عليها. وقد تعالج بنية Firebase التحتية البيانات أو تخزّنها في مناطق '
+        'لسحابة جوجل خارج مصر؛ وباستخدامك التطبيق فإنك توافق على هذا النقل.',
   ),
   const LegalSection(
     '4. Who We Share Data With',
     'We do not sell your data, and we do not share it with advertisers. The only '
         'parties involved are the ones needed to run the app itself: Firebase/Google '
-        'Cloud (our backend infrastructure and, if used, Google Sign-In), and Google '
-        'Play or the Apple App Store (who process your Molokheya+ payment and tell '
-        'us only your subscription status, never your payment details). We may also '
-        'disclose information if legally required to do so.',
+        'Cloud (our backend infrastructure and, if used, Google Sign-In), Sign in '
+        'with Apple, and Google Play or the Apple App Store (who process your '
+        'Molokheya+ payment and tell us only your subscription status, never your '
+        'payment details). We may also disclose information if legally required to '
+        'do so.',
+    '٤. مع من نشارك البيانات',
+    'نحن لا نبيع بياناتك، ولا نشاركها مع المعلنين. والأطراف الوحيدة المعنية هي تلك '
+        'اللازمة لتشغيل التطبيق نفسه: Firebase وسحابة جوجل (بنيتنا الخلفية، وتسجيل '
+        'الدخول بجوجل إن استُخدم)، وتسجيل الدخول بأبل، وجوجل بلاي أو متجر تطبيقات '
+        'أبل (اللذان يعالجان دفعة ملوخية+ ولا يبلغاننا إلا بحالة اشتراكك، لا ببيانات '
+        'دفعك أبدًا). وقد نفصح عن معلومات أيضًا إذا ألزمنا القانون بذلك.',
   ),
   const LegalSection(
     '5. Your Rights',
     'You can access, correct, or export your profile, progress, and plan data '
         'directly in the app at any time. To request deletion of your account and '
-        'all associated data, email us at $legalContactEmail from the address on '
-        'your account. We will delete it within a reasonable time, except where we '
+        'all associated data, email us using the contact button at the end of '
+        'this policy, from the address on your account. We will delete it '
+        'within a reasonable time, except where we '
         'must retain limited records to comply with the law. If you are in the '
         'European Economic Area or UK, you have the rights afforded under GDPR; if '
         'you are in Egypt, you have the rights afforded under the Personal Data '
         'Protection Law (Law No. 151 of 2020). Both include the right to access, '
         'correct, and delete your data as described above.',
+    '٥. حقوقك',
+    'يمكنك الاطلاع على بيانات ملفك وتقدمك وخطتك أو تصحيحها أو تصديرها مباشرةً من '
+        'داخل التطبيق في أي وقت. ولطلب حذف حسابك وكل البيانات المرتبطة به، راسلنا '
+        'عبر زر التواصل في نهاية هذه السياسة، من البريد المسجّل على حسابك. وسنحذفه خلال مدة معقولة، '
+        'باستثناء ما يتعين علينا الاحتفاظ به من سجلات محدودة امتثالًا للقانون. إذا كنت '
+        'في المنطقة الاقتصادية الأوروبية أو المملكة المتحدة فلك الحقوق المقررة بموجب '
+        'اللائحة العامة لحماية البيانات (GDPR)؛ وإذا كنت في مصر فلك الحقوق المقررة '
+        'بموجب قانون حماية البيانات الشخصية (القانون رقم ١٥١ لسنة ٢٠٢٠). وكلاهما '
+        'يشمل الحق في الاطلاع على بياناتك وتصحيحها وحذفها على النحو الموضح أعلاه.',
   ),
   const LegalSection(
     '6. Data Retention',
     'We keep your data for as long as your account is active. If you request '
         'deletion, we remove it within a reasonable time, other than the limited '
         'records we\'re required to keep for legal or accounting purposes.',
+    '٦. الاحتفاظ بالبيانات',
+    'نحتفظ ببياناتك ما دام حسابك نشطًا. وإذا طلبت الحذف فإننا نزيلها خلال مدة '
+        'معقولة، فيما عدا السجلات المحدودة التي يُطلب منا الاحتفاظ بها لأغراض قانونية '
+        'أو محاسبية.',
   ),
   const LegalSection(
     '7. Children\'s Privacy',
     'Molokheya is not directed at children under 13, and we do not knowingly '
         'collect information from children under 13. If you believe a child has '
         'provided us with personal information, contact us and we will delete it.',
+    '٧. خصوصية الأطفال',
+    'ملوخية غير موجّه للأطفال دون سن ١٣ عامًا، ونحن لا نجمع عن علم معلومات من أطفال '
+        'دون سن ١٣. وإذا كنت تعتقد أن طفلًا قد زوّدنا بمعلومات شخصية، فتواصل معنا '
+        'وسنحذفها.',
   ),
   const LegalSection(
     '8. Health Information Note',
@@ -216,11 +370,24 @@ final List<LegalSection> privacyPolicySections = [
         'by a medical professional, not used for any medical purpose, and not '
         'shared with insurers or employers. See our Terms of Service for the full '
         'nutrition/health disclaimer.',
+    '٨. ملاحظة بشأن المعلومات الصحية',
+    'تُستخدم بيانات الملف الغذائي والتقدم التي تدخلها فقط لتشغيل مميزات التخطيط '
+        'والتتبع الموضحة أعلاه. ولا يراجعها مختص طبي، ولا تُستخدم لأي غرض طبي، ولا '
+        'تُشارك مع شركات التأمين أو جهات العمل. راجع شروط الاستخدام للاطلاع على إخلاء '
+        'المسؤولية الكامل بشأن التغذية والصحة.',
   ),
   const LegalSection(
     '9. Changes to This Policy',
     'We may update this policy from time to time; if we make material changes, '
         'we\'ll update the "Last updated" date above.',
+    '٩. التغييرات على هذه السياسة',
+    'قد نحدّث هذه السياسة من وقت لآخر؛ وإذا أجرينا تغييرات جوهرية فسنحدّث تاريخ "آخر '
+        'تحديث" أعلاه.',
   ),
-  const LegalSection('10. Contact Us', 'Questions about this policy or your data? Contact us at $legalContactEmail.'),
+  const LegalSection(
+    '10. Contact Us',
+    'Questions about this policy or your data? Use the contact button below.',
+    '١٠. تواصل معنا',
+    'هل لديك أسئلة حول هذه السياسة أو بياناتك؟ استخدم زر التواصل بالأسفل.',
+  ),
 ];
