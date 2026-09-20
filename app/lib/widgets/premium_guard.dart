@@ -47,7 +47,6 @@ class PremiumGuard extends ConsumerWidget {
     final unlockCard = ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 360),
       child: Card(
-        color: AppTheme.cream,
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
@@ -57,7 +56,12 @@ class PremiumGuard extends ConsumerWidget {
               const SizedBox(height: 10),
               Text(
                 l10n.premiumLockedTitle,
-                style: const TextStyle(color: AppTheme.accentGold, fontWeight: FontWeight.w700, fontSize: 12),
+                // greenText, not accentGold. This card is light, and gold on a
+                // light surface scores 1.54:1, which is not a style preference
+                // but an unreadable label. Gold stays right where the brand puts
+                // it, as a small accent and as type on the premium dark theme,
+                // where it reaches 10.38:1.
+                style: const TextStyle(color: AppTheme.greenText, fontWeight: FontWeight.w700, fontSize: 12),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 4),

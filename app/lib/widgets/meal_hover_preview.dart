@@ -90,7 +90,10 @@ class _PreviewBubble extends StatelessWidget {
       child: Material(
         elevation: 6,
         borderRadius: BorderRadius.circular(AppTheme.cardRadius),
-        color: colorScheme.surface,
+        // The card colour, not the page colour. colorScheme.surface is what
+        // the page behind this is painted with, so taking it made a floating
+        // preview the same shade as its own background.
+        color: Theme.of(context).cardTheme.color ?? colorScheme.surface,
         shadowColor: categoryColor.withValues(alpha: 0.35),
         child: Container(
           width: 260,
