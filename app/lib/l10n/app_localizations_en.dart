@@ -398,6 +398,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get portionsSaveThisMeal => 'Save for this meal';
+
+  @override
+  String get portionsSaveAllMeals => 'Save for all meals';
+
+  @override
+  String portionsSavedThisMeal(Object count) {
+    return 'This recipe will open at $count from now on.';
+  }
+
+  @override
+  String portionsSavedAllMeals(Object count) {
+    return 'Recipes will open at $count from now on.';
+  }
+
+  @override
   String get legalContactCta => 'Contact us';
 
   @override

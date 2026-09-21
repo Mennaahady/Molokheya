@@ -794,6 +794,30 @@ abstract class AppLocalizations {
   /// **'Could not delete the account: {message}'**
   String deleteAccountFailed(Object message);
 
+  /// No description provided for @portionsSaveThisMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Save for this meal'**
+  String get portionsSaveThisMeal;
+
+  /// No description provided for @portionsSaveAllMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Save for all meals'**
+  String get portionsSaveAllMeals;
+
+  /// No description provided for @portionsSavedThisMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'This recipe will open at {count} from now on.'**
+  String portionsSavedThisMeal(Object count);
+
+  /// No description provided for @portionsSavedAllMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes will open at {count} from now on.'**
+  String portionsSavedAllMeals(Object count);
+
   /// No description provided for @legalContactCta.
   ///
   /// In en, this message translates to:

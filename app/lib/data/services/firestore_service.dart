@@ -141,6 +141,12 @@ class FirestoreService {
   DocumentReference<Map<String, dynamic>> consentDoc(String uid) =>
       _db.collection('users').doc(uid).collection('consent').doc('current');
 
+  /// How many portions this cook wants recipes shown at. Raw map, same
+  /// reasoning as [favoritesDoc]: a household size and a small override
+  /// table do not earn a converter.
+  DocumentReference<Map<String, dynamic>> portionPreferencesDoc(String uid) =>
+      _db.collection('users').doc(uid).collection('preferences').doc('portions');
+
   /// Every per-user subcollection, for [deleteAllUserData].
   ///
   /// Listed explicitly rather than discovered: Firestore cannot enumerate
@@ -158,6 +164,7 @@ class FirestoreService {
     'redeemedPromoCodes',
     'freeTrial',
     'consent',
+    'preferences',
   ];
 
   /// Wipes everything stored under this account, in one batch per

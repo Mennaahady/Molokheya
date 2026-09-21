@@ -13,6 +13,7 @@ import '../../data/repositories/ingredient_repository.dart';
 import '../../data/repositories/meal_repository.dart';
 import '../../data/repositories/nutrition_profile_repository.dart';
 import '../../data/repositories/plan_repository.dart';
+import '../../data/repositories/portion_preferences_repository.dart';
 import '../../data/models/weekly_plan.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/allergen_banner.dart';
@@ -82,6 +83,37 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
     );
   }
 
+  /// Persists the portions the stepper is showing.
+  ///
+  /// Clears [_servings] afterwards so the screen goes back to reading the
+  /// saved value: leaving the local override in place would make the save
+  /// row vanish while the number stayed, which reads as "did that work?"
+  Future<void> _savePortions(
+    BuildContext context,
+    int servings, {
+    required bool forAllMeals,
+  }) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final uid = ref.read(currentUidProvider);
+    final repo = ref.read(portionPreferencesRepositoryProvider);
+
+    if (forAllMeals) {
+      await repo.setDefault(uid, servings);
+    } else {
+      await repo.setForMeal(uid, widget.mealId, servings);
+    }
+    if (!mounted) return;
+    setState(() => _servings = null);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          forAllMeals ? l10n.portionsSavedAllMeals(servings) : l10n.portionsSavedThisMeal(servings),
+        ),
+      ),
+    );
+  }
+
   Future<void> _pickDay(BuildContext context, Meal meal) async {
     final l10n = AppLocalizations.of(context)!;
     final day = await showModalBottomSheet<String>(
@@ -137,13 +169,17 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
     // the same as the Planner tab's own manual controls.
     final isAutoManagedPlan = isPremium && profile != null;
 
-    // Opens at the recipe's own batch size, so the ingredient list below
-    // (which scales by servings/servingsDefault) first shows the amounts
-    // exactly as the recipe writes them. Opening at 1 instead scaled every
-    // quantity down by a quarter, which is where "0.25 piece" of an onion
-    // came from — a fraction of an onion nobody would write down. The
-    // stepper still takes it anywhere from a single portion upwards.
-    final servings = _servings ??= meal.servingsDefault > 0 ? meal.servingsDefault : 1;
+    // Opens at what this cook saved: the override for this recipe, else
+    // their household size, else one.
+    //
+    // It used to open at the recipe's own batch size so the ingredient
+    // list read exactly as written, with no fractions. That is a property
+    // of the recipe, not of the person reading it, and most people are not
+    // cooking for the number the recipe happened to assume. A list with a
+    // ¼ in it beats one the cook has to divide in their head, and
+    // formatCookingQuantity already renders quarter steps as glyphs.
+    final portions = ref.watch(portionPreferencesProvider).valueOrNull;
+    final servings = _servings ?? portions?.forMeal(widget.mealId) ?? 1;
     final ingredientsById = <String, Ingredient>{
       for (final ingredient in ingredientsAsync.asData?.value ?? const <Ingredient>[]) ingredient.id: ingredient,
     };
@@ -245,6 +281,26 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
               ),
             ],
           ),
+          // Only once the number has actually been changed, so the row is
+          // not permanent furniture on a screen nobody came here to
+          // configure.
+          if (portions != null && servings != portions.forMeal(widget.mealId)) ...[
+            const SizedBox(height: 4),
+            Row(
+              children: [
+                const Spacer(),
+                TextButton(
+                  onPressed: () => _savePortions(context, servings, forAllMeals: false),
+                  child: Text(l10n.portionsSaveThisMeal),
+                ),
+                const SizedBox(width: 4),
+                FilledButton.tonal(
+                  onPressed: () => _savePortions(context, servings, forAllMeals: true),
+                  child: Text(l10n.portionsSaveAllMeals),
+                ),
+              ],
+            ),
+          ],
           const Divider(height: 32),
           Text(l10n.ingredientsHeading, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),

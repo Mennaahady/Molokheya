@@ -390,6 +390,22 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get portionsSaveThisMeal => 'احفظي للوجبة دي';
+
+  @override
+  String get portionsSaveAllMeals => 'احفظي لكل الوجبات';
+
+  @override
+  String portionsSavedThisMeal(Object count) {
+    return 'الوصفة دي هتفتح على $count من دلوقتي.';
+  }
+
+  @override
+  String portionsSavedAllMeals(Object count) {
+    return 'الوصفات هتفتح على $count من دلوقتي.';
+  }
+
+  @override
   String get legalContactCta => 'تواصل معنا';
 
   @override
