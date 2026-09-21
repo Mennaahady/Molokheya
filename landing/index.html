@@ -1124,6 +1124,54 @@
     </div>
   </section>
 
+  <style>
+    .waitlist { padding: 90px 22px; background: var(--cream); }
+    .waitlist-card {
+      max-width: 700px; margin: 0 auto; background: #ffffff;
+      border-radius: 20px; padding: 44px 34px; text-align: center;
+      box-shadow: 0 10px 30px rgba(30, 77, 43, 0.1);
+      border: 1px solid rgba(30, 77, 43, 0.08);
+    }
+    .waitlist-card h2 { margin: 0 0 6px; }
+    .waitlist-card .ar { font-size: 1rem; color: var(--green-text); margin: 0 0 18px; }
+    .waitlist-offer {
+      display: inline-block; background: var(--accent-gold); color: var(--dark);
+      font-weight: 700; padding: 10px 20px; border-radius: 999px;
+      margin: 0 0 20px; font-size: 0.98rem; line-height: 1.5;
+    }
+    .waitlist-form { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+    .waitlist-form input[type="email"] {
+      flex: 1 1 260px; min-width: 0; padding: 14px 16px; font: inherit;
+      border: 1px solid rgba(30, 77, 43, 0.25); border-radius: 14px; background: #fff;
+    }
+    .waitlist-form input[type="email"]:focus {
+      outline: none; border-color: var(--primary-green);
+      box-shadow: 0 0 0 3px rgba(30, 132, 73, 0.15);
+    }
+    .waitlist-form button { flex: 0 0 auto; }
+    .waitlist-note { margin-top: 16px; font-size: 0.86rem; color: #6B6558; }
+    .waitlist-msg { margin-top: 14px; font-size: 0.95rem; font-weight: 600; min-height: 1.4em; }
+    .waitlist-msg.ok { color: var(--green-text); }
+    .waitlist-msg.err { color: #CE1126; }
+    @media (max-width: 560px) { .waitlist-form button { width: 100%; } }
+  </style>
+
+  <section class="waitlist" id="waitlist">
+    <div class="waitlist-card reveal">
+      <h2>Be first in the kitchen</h2>
+      <p class="ar">انضم لقائمة الانتظار</p>
+      <p class="waitlist-offer">20% off your first three months, or 25% off your first year</p>
+      <p>Leave your email and we will send you a code the day Molokheya opens.</p>
+      <form class="waitlist-form" id="waitlist-form" novalidate>
+        <input type="email" id="waitlist-email" placeholder="you@example.com"
+               autocomplete="email" aria-label="Email address" required>
+        <button type="submit" class="btn btn-primary" id="waitlist-submit">Join the waitlist</button>
+      </form>
+      <p class="waitlist-msg" id="waitlist-msg" role="status" aria-live="polite"></p>
+      <p class="waitlist-note">Free to start. The discount applies to Molokheya+, the optional paid upgrade. One email, no newsletter.</p>
+    </div>
+  </section>
+
   <section class="plus" id="plus">
     <div class="wrap">
       <div class="plus-card reveal">
@@ -1199,54 +1247,6 @@
   </section>
 
   -->
-
-  <style>
-    .waitlist { padding: 90px 22px; background: var(--cream); }
-    .waitlist-card {
-      max-width: 700px; margin: 0 auto; background: #ffffff;
-      border-radius: 20px; padding: 44px 34px; text-align: center;
-      box-shadow: 0 10px 30px rgba(30, 77, 43, 0.1);
-      border: 1px solid rgba(30, 77, 43, 0.08);
-    }
-    .waitlist-card h2 { margin: 0 0 6px; }
-    .waitlist-card .ar { font-size: 1rem; color: var(--green-text); margin: 0 0 18px; }
-    .waitlist-offer {
-      display: inline-block; background: var(--accent-gold); color: var(--dark);
-      font-weight: 700; padding: 10px 20px; border-radius: 999px;
-      margin: 0 0 20px; font-size: 0.98rem; line-height: 1.5;
-    }
-    .waitlist-form { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
-    .waitlist-form input[type="email"] {
-      flex: 1 1 260px; min-width: 0; padding: 14px 16px; font: inherit;
-      border: 1px solid rgba(30, 77, 43, 0.25); border-radius: 14px; background: #fff;
-    }
-    .waitlist-form input[type="email"]:focus {
-      outline: none; border-color: var(--primary-green);
-      box-shadow: 0 0 0 3px rgba(30, 132, 73, 0.15);
-    }
-    .waitlist-form button { flex: 0 0 auto; }
-    .waitlist-note { margin-top: 16px; font-size: 0.86rem; color: #6B6558; }
-    .waitlist-msg { margin-top: 14px; font-size: 0.95rem; font-weight: 600; min-height: 1.4em; }
-    .waitlist-msg.ok { color: var(--green-text); }
-    .waitlist-msg.err { color: #CE1126; }
-    @media (max-width: 560px) { .waitlist-form button { width: 100%; } }
-  </style>
-
-  <section class="waitlist" id="waitlist">
-    <div class="waitlist-card reveal">
-      <h2>Be first in the kitchen</h2>
-      <p class="ar">انضم لقائمة الانتظار</p>
-      <p class="waitlist-offer">20% off your first three months, or 25% off your first year</p>
-      <p>Leave your email and we will send you a code the day Molokheya opens.</p>
-      <form class="waitlist-form" id="waitlist-form" novalidate>
-        <input type="email" id="waitlist-email" placeholder="you@example.com"
-               autocomplete="email" aria-label="Email address" required>
-        <button type="submit" class="btn btn-primary" id="waitlist-submit">Join the waitlist</button>
-      </form>
-      <p class="waitlist-msg" id="waitlist-msg" role="status" aria-live="polite"></p>
-      <p class="waitlist-note">Free to start. The discount applies to Molokheya+, the optional paid upgrade. One email, no newsletter.</p>
-    </div>
-  </section>
 
   <section class="cta-final">
     <h2>Your next week of meals is about ten minutes away.</h2>
