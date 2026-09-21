@@ -369,10 +369,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'ده هيمسح خطتك وقائمة التسوق والمفضلة وسجل الطبخ والملف الغذائي والتقدم، والحساب نفسه كمان. مش هينفع ترجعي فيه، ولو عندك اشتراك ملوخية+ شغال فالحذف مش بيلغيه: الغيه من جوجل بلاي أو متجر أبل الأول، وإلا هيفضل الخصم شغال.';
+      'ده هيمسح خطتك وقائمة التسوق والمفضلة وسجل الطبخ والملف الغذائي والتقدم، والحساب نفسه كمان. مش هينفع ترجع فيه، ولو عندك اشتراك ملوخية+ شغال فالحذف مش بيلغيه: الغيه من جوجل بلاي أو متجر أبل الأول، وإلا هيفضل الخصم شغال.';
 
   @override
-  String get deleteAccountConfirmHint => 'اكتبي DELETE للتأكيد';
+  String get deleteAccountConfirmHint => 'اكتب DELETE للتأكيد';
 
   @override
   String get deleteAccountConfirmWord => 'DELETE';
@@ -382,7 +382,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteAccountNeedsRecentLogin =>
-      'لأمان حسابك، سجلي خروج ثم دخول تاني وحاولي مرة أخرى.';
+      'لأمان حسابك، سجل خروج ثم دخول تاني وحاول مرة أخرى.';
 
   @override
   String deleteAccountFailed(Object message) {
@@ -390,10 +390,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get portionsSaveThisMeal => 'احفظي للوجبة دي';
+  String get portionsSaveThisMeal => 'احفظ للوجبة دي';
 
   @override
-  String get portionsSaveAllMeals => 'احفظي لكل الوجبات';
+  String get portionsSaveAllMeals => 'احفظ لكل الوجبات';
 
   @override
   String portionsSavedThisMeal(Object count) {
@@ -410,7 +410,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authMarketingOptIn =>
-      'ابعتولي إيميلات من وقت للتاني عن وصفات ومميزات جديدة. اختياري، وتقدري توقفيها في أي وقت.';
+      'ابعتولي إيميلات من وقت للتاني عن وصفات ومميزات جديدة. اختياري، وتقدر توقفها في أي وقت.';
 
   @override
   String authGenericError(String message) {
