@@ -370,6 +370,34 @@ class AppLocalizationsEn extends AppLocalizations {
       'Please accept the Terms and the Privacy Policy to create an account';
 
   @override
+  String get settingsDeleteAccount => 'Delete my account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountBody =>
+      'This erases your plan, shopping list, favourites, cooked log, nutrition profile and progress, along with the account itself. It cannot be undone, and an active Molokheya+ subscription is not cancelled by it: cancel that in Google Play or the App Store first, or you will keep being charged.';
+
+  @override
+  String get deleteAccountConfirmHint => 'Type DELETE to confirm';
+
+  @override
+  String get deleteAccountConfirmWord => 'DELETE';
+
+  @override
+  String get deleteAccountCta => 'Delete account';
+
+  @override
+  String get deleteAccountNeedsRecentLogin =>
+      'For your security, sign out and sign back in, then try again.';
+
+  @override
+  String deleteAccountFailed(Object message) {
+    return 'Could not delete the account: $message';
+  }
+
+  @override
   String get legalContactCta => 'Contact us';
 
   @override

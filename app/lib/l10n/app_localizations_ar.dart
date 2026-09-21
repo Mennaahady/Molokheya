@@ -362,6 +362,34 @@ class AppLocalizationsAr extends AppLocalizations {
       'لازم الموافقة على الشروط وسياسة الخصوصية قبل إنشاء الحساب';
 
   @override
+  String get settingsDeleteAccount => 'حذف حسابي';
+
+  @override
+  String get deleteAccountTitle => 'حذف حسابك؟';
+
+  @override
+  String get deleteAccountBody =>
+      'ده هيمسح خطتك وقائمة التسوق والمفضلة وسجل الطبخ والملف الغذائي والتقدم، والحساب نفسه كمان. مش هينفع ترجعي فيه، ولو عندك اشتراك ملوخية+ شغال فالحذف مش بيلغيه: الغيه من جوجل بلاي أو متجر أبل الأول، وإلا هيفضل الخصم شغال.';
+
+  @override
+  String get deleteAccountConfirmHint => 'اكتبي DELETE للتأكيد';
+
+  @override
+  String get deleteAccountConfirmWord => 'DELETE';
+
+  @override
+  String get deleteAccountCta => 'حذف الحساب';
+
+  @override
+  String get deleteAccountNeedsRecentLogin =>
+      'لأمان حسابك، سجلي خروج ثم دخول تاني وحاولي مرة أخرى.';
+
+  @override
+  String deleteAccountFailed(Object message) {
+    return 'تعذر حذف الحساب: $message';
+  }
+
+  @override
   String get legalContactCta => 'تواصل معنا';
 
   @override

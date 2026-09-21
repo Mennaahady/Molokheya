@@ -141,6 +141,45 @@ class FirestoreService {
   DocumentReference<Map<String, dynamic>> consentDoc(String uid) =>
       _db.collection('users').doc(uid).collection('consent').doc('current');
 
+  /// Every per-user subcollection, for [deleteAllUserData].
+  ///
+  /// Listed explicitly rather than discovered: Firestore cannot enumerate
+  /// subcollections from a client, so a name missing here is data that
+  /// silently survives an account deletion. Add to this list whenever a
+  /// new per-user collection is introduced.
+  static const List<String> userSubcollections = [
+    'weeklyPlan',
+    'shoppingList',
+    'subscription',
+    'favorites',
+    'nutritionProfile',
+    'cookedMeals',
+    'progressEntries',
+    'redeemedPromoCodes',
+    'freeTrial',
+    'consent',
+  ];
+
+  /// Wipes everything stored under this account, in one batch per
+  /// collection so a partial failure cannot leave half a collection.
+  ///
+  /// Runs before the Firebase Auth user is deleted, not after: once the
+  /// user is gone the security rules stop matching and every remaining
+  /// document becomes permanently unreachable, including to the person who
+  /// owns it.
+  Future<void> deleteAllUserData(String uid) async {
+    for (final name in userSubcollections) {
+      final snapshot =
+          await _db.collection('users').doc(uid).collection(name).get();
+      if (snapshot.docs.isEmpty) continue;
+      final batch = _db.batch();
+      for (final doc in snapshot.docs) {
+        batch.delete(doc.reference);
+      }
+      await batch.commit();
+    }
+  }
+
   /// Records the sign-up agreement. Called once, right after the account
   /// is created, for every route into an account (email, Google, Apple).
   ///

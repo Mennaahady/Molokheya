@@ -11,7 +11,8 @@ import '../../core/subscription/subscription_config.dart';
 import '../../core/subscription/subscription_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/models/entitlement.dart';
-import '../../data/repositories/plan_repository.dart';
+import '../../data/repositories/meal_repository.dart';
+import '../../data/services/auth_service.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/molokheya_logo.dart';
@@ -60,6 +61,18 @@ class SettingsScreen extends ConsumerWidget {
               label: Text(l10n.settingsSignOut),
               onPressed: () => ref.read(authServiceProvider).signOut(),
             ),
+            const SizedBox(height: 12),
+            // Play requires an in-app route to account deletion for any app
+            // that lets you create an account, alongside a public web page
+            // (landing/delete-account.html) for people who have uninstalled.
+            TextButton.icon(
+              icon: Icon(Icons.delete_outline, size: 18, color: Theme.of(context).colorScheme.error),
+              label: Text(
+                l10n.settingsDeleteAccount,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+              onPressed: () => _confirmDeleteAccount(context, ref),
+            ),
             const SizedBox(height: 32),
           ],
           Text(l10n.aboutSectionTitle, style: Theme.of(context).textTheme.titleSmall),
@@ -86,6 +99,76 @@ class SettingsScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  /// Confirmation for an irreversible action, gated on typing the word
+  /// rather than on a second tap. A plain "are you sure" dialog is one
+  /// mis-tap away from erasing someone's weight history.
+  Future<void> _confirmDeleteAccount(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final controller = TextEditingController();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (dialogContext, setDialogState) {
+          final matches = controller.text.trim().toUpperCase() ==
+              l10n.deleteAccountConfirmWord;
+          return AlertDialog(
+            title: Text(l10n.deleteAccountTitle),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.deleteAccountBody),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: controller,
+                  autocorrect: false,
+                  decoration: InputDecoration(
+                    labelText: l10n.deleteAccountConfirmHint,
+                    border: const OutlineInputBorder(),
+                  ),
+                  onChanged: (_) => setDialogState(() {}),
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: Text(l10n.cancel),
+              ),
+              FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: Theme.of(dialogContext).colorScheme.error,
+                ),
+                onPressed: matches ? () => Navigator.of(dialogContext).pop(true) : null,
+                child: Text(l10n.deleteAccountCta),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    controller.dispose();
+    if (confirmed != true || !context.mounted) return;
+
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final uid = ref.read(authServiceProvider).currentUid;
+      // Data first, then the account: once the auth user is gone the
+      // security rules stop matching and the documents are unreachable.
+      await ref.read(firestoreServiceProvider).deleteAllUserData(uid);
+      await ref.read(authServiceProvider).deleteAccount();
+      // currentUserProvider emits null and app.dart swaps to the auth gate.
+    } on AccountDeletionNeedsRecentLogin {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.deleteAccountNeedsRecentLogin)),
+      );
+    } catch (e) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.deleteAccountFailed(e.toString()))),
+      );
+    }
   }
 }
 

@@ -746,6 +746,54 @@ abstract class AppLocalizations {
   /// **'Please accept the Terms and the Privacy Policy to create an account'**
   String get authMustAcceptTerms;
 
+  /// No description provided for @settingsDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get settingsDeleteAccount;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This erases your plan, shopping list, favourites, cooked log, nutrition profile and progress, along with the account itself. It cannot be undone, and an active Molokheya+ subscription is not cancelled by it: cancel that in Google Play or the App Store first, or you will keep being charged.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deleteAccountConfirmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type DELETE to confirm'**
+  String get deleteAccountConfirmHint;
+
+  /// No description provided for @deleteAccountConfirmWord.
+  ///
+  /// In en, this message translates to:
+  /// **'DELETE'**
+  String get deleteAccountConfirmWord;
+
+  /// No description provided for @deleteAccountCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountCta;
+
+  /// No description provided for @deleteAccountNeedsRecentLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'For your security, sign out and sign back in, then try again.'**
+  String get deleteAccountNeedsRecentLogin;
+
+  /// No description provided for @deleteAccountFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the account: {message}'**
+  String deleteAccountFailed(Object message);
+
   /// No description provided for @legalContactCta.
   ///
   /// In en, this message translates to:

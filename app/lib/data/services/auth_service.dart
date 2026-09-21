@@ -16,6 +16,11 @@ import '../../firebase_options.dart';
 /// shopping list are tied to them, not to a single device. The rest of the
 /// app treats `currentUid` as opaque — it doesn't care which provider a user
 /// signed in with.
+/// Thrown when Firebase wants a fresh sign-in before deleting an account.
+class AccountDeletionNeedsRecentLogin implements Exception {
+  const AccountDeletionNeedsRecentLogin();
+}
+
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   // The iOS client id is passed explicitly rather than left for the plugin
@@ -117,6 +122,27 @@ class AuthService {
     final rand = Random.secure();
     return List.generate(length, (_) => chars[rand.nextInt(chars.length)])
         .join();
+  }
+
+  /// Deletes the Firebase Auth user. Call only after the account's
+  /// Firestore data is already gone.
+  ///
+  /// Firebase refuses this when the sign-in is not recent, which is
+  /// deliberate on their part: deleting an account is exactly the action
+  /// someone who picked up an unlocked phone would take. The caller is
+  /// expected to surface [AccountDeletionNeedsRecentLogin] as "sign out,
+  /// sign back in, try again" rather than as a failure.
+  Future<void> deleteAccount() async {
+    final user = _auth.currentUser;
+    if (user == null) return;
+    try {
+      await user.delete();
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'requires-recent-login') {
+        throw const AccountDeletionNeedsRecentLogin();
+      }
+      rethrow;
+    }
   }
 
   Future<void> signOut() async {
