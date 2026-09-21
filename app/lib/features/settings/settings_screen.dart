@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/localization/locale_controller.dart';
@@ -19,7 +20,17 @@ import '../../widgets/molokheya_logo.dart';
 import '../../widgets/molokheya_plus_icon.dart' show GoldPlusBadge;
 import '../../widgets/textured_scaffold.dart';
 
-const String _appVersion = '0.1.0';
+/// The real version and build number, read from the running package.
+///
+/// This was a hardcoded '0.1.0' that nobody updated, so Settings claimed
+/// 0.1.0 while Play served build 5. Getting the version from anywhere
+/// other than the package itself guarantees it goes stale, and a version
+/// string that lies is worse than none: it is the first thing anyone
+/// checks when asking whether a tester actually got the new build.
+final appVersionProvider = FutureProvider<String>((ref) async {
+  final info = await PackageInfo.fromPlatform();
+  return '${info.version} (${info.buildNumber})';
+});
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -90,7 +101,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            '${l10n.appTitle} · v$_appVersion',
+            '${l10n.appTitle} · v${ref.watch(appVersionProvider).valueOrNull ?? ''}',
             style: Theme.of(context)
                 .textTheme
                 .bodySmall
