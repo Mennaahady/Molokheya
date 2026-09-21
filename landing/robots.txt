@@ -5,4 +5,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://molokheya-landing.web.app/sitemap.xml
+Sitemap: https://molokheya-app.com/sitemap.xml
