@@ -1009,7 +1009,11 @@
           Open Molokheya
         </a>
         -->
-        <a href="#how-it-works" class="btn btn-primary">See how it works</a>
+        <button type="button" class="btn btn-primary" data-open-waitlist>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Join the waitlist
+        </button>
+        <a href="#how-it-works" class="btn btn-ghost">See how it works</a>
       </div>
 
       <div class="hero-trust">
@@ -1162,12 +1166,7 @@
       <p class="ar">انضم لقائمة الانتظار</p>
       <p class="waitlist-offer">20% off your first three months, or 25% off your first year</p>
       <p>Leave your email and we will send you a code the day Molokheya opens.</p>
-      <form class="waitlist-form" id="waitlist-form" novalidate>
-        <input type="email" id="waitlist-email" placeholder="you@example.com"
-               autocomplete="email" aria-label="Email address" required>
-        <button type="submit" class="btn btn-primary" id="waitlist-submit">Join the waitlist</button>
-      </form>
-      <p class="waitlist-msg" id="waitlist-msg" role="status" aria-live="polite"></p>
+      <button type="button" class="btn btn-primary" data-open-waitlist>Join the waitlist</button>
       <p class="waitlist-note">Free to start. The discount applies to Molokheya+, the optional paid upgrade. One email, no newsletter.</p>
     </div>
   </section>
@@ -1247,6 +1246,39 @@
   </section>
 
   -->
+
+  <style>
+    .wl-dialog {
+      border: none; padding: 0; border-radius: 20px; max-width: 460px; width: calc(100% - 32px);
+      box-shadow: 0 24px 60px rgba(18, 32, 22, 0.35); background: #fff; color: var(--dark);
+    }
+    .wl-dialog::backdrop { background: rgba(18, 32, 22, 0.55); }
+    .wl-dialog-inner { padding: 30px 26px 26px; text-align: center; position: relative; }
+    .wl-close {
+      position: absolute; top: 10px; inset-inline-end: 12px; background: none; border: none;
+      font-size: 1.5rem; line-height: 1; cursor: pointer; color: #6B6558; padding: 4px 8px;
+    }
+    .wl-dialog h2 { margin: 0 0 6px; font-size: 1.35rem; }
+    .wl-dialog .ar { font-size: 0.98rem; color: var(--green-text); margin: 0 0 16px; }
+    .wl-dialog p { margin: 0 0 14px; }
+  </style>
+
+  <dialog class="wl-dialog" id="wl-dialog" aria-labelledby="wl-title">
+    <div class="wl-dialog-inner">
+      <button type="button" class="wl-close" id="wl-close" aria-label="Close">&times;</button>
+      <h2 id="wl-title">Be first in the kitchen</h2>
+      <p class="ar">انضم لقائمة الانتظار</p>
+      <p class="waitlist-offer">20% off your first three months, or 25% off your first year</p>
+      <p>Leave your email and we will send you a code the day Molokheya opens.</p>
+      <form class="waitlist-form" id="waitlist-form" novalidate>
+        <input type="email" id="waitlist-email" placeholder="you@example.com"
+               autocomplete="email" aria-label="Email address" required>
+        <button type="submit" class="btn btn-primary" id="waitlist-submit">Join the waitlist</button>
+      </form>
+      <p class="waitlist-msg" id="waitlist-msg" role="status" aria-live="polite"></p>
+      <p class="waitlist-note">Free to start. The discount applies to Molokheya+, the optional paid upgrade. One email, no newsletter.</p>
+    </div>
+  </dialog>
 
   <section class="cta-final">
     <h2>Your next week of meals is about ten minutes away.</h2>
@@ -1423,6 +1455,32 @@
 
     input.addEventListener('input', () => {
       if (msg.classList.contains('err')) say('');
+    });
+
+    // The form lives in a dialog so the offer is reachable from the hero
+    // rather than only from a section most people never scroll to.
+    const dialog = document.getElementById('wl-dialog');
+    const open = () => {
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        // No <dialog> support: fall back to the section, which is still
+        // on the page, rather than leaving the button doing nothing.
+        document.getElementById('waitlist').scrollIntoView({behavior: 'smooth'});
+        return;
+      }
+      if (!form.hidden) setTimeout(() => input.focus(), 50);
+    };
+
+    document.querySelectorAll('[data-open-waitlist]').forEach((el) => {
+      el.addEventListener('click', open);
+    });
+    document.getElementById('wl-close').addEventListener('click', () => dialog.close());
+    // Clicking the backdrop closes it: the dialog element itself fills the
+    // viewport, so a click landing on it rather than on its contents is a
+    // click outside the card.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
     });
   </script>
 
