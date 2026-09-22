@@ -10,7 +10,7 @@ import 'legal_document_screen.dart';
 ///
 /// Replace with the app's own address as soon as one exists. It must NOT be
 /// a personal address on the Play listing, which Google displays publicly.
-const String legalContactEmail = 'mennaadel62@gmail.com';
+const String legalContactEmail = 'support@molokheya-app.com';
 
 /// The Arabic here is Modern Standard, not the Egyptian dialect the rest of
 /// the app's copy uses. Dialect is right for a recipe step or a caption and
