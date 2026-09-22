@@ -1581,6 +1581,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recentEntriesTitle => 'آخر القياسات';
 
   @override
+  String weightAmountKg(String weight) {
+    return '$weight كجم';
+  }
+
+  @override
   String get progressCelebrationTitle => 'تقدم رائع!';
 
   @override

@@ -2996,6 +2996,12 @@ abstract class AppLocalizations {
   /// **'Recent entries'**
   String get recentEntriesTitle;
 
+  /// No description provided for @weightAmountKg.
+  ///
+  /// In en, this message translates to:
+  /// **'{weight} kg'**
+  String weightAmountKg(String weight);
+
   /// No description provided for @progressCelebrationTitle.
   ///
   /// In en, this message translates to:

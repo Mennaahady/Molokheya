@@ -585,6 +585,8 @@
   "weightChangeLabel": "التغيّر في الوزن",
   "recentEntriesTitle": "آخر القياسات",
 
+  "weightAmountKg": "{weight} كجم",
+
 "progressCelebrationTitle":"تقدم رائع!",
   "progressCloserToGoalMessage": "قربت {kg} كجم من هدفك.",
   "@progressCloserToGoalMessage": {

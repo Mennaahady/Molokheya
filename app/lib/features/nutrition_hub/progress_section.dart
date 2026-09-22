@@ -18,6 +18,7 @@ import '../../data/repositories/progress_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/branded_loading_modal.dart';
 import '../../widgets/celebration_modal.dart';
+import '../../widgets/format_weight.dart';
 
 /// Weight history: starting/current/change summary, recent entries, and the
 /// add-progress form. Logging a new weight here is what feeds
@@ -156,18 +157,18 @@ class _ProgressSectionState extends ConsumerState<ProgressSection> {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  Expanded(child: _stat(context, l10n.startingWeightLabel, '${startingWeight.toStringAsFixed(1)} kg')),
-                  Expanded(child: _stat(context, l10n.currentWeightSummaryLabel, '${currentWeight.toStringAsFixed(1)} kg')),
+                  Expanded(child: _stat(context, l10n.startingWeightLabel, formatWeightKg(l10n, startingWeight))),
+                  Expanded(child: _stat(context, l10n.currentWeightSummaryLabel, formatWeightKg(l10n, currentWeight))),
                   Expanded(
                     child: _stat(
                       context,
                       l10n.weightChangeLabel,
-                      '${change > 0 ? '+' : ''}${change.toStringAsFixed(1)} kg',
+                      formatWeightKg(l10n, change, signed: true),
                     ),
                   ),
                   if (widget.profile.targetWeightKg != null)
                     Expanded(
-                      child: _stat(context, l10n.goalWeightLabel, '${widget.profile.targetWeightKg!.toStringAsFixed(1)} kg'),
+                      child: _stat(context, l10n.goalWeightLabel, formatWeightKg(l10n, widget.profile.targetWeightKg!)),
                     ),
                 ],
               ),
@@ -183,7 +184,7 @@ class _ProgressSectionState extends ConsumerState<ProgressSection> {
                     children: [
                       Expanded(child: Text(DateFormat.yMMMd().format(entry.date))),
                       Text(
-                        '${entry.weightKg.toStringAsFixed(1)} kg',
+                        formatWeightKg(l10n, entry.weightKg),
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                     ],

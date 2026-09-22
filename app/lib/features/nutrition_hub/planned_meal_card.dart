@@ -77,6 +77,8 @@ class PlannedMealCard extends ConsumerWidget {
                           Text(
                             '${labelForMealCategory(l10n, meal.category)} · ${l10n.portionLabel} '
                             '${formatQuantity(servings)}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: Theme.of(context)
                                 .textTheme
                                 .labelSmall
@@ -102,21 +104,6 @@ class PlannedMealCard extends ConsumerWidget {
                               }
                             },
                     ),
-                    if (onReroll != null)
-                      TextButton.icon(
-                        icon: const Icon(Icons.refresh, size: 16),
-                        label: Text(l10n.changeMealCta),
-                        style: TextButton.styleFrom(
-                          backgroundColor: AppTheme.accentGold,
-                          foregroundColor: AppTheme.darkColor,
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                          visualDensity: VisualDensity.compact,
-                          minimumSize: Size.zero,
-                          shape: const StadiumBorder(),
-                          textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
-                        ),
-                        onPressed: onReroll,
-                      ),
                     Icon(
                       Directionality.of(context) == TextDirection.rtl
                           ? Icons.chevron_left
@@ -125,6 +112,28 @@ class PlannedMealCard extends ConsumerWidget {
                     ),
                   ],
                 ),
+                // "Change" sits under the name rather than beside it. In
+                // the title row it took enough width that a three-word dish
+                // wrapped to three lines and "Portion 2" split across two,
+                // which is most of the catalogue.
+                if (onReroll != null)
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton.icon(
+                      icon: const Icon(Icons.refresh, size: 16),
+                      label: Text(l10n.changeMealCta),
+                      style: TextButton.styleFrom(
+                        backgroundColor: AppTheme.accentGold,
+                        foregroundColor: AppTheme.darkColor,
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                        visualDensity: VisualDensity.compact,
+                        minimumSize: Size.zero,
+                        shape: const StadiumBorder(),
+                        textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                      ),
+                      onPressed: onReroll,
+                    ),
+                  ),
                 if (nutrition != null) ...[
                   const SizedBox(height: 10),
                   const Divider(height: 1),

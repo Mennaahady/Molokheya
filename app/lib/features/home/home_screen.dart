@@ -24,7 +24,6 @@ import '../../widgets/meal_card.dart';
 import '../../widgets/molokheya_plus_icon.dart' show GoldPlusBadge;
 import '../../widgets/textured_scaffold.dart';
 import '../nutrition_hub/planner_nutrition_summary.dart';
-import '../nutrition_hub/today_meals_section.dart';
 import 'budget_meal_finder_card.dart';
 import 'category_browse_buttons.dart';
 import 'food_roulette_section.dart';
@@ -210,12 +209,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Column(children: [
-                TodayMealsSection(
-                  plan: plan,
-                  mealsById: mealsById,
-                  onReroll: (day, mealId) => _rerollMeal(context, day, mealId),
-                ),
-                const SizedBox(height: 16),
+                // No separate "Today's meals" section. PlannerNutritionSummary
+                // opens on today and lists that day's meals with the same
+                // PlannedMealCard, so the two rendered the identical four
+                // cards one above the other in a single scroll.
                 PlannerNutritionSummary(
                   plan: plan,
                   mealsById: mealsById,

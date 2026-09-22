@@ -639,6 +639,11 @@
   "weightChangeLabel": "Weight change",
   "recentEntriesTitle": "Recent entries",
 
+  "weightAmountKg": "{weight} kg",
+  "@weightAmountKg": {
+    "placeholders": { "weight": { "type": "String" } }
+  },
+
 "progressCelebrationTitle":"Amazing progress!",
   "progressCloserToGoalMessage": "You're {kg} kg closer to your goal.",
   "@progressCloserToGoalMessage": {

@@ -1603,6 +1603,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recentEntriesTitle => 'Recent entries';
 
   @override
+  String weightAmountKg(String weight) {
+    return '$weight kg';
+  }
+
+  @override
   String get progressCelebrationTitle => 'Amazing progress!';
 
   @override

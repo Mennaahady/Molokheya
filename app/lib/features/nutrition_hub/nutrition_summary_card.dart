@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/models/nutrition_profile.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/format_weight.dart';
 import '../../widgets/nutrition_labels.dart';
 
 /// The dashboard's "at a glance" card — current weight, goal, and every
@@ -24,7 +25,8 @@ class NutritionSummaryCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('${profile.currentWeightKg.round()} kg', style: Theme.of(context).textTheme.headlineSmall),
+                Text(formatWeightKg(l10n, profile.currentWeightKg, decimals: 0),
+                    style: Theme.of(context).textTheme.headlineSmall),
                 Chip(
                   label: Text(nutritionGoalLabel(l10n, profile.goal)),
                   visualDensity: VisualDensity.compact,
