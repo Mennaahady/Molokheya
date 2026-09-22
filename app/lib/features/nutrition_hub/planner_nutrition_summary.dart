@@ -7,6 +7,7 @@ import '../../data/models/nutrition_profile.dart';
 import '../../data/models/weekly_plan.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/day_labels.dart';
+import '../../widgets/format_nutrition_units.dart';
 import 'planned_meal_card.dart';
 
 /// The dashboard's "weekly plan" section: browse any of the 7 days (day
@@ -74,11 +75,11 @@ class _PlannerNutritionSummaryState extends State<PlannerNutritionSummary> {
               ),
             ),
             const SizedBox(height: 12),
-            _metricRow(context, l10n.nutritionCalories, totals.calories, widget.targets.calories, 'kcal'),
-            _metricRow(context, l10n.nutritionProtein, totals.proteinGrams, widget.targets.proteinGrams, 'g'),
-            _metricRow(context, l10n.nutritionCarbs, totals.carbsGrams, widget.targets.carbsGrams, 'g'),
-            _metricRow(context, l10n.nutritionFat, totals.fatGrams, widget.targets.fatGrams, 'g'),
-            _metricRow(context, l10n.nutritionFiber, totals.fiberGrams, widget.targets.fiberGrams, 'g'),
+            _metricRow(context, l10n.nutritionCalories, totals.calories, widget.targets.calories, formatKcal),
+            _metricRow(context, l10n.nutritionProtein, totals.proteinGrams, widget.targets.proteinGrams, formatGrams),
+            _metricRow(context, l10n.nutritionCarbs, totals.carbsGrams, widget.targets.carbsGrams, formatGrams),
+            _metricRow(context, l10n.nutritionFat, totals.fatGrams, widget.targets.fatGrams, formatGrams),
+            _metricRow(context, l10n.nutritionFiber, totals.fiberGrams, widget.targets.fiberGrams, formatGrams),
             if (totals.hasIncompleteData) ...[
               const SizedBox(height: 8),
               Text(
@@ -112,7 +113,19 @@ class _PlannerNutritionSummaryState extends State<PlannerNutritionSummary> {
         NutritionTargetStatus.above => l10n.plannerTargetAbove,
       };
 
-  Widget _metricRow(BuildContext context, String label, double planned, double target, String unit) {
+  /// [format] rather than a unit string. The row used to build
+  /// ' / ${target} $unit', and a space before a Latin unit is the
+  /// whole RTL bug: Arabic rendered "kcal 1652 / 1588" on the
+  /// premium home screen. A scanner looking for the literal ' kcal'
+  /// cannot see it when the unit arrives in a variable, which is why
+  /// this one outlived the pass that fixed the recipe table.
+  Widget _metricRow(
+    BuildContext context,
+    String label,
+    double planned,
+    double target,
+    String Function(AppLocalizations, String) format,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     final status = statusForTarget(planned: planned, target: target);
     final colorScheme = Theme.of(context).colorScheme;
@@ -130,7 +143,7 @@ class _PlannerNutritionSummaryState extends State<PlannerNutritionSummary> {
                   text: '${planned.round()}',
                   style: const TextStyle(fontWeight: FontWeight.w700, color: AppTheme.greenText, fontSize: 16),
                 ),
-                TextSpan(text: ' / ${target.round()} $unit'),
+                TextSpan(text: ' / ${format(l10n, '${target.round()}')}'),
               ],
             ),
           ),
