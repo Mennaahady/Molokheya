@@ -135,6 +135,7 @@
   "portionsSaveAllMeals": "احفظ لكل الوجبات",
   "portionsSavedThisMeal": "الوصفة دي هتفتح على {count} من دلوقتي.",
   "portionsSavedAllMeals": "الوصفات هتفتح على {count} من دلوقتي.",
+  "waitlistRewardGranted": "إنت في قائمة الانتظار، فـ{count} يوم من ملوخية+ اتضافوا لحسابك.",
   "legalContactCta": "تواصل معنا",
   "authMarketingOptIn": "ابعتولي إيميلات من وقت للتاني عن وصفات ومميزات جديدة. اختياري، وتقدر توقفها في أي وقت.",
   "authGenericError": "حصل خطأ: {message}",

@@ -6,6 +6,7 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../../data/repositories/meal_repository.dart';
 import '../../data/services/auth_service.dart';
+import '../../data/services/firestore_service.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/molokheya_logo.dart';
 import '../legal/privacy_policy_screen.dart';
@@ -55,10 +56,26 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
   Future<void> _recordConsent() async {
     if (!_isSignUp) return;
     try {
-      final uid = ref.read(authServiceProvider).currentUid;
-      await ref
-          .read(firestoreServiceProvider)
-          .recordSignUpConsent(uid: uid, marketingOptIn: _marketingOptIn);
+      final auth = ref.read(authServiceProvider);
+      final uid = auth.currentUid;
+      final firestore = ref.read(firestoreServiceProvider);
+      await firestore.recordSignUpConsent(uid: uid, marketingOptIn: _marketingOptIn);
+
+      // Anyone who joined the waitlist was promised a reward, and asking
+      // them to find and type a code is a step that loses people. Their
+      // address is already known here, so it is simply granted.
+      final granted = await firestore.grantWaitlistRewardIfOwed(
+        uid: uid,
+        email: auth.currentUser?.email,
+      );
+      if (granted && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!
+                .waitlistRewardGranted(FirestoreService.waitlistGrantDays)),
+          ),
+        );
+      }
     } catch (_) {
       // Non-fatal, see above.
     }

@@ -818,6 +818,12 @@ abstract class AppLocalizations {
   /// **'Recipes will open at {count} from now on.'**
   String portionsSavedAllMeals(Object count);
 
+  /// No description provided for @waitlistRewardGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'You joined the waitlist, so {count} days of Molokheya+ are on your account.'**
+  String waitlistRewardGranted(Object count);
+
   /// No description provided for @legalContactCta.
   ///
   /// In en, this message translates to:

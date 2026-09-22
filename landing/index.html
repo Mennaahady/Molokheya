@@ -1164,10 +1164,10 @@
     <div class="waitlist-card reveal">
       <h2>Be first in the kitchen</h2>
       <p class="ar">انضم لقائمة الانتظار</p>
-      <p class="waitlist-offer">20% off your first three months, or 25% off your first year</p>
-      <p>Leave your email and we will send you a code the day Molokheya opens.</p>
+      <p class="waitlist-offer">90 days of Molokheya+, free</p>
+      <p>Leave your email. When Molokheya opens, sign up with it and the 90 days are already on your account.</p>
       <button type="button" class="btn btn-primary" data-open-waitlist>Join the waitlist</button>
-      <p class="waitlist-note">Free to start. The discount applies to Molokheya+, the optional paid upgrade. One email, no newsletter.</p>
+      <p class="waitlist-note">Free to start. The 90 days apply to Molokheya+, the optional paid upgrade, and are added automatically when you sign up with this address. One email, no newsletter.</p>
     </div>
   </section>
 
@@ -1268,15 +1268,15 @@
       <button type="button" class="wl-close" id="wl-close" aria-label="Close">&times;</button>
       <h2 id="wl-title">Be first in the kitchen</h2>
       <p class="ar">انضم لقائمة الانتظار</p>
-      <p class="waitlist-offer">20% off your first three months, or 25% off your first year</p>
-      <p>Leave your email and we will send you a code the day Molokheya opens.</p>
+      <p class="waitlist-offer">90 days of Molokheya+, free</p>
+      <p>Leave your email. When Molokheya opens, sign up with it and the 90 days are already on your account.</p>
       <form class="waitlist-form" id="waitlist-form" novalidate>
         <input type="email" id="waitlist-email" placeholder="you@example.com"
                autocomplete="email" aria-label="Email address" required>
         <button type="submit" class="btn btn-primary" id="waitlist-submit">Join the waitlist</button>
       </form>
       <p class="waitlist-msg" id="waitlist-msg" role="status" aria-live="polite"></p>
-      <p class="waitlist-note">Free to start. The discount applies to Molokheya+, the optional paid upgrade. One email, no newsletter.</p>
+      <p class="waitlist-note">Free to start. The 90 days apply to Molokheya+, the optional paid upgrade, and are added automatically when you sign up with this address. One email, no newsletter.</p>
     </div>
   </dialog>
 
@@ -1403,7 +1403,7 @@
   -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-    import { getFirestore, collection, addDoc }
+    import { getFirestore, doc, setDoc }
       from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
     const app = initializeApp({
@@ -1440,16 +1440,29 @@
 
       button.disabled = true;
       say('');
+      // The address is the document id, lowercased. That dedupes signups,
+      // and it is what lets the app read back a single row later: the rule
+      // allows a signed-in person to get their own address and nothing
+      // else, so the reward can be granted without the list ever being
+      // readable by anyone holding this key.
+      const id = email.toLowerCase();
       try {
-        await addDoc(collection(db, 'waitlist'), {
-          email: email,
+        await setDoc(doc(db, 'waitlist', id), {
+          email: id,
           created_at: new Date().toISOString(),
         });
         form.hidden = true;
-        say('You are on the list. We will send your code the day Molokheya opens.', 'ok');
+        say('You are on the list. Your 90 days of Molokheya+ are waiting when you sign up.', 'ok');
       } catch (error) {
-        button.disabled = false;
-        say('Something went wrong. Please try again in a moment.', 'err');
+        // create-only plus an existing id means this address already
+        // joined, which is worth saying rather than calling it an error.
+        if (error && error.code === 'permission-denied') {
+          form.hidden = true;
+          say('You are already on the list.', 'ok');
+        } else {
+          button.disabled = false;
+          say('Something went wrong. Please try again in a moment.', 'err');
+        }
       }
     });
 

@@ -414,6 +414,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String waitlistRewardGranted(Object count) {
+    return 'You joined the waitlist, so $count days of Molokheya+ are on your account.';
+  }
+
+  @override
   String get legalContactCta => 'Contact us';
 
   @override

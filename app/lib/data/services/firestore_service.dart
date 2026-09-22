@@ -204,4 +204,48 @@ class FirestoreService {
       if (marketingOptIn) 'marketing_opt_in_at': now,
     });
   }
+
+  /// How long a waitlist signup is owed.
+  ///
+  /// The landing page promised 20% off three months or 25% off a year.
+  /// Percentages cannot be expressed here: the entitlement grants days,
+  /// and percentage discounts only exist as Play promotional offers. 90
+  /// days is the yearly promise converted, and it costs the same rather
+  /// than more: a quarter off a year means they pay nine months' worth
+  /// across twelve, and so does three months free followed by full price.
+  static const int waitlistGrantDays = 90;
+
+  /// Grants the waitlist reward if this address is on the list.
+  ///
+  /// Reads exactly one document, keyed by the lowercased email, which is
+  /// all the security rule permits: `get` on your own address, never
+  /// `list`. So this cannot be used to discover who else signed up.
+  ///
+  /// Returns true only when a grant was actually written, so the caller
+  /// can tell the person. Does nothing if they are not on the list, or if
+  /// they already hold an entitlement: someone who redeemed a promo code
+  /// should not have it shortened or overwritten by this.
+  Future<bool> grantWaitlistRewardIfOwed({
+    required String uid,
+    required String? email,
+  }) async {
+    final address = email?.trim().toLowerCase();
+    if (address == null || address.isEmpty) return false;
+
+    final listed = await _db.collection('waitlist').doc(address).get();
+    if (!listed.exists) return false;
+
+    final existing = await subscriptionDoc(uid).get();
+    if (existing.data() != null) return false;
+
+    final now = DateTime.now().toUtc();
+    await subscriptionDoc(uid).set(Entitlement(
+      tier: SubscriptionTier.premium,
+      expiresAt: now.add(const Duration(days: waitlistGrantDays)),
+      willRenew: false,
+      source: EntitlementSource.promoCode,
+      lastVerifiedAt: now,
+    ));
+    return true;
+  }
 }

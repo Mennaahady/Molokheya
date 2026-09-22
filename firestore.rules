@@ -20,13 +20,25 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    // Public "notify me" landing-page waitlist — anyone can add their own
-    // email (the landing page has no auth), never read back through the
-    // client, never updated or deleted. Abuse surface is limited to
-    // spamming rows into a write-only collection with no read/display path.
-    match /waitlist/{docId} {
-      allow read: if false;
-      allow create: if isValidWaitlistEntry();
+    // Public landing-page waitlist — anyone can add their own email (the
+    // landing page has no auth), nobody can edit or delete one.
+    //
+    // Keyed by the lowercased email rather than an auto id, so that a
+    // signed-in person can read exactly their own row and learn whether a
+    // waitlist reward is owed to them. `get` is scoped to their own
+    // address and `list` stays denied, so the collection still cannot be
+    // enumerated: these are real people's addresses and the whole list
+    // must never be readable by anyone holding the public web key.
+    //
+    // The id also dedupes: a second signup from the same address hits an
+    // existing document and is refused rather than adding a duplicate row.
+    match /waitlist/{email} {
+      allow get: if request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() == email;
+      allow list: if false;
+      allow create: if isValidWaitlistEntry()
+        && request.resource.data.email == email;
       allow update, delete: if false;
     }
 

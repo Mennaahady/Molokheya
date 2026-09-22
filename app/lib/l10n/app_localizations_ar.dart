@@ -406,6 +406,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String waitlistRewardGranted(Object count) {
+    return 'إنت في قائمة الانتظار، فـ$count يوم من ملوخية+ اتضافوا لحسابك.';
+  }
+
+  @override
   String get legalContactCta => 'تواصل معنا';
 
   @override

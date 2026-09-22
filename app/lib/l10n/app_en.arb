@@ -168,6 +168,7 @@
   "portionsSaveAllMeals": "Save for all meals",
   "portionsSavedThisMeal": "This recipe will open at {count} from now on.",
   "portionsSavedAllMeals": "Recipes will open at {count} from now on.",
+  "waitlistRewardGranted": "You joined the waitlist, so {count} days of Molokheya+ are on your account.",
   "legalContactCta": "Contact us",
   "authMarketingOptIn": "Send me occasional emails about new recipes and features. Optional, and you can stop any time.",
   "authGenericError": "Something went wrong: {message}",
