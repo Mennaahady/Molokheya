@@ -73,7 +73,7 @@ class ShoppingListScreen extends ConsumerWidget {
     final lines = items.map((item) {
       final quantityPart = item.isCustom
           ? ''
-          : '${formatCookingQuantity(item.quantity, direction)} ${localizedUnit(languageCode, item.unit, item.quantity)} — ';
+          : '${formatCookingQuantity(item.quantity, direction)} ${localizedUnit(languageCode, item.unit, item.quantity)} · ';
       return '• $quantityPart${item.name(languageCode)}';
     });
     SharePlus.instance.share(ShareParams(text: lines.join('\n')));
