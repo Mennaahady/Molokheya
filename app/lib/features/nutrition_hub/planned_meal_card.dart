@@ -104,6 +104,25 @@ class PlannedMealCard extends ConsumerWidget {
                               }
                             },
                     ),
+                    // Icon only. With its label this button took enough of
+                    // the row that a three-word dish name wrapped to three
+                    // lines; on its own row underneath it cost a band of
+                    // vertical space on every card instead. The gold fill
+                    // and the tooltip carry it without either.
+                    if (onReroll != null)
+                      IconButton(
+                        icon: const Icon(Icons.refresh, size: 18),
+                        tooltip: l10n.changeMealCta,
+                        visualDensity: VisualDensity.compact,
+                        style: IconButton.styleFrom(
+                          backgroundColor: AppTheme.accentGold,
+                          foregroundColor: AppTheme.darkColor,
+                          minimumSize: const Size(34, 34),
+                          padding: EdgeInsets.zero,
+                        ),
+                        onPressed: onReroll,
+                      ),
+                    const SizedBox(width: 4),
                     Icon(
                       Directionality.of(context) == TextDirection.rtl
                           ? Icons.chevron_left
@@ -112,28 +131,6 @@ class PlannedMealCard extends ConsumerWidget {
                     ),
                   ],
                 ),
-                // "Change" sits under the name rather than beside it. In
-                // the title row it took enough width that a three-word dish
-                // wrapped to three lines and "Portion 2" split across two,
-                // which is most of the catalogue.
-                if (onReroll != null)
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: TextButton.icon(
-                      icon: const Icon(Icons.refresh, size: 16),
-                      label: Text(l10n.changeMealCta),
-                      style: TextButton.styleFrom(
-                        backgroundColor: AppTheme.accentGold,
-                        foregroundColor: AppTheme.darkColor,
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                        visualDensity: VisualDensity.compact,
-                        minimumSize: Size.zero,
-                        shape: const StadiumBorder(),
-                        textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
-                      ),
-                      onPressed: onReroll,
-                    ),
-                  ),
                 if (nutrition != null) ...[
                   const SizedBox(height: 10),
                   const Divider(height: 1),
