@@ -587,6 +587,10 @@
 
   "weightAmountKg": "{weight} كجم",
 
+  "kcalAmount": "{amount} سعرة حرارية",
+  "gramsAmount": "{amount} جم",
+  "milligramsAmount": "{amount} مجم",
+
 "progressCelebrationTitle":"تقدم رائع!",
   "progressCloserToGoalMessage": "قربت {kg} كجم من هدفك.",
   "@progressCloserToGoalMessage": {

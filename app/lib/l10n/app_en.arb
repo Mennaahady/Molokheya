@@ -644,6 +644,21 @@
     "placeholders": { "weight": { "type": "String" } }
   },
 
+  "kcalAmount": "{amount} kcal",
+  "@kcalAmount": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+
+  "gramsAmount": "{amount} g",
+  "@gramsAmount": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+
+  "milligramsAmount": "{amount} mg",
+  "@milligramsAmount": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+
 "progressCelebrationTitle":"Amazing progress!",
   "progressCloserToGoalMessage": "You're {kg} kg closer to your goal.",
   "@progressCloserToGoalMessage": {

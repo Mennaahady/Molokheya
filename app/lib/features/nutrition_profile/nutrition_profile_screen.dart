@@ -21,6 +21,7 @@ import '../../data/repositories/plan_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/branded_loading_modal.dart';
 import '../../widgets/format_cost.dart';
+import '../../widgets/format_nutrition_units.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/nutrition_labels.dart';
 import '../../widgets/premium_guard.dart';
@@ -820,13 +821,17 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _explanationRow(l10n.nutritionRestingCalories, '${result.restingCalories.round()} kcal'),
-        _explanationRow(l10n.nutritionActivityAdjustment, '${result.activityAdjustedCalories.round()} kcal'),
+        _explanationRow(l10n.nutritionRestingCalories,
+            formatKcal(l10n, result.restingCalories.round().toString())),
+        _explanationRow(l10n.nutritionActivityAdjustment,
+            formatKcal(l10n, result.activityAdjustedCalories.round().toString())),
         _explanationRow(
           l10n.nutritionGoalAdjustment,
-          '${result.goalAdjustmentKcal >= 0 ? '+' : ''}${result.goalAdjustmentKcal.round()} kcal',
+          formatKcal(l10n,
+              '${result.goalAdjustmentKcal >= 0 ? '+' : ''}${result.goalAdjustmentKcal.round()}'),
         ),
-        _explanationRow(l10n.nutritionFinalEstimate, '${result.recommendedCalories.round()} kcal'),
+        _explanationRow(l10n.nutritionFinalEstimate,
+            formatKcal(l10n, result.recommendedCalories.round().toString())),
       ],
     );
   }

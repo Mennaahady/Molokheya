@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_theme.dart';
 import '../data/models/meal.dart';
 import '../l10n/app_localizations.dart';
+import 'format_nutrition_units.dart';
 import 'format_quantity.dart';
 
 /// The recipe screen's nutrition-facts table — plain arithmetic display of
@@ -50,14 +51,14 @@ class RecipeNutritionSection extends StatelessWidget {
                 final scaled = base.scaledBy(servings);
                 return Column(
                   children: [
-                    _row(context, l10n.nutritionCalories, '${formatQuantity(scaled.calories)} kcal'),
-                    _row(context, l10n.nutritionProtein, '${formatQuantity(scaled.proteinGrams)} g'),
-                    _row(context, l10n.nutritionCarbs, '${formatQuantity(scaled.carbsGrams)} g'),
-                    _row(context, l10n.nutritionFat, '${formatQuantity(scaled.fatGrams)} g'),
-                    _row(context, l10n.nutritionSatFat, '${formatQuantity(scaled.satFatGrams)} g'),
-                    _row(context, l10n.nutritionFiber, '${formatQuantity(scaled.fiberGrams)} g'),
-                    _row(context, l10n.nutritionSugar, '${formatQuantity(scaled.sugarGrams)} g'),
-                    _row(context, l10n.nutritionSodium, '${formatQuantity(scaled.sodiumMg)} mg'),
+                    _row(context, l10n.nutritionCalories, formatKcal(l10n, formatQuantity(scaled.calories))),
+                    _row(context, l10n.nutritionProtein, formatGrams(l10n, formatQuantity(scaled.proteinGrams))),
+                    _row(context, l10n.nutritionCarbs, formatGrams(l10n, formatQuantity(scaled.carbsGrams))),
+                    _row(context, l10n.nutritionFat, formatGrams(l10n, formatQuantity(scaled.fatGrams))),
+                    _row(context, l10n.nutritionSatFat, formatGrams(l10n, formatQuantity(scaled.satFatGrams))),
+                    _row(context, l10n.nutritionFiber, formatGrams(l10n, formatQuantity(scaled.fiberGrams))),
+                    _row(context, l10n.nutritionSugar, formatGrams(l10n, formatQuantity(scaled.sugarGrams))),
+                    _row(context, l10n.nutritionSodium, formatMilligrams(l10n, formatQuantity(scaled.sodiumMg))),
                   ],
                 );
               }),

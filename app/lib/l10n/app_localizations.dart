@@ -3002,6 +3002,24 @@ abstract class AppLocalizations {
   /// **'{weight} kg'**
   String weightAmountKg(String weight);
 
+  /// No description provided for @kcalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} kcal'**
+  String kcalAmount(String amount);
+
+  /// No description provided for @gramsAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} g'**
+  String gramsAmount(String amount);
+
+  /// No description provided for @milligramsAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} mg'**
+  String milligramsAmount(String amount);
+
   /// No description provided for @progressCelebrationTitle.
   ///
   /// In en, this message translates to:

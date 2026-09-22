@@ -1586,6 +1586,21 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String kcalAmount(String amount) {
+    return '$amount سعرة حرارية';
+  }
+
+  @override
+  String gramsAmount(String amount) {
+    return '$amount جم';
+  }
+
+  @override
+  String milligramsAmount(String amount) {
+    return '$amount مجم';
+  }
+
+  @override
   String get progressCelebrationTitle => 'تقدم رائع!';
 
   @override
