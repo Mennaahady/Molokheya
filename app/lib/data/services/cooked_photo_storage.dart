@@ -24,12 +24,17 @@ import '../models/cooked_meal_entry.dart';
 /// belong together. Nothing else needs changing; no data has been written
 /// that this hides, because none can exist yet.
 ///
-/// BEFORE ANY APP STORE SUBMISSION: this flag and the store declarations must
-/// agree. `PrivacyInfo.xcprivacy` declares PhotosorVideos, the App Privacy
-/// table in docs/APP_STORE_LISTING.md has a photo row, and the review notes
-/// tell the reviewer the app does photos. A reviewer looking for a button
-/// that is not there files "does not function as described". See the warning
-/// at the top of docs/IOS_LAUNCH.md's decisions section.
+/// THIS FLAG AND THE STORE DECLARATIONS MOVE TOGETHER. As of 2026-09-22 they
+/// agree on "off": `PrivacyInfo.xcprivacy` no longer declares PhotosorVideos,
+/// the App Privacy table in docs/APP_STORE_LISTING.md has no photo row, and
+/// the review notes no longer tell the reviewer the app does photos.
+///
+/// So flipping this to true alone ships photo collection Apple was never told
+/// about, which is the expensive direction. Restore all three in the same
+/// commit, along with `landing/privacy.html`, which currently describes no
+/// photo collection. Going the other way is expensive too: a reviewer looking
+/// for a button that is not there files "does not function as described".
+/// See the decisions section of docs/IOS_LAUNCH.md.
 const bool kCookedPhotosEnabled = false;
 
 /// The only thing in this app that touches Firebase Storage.

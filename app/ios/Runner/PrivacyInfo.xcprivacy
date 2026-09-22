@@ -56,24 +56,14 @@
 				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
 			</array>
 		</dict>
-		<!-- Photos people attach to their own cooking log, stored in
-		     Firebase Storage under their uid. The upload pipeline decodes
-		     and re-encodes every image, so no EXIF — location above all —
-		     leaves the device; see core/images/cooked_photo_processor.dart.
-		     Declared as linked anyway, because the file still sits under an
-		     account that identifies them. -->
-		<dict>
-			<key>NSPrivacyCollectedDataType</key>
-			<string>NSPrivacyCollectedDataTypePhotosorVideos</string>
-			<key>NSPrivacyCollectedDataTypeLinked</key>
-			<true/>
-			<key>NSPrivacyCollectedDataTypeTracking</key>
-			<false/>
-			<key>NSPrivacyCollectedDataTypePurposes</key>
-			<array>
-				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
-			</array>
-		</dict>
+		<!-- No photo declaration, deliberately. kCookedPhotosEnabled in
+		     data/services/cooked_photo_storage.dart is false, so the shipped
+		     build never offers to attach one and no image can reach a server.
+		     Declaring a data type the build cannot collect invites a reviewer
+		     to go looking for the button, and not finding it is "does not
+		     function as described", which is a rejection rather than a
+		     question. Add NSPrivacyCollectedDataTypePhotosorVideos back in the
+		     same change that flips that flag, never before it. -->
 		<!-- Molokheya+ asks for age, height, current and target weight,
 		     biological sex, activity level and goal in order to compute
 		     calorie and macro targets, and it logs weight, waist and body-fat
@@ -175,8 +165,8 @@
 				<string>C617.1</string>
 			</array>
 		</dict>
-		<!-- E174.1 = checking there is room before writing, which the photo
-		     pipeline and Firestore's offline cache both do. -->
+		<!-- E174.1 = checking there is room before writing, which
+		     Firestore's offline cache does. -->
 		<dict>
 			<key>NSPrivacyAccessedAPIType</key>
 			<string>NSPrivacyAccessedAPICategoryDiskSpace</string>

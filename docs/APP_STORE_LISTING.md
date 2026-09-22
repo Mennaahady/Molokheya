@@ -209,28 +209,26 @@ Every item below is **linked to the user's identity**, because all of it is
 stored in Firestore under the Firebase uid, and every purpose is **App
 Functionality** only.
 
-> **Photos are currently switched OFF, and that has to be resolved before you
-> submit.** `kCookedPhotosEnabled` in
+> **Photos are switched off, and the declarations below have been stripped
+> to match.** `kCookedPhotosEnabled` in
 > `app/lib/data/services/cooked_photo_storage.dart` is `false`, because
 > Firebase Storage has never been provisioned on the project, so an upload
-> would fail and blame the user. Everything below that mentions photos assumes
-> it is back on.
+> would fail and blame the user. Decided on 2026-09-22 to ship without the
+> feature rather than hold the submission for a console action with a
+> permanent region choice.
 >
-> Two ways to resolve it, and either is fine, but doing neither is not:
+> So there is no photo row in the table below, no PHOTOS paragraph in the
+> review notes, and no `NSPrivacyCollectedDataTypePhotosorVideos` in
+> `app/ios/Runner/PrivacyInfo.xcprivacy`. The camera and photo-library usage
+> strings in `Info.plist` stay: unused strings are harmless, and the feature
+> is finished and waiting.
 >
-> 1. **Provision Storage, flip the flag to `true`, deploy `storage.rules`.**
->    Everything below then stands as written.
-> 2. **Submit without photos.** Then remove the photo row from the App Privacy
->    table, delete the PHOTOS paragraph from the review notes, drop
->    `NSPrivacyCollectedDataTypePhotosorVideos` from
->    `app/ios/Runner/PrivacyInfo.xcprivacy`, and skip the photo step in the
->    TestFlight pass. The camera and photo-library usage strings in
->    `Info.plist` can stay; unused strings are harmless.
->
-> The reason this matters more than an over-declaration: the review notes tell
-> the reviewer the app does photos. A reviewer who goes looking for a button
-> that is not there files **"does not function as described"**, which is a
-> rejection rather than a question.
+> **Turning photos back on is one change, not five.** Provision Storage, flip
+> the flag, deploy `storage.rules`, and in the same commit restore all three
+> declarations. An under-declaration ships data Apple was not told about; an
+> over-declaration sends a reviewer looking for a button that is not there,
+> which is "does not function as described" and a rejection rather than a
+> question. Both directions are expensive, so they move together.
 
 | Apple category | Type | Why Molokheya collects it |
 |---|---|---|
@@ -240,7 +238,6 @@ Functionality** only.
 | Health & Fitness | Fitness | Activity level, which feeds the calorie calculation |
 | Sensitive Info | Sensitive Info | Religious dietary preferences. In the app this is a halal or no-pork filter, but Apple counts religious belief as sensitive however mundane the use |
 | Purchases | Purchase History | The Molokheya+ entitlement: product, period, expiry, source |
-| User Content | Photos or Videos | Photos people attach to their own cooking log |
 | User Content | Other User Content | Notes on progress entries, star ratings on cooked meals |
 
 Two of those are easy to miss and expensive to get wrong. **Health** and
@@ -248,15 +245,10 @@ Two of those are easy to miss and expensive to get wrong. **Health** and
 either is the kind of thing that gets an app pulled rather than merely
 rejected.
 
-On photos specifically: the upload pipeline decodes and re-encodes every
-image, so no EXIF, GPS above all, leaves the device
-(`app/lib/core/images/cooked_photo_processor.dart`). That is worth stating in
-the review notes, but it does not change the declaration, because the file is
-still stored under an account that identifies the person.
-
-Re-read `landing/privacy.html` once the cooked-meal photo feature has landed
-and confirm it describes photo collection. Apple reads the linked policy and
-compares it against these answers.
+`landing/privacy.html` describes no photo collection, which now matches both
+the app and the table above. Apple reads the linked policy and compares it
+against these answers, so if photos are ever turned on, the policy is a fourth
+place that has to move in the same change.
 
 ---
 
@@ -282,9 +274,6 @@ It grants 45 days of Molokheya+ immediately. It does not touch StoreKit and does
 
 SUBSCRIPTIONS
 Two auto-renewing subscriptions: molokheya_plus_monthly and molokheya_plus_yearly, in the Molokheya+ group. Prices are read live from StoreKit and are never hardcoded. Duration, price and auto-renewal terms, plus links to Terms and Privacy, are shown on the paywall before purchase.
-
-PHOTOS
-The cooking log lets people attach a photo of a meal they cooked. Camera and photo library are both optional; the rest of the app works without granting either. Uploaded images are decoded and re-encoded before upload, which strips all EXIF metadata including GPS.
 
 HEALTH DATA
 Molokheya+ asks for age, sex, height, weight, activity level and goal in order to calculate calorie and macro targets, and can log weight over time. This is nutrition guidance, not medical advice, and the app carries a disclaimer saying so. HealthKit is not used.

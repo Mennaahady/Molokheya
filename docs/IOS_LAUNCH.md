@@ -293,29 +293,23 @@ The most likely rejection reasons for this app specifically, in order:
 
 ## What still needs a decision from you
 
-> **Photos are currently switched OFF, and that has to be resolved before you
-> submit.** `kCookedPhotosEnabled` in
-> `app/lib/data/services/cooked_photo_storage.dart` is `false`, because
-> Firebase Storage has never been provisioned on the project, so an upload
-> would fail and blame the user. Everything below that mentions photos assumes
-> it is back on.
+> **Photos: decided. Shipping without them, declarations stripped.**
+> `kCookedPhotosEnabled` in `app/lib/data/services/cooked_photo_storage.dart`
+> is `false` because Firebase Storage was never provisioned, and on
+> 2026-09-22 the call was to ship rather than hold the submission for a
+> console action with a permanent region choice.
 >
-> Two ways to resolve it, and either is fine, but doing neither is not:
+> Already done, so nothing here is outstanding: the photo row is out of the
+> App Privacy table, the PHOTOS paragraph is out of the review notes, and
+> `NSPrivacyCollectedDataTypePhotosorVideos` is out of
+> `app/ios/Runner/PrivacyInfo.xcprivacy`. The camera and photo-library usage
+> strings in `Info.plist` stay; unused strings are harmless and the feature
+> itself is finished.
 >
-> 1. **Provision Storage, flip the flag to `true`, deploy `storage.rules`.**
->    Everything below then stands as written.
-> 2. **Submit without photos.** Then remove the photo row from the App Privacy
->    table, delete the PHOTOS paragraph from the review notes, drop
->    `NSPrivacyCollectedDataTypePhotosorVideos` from
->    `app/ios/Runner/PrivacyInfo.xcprivacy`, and skip the photo step in the
->    TestFlight pass. The camera and photo-library usage strings in
->    `Info.plist` can stay; unused strings are harmless.
->
-> The reason this matters more than an over-declaration: the review notes tell
-> the reviewer the app does photos. A reviewer who goes looking for a button
-> that is not there files **"does not function as described"**, which is a
-> rejection rather than a question.
-
+> Skip the photo step in the TestFlight pass. To bring photos back in 1.1,
+> provision Storage, flip the flag, deploy `storage.rules` and restore all
+> three declarations in one commit — plus `landing/privacy.html`, which
+> currently describes no photo collection and would then have to.
 
 - `APP_STORE_APPLE_ID` in `codemagic.yaml` (after step 7).
 - The demo account credentials in `docs/APP_STORE_LISTING.md`.

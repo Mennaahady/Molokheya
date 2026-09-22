@@ -75,9 +75,11 @@ Neither needs Xcode.
    table in `docs/APP_STORE_LISTING.md`.** Email and uid are only part of
    it: Molokheya+ also collects health data (age, sex, height, weight,
    allergies, weight logging) and religious dietary preferences, which Apple
-   counts as sensitive information, plus purchase history and cooked-meal
-   photos. Under-declaring health or sensitive data gets an app pulled
-   rather than merely rejected.
+   counts as sensitive information, plus purchase history. Under-declaring
+   health or sensitive data gets an app pulled rather than merely
+   rejected. Cooked-meal photos are deliberately NOT declared: the
+   feature is switched off for launch, and over-declaring sends a
+   reviewer looking for a button that is not there.
 5. Add **Sign in with Apple** first (see above) — required given Google
    Sign-In is offered.
 6. **Privacy Policy URL** (required) — see "Privacy policy" below.
@@ -97,8 +99,9 @@ Neither needs Xcode.
    not shared with third parties) and **user IDs** (the Firebase uid, used
    for app functionality — storing each account's plan/shopping list).
    **This is also incomplete.** Play's Data safety form has a Health and
-   fitness category, and Molokheya+ collects exactly that, plus photos and
-   in-app purchase state. Work from the table in
+   fitness category, and Molokheya+ collects exactly that, plus in-app
+   purchase state. Do not declare photos; the feature ships off. Work
+   from the table in
    `docs/APP_STORE_LISTING.md` and map it onto Play's categories; the
    underlying facts are the same for both stores.
 5. Build a release artifact: `flutter build appbundle` from `app/` produces
