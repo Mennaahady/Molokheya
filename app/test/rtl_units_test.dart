@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/widgets.dart';
@@ -6,6 +7,7 @@ import 'package:molokheya/l10n/app_localizations.dart';
 import 'package:molokheya/widgets/format_nutrition_units.dart';
 import 'package:molokheya/widgets/format_weight.dart';
 import 'package:molokheya/widgets/format_cost.dart';
+import 'package:molokheya/widgets/format_unit.dart';
 
 // A number, a space, and a Latin unit is the single most repeated bug in
 // this app. It has been found and fixed four separate times now: 'EGP'
@@ -36,10 +38,46 @@ const _unit = r'(kg|g|mg|cm|kcal|ml|EGP|L|min|hr)';
 final _numberThenUnit = RegExp(r'\$\{?[A-Za-z_][A-Za-z0-9_.()!\[\]]*\}?[ \u00A0]' + _unit + r'\b');
 final _unitThenNumber = RegExp(_unit + r'[ \u00A0]\$\{?[A-Za-z_]');
 
+// The two rules above only see a unit spelled out in the source. They were
+// blind to the thirteenth instance, found on 2026-09-22 by switching the
+// emulator to Arabic and reading the screen:
+//
+//     TextSpan(text: ' / ${target.round()} $unit')
+//
+// _metricRow took a String unit and five call sites passed 'kcal' or 'g',
+// so nothing in that file contained the text "kcal" beside a number. It
+// rendered "kcal 1652 / 1588" on the first card of the premium home, more
+// visible than either screen the literal rules had just fixed.
+//
+// So: carrying a unit through presentation code as a String is itself the
+// smell, and these two catch that instead of catching the symptom. The fix
+// is to pass a formatter (String Function(AppLocalizations, String)), which
+// cannot build the bad shape at all.
+//
+// Name-based, and therefore defeatable: call it `u` and nothing here fires.
+// This is defence in depth, not proof. What actually found instance thirteen
+// was a person switching an emulator to Arabic and reading it, and that is
+// still the only complete check.
+const _unitName = r'(unit|units|symbol|abbrev)';
+
+final _spaceThenUnitVariable = RegExp(r'[ \u00A0]\$\{?' + _unitName + r'\b');
+final _unitStringParameter = RegExp(r'String\??\s+' + _unitName + r'\b');
+
 // The formatters themselves spell the broken form out in their own
 // documentation, which is the point of them.
 bool _isFormatterDoc(String path) =>
     path.replaceAll(r'\', '/').contains('/widgets/format_');
+
+// The String-unit rule applies to presentation code only. In the data and
+// domain layers a `String unit` is the seed's unit KEY - 'cup', 'tbsp',
+// 'g' - which is the input localizedUnit turns into Arabic, not something
+// anyone reads. meal.dart, shopping_list_item.dart, unit_conversion_service
+// and planned_nutrition_service each hold one legitimately.
+//
+// format_unit.dart is the seam between the two and takes that key as a
+// String on purpose, so it is excluded with the other formatters above.
+bool _isPresentation(String path) =>
+    path.contains('/features/') || path.contains('/widgets/');
 
 void main() {
   // Proof the scan above is not passing because its pattern is wrong.
@@ -67,6 +105,23 @@ void main() {
     }
   });
 
+  test('the pattern catches a unit that arrives in a variable', () {
+    // Instance thirteen, exactly as it shipped in planner_nutrition_summary.
+    const shipped = [
+      r"TextSpan(text: ' / ${target.round()} $unit')",
+      r"Widget _metricRow(BuildContext context, String label, double planned, double target, String unit) {",
+      r"Text('${value} ${unit}')",
+      r"String? unit;",
+    ];
+    for (final line in shipped) {
+      expect(
+          _spaceThenUnitVariable.hasMatch(line) ||
+              _unitStringParameter.hasMatch(line),
+          isTrue,
+          reason: 'pattern no longer catches: $line');
+    }
+  });
+
   test('the pattern does not flag the forms that are actually fine', () {
     const fine = [
       // No space, so no neutral to resolve. These were never broken.
@@ -78,9 +133,19 @@ void main() {
       // A unit-free number, and a word that merely starts with a unit.
       r"'\${count} meals'",
       r"'\${mins} minutes'",
+      // localizedUnit returns Arabic in Arabic, so these never flipped:
+      // 'g' becomes جرام, which is strongly right-to-left. The space is
+      // harmless when what follows it is not Latin.
+      r"'\${formatCookingQuantity(item.quantity, direction)} \${localizedUnit(languageCode, item.unit, item.quantity)}'",
+      // A URL search query, not anything a person reads.
+      r"'query': '\$storeName \$suffix'",
     ];
     for (final line in fine) {
-      expect(_numberThenUnit.hasMatch(line) || _unitThenNumber.hasMatch(line),
+      expect(
+          _numberThenUnit.hasMatch(line) ||
+              _unitThenNumber.hasMatch(line) ||
+              _spaceThenUnitVariable.hasMatch(line) ||
+              _unitStringParameter.hasMatch(line),
           isFalse,
           reason: 'false positive on: \$line');
     }
@@ -100,7 +165,10 @@ void main() {
       for (var i = 0; i < lines.length; i++) {
         final line = lines[i];
         if (line.trimLeft().startsWith('//')) continue;
-        if (_numberThenUnit.hasMatch(line) || _unitThenNumber.hasMatch(line)) {
+        if (_numberThenUnit.hasMatch(line) ||
+            _unitThenNumber.hasMatch(line) ||
+            _spaceThenUnitVariable.hasMatch(line) ||
+            (_unitStringParameter.hasMatch(line) && _isPresentation(path))) {
           offenders.add('$path:${i + 1}  ${line.trim()}');
         }
       }
@@ -114,6 +182,56 @@ void main() {
           'beside formatCostEgp / formatWeightKg / formatKcal:\n\n'
           '${offenders.join('\n')}\n',
     );
+  });
+
+
+  // localizedUnit falls back to the English label for any unit with no
+  // Arabic form:
+  //
+  //     return _englishLabels[unit] ?? unit;
+  //
+  // Today every unit in the seed data has one, so the ingredient
+  // quantities and the shopping list are safe and the space before them is
+  // harmless. But a unit added to the seed tomorrow would render Latin
+  // inside Arabic and flip exactly like ' kg' did, silently, in the one
+  // place whose spacing nobody would think to re-check. The seed is the
+  // input, so the seed is what this asserts against.
+  test('every unit in the seed data has an Arabic form', () {
+    final units = <String>{};
+    void walk(dynamic node) {
+      if (node is Map) {
+        final unit = node['unit'];
+        if (unit is String) units.add(unit);
+        node.values.forEach(walk);
+      } else if (node is List) {
+        node.forEach(walk);
+      }
+    }
+
+    for (final file in Directory('../seed/seed_data').listSync()) {
+      if (file is File && file.path.endsWith('.json')) {
+        walk(jsonDecode(file.readAsStringSync()));
+      }
+    }
+    expect(units, isNotEmpty,
+        reason: 'no seed data found, so this test proved nothing');
+
+    final latin = RegExp('[A-Za-z]');
+    final untranslated = <String>[];
+    for (final unit in units) {
+      // Arabic picks a different word for singular, dual, small plural
+      // and large plural, so a form can be missing at one count only.
+      for (final quantity in [0.5, 1, 2, 5, 20]) {
+        final rendered = localizedUnit('ar', unit, quantity);
+        if (latin.hasMatch(rendered)) {
+          untranslated.add('$unit at $quantity -> "$rendered"');
+        }
+      }
+    }
+    expect(untranslated, isEmpty,
+        reason: 'These render a Latin unit inside Arabic, which puts it in '
+            'front of its own number. Add a form to _arabicForms in '
+            'lib/widgets/format_unit.dart:\n${untranslated.join('\n')}');
   });
 
   group('the formatters put the unit in the reader\'s language', () {
