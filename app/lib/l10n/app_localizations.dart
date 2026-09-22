@@ -119,7 +119,7 @@ abstract class AppLocalizations {
   /// No description provided for @tabShoppingList.
   ///
   /// In en, this message translates to:
-  /// **'Shopping List'**
+  /// **'Shopping'**
   String get tabShoppingList;
 
   /// No description provided for @tabFind.

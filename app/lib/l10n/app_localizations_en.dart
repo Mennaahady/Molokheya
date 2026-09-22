@@ -18,7 +18,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabPlanner => 'Planner';
 
   @override
-  String get tabShoppingList => 'Shopping List';
+  String get tabShoppingList => 'Shopping';
 
   @override
   String get tabFind => 'Find';

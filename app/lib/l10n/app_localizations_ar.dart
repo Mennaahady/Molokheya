@@ -24,7 +24,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tabFind => 'البحث';
 
   @override
-  String get tabNutrition => 'الملف الشخصي';
+  String get tabNutrition => 'بياناتي';
 
   @override
   String get nutritionHubTitle => 'بياناتي الغذائية';
