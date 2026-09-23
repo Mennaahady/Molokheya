@@ -18,6 +18,42 @@ and what the app itself renders.
 
 ---
 
+## 0. The first post: "95 أكلة مصرية"
+
+**Rendered. `python social/render_video.py --video intro`.** 26.2s, no filming needed.
+
+This is the account's anchor and should be pinned. It introduces Molokheya by
+demonstrating the one thing nobody else in the Egyptian market publishes, rather than by
+announcing an app. Nobody stops scrolling for "welcome to our app".
+
+No preamble: the first frame is a dish everyone knows and a price nobody publishes. Six
+of them, hard-cut, climbing, then the payoff.
+
+| beat | |
+|---|---|
+| 0.0 - 10.8s | Ticker: فول مدمس 7.8, ملوخية بالزيت 9.7, بامية بالزيت 10.1, طعمية 16.5, محشي ورق عنب 16.7, كشري 20.5 |
+| 10.8 - 14.6s | **95 أكلة مصرية**, عرفنا كل واحدة بتكلف كام |
+| 14.6 - 18.4s | وكمان السعرات والبروتين لكل طبق |
+| 18.4 - 22.2s | وخطة أسبوع كاملة على ميزانيتك |
+| 22.2 - 26.2s | Brand mark and the call to action |
+
+The 95 is read from HEAD rather than the working tree, so it cannot claim dishes that are
+not in a shipped build. This is the one video whose whole job is to be worth trusting.
+
+**Caption**
+
+```
+95 أكلة مصرية، وعرفنا كل واحدة بتكلف كام للطبق.
+فول مدمس 7.8 جنيه. طعمية 16.5. كشري 20.5.
+وكمان السعرات والبروتين، محسوبة بالمكونات مش بالتخمين.
+
+ملوخية: خطة أكل أسبوعية بالتكلفة. ابدأ مجانا، اللينك في البايو.
+
+#أكل_مصري #طبخ_مصري #ميزانية_البيت #توفير #اكلات_اقتصادية #مطبخ_مصري #كشري #طعمية
+```
+
+---
+
 ## 1. "الطبق ده بكام؟"
 
 **Dish:** Koshari. Everyone has a price intuition for it, which is what makes the guess

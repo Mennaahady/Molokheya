@@ -1,24 +1,34 @@
 #!/usr/bin/env python3
-"""Render the ta'meya TikTok as a real MP4.
+"""Render Molokheya's TikToks as real MP4s.
 
-    python social/render_video.py
+    python social/render_video.py --list
+    python social/render_video.py --video intro
+    python social/render_video.py --video all
 
-Writes social/out/video/taameya-1304.mp4, 1080x1920, silent.
+Writes 1080x1920 H.264 into social/out/video/, which is gitignored.
+Regenerate rather than version them.
 
-**There is no food in it, and that is the point.** This project has killed
-generated dish imagery three times and the objection is to the whole
-category, so nothing here depicts food. It is typography and arithmetic on
-the brand gradient, which is the same thing the cards already do. The
-footage this cannot make is the footage Menna films herself.
+**There is no food in any of them, and that is the point.** This project has
+killed generated dish imagery three times and the objection is to the whole
+category, so nothing here depicts food. It is typography and real numbers on
+the brand gradient, which is what the cards already do. The footage this
+cannot make is the footage Menna films herself.
 
-Silent on purpose: TikTok's own audio library is added in the app, and a
-track chosen there is worth more to the algorithm than anything baked in.
+Silent on purpose: a sound picked from TikTok's own library in the app is
+worth more to the algorithm than anything baked in, and there is no voice
+here to fake.
 
-Every figure is read out of seed_data at render time rather than typed in,
-so the video cannot disagree with the app. See the script in
-TIKTOK_SCRIPTS.md for the reasoning behind the beats.
+Every figure is read out of seed_data at render time rather than typed, so a
+video cannot drift from the app. Reasoning for the beats is in
+TIKTOK_SCRIPTS.md.
+
+**Harakat never go on screen.** The reshaper preserves them and at display
+size a mark lands on the letter under it: مجانًا rendered as something
+reading مجائا, a different word, on the first cut. assert_no_harakat runs
+inside centred(), so every string is checked as it is drawn.
 """
 
+import argparse
 import json
 import os
 import subprocess
@@ -40,12 +50,40 @@ FPS = 30
 KCAL100_OIL = 884
 
 
+def _seed(name):
+    """Read a seed file from HEAD, not from the working tree.
+
+    Several sessions share one checkout here, so the working tree routinely
+    holds another session's half-finished work. On 2026-09-23 it carried 22
+    new meals that were not committed and not in any shipped build: the
+    intro reel would have claimed 117 dishes when the live app had 95. That
+    is a number a stranger can check, on the one video whose whole job is
+    to be worth trusting.
+
+    HEAD is the closest thing to "what is shipped" that this script can see
+    from outside. Falls back to the working tree only if git is unavailable,
+    and says so, because a silent fallback would reintroduce exactly this.
+    """
+    path = "seed/seed_data/%s" % name
+    try:
+        out = subprocess.run(["git", "show", "HEAD:%s" % path],
+                             cwd=ROOT, capture_output=True, check=True)
+        return json.loads(out.stdout.decode("utf-8"))
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        print("  ! git unavailable, reading the working tree: figures may "
+              "include uncommitted work")
+        return json.load(open(os.path.join(ROOT, path), encoding="utf-8"))
+
+
+def _meals():
+    m = _seed("meals.json")
+    return m if isinstance(m, list) else m.get("meals", m)
+
+
 def figures():
     """Read the real numbers. Never hard-code what the seed already knows."""
-    meals = json.load(open(os.path.join(ROOT, "seed/seed_data/meals.json"), encoding="utf-8"))
-    meals = meals if isinstance(meals, list) else meals.get("meals", meals)
-    ings = {i["id"]: i for i in json.load(
-        open(os.path.join(ROOT, "seed/seed_data/ingredients.json"), encoding="utf-8"))}
+    meals = _meals()
+    ings = {i["id"]: i for i in _seed("ingredients.json")}
     t = [m for m in meals if m["id"] == "taameya"][0]
     oil_ref = [r for r in t["ingredients"] if r["ingredient_id"] == "vegetable_oil"][0]
     g_per_cup = ings["vegetable_oil"]["grams_per_unit"]["cup"]
@@ -66,8 +104,8 @@ F = figures()
 
 # U+064B..U+0652: tanween, fatha, damma, kasra, shadda, sukun. The reshaper
 # preserves them and at display size the mark lands on top of the letter
-# under it. `مجانًا` rendered as something reading `مجائا`, a different
-# word, on the first cut of this video. social/README.md warns about it for
+# under it. مجانًا rendered as something reading مجائا, a different word, on
+# the first cut of the ta'meya video. social/README.md warns about it for
 # the cards and this is the same engine, so the same rule applies.
 #
 # Captions are exempt and keep theirs: those are set by the platform's own
@@ -89,12 +127,19 @@ def ease(t):
 
 
 def fade(t, hold, up=0.35, down=0.35):
-    """Alpha for a beat that runs `hold` seconds, in and out."""
+    """Alpha for a beat that runs `hold` seconds, in and out.
+
+    up or down of 0 means a hard cut on that edge. The ticker uses hard
+    cuts both ways: with a fade each side, consecutive beats both sat at
+    zero across the boundary and left three near-blank frames, a visible
+    blink six times over. A cut is also simply better here, and the
+    count-up on the price supplies all the motion the beat needs.
+    """
     if t < 0 or t > hold:
         return 0.0
-    if t < up:
+    if up > 0 and t < up:
         return ease(t / up)
-    if t > hold - down:
+    if down > 0 and t > hold - down:
         return ease((hold - t) / down)
     return 1.0
 
@@ -113,56 +158,149 @@ def number(d, y, value, f, fill, alpha=1.0):
     centred(d, y, str(int(round(value))), f, fill, alpha)
 
 
-SCENES = [
-    # (start, length)
-    (0.0, 3.0),    # 0 hook, 1304 counts up
-    (3.0, 1.8),    # 1 "but that's wrong"
-    (4.8, 4.0),    # 2 the oil: 436 g
-    (8.8, 4.2),    # 3 the food takes 15%
-    (13.0, 3.2),   # 4 what stays behind
-    (16.2, 4.8),   # 5 the real number, 1304 -> 485
-    (21.0, 3.6),   # 6 stats and the call to action
+def brand_mark(layer, y, a):
+    """logo_lockup lays out from its own start edge and does not centre, so
+    draw it on a strip, measure what it actually drew, and centre that.
+    Guessing an x put the mark hard against the left margin while every
+    other line was centred."""
+    if a <= 0.5:
+        return
+    mark = Image.new("RGBA", (W, 240), (0, 0, 0, 0))
+    logo_lockup(mark, ImageDraw.Draw(mark), 0, 20, size=100, on_dark=True,
+                rtl=False, icon_path=ICON)
+    box = mark.getbbox()
+    if not box:
+        return
+    mark = mark.crop(box)
+    faded = Image.blend(Image.new("RGBA", mark.size, (0, 0, 0, 0)), mark, a)
+    layer.alpha_composite(faded, ((W - mark.width) // 2, y))
+
+
+# ---------------------------------------------------------------- intro
+
+
+def ticker_dishes():
+    """Six recognisable dishes for the intro, priced from the seed.
+
+    Mostly cheap on purpose: the reel's argument is that home cooking is
+    affordable and that somebody has finally counted. Sorted low to high so
+    the numbers climb rather than jump around.
+    """
+    by_id = {m["id"]: m for m in _meals()}
+    picks = ["ful_medames", "molokhia_bil_zeit", "bamia_bil_zeit",
+             "taameya", "mahshi_wara2_enab", "koshari"]
+    out = [(by_id[i]["name_ar"], by_id[i]["cost_per_serving"]["egp"]) for i in picks]
+    out.sort(key=lambda r: r[1])
+    return out
+
+
+def priced_count():
+    return len([m for m in _meals()
+                if m.get("cost_data_complete") and m.get("nutrition_data_complete")])
+
+
+DISHES = ticker_dishes()
+N_DISHES = priced_count()
+
+TICKER_BEAT = 1.8
+TICKER_LEN = TICKER_BEAT * len(DISHES)
+
+INTRO_SCENES = [(i * TICKER_BEAT, TICKER_BEAT) for i in range(len(DISHES))] + [
+    (TICKER_LEN, 3.8),
+    (TICKER_LEN + 3.8, 3.8),
+    (TICKER_LEN + 7.6, 3.8),
+    (TICKER_LEN + 11.4, 4.0),
 ]
-DURATION = SCENES[-1][0] + SCENES[-1][1]
 
 
-def frame(bg, t):
-    img = bg.copy()
-    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
+def draw_intro(d, layer, t):
+    f_hero = font(210, 700)
+    f_dish = font(84, 700)
+    f_head = font(76, 700)
+    f_body = font(56, 500)
+    f_small = font(46, 400)
 
+    # No preamble. A cold account gets about one second to be worth
+    # stopping for, and "welcome to our app" is not it. The first thing on
+    # screen is a dish everyone knows and a price nobody publishes.
+    for i, (name, cost) in enumerate(DISHES):
+        s = i * TICKER_BEAT
+        a = fade(t - s, TICKER_BEAT, 0.0, 0.0)
+        if a:
+            centred(d, 560, name, f_dish, CREAM, a)
+            centred(d, 720, "%.1f" % (cost * ease(min(1.0, (t - s) / 0.7))), f_hero, GOLD, a)
+            centred(d, 1000, "جنيه للطبق", f_body, ON_GREEN, a)
+
+    n = len(DISHES)
+
+    s, L = INTRO_SCENES[n]
+    a = fade(t - s, L)
+    if a:
+        number(d, 620, N_DISHES, f_hero, GOLD, a)
+        centred(d, 900, "أكلة مصرية", f_head, CREAM, a)
+        centred(d, 1020, "عرفنا كل واحدة بتكلف كام", f_body, ON_GREEN, a)
+
+    s, L = INTRO_SCENES[n + 1]
+    a = fade(t - s, L)
+    if a:
+        centred(d, 640, "وكمان السعرات", f_head, CREAM, a)
+        centred(d, 770, "والبروتين لكل طبق", f_head, CREAM, a)
+        centred(d, 940, "محسوبة بالمكونات، مش تخمين", f_body, ON_GREEN, a)
+
+    s, L = INTRO_SCENES[n + 2]
+    a = fade(t - s, L)
+    if a:
+        centred(d, 640, "وخطة أسبوع كاملة", f_head, CREAM, a)
+        centred(d, 770, "على ميزانيتك", f_head, GOLD, a)
+        centred(d, 940, "وقائمة تسوق بتتعمل لوحدها", f_body, ON_GREEN, a)
+
+    s, L = INTRO_SCENES[n + 3]
+    a = fade(t - s, L, 0.3, 0.5)
+    if a:
+        brand_mark(layer, 760, a)
+        centred(d, 1000, "خطة أكل أسبوعية بالتكلفة", f_body, ON_GREEN, a)
+        centred(d, 1100, "ابدأ مجانا، اللينك في البايو", f_small, ON_GREEN, a * 0.92)
+
+
+# ---------------------------------------------------------------- ta'meya
+
+
+TAAMEYA_SCENES = [
+    (0.0, 3.0), (3.0, 1.8), (4.8, 4.0), (8.8, 4.2),
+    (13.0, 3.2), (16.2, 4.8), (21.0, 3.6),
+]
+
+
+def draw_taameya(d, layer, t):
     f_hero = font(250, 700)
     f_big = font(150, 700)
     f_head = font(78, 700)
     f_body = font(56, 500)
     f_small = font(46, 400)
 
-    s, L = SCENES[0]
+    s, L = TAAMEYA_SCENES[0]
     a = fade(t - s, L)
     if a:
         centred(d, 430, "لو حسبت زيت القلي كله", f_head, CREAM, a)
-        grow = ease(min(1.0, (t - s) / 1.6))
-        number(d, 700, F["naive"] * grow, f_hero, GOLD, a)
+        number(d, 700, F["naive"] * ease(min(1.0, (t - s) / 1.6)), f_hero, GOLD, a)
         centred(d, 1010, "سعرة للطبق", f_body, ON_GREEN, a)
 
-    s, L = SCENES[1]
+    s, L = TAAMEYA_SCENES[1]
     a = fade(t - s, L, 0.25, 0.25)
     if a:
         centred(d, 830, "بس ده غلط", font(120, 700), GOLD, a)
 
-    s, L = SCENES[2]
+    s, L = TAAMEYA_SCENES[2]
     a = fade(t - s, L)
     if a:
         centred(d, 520, "%d كوب زيت في الحلة" % F["cups"], f_head, CREAM, a)
-        grow = ease(min(1.0, (t - s) / 1.2))
-        number(d, 740, F["total_g"] * grow, f_big, GOLD, a)
+        number(d, 740, F["total_g"] * ease(min(1.0, (t - s) / 1.2)), f_big, GOLD, a)
         centred(d, 940, "جرام", f_body, ON_GREEN, a)
 
-    s, L = SCENES[3]
+    s, L = TAAMEYA_SCENES[3]
     a = fade(t - s, L)
     if a:
         centred(d, 470, "الأكل بياخد %d%% بس" % F["pct"], f_head, CREAM, a)
-        # A bar that drains to the absorbed fraction.
         p = ease(min(1.0, (t - s) / 1.8))
         bw, bh, bx, by = 720, 54, (W - 720) // 2, 700
         d.rounded_rectangle([bx, by, bx + bw, by + bh], 27,
@@ -176,76 +314,96 @@ def frame(bg, t):
         centred(d, 1030, "جرام بس اللي بيتاكل", f_body, ON_GREEN,
                 a * ease(min(1.0, (t - s - 1.6) / 0.6)))
 
-    s, L = SCENES[4]
+    s, L = TAAMEYA_SCENES[4]
     a = fade(t - s, L, 0.3, 0.3)
     if a:
         number(d, 640, F["left_g"], f_big, CREAM, a)
         centred(d, 840, "جرام بيفضلوا في الحلة", f_head, GOLD, a)
 
-    s, L = SCENES[5]
+    s, L = TAAMEYA_SCENES[5]
     a = fade(t - s, L)
     if a:
         centred(d, 430, "الطعمية الحقيقي", f_head, CREAM, a)
         p = ease(min(1.0, max(0.0, (t - s - 0.5) / 1.8)))
-        val = F["naive"] + (F["corrected"] - F["naive"]) * p
-        number(d, 680, val, f_hero, GOLD, a)
+        number(d, 680, F["naive"] + (F["corrected"] - F["naive"]) * p, f_hero, GOLD, a)
         centred(d, 990, "سعرة للطبق", f_body, ON_GREEN, a)
 
-    s, L = SCENES[6]
+    s, L = TAAMEYA_SCENES[6]
     a = fade(t - s, L, 0.3, 0.5)
     if a:
         centred(d, 560, "%d جرام بروتين" % F["protein"], f_head, CREAM, a)
         centred(d, 690, "%d جرام ألياف" % F["fiber"], f_head, CREAM, a)
-        if a > 0.5:
-            # logo_lockup lays out from its own start edge and does not
-            # centre, so draw it on a strip, measure what it actually drew,
-            # and centre that. Guessing an x put the mark hard against the
-            # left while every other line was centred.
-            mark = Image.new("RGBA", (W, 200), (0, 0, 0, 0))
-            logo_lockup(mark, ImageDraw.Draw(mark), 0, 20, size=86,
-                        on_dark=True, rtl=False, icon_path=ICON)
-            box = mark.getbbox()
-            if box:
-                mark = mark.crop(box)
-                faded = Image.blend(Image.new("RGBA", mark.size, (0, 0, 0, 0)), mark, a)
-                layer.alpha_composite(faded, ((W - mark.width) // 2, 880))
+        brand_mark(layer, 880, a)
         centred(d, 1090, "خطة أكل أسبوعية بالتكلفة", f_body, ON_GREEN, a)
         centred(d, 1190, "ابدأ مجانا، اللينك في البايو", f_small, ON_GREEN, a * 0.92)
 
-    img = Image.alpha_composite(img.convert("RGBA"), layer)
-    return img.convert("RGB")
+
+VIDEOS = {
+    "intro": dict(scenes=INTRO_SCENES, draw=draw_intro, file="intro-95-dishes.mp4",
+                  note="the account's first post: what Molokheya is, shown not stated"),
+    "taameya": dict(scenes=TAAMEYA_SCENES, draw=draw_taameya, file="taameya-1304.mp4",
+                    note="the frying-oil calorie myth, 1304 against 485"),
+}
 
 
-def main():
-    # Draw one frame per scene first. Every on-screen string passes through
+def render(name, spec):
+    scenes, draw = spec["scenes"], spec["draw"]
+    duration = scenes[-1][0] + scenes[-1][1]
+
+    def frame(bg, t):
+        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        draw(ImageDraw.Draw(layer), layer, t)
+        return Image.alpha_composite(bg.copy().convert("RGBA"), layer).convert("RGB")
+
+    # One frame per scene first. Every on-screen string goes through
     # centred(), so this exercises all of them and fails in a second rather
     # than after two minutes of encoding.
     probe = Image.new("RGB", (W, H), (0, 0, 0))
-    for start, length in SCENES:
+    for start, length in scenes:
         frame(probe, start + length / 2)
 
-    os.makedirs(OUT, exist_ok=True)
     bg = gradient((W, H), PRIMARY, GREEN_DEEP, diagonal=0.5)
     glow(bg, (W // 2, 760), 760, strength=30)
     bg = bg.convert("RGB")
 
-    total = int(DURATION * FPS)
-    path = os.path.join(OUT, "taameya-1304.mp4")
-    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-           "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H),
-           "-r", str(FPS), "-i", "-",
-           "-c:v", "libx264", "-preset", "slow", "-crf", "19",
-           "-pix_fmt", "yuv420p", "-movflags", "+faststart", path]
-    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    for i in range(total):
+    os.makedirs(OUT, exist_ok=True)
+    path = os.path.join(OUT, spec["file"])
+    p = subprocess.Popen(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H),
+         "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow",
+         "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart", path],
+        stdin=subprocess.PIPE)
+    for i in range(int(duration * FPS)):
         p.stdin.write(frame(bg, i / FPS).tobytes())
-        if i % 60 == 0:
-            print("  %d/%d" % (i, total), flush=True)
     p.stdin.close()
     if p.wait() != 0:
-        raise SystemExit("ffmpeg failed")
-    print("\n%s  %.1fs  %.1f MB" % (path, DURATION, os.path.getsize(path) / 1048576))
-    print("figures used:", F)
+        raise SystemExit("ffmpeg failed on %s" % name)
+    print("  %-8s %-22s %5.1fs  %.1f MB" % (
+        name, spec["file"], duration, os.path.getsize(path) / 1048576))
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Render Molokheya's TikToks as MP4s.")
+    ap.add_argument("--video", default="all",
+                    help="one of %s, or all" % ", ".join(sorted(VIDEOS)))
+    ap.add_argument("--list", action="store_true",
+                    help="what exists, renders nothing")
+    a = ap.parse_args()
+
+    if a.list:
+        for n, spec in sorted(VIDEOS.items()):
+            d = spec["scenes"][-1][0] + spec["scenes"][-1][1]
+            print("  %-8s %5.1fs  %s" % (n, d, spec["note"]))
+        return
+
+    names = sorted(VIDEOS) if a.video == "all" else [a.video]
+    for n in names:
+        if n not in VIDEOS:
+            raise SystemExit("unknown video %r, try --list" % n)
+        render(n, VIDEOS[n])
+    print("\n%d dishes priced in the seed, %d in the intro ticker"
+          % (N_DISHES, len(DISHES)))
 
 
 if __name__ == "__main__":
