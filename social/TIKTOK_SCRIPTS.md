@@ -51,6 +51,51 @@ The numbers were always the point; the delivery was not. What changed:
 
 ---
 
+## The week promo, in white and gold
+
+**Rendered. `python social/render_video.py --video week`.** 24.6s, no filming.
+
+The first reel in the **white and gold** feed theme rather than the green. Green is for
+stories and a launch moment; white is the grid. The palette is imported from
+`promo_layouts.THEMES`, not restated, so a reel and a feed card cannot drift.
+
+**Gold never carries text on white.** #F4C542 on white is about 1.7:1 against a 4.5 floor.
+So in this reel gold is the slab under 447 and the pill under the offer, with near-black
+type on top at roughly 9:1, and every small line that gold cannot carry is #1C7A43.
+
+| beat | |
+|---|---|
+| 0.0 - 3.4s | أسبوع عشاء لبيت 4 أفراد / **بكام؟** |
+| 3.4 - 7.0s | **1181** جنيه في الأسبوع, لو مختارتش وانت بتطبخ |
+| 7.0 - 8.4s | ولا |
+| 8.4 - 12.4s | **447** on a gold slab, 16 جنيه للفرد في العشاء |
+| 12.4 - 16.2s | نفس 7 عشاءات, **فرق 734 جنيه** |
+| 16.2 - 19.8s | إحنا بنحسبهالك قبل ما تطبخ / وقائمة التسوق بتتعمل لوحدها |
+| 19.8 - 24.6s | Mark and the waitlist |
+
+**Both weeks are seven main dishes at four servings.** The cheap week is the seven
+cheapest; the typical week is the seven in the middle of the distribution, which is a
+fairer comparison than the seven dearest and is closer to what a household lands on
+without thinking about cost.
+
+**The three numbers add up on screen.** Rounding each separately gave 447, 1181 and 735,
+and 447 + 735 is 1182: three figures that do not reconcile, in a reel whose whole claim is
+that somebody finally did the arithmetic. The gap is taken from the rounded totals.
+
+**Caption**
+
+```
+أسبوع عشاء لبيت 4 أفراد: 447 جنيه ولا 1181؟
+نفس 7 عشاءات، وفرق 734 جنيه في الأسبوع الواحد.
+إحنا بنحسبهالك قبل ما تطبخ، وقائمة التسوق بتتعمل لوحدها.
+
+سجل في قائمة الانتظار وخد 90 يوم ملوخية+ مجانا. اضغط اللينك في البايو.
+
+#ميزانية_البيت #توفير #أكل_مصري #طبخ_مصري #اكلات_اقتصادية #مطبخ_مصري
+```
+
+---
+
 ## Launch teaser
 
 **Rendered. `python social/render_video.py --video launch`.** 19.4s, no filming.

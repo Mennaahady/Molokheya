@@ -39,6 +39,13 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from brand import (CREAM, DARK, GOLD, GREEN_DEEP, ON_GREEN, PRIMARY,  # noqa: E402
                    font, glow, gradient, logo_lockup, shape, text_width)
+# The white/green palettes were decided on 2026-09-20 with both rendered
+# side by side. Imported rather than restated so a reel and a feed card
+# cannot drift apart, and so the rule that gold never carries text on white
+# is enforced in one place.
+from promo_layouts import THEMES  # noqa: E402
+
+PAL = THEMES["green"]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -197,8 +204,8 @@ def brand_mark(layer, y, a):
     if a <= 0.5:
         return
     mark = Image.new("RGBA", (W, 240), (0, 0, 0, 0))
-    logo_lockup(mark, ImageDraw.Draw(mark), 0, 20, size=100, on_dark=True,
-                rtl=False, icon_path=ICON)
+    logo_lockup(mark, ImageDraw.Draw(mark), 0, 20, size=100,
+                on_dark=PAL["on_dark"], rtl=False, icon_path=ICON)
     box = mark.getbbox()
     if not box:
         return
@@ -223,10 +230,28 @@ def call_to_action(d, y, a, since=99.0):
     slightly different things across four videos is how a small account
     stops looking like one voice.
     """
-    centred(d, y, "سجل في قائمة الانتظار", font(72, 700), CREAM, a)
-    centred(d, y + 108, "%d يوم ملوخية+ مجانا" % WAITLIST_DAYS, font(84, 700), GOLD,
-            a * ease(min(1.0, max(0.0, (since - 0.6) / 0.6))))
-    centred(d, y + 238, "اضغط اللينك في البايو", font(50, 400), ON_GREEN, a * 0.92)
+    centred(d, y, "سجل في قائمة الانتظار", font(72, 700), PAL["head"], a)
+
+    offer = "%d يوم ملوخية+ مجانا" % WAITLIST_DAYS
+    oa = a * ease(min(1.0, max(0.0, (since - 0.6) / 0.6)))
+    if PAL["solid"]:
+        # On white, gold is 1.7:1 and cannot be type. It covers area
+        # instead and dark sits on top, which is about 9:1 and is also the
+        # single biggest gold shape on the frame.
+        f = font(76, 700)
+        sh = shape(offer)
+        tw, th = text_width(sh, f), f.getbbox("Ag")[3]
+        bw, bh = tw + 76, th + 44
+        bx, by = (W - bw) / 2, y + 96
+        d.rounded_rectangle([bx, by, bx + bw, by + bh], 18,
+                            fill=tuple(PAL["panel"]) + (int(255 * oa),))
+        d.text((bx + bw / 2, by + bh / 2), sh, font=f,
+               fill=tuple(PAL["on_panel"]) + (int(255 * oa),), anchor="mm")
+    else:
+        centred(d, y + 108, offer, font(84, 700), GOLD, oa)
+
+    centred(d, y + 238, "اضغط اللينك في البايو", font(50, 400),
+            PAL["closer"] if PAL["solid"] else ON_GREEN, a * 0.92)
 
 
 CTA_HEIGHT = 300
@@ -403,6 +428,114 @@ def draw_taameya(d, layer, t):
         call_to_action(d, 830, a, t - s)
 
 
+# ---------------------------------------------------------------- week
+
+
+def week_costs():
+    """A cheap week of dinners against a typical one, for four people.
+
+    Both weeks are seven main dishes at the default four servings. The
+    cheap week is the seven cheapest; the typical week is the seven in the
+    middle of the distribution, which is a fairer comparison than the seven
+    most expensive and is what a household lands on without thinking about
+    cost. The gap between them is the product's whole argument.
+    """
+    mains = sorted([m for m in _meals()
+                    if m.get("category") == "mainDish" and m.get("cost_data_complete")],
+                   key=lambda m: m["cost_per_serving"]["egp"])
+    if len(mains) < 14:
+        raise SystemExit("not enough priced main dishes for a week comparison")
+    mid = len(mains) // 2
+
+    def total(week):
+        return sum(m["cost_per_serving"]["egp"] * 4 for m in week)
+
+    cheap, typical = round(total(mains[:7])), round(total(mains[mid - 3:mid + 4]))
+    # The gap is taken from the rounded figures, not rounded separately.
+    # Rounding each gave 447, 1181 and 735, and 447 + 735 is 1182: three
+    # numbers on screen that do not add up, in a video whose whole claim is
+    # that somebody finally did the arithmetic.
+    return dict(cheap=cheap, typical=typical, gap=typical - cheap,
+                per_head=round(cheap / 28))
+
+
+WEEK = week_costs()
+
+WEEK_SCENES = [
+    (0.0, 3.4), (3.4, 3.6), (7.0, 1.4), (8.4, 4.0),
+    (12.4, 3.8), (16.2, 3.6), (19.8, 4.8),
+]
+
+
+def draw_week(d, layer, t):
+    f_head = font(76, 700)
+    f_body = font(56, 500)
+
+    s, L = WEEK_SCENES[0]
+    a = fade(t - s, L)
+    if a:
+        centred(d, 640, "أسبوع عشاء لبيت 4 أفراد", f_head, PAL["head"], a)
+        pop(d, 820, "بكام؟", 110, 700, PAL["kicker"], a, min(1.0, max(0.0, (t - s - 0.8) / 0.5)))
+
+    s, L = WEEK_SCENES[1]
+    a = fade(t - s, L)
+    if a:
+        n = WEEK["typical"] * ease(min(1.0, (t - s) / 1.2))
+        pop(d, 740, str(int(round(n))), 220, 700, PAL["head"], a, min(1.0, (t - s) / 0.6))
+        centred(d, 900, "جنيه في الأسبوع", f_body, PAL["body"], a)
+        centred(d, 1010, "لو مختارتش وانت بتطبخ", f_body, PAL["kicker"],
+                a * ease(min(1.0, max(0.0, (t - s - 1.4) / 0.6))))
+
+    s, L = WEEK_SCENES[2]
+    a = fade(t - s, L, 0.2, 0.2)
+    if a:
+        pop(d, 820, "ولا", 130, 700, PAL["kicker"], a, min(1.0, (t - s) / 0.4))
+
+    # The hero beat. On white this is where gold earns its keep: a slab
+    # carrying dark type, not gold lettering.
+    s, L = WEEK_SCENES[3]
+    a = fade(t - s, L)
+    if a:
+        p = min(1.0, max(0.0, (t - s - 0.15) / 0.55))
+        label = str(WEEK["cheap"])
+        f = font(230, 700)
+        sh = shape(label)
+        tw = text_width(sh, f)
+        bw, bh = (tw + 150) * (0.3 + 0.7 * overshoot(p)), 300.0
+        bx, by = (W - bw) / 2, 620
+        d.rounded_rectangle([bx, by, bx + bw, by + bh], 28,
+                            fill=tuple(PAL["panel"]) + (int(255 * a),))
+        if p > 0.45:
+            ta = a * min(1.0, (p - 0.45) / 0.35)
+            d.text((W / 2, by + bh / 2), sh, font=f,
+                   fill=tuple(PAL["on_panel"]) + (int(255 * ta),), anchor="mm")
+        centred(d, 980, "جنيه في الأسبوع", f_body, PAL["body"], a)
+        centred(d, 1090, "%d جنيه للفرد في العشاء" % WEEK["per_head"], f_body,
+                PAL["kicker"], a * ease(min(1.0, max(0.0, (t - s - 1.6) / 0.6))))
+
+    s, L = WEEK_SCENES[4]
+    a = fade(t - s, L)
+    if a:
+        centred(d, 660, "نفس 7 عشاءات", f_head, PAL["head"], a)
+        pop(d, 840, "فرق %d جنيه" % WEEK["gap"], 118, 700, PAL["kicker"], a,
+            min(1.0, max(0.0, (t - s - 0.4) / 0.55)))
+        centred(d, 960, "في الأسبوع الواحد", f_body, PAL["body"], a)
+
+    s, L = WEEK_SCENES[5]
+    a = fade(t - s, L)
+    if a:
+        centred(d, 680, "إحنا بنحسبهالك", f_head, PAL["head"], a)
+        centred(d, 800, "قبل ما تطبخ", f_head, PAL["head"], a)
+        centred(d, 940, "وقائمة التسوق بتتعمل لوحدها", f_body, PAL["kicker"],
+                a * ease(min(1.0, max(0.0, (t - s - 0.9) / 0.6))))
+
+    s, L = WEEK_SCENES[6]
+    a = fade(t - s, L, 0.3, 0.5)
+    if a:
+        scaled_mark(layer, 600, a, size=104)
+        call_to_action(d, 820, a, t - s)
+
+
 # ---------------------------------------------------------------- launch
 
 
@@ -446,8 +579,8 @@ def scaled_mark(layer, y, a, size=140, scale=1.0):
     if a <= 0.02:
         return
     strip = Image.new("RGBA", (W, int(size * 2.4)), (0, 0, 0, 0))
-    logo_lockup(strip, ImageDraw.Draw(strip), 0, 20, size=size, on_dark=True,
-                rtl=False, icon_path=ICON)
+    logo_lockup(strip, ImageDraw.Draw(strip), 0, 20, size=size,
+                on_dark=PAL["on_dark"], rtl=False, icon_path=ICON)
     box = strip.getbbox()
     if not box:
         return
@@ -654,6 +787,9 @@ def draw_protein(d, layer, t):
 
 
 VIDEOS = {
+    "week": dict(scenes=WEEK_SCENES, draw=draw_week, file="week-cost.mp4",
+                 theme="white",
+                 note="white and gold: a cheap week against a typical one"),
     "launch": dict(scenes=LAUNCH_SCENES, draw=draw_launch, file="launch-teaser.mp4",
                    note="brand teaser: mark, what it is, three chips, قريبا"),
     "protein": dict(scenes=PROTEIN_SCENES, draw=draw_protein,
@@ -667,6 +803,8 @@ VIDEOS = {
 
 
 def render(name, spec):
+    global PAL
+    PAL = THEMES[spec.get("theme", "green")]
     scenes, draw = spec["scenes"], spec["draw"]
     duration = scenes[-1][0] + scenes[-1][1]
 
@@ -678,12 +816,19 @@ def render(name, spec):
     # One frame per scene first. Every on-screen string goes through
     # centred(), so this exercises all of them and fails in a second rather
     # than after two minutes of encoding.
-    probe = Image.new("RGB", (W, H), (0, 0, 0))
+    probe = Image.new("RGB", (W, H), PAL["solid"] or (0, 0, 0))
     for start, length in scenes:
         frame(probe, start + length / 2)
 
-    bg = gradient((W, H), PRIMARY, GREEN_DEEP, diagonal=0.5)
-    glow(bg, (W // 2, 760), 760, strength=30)
+    if PAL["solid"]:
+        # Flat white, with one soft gold bloom so the frame is not sterile.
+        # No gradient: the white theme's job is to let gold and dark type
+        # do the work, and a tinted background muddies both.
+        bg = Image.new("RGB", (W, H), PAL["solid"])
+        glow(bg, (W // 2, 520), 900, strength=16)
+    else:
+        bg = gradient((W, H), PRIMARY, GREEN_DEEP, diagonal=0.5)
+        glow(bg, (W // 2, 760), 760, strength=30)
     bg = bg.convert("RGB")
 
     os.makedirs(OUT, exist_ok=True)
