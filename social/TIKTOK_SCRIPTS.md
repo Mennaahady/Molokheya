@@ -55,6 +55,8 @@ argument in the comments is the whole engine of this format.
 حسبناها بالمكونات والأسعار، مش بالتخمين.
 اكتب بكام الطبق عندكم؟
 
+ملوخية: خطة أكل أسبوعية بالتكلفة. ابدأ مجانًا، اللينك في البايو.
+
 #كشري #أكل_مصري #طبخ_مصري #توفير #ميزانية_البيت #اكلات_اقتصادية #مطبخ_مصري
 ```
 
@@ -102,6 +104,8 @@ honest where a single number invites a correction in the comments.
 الأكل بياخد من 10 لـ 15% من الزيت بس، والباقي بيفضل في الحلة.
 الطبق الحقيقي: 485 سعرة، 25 جرام بروتين، 24 جرام ألياف.
 
+ملوخية: خطة أكل أسبوعية بالتكلفة. ابدأ مجانًا، اللينك في البايو.
+
 #طعمية #أكل_مصري #سعرات_حرارية #دايت #تغذية #فطار_مصري #مطبخ_مصري
 ```
 
@@ -116,8 +120,22 @@ to. Two videos, two days apart, is enough to not be cold.
 Order: the ta'meya one first. It is an argument rather than a tutorial, and arguments
 travel further from a standing start.
 
-**CTA decision, needed before either goes out.** The web app is live and working right
-now, so "link in bio" is honest today. The alternative is "follow along" until the 28th
-and a link after. Recommend the link: 24 accounts already exist and the thing works.
-Whichever is chosen, keep it out of the on-screen text and in the caption, so the video
-does not go stale.
+**CTA: decided 2026-09-23. Link in bio, pointing at `molokheya-app.com`.**
+
+The web app is live and working, 24 accounts already exist, so "follow along" would be
+underselling a thing people can use tonight. Use the apex domain rather than
+`molokheyaapp.web.app`: it is the canonical, it is branded, and the landing page it opens
+carries the CTA into the app.
+
+**The CTA lives in the caption, never in the on-screen text**, so a video does not go
+stale when the Play listing lands and the bio link changes.
+
+The caption line, for both videos:
+
+```
+ملوخية: خطة أكل أسبوعية بالتكلفة. ابدأ مجانًا، اللينك في البايو.
+```
+
+`ابدأ مجانًا` is "start free", not "it's free". Molokheya+ is paid and the copy has to
+keep saying so. And there is no version of this line that says there is nothing to
+install, however natural that sounds for a web app: the PWA installs to the home screen.
