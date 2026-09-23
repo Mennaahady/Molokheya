@@ -32,7 +32,13 @@ that goes out the day the stores go live.
 | 3.6 - 7.2s | خطة أكل أسبوعية / على ميزانيتك |
 | 7.2 - 12.0s | Chips: 95 أكلة مصرية, تكلفة كل طبق, سعرات وبروتين |
 | 12.0 - 15.4s | **قريبا** |
-| 15.4 - 19.4s | Mark and the call to action |
+| 15.4 - 20.4s | Mark, **سجل في قائمة الانتظار**, 90 يوم ملوخية+ مجانا, اضغط اللينك |
+
+**The call to action is the waitlist, and the offer is the reason to tap.** "Join our
+waitlist" is a chore; "90 days of Molokheya+, free" is a trade. That number is read out of
+`waitlistGrantDays` in `firestore_service.dart` at render time, and it is the same promise
+`landing/index.html` already makes, so nobody arrives to something different from what the
+video said.
 
 **No date on screen, deliberately.** Web is already live, but Play cannot make
 28 September: closed testing needs 12 testers opted in continuously for 14 days and is
@@ -46,7 +52,8 @@ re-render; it is one line and takes a minute.
 ```
 ملوخية قريبا.
 95 أكلة مصرية، بتكلفة كل طبق وسعراته وبروتينه، وخطة أسبوع كاملة على ميزانيتك.
-ابدأ مجانا من اللينك في البايو.
+
+سجل في قائمة الانتظار دلوقتي وخد 90 يوم ملوخية+ مجانا. اضغط اللينك في البايو.
 
 #ملوخية #أكل_مصري #طبخ_مصري #ميزانية_البيت #توفير #مطبخ_مصري #تطبيق
 ```

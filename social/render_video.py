@@ -355,8 +355,29 @@ def draw_taameya(d, layer, t):
 # happens. Set LAUNCH_DATE to a string to put one on screen.
 LAUNCH_DATE = None
 
+
+def waitlist_days():
+    """How long a waitlist signup is owed, read from the app.
+
+    `waitlistGrantDays` in data/services/firestore_service.dart is what the
+    app actually grants, and landing/index.html promises the same number.
+    Reading it means a teaser cannot go on promising 90 days after someone
+    changes the grant, which is the sort of drift nobody notices until a
+    signup gets less than the video said.
+    """
+    src = os.path.join(ROOT, "app/lib/data/services/firestore_service.dart")
+    for line in open(src, encoding="utf-8"):
+        if "waitlistGrantDays" in line and "=" in line:
+            digits = "".join(c for c in line.split("=")[1] if c.isdigit())
+            if digits:
+                return int(digits)
+    raise SystemExit("could not read waitlistGrantDays from %s" % src)
+
+
+WAITLIST_DAYS = waitlist_days()
+
 LAUNCH_SCENES = [
-    (0.0, 3.6), (3.6, 3.6), (7.2, 4.8), (12.0, 3.4), (15.4, 4.0),
+    (0.0, 3.6), (3.6, 3.6), (7.2, 4.8), (12.0, 3.4), (15.4, 5.0),
 ]
 
 
@@ -429,12 +450,18 @@ def draw_launch(d, layer, t):
         if LAUNCH_DATE:
             centred(d, 950, LAUNCH_DATE, f_head, CREAM, a)
 
+    # The waitlist is the pre-launch conversion, and the offer is the
+    # reason to tap: "join our waitlist" is a chore, "%d days of Molokheya+
+    # free" is a trade. Same promise landing/index.html already makes, so
+    # nobody arrives to something different from what the video said.
     s, L = LAUNCH_SCENES[4]
     a = fade(t - s, L, 0.35, 0.5)
     if a:
-        scaled_mark(layer, 780, a, size=110)
-        centred(d, 990, "خطة أكل أسبوعية بالتكلفة", f_body, ON_GREEN, a)
-        centred(d, 1090, "ابدأ مجانا، اللينك في البايو", f_small, ON_GREEN, a * 0.92)
+        scaled_mark(layer, 620, a, size=104)
+        centred(d, 830, "سجل في قائمة الانتظار", f_head, CREAM, a)
+        centred(d, 960, "%d يوم ملوخية+ مجانا" % WAITLIST_DAYS, font(88, 700), GOLD,
+                a * ease(min(1.0, max(0.0, (t - s - 0.7) / 0.6))))
+        centred(d, 1110, "اضغط اللينك في البايو", f_body, ON_GREEN, a * 0.95)
 
 
 # ---------------------------------------------------------------- protein
