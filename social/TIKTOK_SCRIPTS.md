@@ -18,6 +18,41 @@ and what the app itself renders.
 
 ---
 
+## Launch teaser
+
+**Rendered. `python social/render_video.py --video launch`.** 19.4s, no filming.
+
+Brand-led rather than data-led: the mark opens it, a gold rule draws under it, three gold
+chips arrive one at a time, then قريبا. Use it as a story, a pinned trailer, or the post
+that goes out the day the stores go live.
+
+| beat | |
+|---|---|
+| 0.0 - 3.6s | The mark, settling in, gold rule drawing out from the centre |
+| 3.6 - 7.2s | خطة أكل أسبوعية / على ميزانيتك |
+| 7.2 - 12.0s | Chips: 95 أكلة مصرية, تكلفة كل طبق, سعرات وبروتين |
+| 12.0 - 15.4s | **قريبا** |
+| 15.4 - 19.4s | Mark and the call to action |
+
+**No date on screen, deliberately.** Web is already live, but Play cannot make
+28 September: closed testing needs 12 testers opted in continuously for 14 days and is
+stalled at 7, which puts production in mid-October at the earliest. A teaser that names a
+day the stores then miss is a credibility cost that outlasts the post, and قريبا is true
+whatever happens. To put a date on it, set `LAUNCH_DATE` in `render_video.py` and
+re-render; it is one line and takes a minute.
+
+**Caption**
+
+```
+ملوخية قريبا.
+95 أكلة مصرية، بتكلفة كل طبق وسعراته وبروتينه، وخطة أسبوع كاملة على ميزانيتك.
+ابدأ مجانا من اللينك في البايو.
+
+#ملوخية #أكل_مصري #طبخ_مصري #ميزانية_البيت #توفير #مطبخ_مصري #تطبيق
+```
+
+---
+
 ## 0. The first post: "أرخص بروتين في مصر"
 
 **Rendered. `python social/render_video.py --video protein`.** 25.2s, no filming.

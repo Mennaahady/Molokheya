@@ -344,6 +344,99 @@ def draw_taameya(d, layer, t):
         centred(d, 1190, "ابدأ مجانا، اللينك في البايو", f_small, ON_GREEN, a * 0.92)
 
 
+# ---------------------------------------------------------------- launch
+
+
+# No date on screen, deliberately. Web is already live, but Play cannot
+# make 28 September: closed testing needs 12 testers opted in continuously
+# for 14 days and is stalled at 7, which puts production in mid-October at
+# the earliest. A teaser that names a day the stores then miss is a
+# credibility cost that outlasts the post, and قريبا is true whatever
+# happens. Set LAUNCH_DATE to a string to put one on screen.
+LAUNCH_DATE = None
+
+LAUNCH_SCENES = [
+    (0.0, 3.6), (3.6, 3.6), (7.2, 4.8), (12.0, 3.4), (15.4, 4.0),
+]
+
+
+def scaled_mark(layer, y, a, size=140, scale=1.0):
+    """The lockup, scalable, for the opening beat. brand_mark draws at a
+    fixed size; this one is used where the mark itself is the animation."""
+    if a <= 0.02:
+        return
+    strip = Image.new("RGBA", (W, int(size * 2.4)), (0, 0, 0, 0))
+    logo_lockup(strip, ImageDraw.Draw(strip), 0, 20, size=size, on_dark=True,
+                rtl=False, icon_path=ICON)
+    box = strip.getbbox()
+    if not box:
+        return
+    strip = strip.crop(box)
+    if scale != 1.0:
+        strip = strip.resize((max(1, int(strip.width * scale)),
+                              max(1, int(strip.height * scale))), Image.LANCZOS)
+    faded = Image.blend(Image.new("RGBA", strip.size, (0, 0, 0, 0)), strip, a)
+    layer.alpha_composite(faded, ((W - strip.width) // 2, int(y)))
+
+
+def draw_launch(d, layer, t):
+    f_head = font(80, 700)
+    f_body = font(58, 500)
+    f_chip = font(50, 600)
+    f_small = font(46, 400)
+
+    # 1. The mark, settling rather than just appearing.
+    s, L = LAUNCH_SCENES[0]
+    a = fade(t - s, L, 0.5, 0.4)
+    if a:
+        p = ease(min(1.0, (t - s) / 1.1))
+        scaled_mark(layer, 760, a, size=150, scale=0.88 + 0.12 * p)
+        # A gold rule drawing out from the centre under it.
+        half = 300 * ease(min(1.0, max(0.0, (t - s - 0.5) / 0.9)))
+        if half > 2:
+            d.rectangle([W / 2 - half, 1010, W / 2 + half, 1016],
+                        fill=tuple(GOLD) + (int(255 * a),))
+
+    s, L = LAUNCH_SCENES[1]
+    a = fade(t - s, L)
+    if a:
+        centred(d, 700, "خطة أكل أسبوعية", f_head, CREAM, a)
+        centred(d, 820, "على ميزانيتك", f_head, GOLD, a)
+
+    # 3. Three chips, arriving one at a time. brand.chip is the same pill
+    #    the cards use, so the teaser is in the same vocabulary as the feed.
+    s, L = LAUNCH_SCENES[2]
+    a = fade(t - s, L)
+    if a:
+        labels = ["%d أكلة مصرية" % N_DISHES, "تكلفة كل طبق", "سعرات وبروتين"]
+        for i, label in enumerate(labels):
+            ca = a * ease(min(1.0, max(0.0, (t - s - 0.4 - i * 0.55) / 0.6)))
+            if ca <= 0.02:
+                continue
+            shaped = shape(label)
+            tw = text_width(shaped, f_chip)
+            w, h = tw + 52, f_chip.getbbox("Ag")[3] + 24
+            x, y = (W - w) / 2, 620 + i * 130
+            d.rounded_rectangle([x, y, x + w, y + h], 14,
+                                fill=tuple(GOLD) + (int(235 * ca),))
+            d.text((x + w / 2, y + h / 2), shaped, font=f_chip,
+                   fill=tuple(DARK) + (int(255 * ca),), anchor="mm")
+
+    s, L = LAUNCH_SCENES[3]
+    a = fade(t - s, L, 0.3, 0.3)
+    if a:
+        centred(d, 700, "قريبا", font(200, 700), GOLD, a)
+        if LAUNCH_DATE:
+            centred(d, 950, LAUNCH_DATE, f_head, CREAM, a)
+
+    s, L = LAUNCH_SCENES[4]
+    a = fade(t - s, L, 0.35, 0.5)
+    if a:
+        scaled_mark(layer, 780, a, size=110)
+        centred(d, 990, "خطة أكل أسبوعية بالتكلفة", f_body, ON_GREEN, a)
+        centred(d, 1090, "ابدأ مجانا، اللينك في البايو", f_small, ON_GREEN, a * 0.92)
+
+
 # ---------------------------------------------------------------- protein
 
 
@@ -474,6 +567,8 @@ def draw_protein(d, layer, t):
 
 
 VIDEOS = {
+    "launch": dict(scenes=LAUNCH_SCENES, draw=draw_launch, file="launch-teaser.mp4",
+                   note="brand teaser: mark, what it is, three chips, قريبا"),
     "protein": dict(scenes=PROTEIN_SCENES, draw=draw_protein,
                     file="protein-per-pound.mp4",
                     note="cheapest protein in Egypt is ful: a claim, not a feature list"),
