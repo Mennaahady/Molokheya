@@ -1,0 +1,123 @@
+# TikTok scripts
+
+Two shoots, both single-take, both filmable on a phone in one evening.
+
+Numbers here come from `seed/seed_data/meals.json` and `ingredients.json`, not from
+memory. Re-derive them before filming if the seed has changed: the whole point of both
+videos is a figure a stranger can check.
+
+**Why TikTok, and why these two.** TikTok is 48.8M Egyptian adults, second only to
+Facebook and more than double Instagram. The market is saturated with recipe video and
+Molokheya will not win that. **Cost per serving is the one thing nobody in this market
+publishes**, and these two lead with money and with a number, not with cooking.
+
+House rules apply: no em dashes, "free to start" and never "free", and **never say there
+is nothing to install** - the PWA installs to the home screen, so the obvious Arabic hook
+for a web app is off limits. Western digits throughout, which is standard Egyptian usage
+and what the app itself renders.
+
+---
+
+## 1. "الطبق ده بكام؟"
+
+**Dish:** Koshari. Everyone has a price intuition for it, which is what makes the guess
+work.
+
+**Verified figures**
+
+| | |
+|---|---|
+| Cost per serving | **20.5 EGP** |
+| Servings per batch | 4 |
+| Calories | 717 per serving |
+| Protein | 28 g |
+| Total time | 60 min (20 prep, 40 cook) |
+
+**Beats**
+
+| Time | Shot | On-screen |
+|---|---|---|
+| 0-2s | The finished plate, close, no talking yet | `الطبق ده بكام؟` |
+| 2-4s | Same shot, hold | `خمّن قبل ما تكمّل` |
+| 4-10s | Quick cuts of the ingredients going in | ingredient names as they appear |
+| 10-14s | The full pot, then four plates side by side | `الطبخة دي 4 أطباق` |
+| 14-18s | Back to one plate | `20.5 جنيه للطبق` |
+| 18-22s | You, to camera | `اكتب بكام الكشري عندكم` |
+
+**The one thing that makes or breaks it:** do not name a takeaway price. You do not have
+that number and inventing it is the kind of thing people screenshot. Ask instead. The
+argument in the comments is the whole engine of this format.
+
+**Caption**
+
+```
+كشري البيت طلع 20.5 جنيه للطبق، والطبخة بتعمل 4 أطباق.
+حسبناها بالمكونات والأسعار، مش بالتخمين.
+اكتب بكام الطبق عندكم؟
+
+#كشري #أكل_مصري #طبخ_مصري #توفير #ميزانية_البيت #اكلات_اقتصادية #مطبخ_مصري
+```
+
+---
+
+## 2. "الطعمية مش 1304 سعرة"
+
+The strongest one. It is true, it is counterintuitive, and it comes out of Molokheya's own
+data work rather than from anyone's opinion.
+
+**The arithmetic, all verified**
+
+| | |
+|---|---|
+| Oil in the pan | 2 cups = **436 g** |
+| Absorbed by the food | 15%, so **65 g** |
+| Stays in the pan | **371 g** |
+| Counting all the oil | **1304 kcal** per serving |
+| Counting only what is eaten | **485 kcal** per serving |
+| Difference | 819 kcal, **2.7x** |
+
+Per serving it is also 25.3 g protein, 24.4 g fibre, 16.5 EGP.
+
+**Beats**
+
+| Time | Shot | On-screen |
+|---|---|---|
+| 0-3s | Ta'meya frying, loud | `لو حسبت الزيت كله، الطعمية 1304 سعرة` |
+| 3-5s | Cut to you | `بس ده غلط` |
+| 5-9s | The two cups of oil going into the pan | `2 كوب زيت = 436 جرام` |
+| 9-14s | The ta'meya lifted out, oil dripping back | `الأكل بياخد 15% بس` |
+| 14-18s | The pan, still full of oil | `371 جرام بيفضلوا في الحلة` |
+| 18-24s | A finished plate | `485 سعرة للطبق` then `25 جرام بروتين، 24 جرام ألياف` |
+| 24-28s | You, to camera | `الطعمية أحسن مما كنت فاكر` |
+
+**Say the 10 to 15 percent as a range if you speak it.** The seed uses 0.15, the upper end.
+Absorption varies with temperature, shape and time in the oil, and a stated range is
+honest where a single number invites a correction in the comments.
+
+**Caption**
+
+```
+الطعمية مش 1304 سعرة.
+الرقم ده بيطلع لما تحسب زيت القلي كله، وده اللي بيحصل في أغلب الحسابات.
+الأكل بياخد من 10 لـ 15% من الزيت بس، والباقي بيفضل في الحلة.
+الطبق الحقيقي: 485 سعرة، 25 جرام بروتين، 24 جرام ألياف.
+
+#طعمية #أكل_مصري #سعرات_حرارية #دايت #تغذية #فطار_مصري #مطبخ_مصري
+```
+
+---
+
+## Posting
+
+**Post the first one now, not on launch day.** An account with no back catalogue on the
+28th converts nobody, and the algorithm needs a few posts before it knows who to show you
+to. Two videos, two days apart, is enough to not be cold.
+
+Order: the ta'meya one first. It is an argument rather than a tutorial, and arguments
+travel further from a standing start.
+
+**CTA decision, needed before either goes out.** The web app is live and working right
+now, so "link in bio" is honest today. The alternative is "follow along" until the 28th
+and a link after. Recommend the link: 24 accounts already exist and the thing works.
+Whichever is chosen, keep it out of the on-screen text and in the caption, so the video
+does not go stale.
