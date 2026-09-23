@@ -18,6 +18,44 @@ and what the app itself renders.
 
 ---
 
+## 0. The first post: "أرخص بروتين في مصر"
+
+**Rendered. `python social/render_video.py --video protein`.** 25.2s, no filming.
+
+**This is the one to post first, and to pin.** The 95-dishes reel below answers "what is
+this app", which is a question nobody has asked yet. This one makes a claim a person can
+argue with, pays it off with numbers they can check, and lets Molokheya arrive at the end
+as the reason those numbers exist rather than as an announcement.
+
+| beat | |
+|---|---|
+| 0.0 - 3.2s | أرخص بروتين في مصر / مش اللي في بالك |
+| 3.2 - 8.0s | فول مدمس, **25 g protein**, 7.8 جنيه بس |
+| 8.0 - 12.2s | **3.2** جرام بروتين في الجنيه الواحد |
+| 12.2 - 17.6s | Bars: فول مدمس 3.2, فراخ مشوية 1.8, رز باللحمة 0.8 |
+| 17.6 - 21.2s | من 95 أكلة مصرية, **الفول رقم 1** في البروتين بالجنيه |
+| 21.2 - 25.2s | Brand mark and the call to action |
+
+**The comparison is picked to be hard on us, not easy.** The chicken row is the *best*
+chicken dish in the catalogue, not a weak one. Legume-based dishes are excluded from the
+meat row: the first cut put فول باللحمة المفرومة there, which is a ful dish, and so
+compared ful to itself.
+
+**Caption**
+
+```
+أرخص بروتين في مصر مش اللي في بالك.
+فول مدمس: 25 جرام بروتين بـ 7.8 جنيه. يعني 3.2 جرام بروتين في الجنيه.
+فراخ مشوية 1.8. رز باللحمة 0.8.
+من 95 أكلة مصرية حسبناها، الفول رقم 1.
+
+ملوخية: خطة أكل أسبوعية بالتكلفة. ابدأ مجانا، اللينك في البايو.
+
+#فول #أكل_مصري #بروتين #دايت #ميزانية_البيت #توفير #مطبخ_مصري #تغذية
+```
+
+---
+
 ## 0. The first post: "95 أكلة مصرية"
 
 **Rendered. `python social/render_video.py --video intro`.** 26.2s, no filming needed.

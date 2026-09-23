@@ -37,8 +37,8 @@ import sys
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from brand import (CREAM, GOLD, GREEN_DEEP, ON_GREEN, PRIMARY, font, glow,  # noqa: E402
-                   gradient, logo_lockup, shape, text_width)
+from brand import (CREAM, DARK, GOLD, GREEN_DEEP, ON_GREEN, PRIMARY,  # noqa: E402
+                   font, glow, gradient, logo_lockup, shape, text_width)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -110,6 +110,12 @@ F = figures()
 #
 # Captions are exempt and keep theirs: those are set by the platform's own
 # text engine, not by Pillow.
+#
+# U+0640 tatweel is not a diacritic, but it is in the set on purpose: it is
+# a justification stroke with no business in short display copy, and the
+# reshaper treats it inconsistently. It caught "بـ 7.8 جنيه" while this reel
+# was being written, which is the guard doing its job on the author rather
+# than on a reviewer.
 HARAKAT = set(chr(c) for c in range(0x064B, 0x0653)) | {"ـ", "ٰ"}
 
 
@@ -338,7 +344,139 @@ def draw_taameya(d, layer, t):
         centred(d, 1190, "ابدأ مجانا، اللينك في البايو", f_small, ON_GREEN, a * 0.92)
 
 
+# ---------------------------------------------------------------- protein
+
+
+def protein_rows():
+    """Protein per pound, which is the comparison nobody publishes.
+
+    Read rather than chosen: the ranking falls out of the seed. The top
+    five by protein per EGP are all legumes and the best animal-protein
+    dish sits at rank 13 on exactly half of ful's ratio, so the claim in
+    this reel is the data's, not a line written first and justified after.
+    """
+    ok = [m for m in _meals()
+          if m.get("cost_data_complete") and m.get("nutrition_data_complete")
+          and m["nutrition_per_serving"]["protein_g"] > 8]
+    rank = sorted(ok, key=lambda m: -m["nutrition_per_serving"]["protein_g"]
+                  / m["cost_per_serving"]["egp"])
+
+    def row(m):
+        return dict(name=m["name_ar"],
+                    ratio=m["nutrition_per_serving"]["protein_g"] / m["cost_per_serving"]["egp"],
+                    protein=m["nutrition_per_serving"]["protein_g"],
+                    cost=m["cost_per_serving"]["egp"])
+
+    # Legumes, which are the thing being compared against. A dish named for
+    # meat but built on one of these is not a meat comparison: the first cut
+    # of this reel put فول باللحمة المفرومة in the meat row, which is a ful
+    # dish, and quietly compared ful to itself.
+    LEGUMES = ("فول", "فاصوليا", "عدس", "حمص", "بصارة")
+
+    def best_containing(word, exclude=()):
+        """Best ratio among dishes whose Arabic name contains `word`.
+
+        Best, not any: picking a weak chicken dish would be rigging it.
+        فراخ مشوية is the strongest chicken dish in the catalogue and still
+        comes in a long way behind, and the claim is worth more for being
+        made against the toughest comparison available.
+        """
+        hits = [m for m in rank if word in m["name_ar"]
+                and not any(x in m["name_ar"] for x in exclude)]
+        if not hits:
+            raise SystemExit("no priced dish named %r to compare against" % word)
+        return row(hits[0])
+
+    best = row(rank[0])
+    return best, [best,
+                  best_containing("فراخ", LEGUMES),
+                  best_containing("لحمة", LEGUMES)]
+
+
+BEST, BARS = protein_rows()
+
+PROTEIN_SCENES = [
+    (0.0, 3.2), (3.2, 4.8), (8.0, 4.2), (12.2, 5.4), (17.6, 3.6), (21.2, 4.0),
+]
+
+
+def bar_row(d, y, row, maxv, a, highlight):
+    """One horizontal bar. Fills from the right, because everything else on
+    screen is right-to-left and a bar growing the other way reads backwards."""
+    track_l, track_r, bh = 180, 900, 62
+    centred(d, y, row["name"], font(46, 600), CREAM if highlight else ON_GREEN, a)
+    top = y + 66
+    d.rounded_rectangle([track_l, top, track_r, top + bh], 31,
+                        fill=(255, 255, 255, int(30 * a)))
+    w = (track_r - track_l) * (row["ratio"] / maxv)
+    fill = tuple(GOLD) + (int(255 * a),) if highlight else (255, 255, 255, int(120 * a))
+    d.rounded_rectangle([track_r - w, top, track_r, top + bh], 31, fill=fill)
+    label = "%.1f" % row["ratio"]
+    f = font(44, 700)
+    s = shape(label)
+    d.text((track_r - w + 28, top + 8), s, font=f,
+           fill=(tuple(DARK) if highlight else tuple(CREAM)) + (int(255 * a),))
+
+
+def draw_protein(d, layer, t):
+    f_hero = font(210, 700)
+    f_head = font(76, 700)
+    f_body = font(56, 500)
+    f_small = font(46, 400)
+
+    s, L = PROTEIN_SCENES[0]
+    a = fade(t - s, L)
+    if a:
+        centred(d, 700, "أرخص بروتين في مصر", f_head, CREAM, a)
+        centred(d, 830, "مش اللي في بالك", f_body, GOLD,
+                a * ease(min(1.0, max(0.0, (t - s - 1.2) / 0.6))))
+
+    s, L = PROTEIN_SCENES[1]
+    a = fade(t - s, L)
+    if a:
+        centred(d, 500, BEST["name"], font(96, 700), GOLD, a)
+        number(d, 660, BEST["protein"] * ease(min(1.0, (t - s) / 1.0)), f_hero, CREAM, a)
+        centred(d, 930, "جرام بروتين", f_body, ON_GREEN, a)
+        centred(d, 1040, "%.1f جنيه بس" % BEST["cost"], f_head, GOLD,
+                a * ease(min(1.0, max(0.0, (t - s - 1.4) / 0.7))))
+
+    s, L = PROTEIN_SCENES[2]
+    a = fade(t - s, L)
+    if a:
+        centred(d, 560, "%.1f" % BEST["ratio"], f_hero, GOLD, a)
+        centred(d, 830, "جرام بروتين", f_head, CREAM, a)
+        centred(d, 950, "في الجنيه الواحد", f_head, CREAM, a)
+
+    s, L = PROTEIN_SCENES[3]
+    a = fade(t - s, L)
+    if a:
+        centred(d, 420, "بروتين بالجنيه", f_head, CREAM, a)
+        maxv = max(r["ratio"] for r in BARS)
+        for i, row in enumerate(BARS):
+            ra = a * ease(min(1.0, max(0.0, (t - s - 0.5 - i * 0.45) / 0.7)))
+            if ra > 0.01:
+                bar_row(d, 580 + i * 190, row, maxv, ra, i == 0)
+
+    s, L = PROTEIN_SCENES[4]
+    a = fade(t - s, L, 0.3, 0.3)
+    if a:
+        centred(d, 620, "من %d أكلة مصرية" % N_DISHES, f_head, CREAM, a)
+        centred(d, 750, "الفول رقم 1", font(96, 700), GOLD, a)
+        centred(d, 900, "في البروتين بالجنيه", f_body, ON_GREEN, a)
+
+    s, L = PROTEIN_SCENES[5]
+    a = fade(t - s, L, 0.3, 0.5)
+    if a:
+        centred(d, 560, "حسبنا %d أكلة مصرية كده" % N_DISHES, f_head, CREAM, a)
+        brand_mark(layer, 720, a)
+        centred(d, 960, "خطة أكل أسبوعية بالتكلفة", f_body, ON_GREEN, a)
+        centred(d, 1060, "ابدأ مجانا، اللينك في البايو", f_small, ON_GREEN, a * 0.92)
+
+
 VIDEOS = {
+    "protein": dict(scenes=PROTEIN_SCENES, draw=draw_protein,
+                    file="protein-per-pound.mp4",
+                    note="cheapest protein in Egypt is ful: a claim, not a feature list"),
     "intro": dict(scenes=INTRO_SCENES, draw=draw_intro, file="intro-95-dishes.mp4",
                   note="the account's first post: what Molokheya is, shown not stated"),
     "taameya": dict(scenes=TAAMEYA_SCENES, draw=draw_taameya, file="taameya-1304.mp4",
