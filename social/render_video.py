@@ -150,6 +150,14 @@ def fade(t, hold, up=0.35, down=0.35):
     return 1.0
 
 
+def overshoot(t, amount=0.28):
+    """Ease that goes past 1 and settles back. This is most of what makes
+    a beat feel playful rather than corporate: nothing in these reels moves
+    in a straight line any more."""
+    t = max(0.0, min(1.0, t))
+    return 1 + (amount + 1) * pow(t - 1, 3) + amount * pow(t - 1, 2)
+
+
 def centred(d, y, text, f, fill, alpha=1.0):
     if alpha <= 0.01:
         return
@@ -158,6 +166,23 @@ def centred(d, y, text, f, fill, alpha=1.0):
     x = (W - text_width(s, f)) // 2
     col = tuple(fill) + (int(255 * alpha),)
     d.text((x, y), s, font=f, fill=col)
+
+
+def pop(d, y, text, size, weight, fill, a, p, spring=0.42):
+    """Text that springs in past its size and settles.
+
+    Draws around a centre line rather than a top edge, so the scale grows
+    from the middle instead of dragging the baseline down the screen.
+    """
+    if a <= 0.01:
+        return
+    scale = 1.0 if p >= 1.0 else max(0.05, (1 - spring) + spring * overshoot(p) + spring * 0.35 * (1 - overshoot(p)))
+    f = font(max(8, int(size * scale)), weight)
+    assert_no_harakat([text])
+    s = shape(text)
+    box = f.getbbox(s)
+    d.text(((W - text_width(s, f)) // 2, y - (box[3] - box[1]) / 2 - box[1]),
+           s, font=f, fill=tuple(fill) + (int(255 * a),))
 
 
 def number(d, y, value, f, fill, alpha=1.0):
@@ -180,6 +205,31 @@ def brand_mark(layer, y, a):
     mark = mark.crop(box)
     faded = Image.blend(Image.new("RGBA", mark.size, (0, 0, 0, 0)), mark, a)
     layer.alpha_composite(faded, ((W - mark.width) // 2, y))
+
+
+def call_to_action(d, y, a, since=99.0):
+    """The one place any of these videos asks for anything.
+
+    Every reel drives to the waitlist while the stores are still pending.
+    The offer leads, not the ask: "join our waitlist" is a chore and
+    "%d days of Molokheya+, free" is a trade. It is also the same promise
+    landing/index.html makes, so nobody arrives to something different
+    from what the video said.
+
+    `since` is seconds into the beat, used to land the offer a moment
+    after the line above it rather than all at once.
+
+    Shared rather than repeated because a call to action that says four
+    slightly different things across four videos is how a small account
+    stops looking like one voice.
+    """
+    centred(d, y, "سجل في قائمة الانتظار", font(72, 700), CREAM, a)
+    centred(d, y + 108, "%d يوم ملوخية+ مجانا" % WAITLIST_DAYS, font(84, 700), GOLD,
+            a * ease(min(1.0, max(0.0, (since - 0.6) / 0.6))))
+    centred(d, y + 238, "اضغط اللينك في البايو", font(50, 400), ON_GREEN, a * 0.92)
+
+
+CTA_HEIGHT = 300
 
 
 # ---------------------------------------------------------------- intro
@@ -215,7 +265,7 @@ INTRO_SCENES = [(i * TICKER_BEAT, TICKER_BEAT) for i in range(len(DISHES))] + [
     (TICKER_LEN, 3.8),
     (TICKER_LEN + 3.8, 3.8),
     (TICKER_LEN + 7.6, 3.8),
-    (TICKER_LEN + 11.4, 4.0),
+    (TICKER_LEN + 11.4, 4.8),
 ]
 
 
@@ -234,7 +284,8 @@ def draw_intro(d, layer, t):
         a = fade(t - s, TICKER_BEAT, 0.0, 0.0)
         if a:
             centred(d, 560, name, f_dish, CREAM, a)
-            centred(d, 720, "%.1f" % (cost * ease(min(1.0, (t - s) / 0.7))), f_hero, GOLD, a)
+            pop(d, 800, "%.1f" % (cost * ease(min(1.0, (t - s) / 0.6))), 210, 700,
+                GOLD, a, min(1.0, (t - s) / 0.45))
             centred(d, 1000, "جنيه للطبق", f_body, ON_GREEN, a)
 
     n = len(DISHES)
@@ -242,7 +293,7 @@ def draw_intro(d, layer, t):
     s, L = INTRO_SCENES[n]
     a = fade(t - s, L)
     if a:
-        number(d, 620, N_DISHES, f_hero, GOLD, a)
+        pop(d, 700, str(N_DISHES), 240, 700, GOLD, a, min(1.0, (t - s) / 0.6))
         centred(d, 900, "أكلة مصرية", f_head, CREAM, a)
         centred(d, 1020, "عرفنا كل واحدة بتكلف كام", f_body, ON_GREEN, a)
 
@@ -263,17 +314,16 @@ def draw_intro(d, layer, t):
     s, L = INTRO_SCENES[n + 3]
     a = fade(t - s, L, 0.3, 0.5)
     if a:
-        brand_mark(layer, 760, a)
-        centred(d, 1000, "خطة أكل أسبوعية بالتكلفة", f_body, ON_GREEN, a)
-        centred(d, 1100, "ابدأ مجانا، اللينك في البايو", f_small, ON_GREEN, a * 0.92)
+        brand_mark(layer, 620, a)
+        call_to_action(d, 830, a, t - s)
 
 
 # ---------------------------------------------------------------- ta'meya
 
 
 TAAMEYA_SCENES = [
-    (0.0, 3.0), (3.0, 1.8), (4.8, 4.0), (8.8, 4.2),
-    (13.0, 3.2), (16.2, 4.8), (21.0, 3.6),
+    (0.0, 3.0), (3.0, 1.6), (4.6, 3.6), (8.2, 4.2),
+    (12.4, 2.8), (15.2, 5.2), (20.4, 2.4), (22.8, 4.6),
 ]
 
 
@@ -287,14 +337,15 @@ def draw_taameya(d, layer, t):
     s, L = TAAMEYA_SCENES[0]
     a = fade(t - s, L)
     if a:
-        centred(d, 430, "لو حسبت زيت القلي كله", f_head, CREAM, a)
-        number(d, 700, F["naive"] * ease(min(1.0, (t - s) / 1.6)), f_hero, GOLD, a)
+        centred(d, 430, "بتقول الطعمية بتتخن؟", f_head, CREAM, a)
+        n = F["naive"] * ease(min(1.0, (t - s) / 1.4))
+        pop(d, 790, str(int(round(n))), 250, 700, GOLD, a, min(1.0, (t - s) / 0.7))
         centred(d, 1010, "سعرة للطبق", f_body, ON_GREEN, a)
 
     s, L = TAAMEYA_SCENES[1]
     a = fade(t - s, L, 0.25, 0.25)
     if a:
-        centred(d, 830, "بس ده غلط", font(120, 700), GOLD, a)
+        pop(d, 880, "استنى بقى", 130, 700, GOLD, a, min(1.0, (t - s) / 0.5))
 
     s, L = TAAMEYA_SCENES[2]
     a = fade(t - s, L)
@@ -329,19 +380,27 @@ def draw_taameya(d, layer, t):
     s, L = TAAMEYA_SCENES[5]
     a = fade(t - s, L)
     if a:
-        centred(d, 430, "الطعمية الحقيقي", f_head, CREAM, a)
-        p = ease(min(1.0, max(0.0, (t - s - 0.5) / 1.8)))
-        number(d, 680, F["naive"] + (F["corrected"] - F["naive"]) * p, f_hero, GOLD, a)
-        centred(d, 990, "سعرة للطبق", f_body, ON_GREEN, a)
+        centred(d, 400, "الطعمية الحقيقي", f_head, CREAM, a)
+        p = ease(min(1.0, max(0.0, (t - s - 0.5) / 1.6)))
+        val = F["naive"] + (F["corrected"] - F["naive"]) * p
+        pop(d, 740, str(int(round(val))), 250, 700, GOLD, a,
+            min(1.0, max(0.0, (t - s - 0.5) / 0.6)))
+        centred(d, 940, "سعرة للطبق", f_body, ON_GREEN, a)
+        centred(d, 1070, "%d جرام بروتين، %d جرام ألياف" % (F["protein"], F["fiber"]),
+                f_body, CREAM, a * ease(min(1.0, max(0.0, (t - s - 2.4) / 0.6))))
 
+    # The punchline. It is the line people will repeat, which is worth more
+    # than another statistic at the end of a video full of them.
     s, L = TAAMEYA_SCENES[6]
+    a = fade(t - s, L, 0.25, 0.3)
+    if a:
+        pop(d, 760, "الطعمية بريئة", 140, 700, GOLD, a, min(1.0, (t - s) / 0.55))
+
+    s, L = TAAMEYA_SCENES[7]
     a = fade(t - s, L, 0.3, 0.5)
     if a:
-        centred(d, 560, "%d جرام بروتين" % F["protein"], f_head, CREAM, a)
-        centred(d, 690, "%d جرام ألياف" % F["fiber"], f_head, CREAM, a)
-        brand_mark(layer, 880, a)
-        centred(d, 1090, "خطة أكل أسبوعية بالتكلفة", f_body, ON_GREEN, a)
-        centred(d, 1190, "ابدأ مجانا، اللينك في البايو", f_small, ON_GREEN, a * 0.92)
+        brand_mark(layer, 620, a)
+        call_to_action(d, 830, a, t - s)
 
 
 # ---------------------------------------------------------------- launch
@@ -457,11 +516,8 @@ def draw_launch(d, layer, t):
     s, L = LAUNCH_SCENES[4]
     a = fade(t - s, L, 0.35, 0.5)
     if a:
-        scaled_mark(layer, 620, a, size=104)
-        centred(d, 830, "سجل في قائمة الانتظار", f_head, CREAM, a)
-        centred(d, 960, "%d يوم ملوخية+ مجانا" % WAITLIST_DAYS, font(88, 700), GOLD,
-                a * ease(min(1.0, max(0.0, (t - s - 0.7) / 0.6))))
-        centred(d, 1110, "اضغط اللينك في البايو", f_body, ON_GREEN, a * 0.95)
+        scaled_mark(layer, 600, a, size=104)
+        call_to_action(d, 820, a, t - s)
 
 
 # ---------------------------------------------------------------- protein
@@ -516,7 +572,7 @@ def protein_rows():
 BEST, BARS = protein_rows()
 
 PROTEIN_SCENES = [
-    (0.0, 3.2), (3.2, 4.8), (8.0, 4.2), (12.2, 5.4), (17.6, 3.6), (21.2, 4.0),
+    (0.0, 3.6), (3.6, 4.8), (8.4, 3.8), (12.2, 5.4), (17.6, 3.4), (21.0, 4.8),
 ]
 
 
@@ -544,21 +600,27 @@ def draw_protein(d, layer, t):
     f_body = font(56, 500)
     f_small = font(46, 400)
 
+    # The hook builds by knocking out the two obvious answers first, so the
+    # reveal lands as a punchline instead of as a statistic.
     s, L = PROTEIN_SCENES[0]
     a = fade(t - s, L)
     if a:
-        centred(d, 700, "أرخص بروتين في مصر", f_head, CREAM, a)
-        centred(d, 830, "مش اللي في بالك", f_body, GOLD,
-                a * ease(min(1.0, max(0.0, (t - s - 1.2) / 0.6))))
+        centred(d, 620, "أرخص بروتين في مصر", f_head, CREAM, a)
+        centred(d, 780, "مش الفراخ", font(84, 700), ON_GREEN,
+                a * ease(min(1.0, max(0.0, (t - s - 0.9) / 0.4))))
+        centred(d, 900, "ولا اللحمة", font(84, 700), ON_GREEN,
+                a * ease(min(1.0, max(0.0, (t - s - 1.7) / 0.4))))
 
     s, L = PROTEIN_SCENES[1]
     a = fade(t - s, L)
     if a:
-        centred(d, 500, BEST["name"], font(96, 700), GOLD, a)
-        number(d, 660, BEST["protein"] * ease(min(1.0, (t - s) / 1.0)), f_hero, CREAM, a)
-        centred(d, 930, "جرام بروتين", f_body, ON_GREEN, a)
-        centred(d, 1040, "%.1f جنيه بس" % BEST["cost"], f_head, GOLD,
-                a * ease(min(1.0, max(0.0, (t - s - 1.4) / 0.7))))
+        pop(d, 540, BEST["name"], 118, 700, GOLD, a, min(1.0, (t - s) / 0.55))
+        n = BEST["protein"] * ease(min(1.0, max(0.0, (t - s - 0.4) / 1.0)))
+        pop(d, 760, str(int(round(n))), 210, 700, CREAM, a,
+            min(1.0, max(0.0, (t - s - 0.4) / 0.6)))
+        centred(d, 920, "جرام بروتين", f_body, ON_GREEN, a)
+        pop(d, 1060, "%.1f جنيه بس" % BEST["cost"], 84, 700, GOLD, a,
+            min(1.0, max(0.0, (t - s - 1.6) / 0.5)))
 
     s, L = PROTEIN_SCENES[2]
     a = fade(t - s, L)
@@ -581,16 +643,14 @@ def draw_protein(d, layer, t):
     a = fade(t - s, L, 0.3, 0.3)
     if a:
         centred(d, 620, "من %d أكلة مصرية" % N_DISHES, f_head, CREAM, a)
-        centred(d, 750, "الفول رقم 1", font(96, 700), GOLD, a)
-        centred(d, 900, "في البروتين بالجنيه", f_body, ON_GREEN, a)
+        pop(d, 810, "الفول رقم 1", 116, 700, GOLD, a, min(1.0, (t - s) / 0.55))
+        centred(d, 920, "في البروتين بالجنيه", f_body, ON_GREEN, a)
 
     s, L = PROTEIN_SCENES[5]
     a = fade(t - s, L, 0.3, 0.5)
     if a:
-        centred(d, 560, "حسبنا %d أكلة مصرية كده" % N_DISHES, f_head, CREAM, a)
-        brand_mark(layer, 720, a)
-        centred(d, 960, "خطة أكل أسبوعية بالتكلفة", f_body, ON_GREEN, a)
-        centred(d, 1060, "ابدأ مجانا، اللينك في البايو", f_small, ON_GREEN, a * 0.92)
+        brand_mark(layer, 620, a)
+        call_to_action(d, 830, a, t - s)
 
 
 VIDEOS = {

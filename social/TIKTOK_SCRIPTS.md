@@ -18,6 +18,39 @@ and what the app itself renders.
 
 ---
 
+## All four end the same way, on the waitlist
+
+`call_to_action()` in `render_video.py` is the only place any reel asks for anything:
+
+```
+سجل في قائمة الانتظار
+90 يوم ملوخية+ مجانا
+اضغط اللينك في البايو
+```
+
+Shared rather than repeated, because a call to action that says four slightly different
+things across four videos is how a small account stops sounding like one voice. The 90 is
+read from `waitlistGrantDays` in `firestore_service.dart` at render time, and it is the
+same promise `landing/index.html` makes.
+
+**Everything drives to the waitlist while the stores are pending**, not to the live web
+app. That is a deliberate trade: a signup is worth less than a user today, but it is
+worth more than a user who arrives, finds no Play listing, and leaves.
+
+## They are meant to be fun, not a report
+
+The numbers were always the point; the delivery was not. What changed:
+
+- **Nothing moves in a straight line.** `pop()` springs text in past its size and lets it
+  settle, `overshoot()` supplies the curve. Every hero number and punchline uses it.
+- **Hooks are questions or setups, not statements.** "بتقول الطعمية بتتخن؟" rather than
+  "لو حسبت زيت القلي كله". "مش الفراخ / ولا اللحمة" knocks out the obvious answers before
+  the reveal, so ful lands as a punchline instead of a statistic.
+- **Each one has a line to repeat.** الطعمية بريئة is worth more than another number at
+  the end of a video full of them.
+
+---
+
 ## Launch teaser
 
 **Rendered. `python social/render_video.py --video launch`.** 19.4s, no filming.
