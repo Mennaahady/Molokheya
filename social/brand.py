@@ -54,12 +54,22 @@ ON_GREEN = (224, 236, 225)     # soft cream for body text on the green surfaces
 HAIRLINE = (226, 216, 200)
 
 # One green stepped through lightness, per the brand doc. Not five hues.
+# Every category is the brand green. A five tone scale was built and
+# dropped because it read as five different greens on a phone, and
+# categories are told apart by their labels rather than by colour. See
+# app/lib/core/theme/app_theme.dart, where categoryBreakfast through
+# categoryDessert are all primaryGreen.
+#
+# This dict kept the dropped ramp long after the app abandoned it. Nothing
+# read it, so nothing was visibly wrong until dish_cards.py reached for it
+# on 2026-09-26 and put five greens back on 95 cards. Kept rather than
+# deleted so a lookup still answers, and now it answers correctly.
 CATEGORY_COLOR = {
-    "breakfast": (26, 116, 64),   # #1A7440
-    "mainDish": (23, 100, 55),    # #176437
-    "side": (19, 83, 46),         # #13532E
-    "soupStew": (15, 66, 37),     # #0F4225
-    "dessert": (11, 50, 28),      # #0B321C
+    "breakfast": PRIMARY,
+    "mainDish": PRIMARY,
+    "side": PRIMARY,
+    "soupStew": PRIMARY,
+    "dessert": PRIMARY,
 }
 
 RADIUS_CARD = 20

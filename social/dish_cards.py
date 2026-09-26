@@ -29,8 +29,7 @@ import sys
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from brand import (CATEGORY_COLOR, DARK, GOLD, GREEN_TEXT, MUTED,  # noqa: E402
-                   font, shape, text_width)
+from brand import DARK, GOLD, GREEN_TEXT, PRIMARY, font, shape, text_width  # noqa: E402
 from promo_layouts import THEMES  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -61,12 +60,12 @@ def card(meal):
     img = Image.new("RGB", (W, H), PAL["solid"])
     d = ImageDraw.Draw(img)
 
-    cat = meal.get("category", "")
-    accent = CATEGORY_COLOR.get(cat, GREEN_TEXT) if isinstance(CATEGORY_COLOR, dict) else GREEN_TEXT
-
-    # A category rule down the leading edge, mirroring the coloured stripe
-    # the app's own meal_card.dart already draws.
-    d.rectangle([0, 0, 14, H], fill=accent)
+    # The stripe down the leading edge mirrors the one meal_card.dart
+    # already draws, and it is the brand green for every category. A
+    # five tone category ramp was built and dropped for reading as five
+    # different greens on a phone; the first cut of these cards pulled it
+    # back out of brand.py and put it on all 95.
+    d.rectangle([0, 0, 14, H], fill=PRIMARY)
 
     # Arabic name is the headline: this is an Egyptian app and the dish is
     # what someone is looking for.
