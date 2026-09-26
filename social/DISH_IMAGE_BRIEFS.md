@@ -21,10 +21,33 @@ Midjourney-, DALL-E- and Stable-Diffusion-style models all accept.
 
 | Dish | Confidence | Why |
 |---|---|---|
-| Ful medames | **High** | Extensively documented; the oil-sheen signature is in the skill's reference directly |
-| Ta'meya | **High, after a search** | Not in the reference files. Searched, and the green interior is confirmed across several sources. See the note below, which matters |
-| Bamia bil zeit | **High** | Okra's cooked colour and gloss are in the reference |
-| Shorbet loubia bayda | **Medium-high** | White beans' cooked appearance is in the reference; the exact broth colour for this specific recipe is reasoned from its tomato-to-water ratio rather than confirmed against photos |
+| Ful medames | **High, photos checked** | Reference plus a pass over real photographs on 2026-09-26, which corrected the colour |
+| Ta'meya | **High, photos checked** | Not in the reference files. Searched, then looked at photographs, which corrected the shape and crust colour |
+| Bamia bil zeit | **High, photos checked** | Photographs corrected this one the most: the sauce is far looser and the pods far greener than the reference alone implied |
+| Shorbet loubia bayda | **Medium** | The only one NOT checked against photographs. Broth colour is still reasoned from the tomato-to-water ratio, so treat its result with more suspicion than the other three |
+
+
+## Checked against photographs, 2026-09-26
+
+The first cut of these briefs was written from the skill's reference files and
+one text search. Looking at real photographs afterwards corrected three of the
+four, which is worth recording because every correction was a plausible-sounding
+detail that was simply wrong:
+
+| Dish | Was | Actually |
+|---|---|---|
+| Ful medames | "matte olive-brown mash" | Warm reddish-brown, and the beans stay **largely whole** in a thick liquor far more often than mashed smooth |
+| Ta'meya | "flat round patties", "deep golden-brown" | **Thick and domed**, closer to a puck than a disc, and the crust is **darker**, brown to nearly mahogany at the ridges |
+| Bamia bil zeit | "thick matte brick-red sauce", pods "darker olive-green" | The sauce is **loose and brothy**, orange-red rather than brick, and the pods stay **distinctly green** against it. That green-against-red contrast is the dish's whole look, and a thick dark sauce loses it |
+
+Also observed and worth keeping: Egyptian okra pods are **small**, and the
+whole trimmed pod reads almost like a little green torpedo. Ful is very often
+served in a dark or black bowl, with a lemon slice laid on top rather than a
+wedge at the side.
+
+**Sesame stays off the ta'meya**, against what the photographs show. Most real
+ta'meya is sesame-crusted and the search said so too, but this app's recipe has
+no sesame in it, and the photo sits directly above that ingredient list.
 
 ---
 
@@ -32,26 +55,27 @@ Midjourney-, DALL-E- and Stable-Diffusion-style models all accept.
 
 `fava_beans_dried, garlic, lemon, vegetable_oil, cumin, salt, tomato, parsley`
 
-**Visual description.** A small round bowl of slow-cooked dried fava beans,
-part-mashed so some beans stay whole and recognisable while the rest has
-collapsed into a dense, matte olive-brown mash. A visible pool and sheen of
-oil sits on the surface, which is the single most recognisable signature of
-this dish. Scattered over it are finely chopped fresh parsley and small
-pieces of raw red tomato, with a lemon wedge on the rim. Torn baladi bread
-sits beside the bowl, because this is eaten by scooping rather than with a
-fork and a shot without bread reads as incomplete.
+**Visual description.** A dark round bowl of slow-cooked dried fava beans in a
+warm reddish-brown liquor. Most of the beans are still whole and holding their
+shape, with only some broken down — this is not a smooth mash, which is the
+detail photographs corrected. A pool and sheen of oil sits on the surface,
+the single most recognisable signature of the dish. Scattered over it are
+finely chopped fresh parsley and small pieces of raw red tomato, with a thin
+slice of lemon laid on top. Torn baladi bread sits beside the bowl, because
+this is eaten by scooping rather than with a fork and a shot without bread
+reads as incomplete.
 
 **Prompt.**
 
-> Photorealistic food photography of Egyptian ful medames: a small round
-> ceramic bowl of slow-cooked dried fava beans, partly mashed so some beans
-> remain whole against a dense matte olive-brown mash, with a glossy pool of
-> vegetable oil sitting on the surface. Scattered with finely chopped bright
-> green parsley and small pieces of fresh red tomato, a lemon wedge resting
-> on the rim. Torn rounds of pale golden baladi bread beside the bowl on a
-> worn wooden kitchen table, early morning light from a window, shot at a
-> 45-degree angle. A few crumbs of bread and one stray drip of oil on the
-> table, the parsley scattered unevenly rather than arranged.
+> Photorealistic food photography of Egyptian ful medames: a dark ceramic bowl
+> of slow-cooked dried fava beans in a thick warm reddish-brown liquor, most
+> of the beans still whole and holding their shape rather than mashed smooth,
+> with a glossy pool of vegetable oil on the surface. Scattered with finely
+> chopped bright green parsley and small pieces of fresh red tomato, a thin
+> slice of lemon laid on top. Torn rounds of pale golden baladi bread beside
+> the bowl on a worn wooden kitchen table, early morning light from a window,
+> shot at a 45-degree angle. A few crumbs of bread and one stray drip of oil
+> on the table, the parsley scattered unevenly rather than arranged.
 
 ---
 
@@ -72,24 +96,26 @@ green here comes from parsley, dill and fresh coriander, and the surface is
 plain fried crust. A sesame-coated photo would contradict the ingredient list
 a user is reading directly beneath it.
 
-**Visual description.** Several deep golden-brown fried patties, flatter and
-wider than a falafel ball, with a craggy irregular crust. One is broken open
-in the foreground to show the interior: airy, soft, and a striking bright
-herb-green, flecked with darker pieces of parsley, dill and coriander. No
-sesame on the outside. Served on a plate with baladi bread, a wedge of lemon
-and a little salad of tomato.
+**Visual description.** Several thick, domed fried rounds, closer to a puck
+than a flat disc, with a craggy irregular crust that is dark brown and nearly
+mahogany where the ridges caught the oil. One is broken open in the foreground
+to show the interior: airy, soft, and a striking bright herb-green, flecked
+with darker pieces of parsley, dill and coriander. No sesame on the outside.
+Served on a plate with baladi bread, a wedge of lemon and a little salad of
+tomato.
 
 **Prompt.**
 
 > Photorealistic food photography of Egyptian ta'meya, the fava bean falafel:
-> several flat round patties, deep golden-brown with a craggy, uneven fried
-> crust and no sesame coating, piled on a simple plate. One patty broken open
-> in the foreground revealing a soft, airy, vivid bright green interior
-> flecked with chopped parsley, dill and fresh coriander. Not chickpea
-> falafel: the inside must be green, not beige. Torn baladi bread, a lemon
-> wedge and a few slices of fresh tomato alongside, on a worn kitchen table
-> in warm natural light, 45-degree angle. Slightly uneven patty sizes and a
-> scatter of fried crumbs on the plate.
+> several thick domed rounds, closer to a puck than a flat disc, with a craggy
+> uneven fried crust that is deep brown to nearly mahogany at the ridges, and
+> no sesame coating anywhere, piled on a simple plate. One broken open in the
+> foreground revealing a soft, airy, vivid bright green interior flecked with
+> chopped parsley, dill and fresh coriander. Not chickpea falafel: the inside
+> must be green, not beige. Torn baladi bread, a lemon wedge and a few slices
+> of fresh tomato alongside, on a worn kitchen table in warm natural light,
+> 45-degree angle. Slightly uneven sizes and a scatter of fried crumbs on the
+> plate.
 
 ---
 
@@ -98,26 +124,23 @@ and a little salad of tomato.
 `okra, tomato, onion, garlic, tomato_paste, vegetable_oil, coriander_ground,
 salt, chili_flakes`
 
-**Visual description.** Whole small okra pods, stems trimmed but pods left
-closed, sitting in a thick brick-red tomato sauce in a shallow bowl. The pods
-have gone from matte medium-green to a darker olive-green and look glossy and
-slightly wrinkled from stewing, and they hold their shape rather than
-collapsing. The sauce is dense and matte rather than watery, deepened with
-tomato paste to a rust-red, pooling around the pods. A small separate mound
-of plain white rice sits beside it rather than mixed in, which is how stewed
-dishes are served here.
+**Visual description.** Many small whole okra pods, stem ends trimmed to a
+neat cone and the pods left closed, sitting half-submerged in a loose, brothy
+orange-red tomato sauce in a wide shallow pot. The pods stay distinctly green
+and glossy against the red, which is the contrast the whole dish reads on, and
+they hold their shape rather than collapsing. Chopped coriander over the top.
 
 **Prompt.**
 
-> Photorealistic food photography of Egyptian bamia bil zeit: whole small
-> okra pods with trimmed stems, stewed until darker olive-green, glossy and
-> slightly wrinkled but still holding their shape, sitting in a thick matte
-> brick-red tomato and garlic sauce that pools around them in a shallow
-> ceramic bowl. A small separate mound of plain white rice beside it on the
-> same plate, not mixed in. A scattering of chili flakes visible on the
-> surface of the sauce. Worn wooden table, warm natural light, overhead
-> angle. The sauce ladled slightly unevenly, one pod resting against the rim
-> of the bowl.
+> Photorealistic food photography of Egyptian bamia bil zeit: many small whole
+> okra pods with their stem ends trimmed to a neat cone, each one like a
+> little green torpedo, staying distinctly green and glossy while sitting
+> half-submerged in a loose, brothy orange-red tomato and garlic sauce, served
+> in a wide shallow cooking pot. The green pods against the red sauce is the
+> contrast the dish reads on. Chopped fresh coriander and a scattering of
+> chili flakes over the surface. Worn wooden table, warm natural light,
+> overhead angle. The sauce ladled slightly unevenly, one pod resting against
+> the rim of the pot.
 
 ---
 
