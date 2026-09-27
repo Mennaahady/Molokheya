@@ -5,7 +5,7 @@
     python tools/dish_art/generate.py --all
     python tools/dish_art/generate.py --sheet        # one contact sheet
 
-Writes 600x600 SVGs to landing/assets/dishes/, a few KB each.
+Writes 900x900 SVGs to landing/assets/dishes/.
 
 WHY VECTOR AND NOT PHOTOGRAPHY
 ------------------------------
@@ -45,11 +45,16 @@ import os
 import random
 import re
 import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from style import (TAU, Shapes, e, shade, closed, blob, piece, gloss, lump,
+                   scatter, grid)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "landing", "assets", "dishes")
-W = H = 600
-CX = CY = 300
+W = H = 900
+CX = CY = 450
 
 
 def palette():
@@ -73,16 +78,17 @@ P = palette()
 # theme: they are what the food looks like. Kept together so the whole set
 # can be tuned at once.
 FOOD = {
-    "rice": "#F7EFD9", "rice_dark": "#E8DCBE",
+    "rice": "#FBF5E6", "rice_dark": "#CDB88C",
     "lentil": "#6E5A33", "chickpea": "#E3C88A", "pasta": "#EFD79E",
     "sauce": "#C1432A", "sauce_light": "#D9603F", "tomato": "#CE3B24",
-    "fava": "#8A7442", "bean_white": "#EFE6CE",
+    "fava": "#7E6435", "bean_white": "#EFE6CE",
     "greens": "#3E7A42", "greens_dark": "#2E5C31", "herb": "#4E9A4E",
     "meat": "#7A4A2C", "meat_dark": "#5E3720", "chicken": "#D9B877",
     "onion_fried": "#C98A3C", "egg_white": "#FDF8EC", "yolk": "#E9A72C",
     "bread": "#E4C48E", "nut": "#C8A46B", "milk": "#F6EFE1",
     "syrup": "#B9772C", "aubergine": "#4A3352", "okra": "#5E8C3A",
     "potato": "#E0C288", "cheese": "#F3ECD8", "fish": "#E2D5BC",
+    "pastry": "#E3D0A8",
 }
 
 # Which painter runs for which seed ingredient. Anything not listed is not
@@ -134,6 +140,16 @@ def assert_ids_exist():
     ghosts = sorted(set(PAINTERS) - set(ING))
     if ghosts:
         raise SystemExit("painter ids not present in the seed: %s" % ", ".join(ghosts))
+    # A DISH_ART key nobody can match is the same silent failure one level up:
+    # the override never fires and the dish quietly falls back to assembly.
+    absent = sorted(set(DISH_ART) - {m["id"] for m in MEALS})
+    if absent:
+        raise SystemExit("DISH_ART ids not present in the seed: %s" % ", ".join(absent))
+    buried = ["%s: %s hides what is listed before it" % (k, c)
+              for k, v in sorted(DISH_ART.items())
+              for i, c in enumerate(v) if c in COVERS and i > 0]
+    if buried:
+        raise SystemExit("DISH_ART draws in order, so: " + "; ".join(buried))
 
 # Dishes whose FORM is not their ingredient list, exactly as with the photo
 # prompts. Ta'meya's ingredients are fava beans and herbs, so assembly drew
@@ -152,7 +168,7 @@ DISH_ART = {
     "koshari":           ["grains", "dots", "tubes", "rounds", "sauce_small", "slivers"],
     "ful_medames":       ["beans", "sauce_small", "herbs"],
     "bessara":           ["puree_green", "slivers"],
-    "hawawshi":          ["bread_round"],
+    "hawawshi":          ["bread_stuffed"],
     "fiteer_meshaltet":  ["bread_round"],
     "kunafa_bel_ashta":  ["strands_gold", "nuts"],
     "kunafa_bil_mikassarat": ["strands_gold", "nuts"],
@@ -163,11 +179,26 @@ DISH_ART = {
     "mehalabiya_bel_asal": ["milk_base", "nuts"],
     "balouza":           ["milk_base", "nuts"],
     "roz_bel_laban":     ["milk_base", "grains", "nuts"],
-    "macarona_bechamel": ["tubes", "milk_base", "mince"],
+    "macarona_bechamel": ["milk_base", "tubes", "mince"],
+    "kofta_meshwiya":    ["grains", "skewers", "herbs"],
+    "shorbet_ads":       ["puree_gold", "flecks"],
 }
+
+# Painters that fill the whole dish. Anything drawn before one of these is
+# invisible, so they belong first in a DISH_ART list or not at all.
+COVERS = {"milk_base", "puree_green", "puree_gold", "crumb", "sauce_pool",
+          "bread_round", "bread_stuffed"}
 
 DEEP_BOWL = {"soupStew"}
 FLAT_PLATE = {"side", "dessert"}
+
+
+def xml_text(s):
+    """Escape a dish name for an attribute. "Sayadeya (Fish & Rice)" made
+    the whole file invalid XML and the browser just showed a broken-image
+    icon, with no error anywhere - so validate_all() now parses every one."""
+    return (s.replace("&", "&amp;").replace("<", "&lt;")
+             .replace(">", "&gt;").replace('"', "&quot;"))
 
 
 def seed_file(name):
@@ -181,286 +212,639 @@ MEALS = [m for m in seed_file("meals.json")
 ING = {i["id"]: i for i in seed_file("ingredients.json")}
 
 
-# ---------------------------------------------------------------- helpers
+# ------------------------------------------------------------------ staging
+# The tabletop the reference style got right: cream cloth, a napkin corner, a
+# rimmed plate with a shadow under it, one small side bowl and one accent.
+# Keeping that composition is deliberate - it is the part of the reference
+# that worked. What changes is what goes ON the plate.
+#
+# Savoury dishes get the brand green rim, desserts get the gold one. That is
+# the whole Molokheya personalisation and it costs nothing: the set reads as
+# one family, and the sweet half is visibly its own thing.
 
-def ring_points(rng, n, r_min, r_max):
-    """Points scattered inside the food area, never on the rim."""
-    pts = []
-    for _ in range(n):
-        a = rng.uniform(0, math.tau)
-        r = math.sqrt(rng.uniform(0, 1)) * (r_max - r_min) + r_min
-        pts.append((CX + math.cos(a) * r, CY + math.sin(a) * r))
-    return pts
+TABLE = "#EDE6D8"
+ACCENTS = {"breakfast": "bread", "mainDish": "lemon", "soupStew": "spoon",
+           "side": "chilli", "dessert": "sprig"}
+
+SOFT = ('<filter id="soft" x="-20%" y="-20%" width="140%" height="140%">'
+        '<feGaussianBlur stdDeviation="9"/></filter>')
 
 
-def e(x):
-    return ("%.1f" % x).rstrip("0").rstrip(".")
+def napkin(col):
+    """Folded cloth in the top-left corner, with a dashed stitch inset."""
+    d = closed([(-40, -40), (238, -40), (176, 176), (-40, 230)])
+    return ('<g opacity="0.88"><path d="%s" fill="%s"/>'
+            '<path d="%s" fill="none" stroke="#FFFFFF" stroke-width="3" '
+            'stroke-dasharray="12 10" opacity="0.55" '
+            'transform="translate(22 22) scale(0.84)"/></g>' % (d, col, d))
 
 
-# Each painter returns SVG for one ingredient's contribution. They take the
-# seeded rng so a dish is stable across runs, and a radius budget so a small
-# plate does not get a bowl's worth of rice.
-def paint(kind, rng, r):
-    g = []
-    if kind == "grains":
-        for x, y in ring_points(rng, 46, 0, r * 0.88):
-            g.append('<ellipse cx="%s" cy="%s" rx="7" ry="3.2" fill="%s" transform="rotate(%d %s %s)"/>'
-                     % (e(x), e(y), FOOD["rice"], rng.randint(0, 179), e(x), e(y)))
-    elif kind == "dots":
-        for x, y in ring_points(rng, 40, 0, r * 0.85):
-            g.append('<circle cx="%s" cy="%s" r="4.6" fill="%s"/>' % (e(x), e(y), FOOD["lentil"]))
-    elif kind == "dots_dark":
-        for x, y in ring_points(rng, 16, 0, r * 0.8):
-            g.append('<ellipse cx="%s" cy="%s" rx="6" ry="4.5" fill="%s"/>' % (e(x), e(y), FOOD["syrup"]))
-    elif kind == "rounds":
-        for x, y in ring_points(rng, 18, 0, r * 0.82):
-            g.append('<circle cx="%s" cy="%s" r="9" fill="%s" stroke="%s" stroke-width="1.5"/>'
-                     % (e(x), e(y), FOOD["chickpea"], FOOD["lentil"]))
-    elif kind == "tubes":
-        for x, y in ring_points(rng, 20, 0, r * 0.8):
-            a = rng.randint(0, 179)
-            g.append('<rect x="%s" y="%s" width="26" height="13" rx="6.5" fill="%s" stroke="%s" '
-                     'stroke-width="1.6" transform="rotate(%d %s %s)"/>'
-                     % (e(x - 13), e(y - 6.5), FOOD["pasta"], FOOD["onion_fried"], a, e(x), e(y)))
-    elif kind == "beans":
-        for x, y in ring_points(rng, 34, 0, r * 0.85):
-            a = rng.randint(0, 179)
-            g.append('<ellipse cx="%s" cy="%s" rx="11" ry="7.5" fill="%s" stroke="%s" stroke-width="1.4" '
-                     'transform="rotate(%d %s %s)"/>' % (e(x), e(y), FOOD["fava"], FOOD["meat_dark"], a, e(x), e(y)))
-    elif kind == "beans_pale":
-        for x, y in ring_points(rng, 30, 0, r * 0.85):
-            a = rng.randint(0, 179)
-            g.append('<ellipse cx="%s" cy="%s" rx="12" ry="8" fill="%s" stroke="%s" stroke-width="1.4" '
-                     'transform="rotate(%d %s %s)"/>' % (e(x), e(y), FOOD["bean_white"], FOOD["chickpea"], a, e(x), e(y)))
-    elif kind == "pods":
-        for x, y in ring_points(rng, 16, 0, r * 0.78):
-            a = rng.randint(0, 359)
-            g.append('<g transform="rotate(%d %s %s)"><path d="M%s %s l0 -34 q9 -9 9 -17 q-9 5 -9 5 q0 0 -9 -5 q0 8 9 17 z" '
-                     'fill="%s" stroke="%s" stroke-width="1.6"/></g>'
-                     % (a, e(x), e(y), e(x), e(y + 17), FOOD["okra"], FOOD["greens_dark"]))
-    elif kind in ("cubes_dark", "cubes_pale", "cubes_green", "cubes_orange"):
-        col = {"cubes_dark": FOOD["aubergine"], "cubes_pale": FOOD["potato"],
-               "cubes_green": FOOD["okra"], "cubes_orange": "#D98B3A"}[kind]
-        for x, y in ring_points(rng, 14, 0, r * 0.8):
-            a = rng.randint(0, 89)
-            g.append('<rect x="%s" y="%s" width="22" height="20" rx="5" fill="%s" '
-                     'transform="rotate(%d %s %s)"/>' % (e(x - 11), e(y - 10), col, a, e(x), e(y)))
-    elif kind == "slivers":
-        for x, y in ring_points(rng, 22, r * 0.15, r * 0.7):
-            a = rng.randint(0, 359)
-            g.append('<path d="M%s %s q14 -8 26 0" fill="none" stroke="%s" stroke-width="5" '
-                     'stroke-linecap="round" transform="rotate(%d %s %s)"/>'
-                     % (e(x - 13), e(y), FOOD["onion_fried"], a, e(x), e(y)))
-    elif kind == "mince":
-        for x, y in ring_points(rng, 40, 0, r * 0.8):
-            g.append('<circle cx="%s" cy="%s" r="5.5" fill="%s"/>'
-                     % (e(x), e(y), rng.choice([FOOD["meat"], FOOD["meat_dark"]])))
-    elif kind == "chunks":
-        for x, y in ring_points(rng, 11, 0, r * 0.72):
-            a = rng.randint(0, 89)
-            g.append('<rect x="%s" y="%s" width="30" height="26" rx="8" fill="%s" stroke="%s" '
-                     'stroke-width="1.8" transform="rotate(%d %s %s)"/>'
-                     % (e(x - 15), e(y - 13), FOOD["meat"], FOOD["meat_dark"], a, e(x), e(y)))
-    elif kind == "poultry":
-        g.append('<ellipse cx="%s" cy="%s" rx="86" ry="62" fill="%s" stroke="%s" stroke-width="3"/>'
-                 % (e(CX), e(CY - 10), FOOD["chicken"], FOOD["onion_fried"]))
-        g.append('<path d="M%s %s q40 -26 80 0" fill="none" stroke="%s" stroke-width="3" opacity="0.5"/>'
-                 % (e(CX - 40), e(CY - 20), FOOD["onion_fried"]))
-    elif kind == "fillet":
-        g.append('<rect x="%s" y="%s" width="180" height="96" rx="26" fill="%s" stroke="%s" stroke-width="3"/>'
-                 % (e(CX - 90), e(CY - 48), FOOD["fish"], FOOD["nut"]))
+def side_bowl(x, y, r, fill, rim):
+    """A small dish off to the side, so the plate is not alone on the cloth."""
+    return ('<g><ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="#1B1B1B" opacity="0.10"/>'
+            '<circle cx="%s" cy="%s" r="%s" fill="#FFFFFF"/>'
+            '<circle cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-width="3.4"/>'
+            '<circle cx="%s" cy="%s" r="%s" fill="%s"/>%s</g>'
+            % (e(x + 5), e(y + 8), e(r), e(r * 0.94),
+               e(x), e(y), e(r),
+               e(x), e(y), e(r * 0.8), rim,
+               e(x), e(y), e(r * 0.68), fill,
+               gloss(x - r * 0.3, y - r * 0.34, r * 0.28, r * 0.15, -35, 0.34)))
+
+
+def accent(kind, rng, x, y, sh):
+    """One small drawn thing beside the plate."""
+    if kind == "lemon":
+        g = [piece(blob(rng, x, y, 46, 0.04, 11, 0.6), "#EFCB46", 3)]
+        g.append('<path d="M%s %s a46 27 0 0 0 92 0Z" fill="#FBEFA8"/>'
+                 % (e(x - 46), e(y)))
         for i in range(4):
-            g.append('<path d="M%s %s q18 10 0 20" fill="none" stroke="%s" stroke-width="2.4" opacity="0.6"/>'
-                     % (e(CX - 60 + i * 34), e(CY - 22), FOOD["nut"]))
-    elif kind == "shrimp":
-        for x, y in ring_points(rng, 9, 0, r * 0.7):
-            a = rng.randint(0, 359)
-            g.append('<path d="M%s %s a16 16 0 1 1 -0.1 0" fill="none" stroke="#E08A5E" stroke-width="9" '
-                     'stroke-linecap="round" transform="rotate(%d %s %s)"/>' % (e(x), e(y - 14), a, e(x), e(y)))
-    elif kind == "egg":
-        for x, y in ring_points(rng, 3, 0, r * 0.5):
-            g.append('<circle cx="%s" cy="%s" r="40" fill="%s"/>' % (e(x), e(y), FOOD["egg_white"]))
-            g.append('<circle cx="%s" cy="%s" r="17" fill="%s"/>' % (e(x), e(y), FOOD["yolk"]))
-    elif kind == "patties":
-        for x, y in ring_points(rng, 7, 0, r * 0.62):
-            a = rng.randint(0, 179)
-            g.append('<g transform="rotate(%d %s %s)">'
-                     '<ellipse cx="%s" cy="%s" rx="46" ry="42" fill="%s" stroke="%s" stroke-width="3"/>'
-                     '<ellipse cx="%s" cy="%s" rx="30" ry="26" fill="%s" opacity="0.9"/></g>'
-                     % (a, e(x), e(y), e(x), e(y), FOOD["onion_fried"], FOOD["meat_dark"],
-                        e(x), e(y), FOOD["herb"]))
-    elif kind == "bread_round":
-        g.append('<circle cx="%s" cy="%s" r="%s" fill="%s" stroke="%s" stroke-width="4"/>'
-                 % (e(CX), e(CY), e(r * 0.82), FOOD["bread"], FOOD["nut"]))
-        for x, y in ring_points(rng, 14, 0, r * 0.66):
-            g.append('<circle cx="%s" cy="%s" r="%s" fill="%s" opacity="0.55"/>'
-                     % (e(x), e(y), e(rng.uniform(5, 11)), FOOD["syrup"]))
-        g.append('<path d="M%s %s a%s %s 0 0 1 %s 0" fill="none" stroke="%s" stroke-width="5" opacity="0.7"/>'
-                 % (e(CX - r * 0.5), e(CY), e(r * 0.5), e(r * 0.5), e(r * 1.0), FOOD["nut"]))
-    elif kind == "sauce_small":
-        g.append('<circle cx="%s" cy="%s" r="%s" fill="%s" opacity="0.92"/>'
-                 % (e(CX + 6), e(CY - 4), e(r * 0.38), FOOD["sauce"]))
-    elif kind == "sauce_pool":
-        g.append('<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (e(CX), e(CY), e(r * 0.46), FOOD["sauce"]))
-        g.append('<circle cx="%s" cy="%s" r="%s" fill="%s" opacity="0.55"/>'
-                 % (e(CX + 8), e(CY - 6), e(r * 0.33), FOOD["sauce_light"]))
-    elif kind == "puree_green":
-        g.append('<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (e(CX), e(CY), e(r * 0.94), FOOD["greens"]))
-        g.append('<circle cx="%s" cy="%s" r="%s" fill="%s" opacity="0.45"/>'
-                 % (e(CX - 10), e(CY - 12), e(r * 0.6), FOOD["herb"]))
-    elif kind == "herbs":
-        for x, y in ring_points(rng, 30, 0, r * 0.9):
-            a = rng.randint(0, 179)
-            g.append('<ellipse cx="%s" cy="%s" rx="6" ry="3" fill="%s" transform="rotate(%d %s %s)"/>'
-                     % (e(x), e(y), FOOD["herb"], a, e(x), e(y)))
-    elif kind == "flecks":
-        for x, y in ring_points(rng, 20, 0, r * 0.85):
-            g.append('<circle cx="%s" cy="%s" r="2.8" fill="%s"/>' % (e(x), e(y), FOOD["meat_dark"]))
-    elif kind == "nuts":
-        for x, y in ring_points(rng, 16, 0, r * 0.75):
-            a = rng.randint(0, 179)
-            g.append('<ellipse cx="%s" cy="%s" rx="9" ry="6" fill="%s" stroke="%s" stroke-width="1.3" '
-                     'transform="rotate(%d %s %s)"/>' % (e(x), e(y), FOOD["nut"], FOOD["syrup"], a, e(x), e(y)))
-    elif kind == "milk_base":
-        g.append('<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (e(CX), e(CY), e(r * 0.94), FOOD["milk"]))
-    elif kind == "crumb":
-        g.append('<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (e(CX), e(CY), e(r * 0.9), FOOD["chickpea"]))
-    elif kind == "layers":
-        for i in range(5):
-            g.append('<path d="M%s %s q%s -30 %s 0" fill="none" stroke="%s" stroke-width="7" opacity="0.85"/>'
-                     % (e(CX - r * 0.7), e(CY - 60 + i * 30), e(r * 0.7), e(r * 1.4), FOOD["bread"]))
-    elif kind in ("strands", "strands_gold"):
-        col = FOOD["onion_fried"] if kind == "strands_gold" else FOOD["bread"]
-        for i in range(22):
-            y = CY - r * 0.7 + i * (r * 1.4 / 21)
-            g.append('<path d="M%s %s q%s %s %s 0" fill="none" stroke="%s" stroke-width="4" '
-                     'stroke-linecap="round" opacity="0.9"/>'
-                     % (e(CX - r * 0.78), e(y), e(r * 0.39), rng.choice([-14, 14]), e(r * 1.56), col))
-    elif kind == "bread_pieces":
-        for x, y in ring_points(rng, 9, 0, r * 0.72):
-            a = rng.randint(0, 89)
-            g.append('<rect x="%s" y="%s" width="42" height="30" rx="9" fill="%s" stroke="%s" '
-                     'stroke-width="2" transform="rotate(%d %s %s)"/>'
-                     % (e(x - 21), e(y - 15), FOOD["bread"], FOOD["nut"], a, e(x), e(y)))
-    elif kind == "cheese_crumbs":
-        for x, y in ring_points(rng, 14, 0, r * 0.75):
-            a = rng.randint(0, 89)
-            g.append('<rect x="%s" y="%s" width="20" height="16" rx="4" fill="%s" '
-                     'transform="rotate(%d %s %s)"/>' % (e(x - 10), e(y - 8), FOOD["cheese"], a, e(x), e(y)))
-    elif kind in ("rolls", "rolls_green"):
-        col = FOOD["greens"] if kind == "rolls_green" else "#BFCF8E"
-        edge = FOOD["greens_dark"]
-        for i, (x, y) in enumerate(ring_points(rng, 13, 0, r * 0.74)):
-            a = rng.randint(0, 179)
-            g.append('<g transform="rotate(%d %s %s)"><rect x="%s" y="%s" width="66" height="26" rx="13" '
-                     'fill="%s" stroke="%s" stroke-width="2.2"/>'
-                     '<path d="M%s %s l0 26" stroke="%s" stroke-width="1.6" opacity="0.6"/></g>'
-                     % (a, e(x), e(y), e(x - 33), e(y - 13), col, edge, e(x), e(y - 13), edge))
+            a = math.pi + (i + 1) * math.pi / 5
+            g.append('<path d="M%s %s L%s %s" stroke="#FFFFFF" stroke-width="2.6" '
+                     'opacity="0.85"/>'
+                     % (e(x), e(y), e(x + math.cos(a) * 42), e(y + math.sin(a) * 25)))
+        return "".join(g)
+    if kind == "sprig":
+        g = ['<path d="M%s %s q32 26 66 36" fill="none" stroke="%s" stroke-width="4" '
+             'stroke-linecap="round"/>' % (e(x - 36), e(y - 24), FOOD["greens_dark"])]
+        for i in range(6):
+            t = i / 5.0
+            g.append(sh.place(leaf(15, FOOD["herb"]),
+                              x - 36 + 66 * t, y - 24 + 36 * (t ** 1.4),
+                              -34 + i * 23))
+        return "".join(g)
+    if kind == "chilli":
+        g = [piece("M%s %s q46 -8 70 28 q-28 21 -70 -4Z" % (e(x - 36), e(y + 4)),
+                   "#C8341F", 3)]
+        g.append('<path d="M%s %s q-13 -15 -24 -15" fill="none" stroke="%s" '
+                 'stroke-width="5" stroke-linecap="round"/>'
+                 % (e(x - 36), e(y + 4), FOOD["greens_dark"]))
+        return "".join(g)
+    if kind == "spoon":
+        return ('<g transform="rotate(26 %s %s)">'
+                '<ellipse cx="%s" cy="%s" rx="27" ry="35" fill="#DEE2E7" stroke="#B4BBC3" '
+                'stroke-width="2.6"/>'
+                '<rect x="%s" y="%s" width="12" height="98" rx="6" fill="#DEE2E7" '
+                'stroke="#B4BBC3" stroke-width="2.6"/>%s</g>'
+                % (e(x), e(y), e(x), e(y), e(x - 6), e(y + 28),
+                   gloss(x - 8, y - 11, 9, 16, -18, 0.6)))
+    g = [piece(blob(rng, x, y, 58, 0.06, 13), FOOD["bread"], 3)]
+    for bx, by in scatter(rng, 10, x, y, 0, 42):
+        g.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="%s" opacity="0.35"/>'
+                 % (e(bx), e(by), e(rng.uniform(4, 8)), e(rng.uniform(3, 6)),
+                    FOOD["syrup"]))
+    g.append(gloss(x - 18, y - 20, 18, 10, -35, 0.3))
     return "".join(g)
 
 
-def vessel(category):
-    """Bowl or plate, in the brand's own green."""
-    deep = category in DEEP_BOWL
-    flat = category in FLAT_PLATE
-    r_out = 228 if not flat else 236
-    r_food = 196 if not flat else 188
-    stroke = 11 if deep else 9
-    parts = [
-        '<circle cx="300" cy="300" r="292" fill="%s" opacity="0.06"/>' % P["primaryGreen"],
-        '<ellipse cx="308" cy="318" rx="%d" ry="%d" fill="%s" opacity="0.10"/>' % (r_out + 4, r_out - 2, P["darkColor"]),
-        '<circle cx="300" cy="300" r="%d" fill="#FFFFFF" stroke="%s" stroke-width="%d"/>' % (r_out, P["primaryGreen"], stroke),
-        '<circle cx="300" cy="300" r="%d" fill="none" stroke="%s" stroke-width="3" opacity="0.65"/>' % (r_food + 10, P["surfaceLight"]),
-    ]
-    return "".join(parts), r_food
+def stage(meal, rng):
+    """Table, napkin and plate. Returns the svg, the food radius and the rim."""
+    cat = meal["category"]
+    rim = P["accentGold"] if cat == "dessert" else P["primaryGreen"]
+    deep = cat in DEEP_BOWL
+    r_out = 356 if deep else (374 if cat in FLAT_PLATE else 368)
+    r_food = 286 if deep else (310 if cat in FLAT_PLATE else 300)
+
+    g = ['<rect width="%d" height="%d" fill="%s"/>' % (W, H, TABLE),
+         napkin(rim),
+         # the cloth is not perfectly flat; one soft fold stops it reading as
+         # a swatch, without reaching for the noise filter that ruined the
+         # reference's food
+         '<path d="M0 %d Q%d %d %d %d L%d %d L0 %d Z" fill="#000000" opacity="0.03"/>'
+         % (H - 160, W // 2, H - 220, W, H - 130, W, H, H),
+         '<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="#1B1B1B" opacity="0.14" '
+         'filter="url(#soft)"/>' % (e(CX + 10), e(CY + 20), e(r_out + 6), e(r_out - 2)),
+         '<circle cx="%s" cy="%s" r="%s" fill="#FFFFFF"/>' % (e(CX), e(CY), e(r_out)),
+         '<circle cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-width="7"/>'
+         % (e(CX), e(CY), e(r_out - 17), rim),
+         '<circle cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-width="3" '
+         'opacity="0.5"/>' % (e(CX), e(CY), e(r_out - 32), rim)]
+    if deep:                       # a bowl reads as depth: one inner wall ring
+        g.append('<circle cx="%s" cy="%s" r="%s" fill="#F1F1EE"/>'
+                 % (e(CX), e(CY), e(r_food + 20)))
+    g.append(gloss(CX - r_out * 0.5, CY - r_out * 0.56, r_out * 0.3, r_out * 0.12,
+                   -38, 0.55))
+    return "".join(g), r_food, rim
+
+
+def garnish(meal, rng, rim, sh):
+    """Side bowl and accent, drawn last so they sit over the plate's shadow."""
+    cat = meal["category"]
+    fill = {"breakfast": FOOD["milk"], "mainDish": FOOD["rice"],
+            "soupStew": FOOD["bread"], "side": FOOD["sauce"],
+            "dessert": FOOD["milk"]}.get(cat, FOOD["rice"])
+    return side_bowl(W - 112, 108, 64, fill, rim) + accent(
+        ACCENTS.get(cat, "lemon"), rng, 132, H - 126, sh)
+
+
+# ------------------------------------------------------------------ painters
+# One branch per ingredient appearance. The rule for every one of them: a
+# drawn object with its own outline and one highlight, never a fill with a
+# texture laid over it. That is the whole difference from the reference,
+# whose rice read as chocolate sprinkles because it was noise rather than
+# ninety drawn grains.
+#
+# Each painter builds a few VARIANTS at the origin and places them with
+# sh.place(). Variants keep the repetition from showing; instancing keeps
+# the file small. Anything drawn once - a puree, a round of bread - is
+# written out in full, because a <use> would cost more than it saves.
+
+
+def variants(rng, n, fn):
+    """n distinct versions of one small object, all drawn at the origin."""
+    return [fn() for _ in range(n)]
+
+
+def paint(kind, rng, r, sh):
+    g = []
+    cx, cy = CX, CY
+
+    if kind == "grains":                       # rice
+        col = FOOD["rice"]
+        vs = ['<ellipse rx="%s" ry="%s" fill="%s" stroke="%s" stroke-width="1.2"/>'
+              '<ellipse cx="-1.6" cy="-1.2" rx="4.6" ry="1.4" fill="#FFFFFF" opacity="0.5"/>'
+              % (e(rng.uniform(9.5, 11.5)), e(rng.uniform(4, 4.9)), col, shade(col, 0.78))
+              for _ in range(7)]
+        for x, y in scatter(rng, 340, cx, cy, 0, r * 0.95):
+            g.append(sh.place(rng.choice(vs), x, y, rng.randint(0, 179)))
+
+    elif kind == "strands":                    # toasted vermicelli
+        col = FOOD["onion_fried"]
+        vs = ['<path d="M-17 0 q16 %s 34 0" fill="none" stroke="%s" stroke-width="5.4" '
+              'stroke-linecap="round"/>' % (d, c)
+              for d in (-9, 9) for c in (col, shade(col, 0.82), shade(col, 1.14))]
+        for x, y in scatter(rng, 54, cx, cy, 0, r * 0.88):
+            g.append(sh.place(rng.choice(vs), x, y, rng.randint(0, 179)))
+
+    elif kind == "dots":                       # brown lentils
+        col = FOOD["lentil"]
+        vs = [piece(blob(rng, 0, 0, 7.6, 0.16, 7), col, 1.3)
+              + gloss(-2.2, -2.4, 2.6, 1.6, -35, 0.42) for _ in range(6)]
+        for x, y in scatter(rng, 88, cx, cy, 0, r * 0.9):
+            g.append(sh.place(rng.choice(vs), x, y, rng.randint(0, 179)))
+
+    elif kind == "dots_dark":                  # raisins, dates, olives
+        col = FOOD["syrup"]
+        vs = [piece(blob(rng, 0, 0, 10, 0.2, 8, 0.82), col, 1.6)
+              + gloss(-3, -3.4, 3.4, 2, -35, 0.4) for _ in range(5)]
+        for x, y in scatter(rng, 20, cx, cy, 0, r * 0.82):
+            g.append(sh.place(rng.choice(vs), x, y, rng.randint(0, 179)))
+
+    elif kind == "rounds":                     # chickpeas
+        col = FOOD["chickpea"]
+        vs = [lump(rng, 0, 0, 15, col, 0.07, 11, 0.93, 2, 0.4)
+              + '<path d="M4 -5 q5 5 0 10" fill="none" stroke="%s" stroke-width="1.5" '
+                'opacity="0.5"/>' % shade(col, 0.7) for _ in range(5)]
+        for x, y in scatter(rng, 22, cx, cy, 0, r * 0.86):
+            g.append(sh.place(rng.choice(vs), x, y, rng.randint(0, 179)))
+
+    elif kind == "tubes":                      # elbow macaroni, visibly hollow
+        col = FOOD["pasta"]
+        v = ('<rect x="-18" y="-9.5" width="36" height="19" rx="9.5" fill="%s" '
+             'stroke="%s" stroke-width="2"/>'
+             '<ellipse cx="15" cy="0" rx="4.4" ry="8" fill="%s"/>'
+             '<rect x="-13" y="-6" width="22" height="3.6" rx="1.8" fill="#FFFFFF" '
+             'opacity="0.45"/>' % (col, shade(col, 0.68), shade(col, 0.58)))
+        for x, y in scatter(rng, 24, cx, cy, 0, r * 0.84):
+            g.append(sh.place(v, x, y, rng.randint(0, 179)))
+
+    elif kind in ("beans", "beans_pale"):      # fava / white beans, kidney-shaped
+        col = FOOD["fava"] if kind == "beans" else FOOD["bean_white"]
+        vs = [piece(kidney(0, 0, 15, 10), col, 1.8)
+              + '<path d="M-9 6 q9 4 18 0" fill="none" stroke="%s" stroke-width="1.6" '
+                'opacity="0.75"/>' % shade(col, 0.66)
+              + gloss(-4, -4, 5.4, 2.6, -30, 0.4) for _ in range(4)]
+        for x, y in scatter(rng, 66 if kind == "beans" else 52, cx, cy, 0, r * 0.92):
+            g.append(sh.place(rng.choice(vs), x, y, rng.randint(0, 179)))
+
+    elif kind == "pods":                       # okra, green beans: tapered
+        vs = [pod(46, 13, FOOD["okra"])]
+        for x, y in grid(rng, 26, cx, cy, r * 0.84, 62):
+            g.append(sh.place(vs[0], x, y, rng.randint(0, 359)))
+
+    elif kind.startswith("cubes"):
+        col = {"cubes_dark": FOOD["aubergine"], "cubes_pale": FOOD["potato"],
+               "cubes_green": FOOD["okra"], "cubes_orange": "#D98B3A"}[kind]
+        vs = [piece(blob(rng, 0, 0, 25, 0.14, 6, 0.9, rng.uniform(0, 1)), col, 2.6)
+              + gloss(-7, -8, 8, 5, -35, 0.34) for _ in range(5)]
+        for x, y in scatter(rng, 17, cx, cy, 0, r * 0.82):
+            g.append(sh.place(rng.choice(vs), x, y, rng.randint(0, 89)))
+
+    elif kind == "slivers":                    # crispy fried onion
+        col = FOOD["onion_fried"]
+        vs = ['<path d="M-15 0 q13 -11 30 -2" fill="none" stroke="%s" stroke-width="%s" '
+              'stroke-linecap="round"/>' % (c, e(w))
+              for c in (col, shade(col, 0.74), shade(col, 1.18)) for w in (4.2, 5.4, 6.4)]
+        for x, y in scatter(rng, 42, cx, cy, r * 0.05, r * 0.72):
+            g.append(sh.place(rng.choice(vs), x, y, rng.randint(0, 359)))
+
+    elif kind == "mince":
+        vs = [piece(blob(rng, 0, 0, 8, 0.24, 7), c, 1.2)
+              for c in (FOOD["meat"], FOOD["meat_dark"], shade(FOOD["meat"], 1.15))
+              for _ in range(2)]
+        for x, y in scatter(rng, 72, cx, cy, 0, r * 0.84):
+            g.append(sh.place(rng.choice(vs), x, y, rng.randint(0, 179)))
+
+    elif kind == "chunks":
+        col = FOOD["meat"]
+        vs = [piece(blob(rng, 0, 0, 32, 0.13, 9, 0.88), col, 3)
+              + gloss(-9, -11, 11, 6, -35, 0.3)
+              + "".join('<path d="M-11 %s l22 8" stroke="%s" stroke-width="3" '
+                        'opacity="0.45" stroke-linecap="round"/>'
+                        % (-6 + i * 13, shade(col, 0.55)) for i in range(2))
+              for _ in range(4)]
+        for x, y in scatter(rng, 12, cx, cy, 0, r * 0.74):
+            g.append(sh.place(rng.choice(vs), x, y, rng.randint(0, 89)))
+
+    elif kind == "skewers":                    # grilled kofta
+        col = FOOD["meat_dark"]
+        rod = ('<rect x="%s" y="-4" width="%s" height="8" rx="4" fill="#CBD0D6" '
+               'stroke="#A4ABB3" stroke-width="1.6"/>' % (e(-r * 0.92), e(r * 1.84)))
+        log = (piece("M%s -18 h%s a18 18 0 0 1 0 36 h%s a18 18 0 0 1 0 -36 Z"
+                     % (e(-r * 0.74), e(r * 1.48), e(-r * 1.48)), col, 3)
+               + "".join('<path d="M%s -13 l-7 26" stroke="%s" stroke-width="3.4" '
+                         'opacity="0.45" stroke-linecap="round"/>'
+                         % (e(-r * 0.66 + i * r * 0.16), shade(col, 0.6))
+                         for i in range(9))
+               + gloss(-r * 0.2, -9, r * 0.3, 4, 0, 0.2))
+        cube = piece(blob(rng, 0, 0, 19, 0.12, 6, 0.95), FOOD["meat"], 2.4)
+        for i in range(4):
+            y = cy - 96 + i * 64
+            g.append(sh.place(rod, cx, y))
+            if i < 3:
+                g.append(sh.place(log, cx, y))
+            else:                              # one skewer of onion and pepper
+                for k in range(7):
+                    g.append(sh.place(cube, cx - r * 0.6 + k * r * 0.2, y,
+                                      rng.randint(0, 89)))
+
+    elif kind == "puree_gold":                 # lentil soup, smooth and golden
+        col = "#D99A2B"
+        g.append(piece(blob(rng, cx, cy, r * 0.96, 0.04, 17), col, 3, 0.66))
+        for i in range(3):
+            g.append('<path d="M%s %s q%s %s %s 0" fill="none" stroke="%s" '
+                     'stroke-width="%s" opacity="0.28" stroke-linecap="round"/>'
+                     % (e(cx - r * 0.58), e(cy - 50 + i * 52), e(r * 0.29),
+                        rng.choice([-28, 28]), e(r * 1.16), shade(col, 1.3),
+                        e(rng.uniform(7, 13))))
+
+    elif kind == "poultry":
+        col = FOOD["chicken"]
+        for i, (x, y) in enumerate([(cx - 62, cy + 16), (cx + 58, cy - 28)]):
+            g.append(piece(blob(rng, x, y, 76, 0.1, 11, 0.76, i * 1.1), col, 3.2))
+            g.append(gloss(x - 23, y - 25, 27, 13, -35, 0.32))
+            g.append('<path d="M%s %s q27 -17 54 0" fill="none" stroke="%s" '
+                     'stroke-width="3" opacity="0.4"/>'
+                     % (e(x - 27), e(y + 6), shade(col, 0.62)))
+
+    elif kind == "fillet":                     # fried fish, and no cartoon eye
+        v = fish(120, 41, FOOD["fish"])
+        for i, (x, y) in enumerate([(cx - 26, cy - 58), (cx + 18, cy + 62)]):
+            g.append(sh.place(v, x, y, -14 + i * 26))
+
+    elif kind == "shrimp":
+        col = "#E08A5E"
+        v = ('<path d="M0 -20 a22 22 0 1 1 -1 0" fill="none" stroke="%s" '
+             'stroke-width="13" stroke-linecap="round"/>'
+             '<path d="M0 -20 a22 22 0 1 1 -1 0" fill="none" stroke="%s" stroke-width="4" '
+             'stroke-linecap="round" stroke-dasharray="3 9" opacity="0.55"/>'
+             % (col, shade(col, 0.68)))
+        for x, y in scatter(rng, 11, cx, cy, 0, r * 0.7):
+            g.append(sh.place(v, x, y, rng.randint(0, 359)))
+
+    elif kind == "egg":
+        for x, y in scatter(rng, 3, cx, cy, 0, r * 0.5):
+            g.append(piece(blob(rng, x, y, 52, 0.11, 13), FOOD["egg_white"], 2.4))
+            g.append(lump(rng, x + 4, y - 3, 22, FOOD["yolk"], 0.05, 11, 1, 2.2, 0.38))
+
+    elif kind == "patties":                    # ta'meya: craggy, green inside
+        col = shade(FOOD["onion_fried"], 0.82)
+        for i, (x, y) in enumerate(grid(rng, 11, cx, cy, r * 0.7, 88)):
+            g.append(piece(blob(rng, x, y, 50, 0.07, 21, 0.95), col, 3.4, 0.5))
+            for sx, sy in scatter(rng, 7, x, y, 0, 38):
+                g.append('<circle cx="%s" cy="%s" r="%s" fill="%s" opacity="0.38"/>'
+                         % (e(sx), e(sy), e(rng.uniform(1.6, 3.4)), shade(col, 0.55)))
+            if i < 4:                          # four broken open, green showing
+                g.append(piece(blob(rng, x + 3, y + 2, 33, 0.06, 17), "#5FA83F", 2.6, 0.55))
+                for hx, hy in scatter(rng, 10, x + 4, y + 2, 0, 24):
+                    g.append(sh.place(leaf(5, FOOD["greens_dark"]), hx, hy,
+                                      rng.randint(0, 179)))
+            else:
+                g.append(gloss(x - 16, y - 18, 16, 9, -35, 0.24))
+
+    elif kind == "bread_stuffed":             # hawawshi: filling shows in the cuts
+        col, meat = FOOD["bread"], FOOD["meat_dark"]
+        g.append(piece(blob(rng, cx, cy, r * 0.91, 0.04, 19), meat, 0))
+        for i in range(6):
+            a0, a1 = TAU * i / 6 + 0.045, TAU * (i + 1) / 6 - 0.045
+            rr = r * 0.9
+            pts = [(cx + math.cos(a0) * 14, cy + math.sin(a0) * 14)]
+            for k in range(5):
+                a = a0 + (a1 - a0) * k / 4.0
+                pts.append((cx + math.cos(a) * rr * (1 + rng.uniform(-0.03, 0.03)),
+                            cy + math.sin(a) * rr * (1 + rng.uniform(-0.03, 0.03))))
+            pts.append((cx + math.cos(a1) * 14, cy + math.sin(a1) * 14))
+            g.append(piece(closed(pts), col, 3, 0.62))
+            am = (a0 + a1) / 2
+            for bx, by in scatter(rng, 4, cx + math.cos(am) * rr * 0.55,
+                                  cy + math.sin(am) * rr * 0.55, 0, rr * 0.3):
+                g.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="%s" '
+                         'opacity="0.32" transform="rotate(%d %s %s)"/>'
+                         % (e(bx), e(by), e(rng.uniform(8, 16)), e(rng.uniform(5, 10)),
+                            shade(col, 0.46), rng.randint(0, 179), e(bx), e(by)))
+        g.append(gloss(cx - r * 0.34, cy - r * 0.4, r * 0.3, r * 0.15, -35, 0.26))
+
+    elif kind == "bread_round":                # hawawshi, feteer: cut in wedges
+        col = FOOD["bread"]
+        g.append(piece(blob(rng, cx, cy, r * 0.9, 0.05, 19), col, 4, 0.6))
+        for x, y in scatter(rng, 24, cx, cy, 0, r * 0.74):
+            g.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="%s" opacity="0.35" '
+                     'transform="rotate(%d %s %s)"/>'
+                     % (e(x), e(y), e(rng.uniform(7, 16)), e(rng.uniform(5, 10)),
+                        shade(col, 0.48), rng.randint(0, 179), e(x), e(y)))
+        for i in range(6):
+            a = TAU * i / 6
+            g.append('<path d="M%s %s L%s %s" stroke="%s" stroke-width="5" '
+                     'opacity="0.45" stroke-linecap="round"/>'
+                     % (e(cx), e(cy), e(cx + math.cos(a) * r * 0.88),
+                        e(cy + math.sin(a) * r * 0.88), shade(col, 0.55)))
+        g.append(gloss(cx - r * 0.34, cy - r * 0.4, r * 0.3, r * 0.15, -35, 0.3))
+
+    elif kind in ("sauce_small", "sauce_pool"):
+        col = FOOD["sauce"]
+        rad = r * (0.4 if kind == "sauce_small" else 0.96)
+        # poured across, not dropped in the middle: a centred disc of sauce is
+        # what made koshari read as rice with a full stop on it
+        off = 0.2 if kind == "sauce_small" else 0.02
+        g.append(piece(blob(rng, cx - rad * off, cy - rad * off * 1.4, rad,
+                            0.18 if kind == "sauce_small" else 0.06, 15), col, 3, 0.7))
+        g.append(piece(blob(rng, cx - rad * 0.2, cy - rad * 0.22, rad * 0.5, 0.14, 11),
+                       FOOD["sauce_light"], 0, 1, op="0.5"))
+        for x, y in scatter(rng, 12, cx, cy, 0, rad * 0.8):   # beads of oil
+            g.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="#FFE9A8" '
+                     'opacity="0.42"/>'
+                     % (e(x), e(y), e(rng.uniform(3, 7)), e(rng.uniform(2, 5))))
+
+    elif kind == "puree_green":                # molokheya
+        col = FOOD["greens"]
+        g.append(piece(blob(rng, cx, cy, r * 0.96, 0.04, 17), col, 3, 0.62))
+        for i in range(3):
+            g.append('<path d="M%s %s q%s %s %s 0" fill="none" stroke="%s" '
+                     'stroke-width="%s" opacity="0.3" stroke-linecap="round"/>'
+                     % (e(cx - r * 0.6), e(cy - 52 + i * 54), e(r * 0.3),
+                        rng.choice([-30, 30]), e(r * 1.2), shade(col, 1.28),
+                        e(rng.uniform(7, 13))))
+
+    elif kind == "herbs":
+        vs = [leaf(L, c) for L in (7.5, 9.5, 11)
+              for c in (FOOD["herb"], FOOD["greens_dark"])]
+        for x, y in scatter(rng, 44, cx, cy, 0, r * 0.92):
+            g.append(sh.place(rng.choice(vs), x, y, rng.randint(0, 179)))
+
+    elif kind == "flecks":                     # fried garlic, coriander, sesame
+        for x, y in scatter(rng, 34, cx, cy, 0, r * 0.88):
+            g.append('<circle cx="%s" cy="%s" r="%s" fill="%s" opacity="0.85"/>'
+                     % (e(x), e(y), e(rng.uniform(2.2, 4.2)),
+                        rng.choice([FOOD["meat_dark"], FOOD["onion_fried"]])))
+
+    elif kind == "nuts":
+        vs = [piece(almond(13, 8), c, 1.6) + gloss(-3, -3, 4, 2.2, -30, 0.4)
+              for c in (FOOD["nut"], "#7FA05A", shade(FOOD["nut"], 0.82))]
+        for x, y in scatter(rng, 20, cx, cy, 0, r * 0.78):
+            g.append(sh.place(rng.choice(vs), x, y, rng.randint(0, 179)))
+
+    elif kind == "milk_base":
+        col = FOOD["milk"]
+        g.append(piece(blob(rng, cx, cy, r * 0.96, 0.03, 17), col, 3, 0.86))
+        g.append(gloss(cx - r * 0.36, cy - r * 0.42, r * 0.28, r * 0.14, -35, 0.45))
+
+    elif kind == "crumb":                      # basbousa, semolina
+        col = FOOD["chickpea"]
+        g.append(piece(blob(rng, cx, cy, r * 0.94, 0.04, 17), col, 3, 0.72))
+        for x, y in scatter(rng, 80, cx, cy, 0, r * 0.88):
+            g.append('<circle cx="%s" cy="%s" r="%s" fill="%s" opacity="0.35"/>'
+                     % (e(x), e(y), e(rng.uniform(1.8, 4)),
+                        rng.choice([shade(col, 0.76), shade(col, 1.2)])))
+        for i in range(-2, 3):                 # scored into diamonds, as served
+            for s in (1, -1):
+                g.append('<path d="M%s %s L%s %s" stroke="%s" stroke-width="4" '
+                         'opacity="0.32" stroke-linecap="round"/>'
+                         % (e(cx - r + i * 96), e(cy - r * s),
+                            e(cx + r + i * 96), e(cy + r * s), shade(col, 0.6)))
+
+    elif kind == "strands_gold":               # kunafa
+        col = FOOD["onion_fried"]
+        for i in range(46):
+            y = cy - r * 0.8 + i * (r * 1.6 / 45)
+            g.append('<path d="M%s %s q%s %s %s 0" fill="none" stroke="%s" '
+                     'stroke-width="5" stroke-linecap="round"/>'
+                     % (e(cx - r * 0.86), e(y), e(r * 0.43), rng.choice([-12, 12]),
+                        e(r * 1.72),
+                        rng.choice([col, shade(col, 1.15), shade(col, 0.82)])))
+
+    elif kind == "bread_pieces":
+        col = FOOD["bread"]
+        vs = [piece(blob(rng, 0, 0, 34, 0.18, 8, 0.8, rng.uniform(0, 2)), col, 2.6)
+              + gloss(-10, -10, 11, 6, -35, 0.3) for _ in range(5)]
+        for x, y in scatter(rng, 11, cx, cy, 0, r * 0.74):
+            g.append(sh.place(rng.choice(vs), x, y, rng.randint(0, 89)))
+
+    elif kind == "cheese_crumbs":
+        col = FOOD["cheese"]
+        vs = [piece(blob(rng, 0, 0, 19, 0.2, 6, 0.9, rng.uniform(0, 2)), col, 2)
+              for _ in range(5)]
+        for x, y in scatter(rng, 18, cx, cy, 0, r * 0.78):
+            g.append(sh.place(rng.choice(vs), x, y, rng.randint(0, 89)))
+
+    elif kind in ("rolls", "rolls_green"):     # mahshi: packed, never scattered
+        col = FOOD["greens"] if kind == "rolls_green" else "#B7C97F"
+        v = ('<rect x="-48" y="-17" width="96" height="34" rx="17" fill="%s" '
+             'stroke="%s" stroke-width="2.6"/>'
+             '<path d="M-26 -17 q9 17 0 34" fill="none" stroke="%s" stroke-width="2.4" '
+             'opacity="0.7"/>'
+             '<path d="M26 -17 q-9 17 0 34" fill="none" stroke="%s" stroke-width="2.4" '
+             'opacity="0.5"/>'
+             '<rect x="-30" y="-11" width="56" height="5" rx="2.5" fill="#FFFFFF" '
+             'opacity="0.32"/>'
+             % (col, shade(col, 0.62), shade(col, 0.66), shade(col, 0.66)))
+        for i, (x, y) in enumerate(grid(rng, 21, cx, cy, r * 0.82, 78, 0.12)):
+            g.append(sh.place(v, x, y, rng.randint(-24, 24) + (0 if i % 2 else 8)))
+
+    elif kind == "layers":
+        col = FOOD["bread"]
+        for i in range(6):
+            g.append('<path d="M%s %s q%s -34 %s 0" fill="none" stroke="%s" '
+                     'stroke-width="9" stroke-linecap="round" opacity="0.9"/>'
+                     % (e(cx - r * 0.76), e(cy - 76 + i * 34), e(r * 0.76), e(r * 1.52),
+                        rng.choice([col, shade(col, 1.12)])))
+    return "".join(g)
+
+
+# --------------------------------------------------------- shape vocabulary
+# The shapes worth naming, because getting them wrong is exactly what made
+# the reference unreadable: its okra were capsules and its fish had eyes.
+# All of these are drawn at the origin so they can be instanced.
+
+def kidney(x, y, L, W_):
+    """A bean: an oval with one side pushed in. That dent is what tells a
+    fava bean apart from a pea at this size."""
+    return closed([(x - L, y - W_ * 0.3), (x - L * 0.45, y - W_),
+                   (x + L * 0.45, y - W_ * 0.92), (x + L, y - W_ * 0.2),
+                   (x + L * 0.8, y + W_ * 0.72), (x, y + W_ * 0.42),
+                   (x - L * 0.8, y + W_ * 0.8)])
+
+
+def almond(L, W_):
+    """Pointed at both ends: almonds, pistachios, pine nuts."""
+    return ("M%s 0 Q0 %s %s 0 Q0 %s %s 0 Z"
+            % (e(-L), e(-W_), e(L), e(W_), e(-L)))
+
+
+def leaf(L, col):
+    """A pointed leaf. An ellipse of green reads as a pill; this does not."""
+    d = "M%s 0 Q0 %s %s 0 Q0 %s %s 0 Z" % (e(-L), e(-L * 0.52), e(L), e(L * 0.52), e(-L))
+    return ('<path d="%s" fill="%s" stroke="%s" stroke-width="1.4"/>'
+            '<path d="M%s 0 L%s 0" stroke="%s" stroke-width="1.2" opacity="0.65"/>'
+            % (d, col, shade(col, 0.66), e(-L * 0.78), e(L * 0.78), shade(col, 0.7)))
+
+
+def pod(L, W_, col):
+    """Okra: tapering to a point at one end and a cut stem cone at the other,
+    with ridges down the side. Drawn as a capsule it reads as a pill, which
+    is exactly what happened in the reference."""
+    left, right, steps = [], [], 9
+    for i in range(steps + 1):
+        t = i / float(steps)
+        w = W_ * (math.sin(math.pi * (0.16 + t * 0.84)) ** 0.55) * (1 - t * 0.72)
+        yy = -L * 0.5 + L * t
+        left.append((-w, yy))
+        right.append((w, yy))
+    g = [piece(closed(left + list(reversed(right))), col, 2.4),
+         piece("M%s %s L%s %s L0 %s Z"
+               % (e(-W_ * 0.82), e(-L * 0.5), e(W_ * 0.82), e(-L * 0.5),
+                  e(-L * 0.5 - 14)), shade(col, 0.74), 2.2)]
+    for i in (-1, 0, 1):
+        g.append('<path d="M%s %s q%s %s 0 %s" fill="none" stroke="%s" '
+                 'stroke-width="1.6" opacity="0.5"/>'
+                 % (e(i * W_ * 0.42), e(-L * 0.34), e(i * 2), e(L * 0.3),
+                    e(L * 0.6), shade(col, 0.66)))
+    g.append(gloss(-W_ * 0.3, -L * 0.16, W_ * 0.28, L * 0.2, -8, 0.28))
+    return "".join(g)
+
+
+def fish(L, W_, col):
+    """A fried fish: tapered body, a tail, scored across the back. No eye -
+    the eye is what made the reference's fish read as a toy."""
+    g = [piece("M%s 0 l%s %s l0 %s Z"
+               % (e(L * 0.42), e(L * 0.22), e(-W_ * 0.86), e(W_ * 1.72)),
+               shade(col, 0.82), 2.4),
+         piece(closed([(-L * 0.5, 0), (-L * 0.2, -W_), (L * 0.22, -W_ * 0.9),
+                       (L * 0.5, -W_ * 0.3), (L * 0.5, W_ * 0.3),
+                       (L * 0.22, W_ * 0.9), (-L * 0.2, W_)]), col, 3)]
+    for i in range(5):
+        g.append('<path d="M%s %s q4 %s 0 %s" fill="none" stroke="%s" '
+                 'stroke-width="2.4" opacity="0.55"/>'
+                 % (e(-L * 0.3 + i * L * 0.16), e(-W_ * 0.62), e(W_ * 0.6),
+                    e(W_ * 1.24), shade(col, 0.6)))
+    g.append(gloss(-L * 0.14, -W_ * 0.42, L * 0.2, W_ * 0.18, -10, 0.36))
+    return "".join(g)
+
+
+# ------------------------------------------------------------------- compose
+
+# A sauce or a puree is the layer everything sits on; herbs and fried onion
+# are scattered last so they read as garnish rather than as filling.
+ORDER = {"sauce_pool": 0, "puree_green": 0, "milk_base": 0, "crumb": 0,
+         "grains": 1, "strands": 1, "strands_gold": 1, "layers": 1,
+         "bread_round": 1, "bread_stuffed": 1, "sauce_small": 3,
+         "nuts": 8, "slivers": 8, "herbs": 9, "flecks": 9}
+
+
+def kinds_for(meal):
+    if meal["id"] in DISH_ART:
+        return DISH_ART[meal["id"]]
+    jobs = []
+    for row in meal["ingredients"]:
+        kind = PAINTERS.get(row["ingredient_id"])
+        if kind:
+            jobs.append((ORDER.get(kind, 5), kind))
+    seen, out = set(), []
+    for _, kind in sorted(jobs, key=lambda j: j[0]):
+        if kind not in seen:
+            seen.add(kind)
+            out.append(kind)
+    return out or ["grains"]         # an honest bowl of rice beats an empty one
 
 
 def draw(meal):
-    rng = random.Random(meal["id"])          # stable per dish, run to run
-    body, r_food = vessel(meal["category"])
-
-    base = FOOD["rice_dark"] if meal["category"] != "dessert" else FOOD["milk"]
-    body += '<circle cx="300" cy="300" r="%d" fill="%s"/>' % (r_food, base)
-
-    # Order matters: a sauce or puree is a layer under everything, solids sit
-    # on it, herbs go last so they read as scattered on top.
-    order = {"sauce_pool": 0, "sauce_small": 3, "puree_green": 0, "milk_base": 0, "crumb": 0,
-             "grains": 1, "strands": 1, "strands_gold": 1, "layers": 1,
-             "herbs": 9, "flecks": 9, "nuts": 8, "slivers": 8}
-    if meal["id"] in DISH_ART:
-        ordered = DISH_ART[meal["id"]]
-        clip = '<clipPath id="f"><circle cx="300" cy="300" r="%d"/></clipPath>' % r_food
-        inner = "".join(paint(k, rng, r_food) for k in ordered)
-        body += '<defs>%s</defs><g clip-path="url(#f)">%s</g>' % (clip, inner)
-        return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" '
-                'height="600" role="img" aria-label="%s">%s</svg>'
-                % (meal["name_en"].replace('"', "'"), body))
-
-    jobs = []
-    for row in meal["ingredients"]:
-        kind = PAINTERS.get(row["ingredient_id"], "")
-        if not kind:
-            continue
-        jobs.append((order.get(kind, 5), kind))
-    seen, ordered = set(), []
-    for pri, kind in sorted(jobs, key=lambda j: j[0]):
-        if kind in seen:
-            continue
-        seen.add(kind)
-        ordered.append(kind)
-
-    if not ordered:                           # nothing recognisable: keep the
-        ordered = ["grains"]                  # bowl honest rather than empty
-
-    clip = '<clipPath id="f"><circle cx="300" cy="300" r="%d"/></clipPath>' % r_food
-    inner = "".join(paint(k, rng, r_food) for k in ordered)
-    body += '<defs>%s</defs><g clip-path="url(#f)">%s</g>' % (clip, inner)
-
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" '
-            'role="img" aria-label="%s">%s</svg>'
-            % (meal["name_en"].replace('"', "'"), body))
+    rng = random.Random(meal["id"])            # stable per dish, run to run
+    sh = Shapes()
+    body, r_food, rim = stage(meal, rng)
+    base = FOOD["pastry"] if meal["category"] == "dessert" else FOOD["rice_dark"]
+    body += '<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (e(CX), e(CY), e(r_food), base)
+    food = "".join(paint(k, rng, r_food, sh) for k in kinds_for(meal))
+    body += '<g clip-path="url(#food)">%s</g>' % food
+    body += garnish(meal, rng, rim, sh)
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" '
+            'height="%d" role="img" aria-label="%s"><defs>%s'
+            '<clipPath id="food"><circle cx="%s" cy="%s" r="%s"/></clipPath>%s</defs>%s</svg>'
+            % (W, H, W, H, xml_text(meal["name_en"]), SOFT,
+               e(CX), e(CY), e(r_food), sh.defs(), body))
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dish")
+    ap.add_argument("--only", help="comma-separated ids")
     ap.add_argument("--all", action="store_true")
-    ap.add_argument("--sheet", action="store_true")
+    ap.add_argument("--sheet", help="write a contact sheet HTML here")
     a = ap.parse_args()
 
     assert_ids_exist()
     os.makedirs(OUT, exist_ok=True)
-    meals = MEALS if (a.all or a.sheet) else [m for m in MEALS if m["id"] == a.dish]
+    if a.only:
+        want = {x.strip() for x in a.only.split(",")}
+        meals = [m for m in MEALS if m["id"] in want]
+        missing = want - {m["id"] for m in meals}
+        if missing:
+            raise SystemExit("unknown ids: %s" % ", ".join(sorted(missing)))
+    elif a.all:
+        meals = MEALS
+    else:
+        meals = [m for m in MEALS if m["id"] == a.dish]
     if not meals:
-        raise SystemExit("no such dish; pass --all or a valid id")
+        raise SystemExit("no such dish; pass --all, --only <ids> or --dish <id>")
 
-    total = 0
+    import xml.etree.ElementTree as ET
+    total, biggest = 0, ("", 0)
     for m in meals:
         svg = draw(m)
-        p = os.path.join(OUT, "%s.svg" % m["id"])
-        open(p, "w", encoding="utf-8", newline="\n").write(svg)
+        try:
+            ET.fromstring(svg)
+        except ET.ParseError as ex:
+            raise SystemExit("%s produced invalid SVG: %s" % (m["id"], ex))
+        open(os.path.join(OUT, "%s.svg" % m["id"]), "w",
+             encoding="utf-8", newline="\n").write(svg)
         total += len(svg)
-        if not (a.all or a.sheet):
-            print("  %s  %.1f KB" % (p, len(svg) / 1024))
-    if a.all or a.sheet:
-        print("  %d dishes -> %s" % (len(meals), OUT))
-        print("  %.0f KB total, %.1f KB average" % (total / 1024, total / 1024 / len(meals)))
+        if len(svg) > biggest[1]:
+            biggest = (m["id"], len(svg))
+    print("  %d dishes -> %s" % (len(meals), OUT))
+    print("  %.0f KB total, %.1f KB average, largest %s at %.1f KB"
+          % (total / 1024, total / 1024 / len(meals), biggest[0], biggest[1] / 1024))
 
     if a.sheet:
-        cols = 8
-        rows = (len(meals) + cols - 1) // cols
-        cells = []
-        for i, m in enumerate(meals):
-            x, y = (i % cols) * 160, (i // cols) * 180
-            cells.append('<g transform="translate(%d %d)"><image href="%s.svg" width="150" height="150"/>'
-                         '<text x="75" y="166" text-anchor="middle" font-family="sans-serif" '
-                         'font-size="11" fill="#122016">%s</text></g>'
-                         % (x, y, m["id"], m["name_en"][:20]))
-        sheet = ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" '
-                 'style="background:%s">%s</svg>'
-                 % (cols * 160, rows * 180, P["surfaceLight"], "".join(cells)))
-        open(os.path.join(OUT, "_sheet.svg"), "w", encoding="utf-8", newline="\n").write(sheet)
-        print("  contact sheet -> %s/_sheet.svg" % OUT)
+        cells = "".join(
+            '<figure><img src="%s/%s.svg" width="300" height="300" loading="lazy">'
+            '<figcaption>%s</figcaption></figure>'
+            % (OUT.replace("\\", "/"), m["id"], m["name_en"]) for m in meals)
+        open(a.sheet, "w", encoding="utf-8", newline="\n").write(
+            '<!doctype html><meta charset="utf-8"><style>'
+            'body{background:#FAF9F5;margin:0;padding:24px;font:13px/1.4 system-ui}'
+            'main{display:grid;grid-template-columns:repeat(%d,300px);gap:20px}'
+            'figure{margin:0}figcaption{text-align:center;padding-top:6px;color:#3a3a3a}'
+            'img{display:block;border-radius:12px}</style><main>%s</main>'
+            % (min(4, len(meals)), cells))
+        print("  sheet -> %s" % a.sheet)
 
 
 if __name__ == "__main__":
