@@ -32,12 +32,19 @@ sys.path.insert(0, HERE)
 import auto_prompts            # noqa: E402
 import generate as handwritten  # noqa: E402
 
+RETRIES = 6
+# Rising waits. The refusal clears in a few minutes, so there is no point
+# hammering it and no point waiting half an hour either.
+BACKOFF = [60, 120, 180, 300, 420]
+
 OUT = auto_prompts.os.path.join(auto_prompts.ROOT, "social", "out", "dishes", "generated")
 
 # The hand-written briefs are keyed by their own short names; map them to the
 # seed ids so a dish is never generated twice under two names.
 HAND = {"ful_medames": "ful", "taameya": "taameya", "koshari": "koshari",
-        "bamia_bil_zeit": "bamia", "shorbet_loubia_bayda": "shorbet_loubia"}
+        "bamia_bil_zeit": "bamia", "shorbet_loubia_bayda": "shorbet_loubia",
+        "molokhia_chicken": "molokhia", "hawawshi": "hawawshi",
+        "mahshi_kromb": "mahshi_kromb", "mahshi_wara2_enab": "mahshi_wara2_enab"}
 
 
 def prompt_for(meal):
@@ -74,7 +81,7 @@ def main():
         raise SystemExit("pass --all, --limit N, or --only <ids>")
 
     os.makedirs(OUT, exist_ok=True)
-    made = skipped = 0
+    made = skipped = failed = 0
     for m in meals:
         name = HAND.get(m["id"], m["id"])
         path = os.path.join(OUT, "%s.png" % name)
@@ -84,17 +91,30 @@ def main():
         if a.limit and made >= a.limit:
             break
         p, source = prompt_for(m)
-        t0 = time.time()
-        try:
-            img = client.text_to_image(p, model=a.model)
-        except Exception as ex:
-            msg = str(ex).replace(token, "<token>")[:200]
-            print("  %-28s FAILED  %s" % (m["id"], msg))
-            low = msg.lower()
-            if any(w in low for w in ("quota", "credit", "402", "exceeded", "limit")):
-                print("\n  stopping: that reads as a quota ceiling, not a bad prompt.")
-                print("  %d made this run. Re-run the same command to resume." % made)
+        img, t0 = None, time.time()
+        # A 402 here is a ROLLING RATE LIMIT, not a monthly ceiling. The first
+        # version read it as the end of the free tier and stopped; in fact
+        # about eight images go through, it refuses for a few minutes, then it
+        # works again. So back off and carry on rather than abandoning 70
+        # dishes, and only give up on a dish after several waits.
+        for attempt in range(RETRIES):
+            try:
+                img = client.text_to_image(p, model=a.model)
                 break
+            except Exception as ex:
+                msg = str(ex).replace(token, "<token>")[:160]
+                low = msg.lower()
+                rate = any(w in low for w in ("402", "quota", "credit", "exceeded",
+                                              "rate", "429", "too many"))
+                if rate and attempt < RETRIES - 1:
+                    wait = BACKOFF[min(attempt, len(BACKOFF) - 1)]
+                    print("  %-28s rate limited, waiting %ds" % (m["id"], wait))
+                    time.sleep(wait)
+                    continue
+                print("  %-28s FAILED  %s" % (m["id"], msg))
+                break
+        if img is None:
+            failed += 1
             continue
         img.save(path)
         made += 1

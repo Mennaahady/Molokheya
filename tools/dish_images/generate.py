@@ -103,6 +103,66 @@ DISHES = {
             "A small dish of extra fried onion and a bowl of tomato sauce beside "
             "it, slight steam rising."),
     ),
+    # ---- the four that assembly got wrong ----
+    # Each of these has a FORM the ingredient list does not mention. Hawawshi's
+    # ingredients are indistinguishable from kofta's; the difference is that it
+    # is baked inside bread. Molokheya's list says jute leaves, garlic,
+    # coriander and chicken, and nothing in it says "smooth green soup". That
+    # is the whole reason assembly cannot do these and a brief can.
+    "molokhia": dict(
+        name="ملوخية بالفراخ / Molokheya with chicken",
+        # The app's namesake, and assembly produced a chicken and vegetable
+        # stew with no molokheya in it at all.
+        prompt=(
+            "Egyptian molokheya: a bowl of SMOOTH, THICK, DEEP DARK GREEN soup "
+            "made from finely chopped jute mallow leaves. It is uniformly green "
+            "and slightly viscous, almost velvety, with a texture like a thick "
+            "puree, NOT a chunky vegetable stew and NOT a clear broth. No visible "
+            "chunks of vegetable in it at all. "
+            "Fried garlic and ground coriander floating on the surface as small "
+            "dark flecks. "
+            "Served with a separate bowl of plain white rice and pieces of boiled "
+            "chicken on their own plate beside it, never mixed into the green "
+            "soup. Baladi bread nearby."),
+    ),
+    "hawawshi": dict(
+        name="حواوشي / Hawawshi",
+        prompt=(
+            "Egyptian hawawshi: spiced minced beef with onion, green pepper and "
+            "parsley baked INSIDE a round baladi bread loaf, so it is a STUFFED "
+            "BREAD, not meat on a plate. The bread is crisp and blistered with "
+            "dark charred patches from the oven, its surface glossy where the "
+            "meat juices have soaked through. "
+            "Cut into wedges like a pizza and stacked so the cross-section is "
+            "visible, showing the thin dark layer of cooked mince pressed between "
+            "two layers of bread. "
+            "IMPORTANT: the meat must be inside the bread, never served loose "
+            "alongside it and never on rice. A lemon wedge and a few pickles on "
+            "the side."),
+    ),
+    "mahshi_kromb": dict(
+        name="محشي كرنب / Stuffed cabbage",
+        prompt=(
+            "Egyptian mahshi kromb: MANY SMALL TIGHT ROLLS of pale green cabbage "
+            "leaf, each about the size of a finger, wrapped firmly around a rice "
+            "and minced beef filling. They are packed closely together in rows "
+            "filling a wide shallow cooking pot, dozens of them, glossy from the "
+            "light tomato broth they were cooked in. "
+            "IMPORTANT: many small individual rolls, NOT one large cabbage leaf "
+            "draped over a pile of filling, and not loose stuffing on a plate. "
+            "A lemon wedge on the rim."),
+    ),
+    "mahshi_wara2_enab": dict(
+        name="محشي ورق عنب / Stuffed vine leaves",
+        prompt=(
+            "Egyptian mahshi wara2 enab: MANY VERY THIN, TIGHTLY ROLLED dark "
+            "green vine leaf cigars, each no thicker than a finger and rolled "
+            "tight enough to hold its shape, arranged packed side by side in neat "
+            "concentric rows filling a wide shallow dish. Glossy with oil and "
+            "lemon. "
+            "IMPORTANT: thin and tightly wound, NOT fat loose parcels and NOT "
+            "swimming in sauce. Lemon slices tucked between them."),
+    ),
     "taameya": dict(
         name="طعمية / Ta'meya",
         prompt=(
