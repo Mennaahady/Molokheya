@@ -165,8 +165,8 @@ DISH_ART = {
     "taameya_bil_furn":  ["patties"],
     "molokhia_chicken":  ["puree_green", "flecks"],
     "molokhia_bil_zeit": ["puree_green", "flecks"],
-    "koshari":           ["grains", "dots", "tubes", "rounds", "sauce_small", "slivers"],
-    "ful_medames":       ["beans", "sauce_small", "herbs"],
+    "koshari":           ["grains", "dots", "tubes", "rounds", "sauce_small", "onion_pile"],
+    "ful_medames":       ["beans", "oil_pool", "tomato_dice", "herbs"],
     "bessara":           ["puree_green", "slivers"],
     "hawawshi":          ["bread_stuffed"],
     "fiteer_meshaltet":  ["bread_round"],
@@ -442,6 +442,33 @@ def paint(kind, rng, r, sh):
               for c in (col, shade(col, 0.74), shade(col, 1.18)) for w in (4.2, 5.4, 6.4)]
         for x, y in scatter(rng, 42, cx, cy, r * 0.05, r * 0.72):
             g.append(sh.place(rng.choice(vs), x, y, rng.randint(0, 359)))
+
+    elif kind == "onion_pile":                 # koshari's signature
+        # Scattered evenly it is texture; koshari's fried onion is a PILE
+        # heaped on the sauce, and that heap is how the dish is recognised.
+        col = FOOD["onion_fried"]
+        vs = ['<path d="M-15 0 q13 -11 30 -2" fill="none" stroke="%s" stroke-width="%s" '
+              'stroke-linecap="round"/>' % (c, e(w))
+              for c in (col, shade(col, 0.66), shade(col, 0.82), shade(col, 1.16))
+              for w in (4.6, 6, 7.4)]
+        for x, y in scatter(rng, 74, cx + 4, cy - 6, 0, r * 0.34):
+            g.append(sh.place(rng.choice(vs), x, y, rng.randint(0, 359)))
+
+    elif kind == "oil_pool":                   # ful: olive oil, not tomato sauce
+        # Ful is dressed with a well of olive oil and a scatter of diced
+        # tomato. A pool of red sauce over it is a different dish.
+        g.append(piece(blob(rng, cx + 6, cy - 4, r * 0.3, 0.1, 13), "#C7A63A", 0, 1, op="0.55"))
+        g.append(gloss(cx - r * 0.06, cy - r * 0.12, r * 0.11, r * 0.05, -35, 0.4))
+        for x, y in scatter(rng, 16, cx, cy, 0, r * 0.68):
+            g.append('<circle cx="%s" cy="%s" r="%s" fill="#E8C84A" opacity="0.4"/>'
+                     % (e(x), e(y), e(rng.uniform(3, 6.5))))
+
+    elif kind == "tomato_dice":
+        col = FOOD["tomato"]
+        vs = [piece(blob(rng, 0, 0, 12, 0.14, 6, 0.92, rng.uniform(0, 1)), col, 1.8)
+              + gloss(-3.5, -4, 4, 2.4, -35, 0.36) for _ in range(5)]
+        for x, y in scatter(rng, 20, cx, cy, 0, r * 0.72):
+            g.append(sh.place(rng.choice(vs), x, y, rng.randint(0, 89)))
 
     elif kind == "mince":
         vs = [piece(blob(rng, 0, 0, 8, 0.24, 7), c, 1.2)
@@ -762,7 +789,8 @@ def fish(L, W_, col):
 ORDER = {"sauce_pool": 0, "puree_green": 0, "milk_base": 0, "crumb": 0,
          "grains": 1, "grains_brown": 1, "strands": 1, "strands_gold": 1, "layers": 1,
          "bread_round": 1, "bread_stuffed": 1, "sauce_small": 3,
-         "nuts": 8, "slivers": 8, "herbs": 9, "flecks": 9}
+         "nuts": 8, "slivers": 8, "onion_pile": 8, "tomato_dice": 7,
+         "oil_pool": 6, "herbs": 9, "flecks": 9}
 
 
 def kinds_for(meal):
