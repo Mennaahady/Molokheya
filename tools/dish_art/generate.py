@@ -88,7 +88,7 @@ FOOD = {
     "bread": "#E4C48E", "nut": "#C8A46B", "milk": "#F6EFE1",
     "syrup": "#B9772C", "aubergine": "#4A3352", "okra": "#5E8C3A",
     "potato": "#E0C288", "cheese": "#F3ECD8", "fish": "#E2D5BC",
-    "pastry": "#E3D0A8",
+    "pastry": "#E3D0A8", "rice_brown": "#B0763A",
 }
 
 # Which painter runs for which seed ingredient. Anything not listed is not
@@ -181,6 +181,7 @@ DISH_ART = {
     "roz_bel_laban":     ["milk_base", "grains", "nuts"],
     "macarona_bechamel": ["milk_base", "tubes", "mince"],
     "kofta_meshwiya":    ["grains", "skewers", "herbs"],
+    "sayadeya":          ["grains_brown", "fillet", "slivers"],
     "shorbet_ads":       ["puree_gold", "flecks"],
 }
 
@@ -188,6 +189,9 @@ DISH_ART = {
 # invisible, so they belong first in a DISH_ART list or not at all.
 COVERS = {"milk_base", "puree_green", "puree_gold", "crumb", "sauce_pool",
           "bread_round", "bread_stuffed"}
+
+# What shows between the pieces, keyed by whatever is laid down first.
+BASE = {"grains_brown": "#8E5F2E"}
 
 DEEP_BOWL = {"soupStew"}
 FLAT_PLATE = {"side", "dessert"}
@@ -231,8 +235,9 @@ SOFT = ('<filter id="soft" x="-20%" y="-20%" width="140%" height="140%">'
 
 
 def napkin(col):
+    col = shade(col, 1.14)   # softened: at 72px a saturated corner shouts
     """Folded cloth in the top-left corner, with a dashed stitch inset."""
-    d = closed([(-40, -40), (238, -40), (176, 176), (-40, 230)])
+    d = closed([(-40, -40), (206, -40), (150, 150), (-40, 198)])
     return ('<g opacity="0.88"><path d="%s" fill="%s"/>'
             '<path d="%s" fill="none" stroke="#FFFFFF" stroke-width="3" '
             'stroke-dasharray="12 10" opacity="0.55" '
@@ -302,8 +307,8 @@ def stage(meal, rng):
     cat = meal["category"]
     rim = P["accentGold"] if cat == "dessert" else P["primaryGreen"]
     deep = cat in DEEP_BOWL
-    r_out = 356 if deep else (374 if cat in FLAT_PLATE else 368)
-    r_food = 286 if deep else (310 if cat in FLAT_PLATE else 300)
+    r_out = 400 if deep else (418 if cat in FLAT_PLATE else 412)
+    r_food = 330 if deep else (352 if cat in FLAT_PLATE else 344)
 
     g = ['<rect width="%d" height="%d" fill="%s"/>' % (W, H, TABLE),
          napkin(rim),
@@ -333,8 +338,8 @@ def garnish(meal, rng, rim, sh):
     fill = {"breakfast": FOOD["milk"], "mainDish": FOOD["rice"],
             "soupStew": FOOD["bread"], "side": FOOD["sauce"],
             "dessert": FOOD["milk"]}.get(cat, FOOD["rice"])
-    return side_bowl(W - 112, 108, 64, fill, rim) + accent(
-        ACCENTS.get(cat, "lemon"), rng, 132, H - 126, sh)
+    return side_bowl(W - 64, 66, 56, fill, rim) + accent(
+        ACCENTS.get(cat, "lemon"), rng, 84, H - 80, sh)
 
 
 # ------------------------------------------------------------------ painters
@@ -359,8 +364,8 @@ def paint(kind, rng, r, sh):
     g = []
     cx, cy = CX, CY
 
-    if kind == "grains":                       # rice
-        col = FOOD["rice"]
+    if kind in ("grains", "grains_brown"):     # rice
+        col = FOOD["rice"] if kind == "grains" else FOOD["rice_brown"]
         vs = ['<ellipse rx="%s" ry="%s" fill="%s" stroke="%s" stroke-width="1.2"/>'
               '<ellipse cx="-1.6" cy="-1.2" rx="4.6" ry="1.4" fill="#FFFFFF" opacity="0.5"/>'
               % (e(rng.uniform(9.5, 11.5)), e(rng.uniform(4, 4.9)), col, shade(col, 0.78))
@@ -755,7 +760,7 @@ def fish(L, W_, col):
 # A sauce or a puree is the layer everything sits on; herbs and fried onion
 # are scattered last so they read as garnish rather than as filling.
 ORDER = {"sauce_pool": 0, "puree_green": 0, "milk_base": 0, "crumb": 0,
-         "grains": 1, "strands": 1, "strands_gold": 1, "layers": 1,
+         "grains": 1, "grains_brown": 1, "strands": 1, "strands_gold": 1, "layers": 1,
          "bread_round": 1, "bread_stuffed": 1, "sauce_small": 3,
          "nuts": 8, "slivers": 8, "herbs": 9, "flecks": 9}
 
@@ -780,9 +785,11 @@ def draw(meal):
     rng = random.Random(meal["id"])            # stable per dish, run to run
     sh = Shapes()
     body, r_food, rim = stage(meal, rng)
-    base = FOOD["pastry"] if meal["category"] == "dessert" else FOOD["rice_dark"]
+    kinds = kinds_for(meal)
+    base = BASE.get(kinds[0]) or (FOOD["pastry"] if meal["category"] == "dessert"
+                                  else FOOD["rice_dark"])
     body += '<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (e(CX), e(CY), e(r_food), base)
-    food = "".join(paint(k, rng, r_food, sh) for k in kinds_for(meal))
+    food = "".join(paint(k, rng, r_food, sh) for k in kinds)
     body += '<g clip-path="url(#food)">%s</g>' % food
     body += garnish(meal, rng, rim, sh)
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" '
