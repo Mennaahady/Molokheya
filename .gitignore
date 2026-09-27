@@ -39,3 +39,11 @@ social/__pycache__/
 
 # The Instagram access token. Never committed.
 social/.env
+
+# Agent skills installed by `npx skills add` (vercel-labs/skills).
+# The symlinks land in .claude/ which is already ignored above, but the real
+# files land here and skills-lock.json sits at the root. Several sessions
+# share this checkout, so anything left untracked is something another
+# session can sweep into a commit by accident.
+.agents/
+skills-lock.json
