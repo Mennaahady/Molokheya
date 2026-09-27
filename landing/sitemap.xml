@@ -20,39 +20,1785 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/"/>
   </url>
   <url>
-    <loc>https://molokheya-app.com/privacy.html</loc>
-    <lastmod>2026-07-25</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://molokheya-app.com/recipes/</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/"/>
   </url>
   <url>
-    <loc>https://molokheya-app.com/terms.html</loc>
-    <lastmod>2026-07-25</lastmod>
+    <loc>https://molokheya-app.com/ar/recipes/</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/arnab_bel_tomatem.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/arnab_bel_tomatem.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/arnab_bel_tomatem.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/arnab_bel_tomatem.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/arnab_bel_tomatem.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/arnab_bel_tomatem.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/arnab_bel_tomatem.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/arnab_bel_tomatem.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/baba_ghanoug.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/baba_ghanoug.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/baba_ghanoug.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/baba_ghanoug.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/baba_ghanoug.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/baba_ghanoug.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/baba_ghanoug.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/baba_ghanoug.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/balah_el_sham.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/balah_el_sham.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/balah_el_sham.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/balah_el_sham.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/balah_el_sham.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/balah_el_sham.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/balah_el_sham.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/balah_el_sham.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/balila.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/balila.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/balila.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/balila.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/balila.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/balila.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/balila.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/balila.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/balouza.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/balouza.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/balouza.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/balouza.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/balouza.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/balouza.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/balouza.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/balouza.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/bamia_bil_zeit.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/bamia_bil_zeit.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/bamia_bil_zeit.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/bamia_bil_zeit.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/bamia_bil_zeit.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/bamia_bil_zeit.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/bamia_bil_zeit.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/bamia_bil_zeit.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/bamia_lahma.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/bamia_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/bamia_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/bamia_lahma.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/bamia_lahma.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/bamia_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/bamia_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/bamia_lahma.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/basbousa.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/basbousa.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/basbousa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/basbousa.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/basbousa.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/basbousa.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/basbousa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/basbousa.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/basbousa_bil_asal.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/basbousa_bil_asal.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/basbousa_bil_asal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/basbousa_bil_asal.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/basbousa_bil_asal.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/basbousa_bil_asal.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/basbousa_bil_asal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/basbousa_bil_asal.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/batata_mashwiya_bil_furn.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/batata_mashwiya_bil_furn.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/batata_mashwiya_bil_furn.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/batata_mashwiya_bil_furn.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/batata_mashwiya_bil_furn.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/batata_mashwiya_bil_furn.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/batata_mashwiya_bil_furn.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/batata_mashwiya_bil_furn.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/batates_bel_lahma.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/batates_bel_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/batates_bel_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/batates_bel_lahma.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/batates_bel_lahma.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/batates_bel_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/batates_bel_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/batates_bel_lahma.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/batates_mekabkaba.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/batates_mekabkaba.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/batates_mekabkaba.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/batates_mekabkaba.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/batates_mekabkaba.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/batates_mekabkaba.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/batates_mekabkaba.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/batates_mekabkaba.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/beid_bel_basturma.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/beid_bel_basturma.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/beid_bel_basturma.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/beid_bel_basturma.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/beid_bel_basturma.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/beid_bel_basturma.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/beid_bel_basturma.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/beid_bel_basturma.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/beid_maslou_bel_dukkah.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/beid_maslou_bel_dukkah.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/beid_maslou_bel_dukkah.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/beid_maslou_bel_dukkah.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/beid_maslou_bel_dukkah.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/beid_maslou_bel_dukkah.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/beid_maslou_bel_dukkah.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/beid_maslou_bel_dukkah.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/bessara.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/bessara.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/bessara.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/bessara.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/bessara.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/bessara.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/bessara.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/bessara.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/dawood_basha.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/dawood_basha.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/dawood_basha.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/dawood_basha.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/dawood_basha.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/dawood_basha.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/dawood_basha.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/dawood_basha.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/dukkah.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/dukkah.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/dukkah.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/dukkah.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/dukkah.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/dukkah.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/dukkah.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/dukkah.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/eggah_khodar.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/eggah_khodar.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/eggah_khodar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/eggah_khodar.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/eggah_khodar.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/eggah_khodar.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/eggah_khodar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/eggah_khodar.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/fasolia_beida_bel_lahma.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/fasolia_beida_bel_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/fasolia_beida_bel_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/fasolia_beida_bel_lahma.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/fasolia_beida_bel_lahma.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/fasolia_beida_bel_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/fasolia_beida_bel_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/fasolia_beida_bel_lahma.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/fasolia_khadra.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/fasolia_khadra.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/fasolia_khadra.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/fasolia_khadra.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/fasolia_khadra.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/fasolia_khadra.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/fasolia_khadra.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/fasolia_khadra.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/fattah.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/fattah.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/fattah.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/fattah.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/fattah.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/fattah.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/fattah.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/fattah.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/ferakh_bel_furn.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ferakh_bel_furn.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ferakh_bel_furn.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ferakh_bel_furn.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/ferakh_bel_furn.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ferakh_bel_furn.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ferakh_bel_furn.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ferakh_bel_furn.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/ferakh_mashwiya.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ferakh_mashwiya.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ferakh_mashwiya.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ferakh_mashwiya.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/ferakh_mashwiya.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ferakh_mashwiya.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ferakh_mashwiya.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ferakh_mashwiya.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/ferakh_shish_tawook.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ferakh_shish_tawook.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ferakh_shish_tawook.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ferakh_shish_tawook.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/ferakh_shish_tawook.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ferakh_shish_tawook.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ferakh_shish_tawook.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ferakh_shish_tawook.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/fiteer_meshaltet.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/fiteer_meshaltet.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/fiteer_meshaltet.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/fiteer_meshaltet.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/fiteer_meshaltet.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/fiteer_meshaltet.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/fiteer_meshaltet.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/fiteer_meshaltet.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/freekeh_bel_ferakh.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/freekeh_bel_ferakh.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/freekeh_bel_ferakh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/freekeh_bel_ferakh.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/freekeh_bel_ferakh.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/freekeh_bel_ferakh.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/freekeh_bel_ferakh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/freekeh_bel_ferakh.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/freekeh_bel_laban.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/freekeh_bel_laban.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/freekeh_bel_laban.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/freekeh_bel_laban.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/freekeh_bel_laban.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/freekeh_bel_laban.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/freekeh_bel_laban.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/freekeh_bel_laban.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/ful_akhdar_bel_salata.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ful_akhdar_bel_salata.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ful_akhdar_bel_salata.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ful_akhdar_bel_salata.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/ful_akhdar_bel_salata.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ful_akhdar_bel_salata.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ful_akhdar_bel_salata.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ful_akhdar_bel_salata.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/ful_bil_lahma_mafrouma.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ful_bil_lahma_mafrouma.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ful_bil_lahma_mafrouma.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ful_bil_lahma_mafrouma.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/ful_bil_lahma_mafrouma.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ful_bil_lahma_mafrouma.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ful_bil_lahma_mafrouma.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ful_bil_lahma_mafrouma.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/ful_medames.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ful_medames.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ful_medames.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ful_medames.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/ful_medames.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ful_medames.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ful_medames.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ful_medames.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/gambari_bel_toum.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/gambari_bel_toum.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/gambari_bel_toum.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/gambari_bel_toum.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/gambari_bel_toum.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/gambari_bel_toum.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/gambari_bel_toum.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/gambari_bel_toum.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/gebna_tomatem.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/gebna_tomatem.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/gebna_tomatem.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/gebna_tomatem.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/gebna_tomatem.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/gebna_tomatem.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/gebna_tomatem.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/gebna_tomatem.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/ghorayebah.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ghorayebah.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ghorayebah.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ghorayebah.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/ghorayebah.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ghorayebah.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ghorayebah.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ghorayebah.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/halawa_simsimiya.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/halawa_simsimiya.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/halawa_simsimiya.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/halawa_simsimiya.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/halawa_simsimiya.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/halawa_simsimiya.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/halawa_simsimiya.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/halawa_simsimiya.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/halawet_tamr_bil_goz.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/halawet_tamr_bil_goz.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/halawet_tamr_bil_goz.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/halawet_tamr_bil_goz.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/halawet_tamr_bil_goz.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/halawet_tamr_bil_goz.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/halawet_tamr_bil_goz.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/halawet_tamr_bil_goz.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/hamam_mahshi.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/hamam_mahshi.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/hamam_mahshi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/hamam_mahshi.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/hamam_mahshi.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/hamam_mahshi.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/hamam_mahshi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/hamam_mahshi.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/hawawshi.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/hawawshi.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/hawawshi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/hawawshi.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/hawawshi.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/hawawshi.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/hawawshi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/hawawshi.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/homos_bel_tahina.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/homos_bel_tahina.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/homos_bel_tahina.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/homos_bel_tahina.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/homos_bel_tahina.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/homos_bel_tahina.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/homos_bel_tahina.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/homos_bel_tahina.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/homos_sham.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/homos_sham.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/homos_sham.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/homos_sham.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/homos_sham.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/homos_sham.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/homos_sham.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/homos_sham.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/kabab_halla.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/kabab_halla.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/kabab_halla.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/kabab_halla.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/kabab_halla.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/kabab_halla.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/kabab_halla.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/kabab_halla.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/kahk.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/kahk.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/kahk.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/kahk.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/kahk.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/kahk.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/kahk.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/kahk.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/kebda_eskandarani.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/kebda_eskandarani.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/kebda_eskandarani.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/kebda_eskandarani.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/kebda_eskandarani.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/kebda_eskandarani.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/kebda_eskandarani.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/kebda_eskandarani.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/kobeba_shorba.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/kobeba_shorba.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/kobeba_shorba.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/kobeba_shorba.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/kobeba_shorba.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/kobeba_shorba.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/kobeba_shorba.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/kobeba_shorba.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/kofta_bel_sos.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/kofta_bel_sos.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/kofta_bel_sos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/kofta_bel_sos.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/kofta_bel_sos.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/kofta_bel_sos.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/kofta_bel_sos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/kofta_bel_sos.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/kofta_meshwiya.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/kofta_meshwiya.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/kofta_meshwiya.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/kofta_meshwiya.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/kofta_meshwiya.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/kofta_meshwiya.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/kofta_meshwiya.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/kofta_meshwiya.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/kofta_sinia.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/kofta_sinia.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/kofta_sinia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/kofta_sinia.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/kofta_sinia.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/kofta_sinia.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/kofta_sinia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/kofta_sinia.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/koshari.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/koshari.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/koshari.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/koshari.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/koshari.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/koshari.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/koshari.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/koshari.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/kunafa_bel_ashta.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/kunafa_bel_ashta.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/kunafa_bel_ashta.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/kunafa_bel_ashta.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/kunafa_bel_ashta.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/kunafa_bel_ashta.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/kunafa_bel_ashta.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/kunafa_bel_ashta.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/kunafa_bil_mikassarat.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/kunafa_bil_mikassarat.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/kunafa_bil_mikassarat.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/kunafa_bil_mikassarat.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/kunafa_bil_mikassarat.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/kunafa_bil_mikassarat.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/kunafa_bil_mikassarat.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/kunafa_bil_mikassarat.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/lahma_bel_basal.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/lahma_bel_basal.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/lahma_bel_basal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/lahma_bel_basal.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/lahma_bel_basal.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/lahma_bel_basal.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/lahma_bel_basal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/lahma_bel_basal.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/loubia.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/loubia.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/loubia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/loubia.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/loubia.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/loubia.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/loubia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/loubia.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/macarona_bechamel.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/macarona_bechamel.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/macarona_bechamel.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/macarona_bechamel.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/macarona_bechamel.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/macarona_bechamel.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/macarona_bechamel.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/macarona_bechamel.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/mahshi_kromb.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/mahshi_kromb.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/mahshi_kromb.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/mahshi_kromb.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/mahshi_kromb.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/mahshi_kromb.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/mahshi_kromb.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/mahshi_kromb.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/mahshi_wara2_enab.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/mahshi_wara2_enab.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/mahshi_wara2_enab.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/mahshi_wara2_enab.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/mahshi_wara2_enab.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/mahshi_wara2_enab.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/mahshi_wara2_enab.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/mahshi_wara2_enab.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/mehalabiya.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/mehalabiya.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/mehalabiya.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/mehalabiya.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/mehalabiya.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/mehalabiya.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/mehalabiya.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/mehalabiya.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/mehalabiya_bel_asal.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/mehalabiya_bel_asal.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/mehalabiya_bel_asal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/mehalabiya_bel_asal.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/mehalabiya_bel_asal.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/mehalabiya_bel_asal.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/mehalabiya_bel_asal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/mehalabiya_bel_asal.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/molokhia_bil_zeit.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/molokhia_bil_zeit.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/molokhia_bil_zeit.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/molokhia_bil_zeit.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/molokhia_bil_zeit.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/molokhia_bil_zeit.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/molokhia_bil_zeit.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/molokhia_bil_zeit.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/molokhia_chicken.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/molokhia_chicken.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/molokhia_chicken.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/molokhia_chicken.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/molokhia_chicken.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/molokhia_chicken.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/molokhia_chicken.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/molokhia_chicken.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/om_ali.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/om_ali.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/om_ali.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/om_ali.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/om_ali.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/om_ali.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/om_ali.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/om_ali.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/omelette_masri.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/omelette_masri.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/omelette_masri.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/omelette_masri.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/omelette_masri.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/omelette_masri.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/omelette_masri.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/omelette_masri.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/qatayef_bil_furn.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/qatayef_bil_furn.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/qatayef_bil_furn.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/qatayef_bil_furn.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/qatayef_bil_furn.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/qatayef_bil_furn.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/qatayef_bil_furn.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/qatayef_bil_furn.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/roz_bel_laban.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/roz_bel_laban.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/roz_bel_laban.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/roz_bel_laban.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/roz_bel_laban.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/roz_bel_laban.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/roz_bel_laban.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/roz_bel_laban.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/roz_bel_sha3ria.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/roz_bel_sha3ria.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/roz_bel_sha3ria.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/roz_bel_sha3ria.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/roz_bel_sha3ria.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/roz_bel_sha3ria.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/roz_bel_sha3ria.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/roz_bel_sha3ria.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/roz_mo3amar.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/roz_mo3amar.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/roz_mo3amar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/roz_mo3amar.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/roz_mo3amar.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/roz_mo3amar.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/roz_mo3amar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/roz_mo3amar.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/ruz_be_lahma.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ruz_be_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ruz_be_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ruz_be_lahma.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/ruz_be_lahma.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ruz_be_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ruz_be_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ruz_be_lahma.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/ruz_bel_ads_wel_basal.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ruz_bel_ads_wel_basal.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ruz_bel_ads_wel_basal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ruz_bel_ads_wel_basal.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/ruz_bel_ads_wel_basal.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ruz_bel_ads_wel_basal.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ruz_bel_ads_wel_basal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ruz_bel_ads_wel_basal.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/ruz_bel_gambari_wel_khodar.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ruz_bel_gambari_wel_khodar.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ruz_bel_gambari_wel_khodar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ruz_bel_gambari_wel_khodar.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/ruz_bel_gambari_wel_khodar.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/ruz_bel_gambari_wel_khodar.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/ruz_bel_gambari_wel_khodar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/ruz_bel_gambari_wel_khodar.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/salata_baladi.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/salata_baladi.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/salata_baladi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/salata_baladi.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/salata_baladi.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/salata_baladi.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/salata_baladi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/salata_baladi.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/salata_malfoof.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/salata_malfoof.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/salata_malfoof.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/salata_malfoof.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/salata_malfoof.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/salata_malfoof.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/salata_malfoof.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/salata_malfoof.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/salatet_freekeh.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/salatet_freekeh.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/salatet_freekeh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/salatet_freekeh.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/salatet_freekeh.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/salatet_freekeh.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/salatet_freekeh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/salatet_freekeh.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/salatet_gazar_bel_lamoon.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/salatet_gazar_bel_lamoon.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/salatet_gazar_bel_lamoon.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/salatet_gazar_bel_lamoon.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/salatet_gazar_bel_lamoon.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/salatet_gazar_bel_lamoon.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/salatet_gazar_bel_lamoon.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/salatet_gazar_bel_lamoon.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/salatet_khas_wel_khiar.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/salatet_khas_wel_khiar.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/salatet_khas_wel_khiar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/salatet_khas_wel_khiar.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/salatet_khas_wel_khiar.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/salatet_khas_wel_khiar.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/salatet_khas_wel_khiar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/salatet_khas_wel_khiar.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/salatet_loubia.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/salatet_loubia.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/salatet_loubia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/salatet_loubia.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/salatet_loubia.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/salatet_loubia.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/salatet_loubia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/salatet_loubia.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/samak_bil_forn_khodar.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/samak_bil_forn_khodar.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/samak_bil_forn_khodar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/samak_bil_forn_khodar.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/samak_bil_forn_khodar.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/samak_bil_forn_khodar.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/samak_bil_forn_khodar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/samak_bil_forn_khodar.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/samak_meshwi.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/samak_meshwi.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/samak_meshwi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/samak_meshwi.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/samak_meshwi.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/samak_meshwi.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/samak_meshwi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/samak_meshwi.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/sayadeya.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/sayadeya.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/sayadeya.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/sayadeya.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/sayadeya.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/sayadeya.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/sayadeya.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/sayadeya.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/shakshuka.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/shakshuka.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/shakshuka.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/shakshuka.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/shakshuka.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/shakshuka.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/shakshuka.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/shakshuka.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/shorbet_ads.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/shorbet_ads.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/shorbet_ads.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/shorbet_ads.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/shorbet_ads.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/shorbet_ads.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/shorbet_ads.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/shorbet_ads.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/shorbet_freekeh_bel_ferakh.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/shorbet_freekeh_bel_ferakh.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/shorbet_freekeh_bel_ferakh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/shorbet_freekeh_bel_ferakh.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/shorbet_freekeh_bel_ferakh.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/shorbet_freekeh_bel_ferakh.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/shorbet_freekeh_bel_ferakh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/shorbet_freekeh_bel_ferakh.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/shorbet_gambari.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/shorbet_gambari.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/shorbet_gambari.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/shorbet_gambari.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/shorbet_gambari.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/shorbet_gambari.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/shorbet_gambari.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/shorbet_gambari.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/shorbet_hamam.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/shorbet_hamam.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/shorbet_hamam.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/shorbet_hamam.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/shorbet_hamam.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/shorbet_hamam.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/shorbet_hamam.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/shorbet_hamam.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/shorbet_khudar.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/shorbet_khudar.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/shorbet_khudar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/shorbet_khudar.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/shorbet_khudar.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/shorbet_khudar.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/shorbet_khudar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/shorbet_khudar.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/shorbet_kousa.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/shorbet_kousa.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/shorbet_kousa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/shorbet_kousa.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/shorbet_kousa.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/shorbet_kousa.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/shorbet_kousa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/shorbet_kousa.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/shorbet_lisan_asfour.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/shorbet_lisan_asfour.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/shorbet_lisan_asfour.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/shorbet_lisan_asfour.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/shorbet_lisan_asfour.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/shorbet_lisan_asfour.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/shorbet_lisan_asfour.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/shorbet_lisan_asfour.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/shorbet_loubia_bayda.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/shorbet_loubia_bayda.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/shorbet_loubia_bayda.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/shorbet_loubia_bayda.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/shorbet_loubia_bayda.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/shorbet_loubia_bayda.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/shorbet_loubia_bayda.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/shorbet_loubia_bayda.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/sujuk_bel_salsa.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/sujuk_bel_salsa.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/sujuk_bel_salsa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/sujuk_bel_salsa.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/sujuk_bel_salsa.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/sujuk_bel_salsa.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/sujuk_bel_salsa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/sujuk_bel_salsa.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/taameya.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/taameya.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/taameya.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/taameya.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/taameya.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/taameya.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/taameya.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/taameya.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/taameya_bil_furn.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/taameya_bil_furn.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/taameya_bil_furn.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/taameya_bil_furn.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/taameya_bil_furn.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/taameya_bil_furn.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/taameya_bil_furn.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/taameya_bil_furn.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/tahina_salad.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/tahina_salad.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/tahina_salad.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/tahina_salad.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/tahina_salad.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/tahina_salad.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/tahina_salad.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/tahina_salad.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/torly.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/torly.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/torly.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/torly.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/torly.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/torly.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/torly.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/torly.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/torshi.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/torshi.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/torshi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/torshi.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/torshi.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/torshi.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/torshi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/torshi.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/yakhnet_bettengan.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/yakhnet_bettengan.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/yakhnet_bettengan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/yakhnet_bettengan.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/yakhnet_bettengan.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/yakhnet_bettengan.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/yakhnet_bettengan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/yakhnet_bettengan.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/yakhnet_kousa_bel_lahma.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/yakhnet_kousa_bel_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/yakhnet_kousa_bel_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/yakhnet_kousa_bel_lahma.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/yakhnet_kousa_bel_lahma.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/yakhnet_kousa_bel_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/yakhnet_kousa_bel_lahma.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/yakhnet_kousa_bel_lahma.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/zalabya.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/zalabya.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/zalabya.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/zalabya.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/zalabya.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/zalabya.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/zalabya.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/zalabya.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/recipes/zaytoun_bel_toum.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/zaytoun_bel_toum.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/zaytoun_bel_toum.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/zaytoun_bel_toum.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/ar/recipes/zaytoun_bel_toum.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/recipes/zaytoun_bel_toum.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/recipes/zaytoun_bel_toum.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/recipes/zaytoun_bel_toum.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/privacy.html</loc>
+    <lastmod>2026-09-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/privacy.html"/>
   </url>
   <url>
     <loc>https://molokheya-app.com/ar/privacy.html</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-09-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://molokheya-app.com/terms.html</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/terms.html"/>
   </url>
   <url>
     <loc>https://molokheya-app.com/ar/terms.html</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-09-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/terms.html"/>
   </url>
   <url>
     <loc>https://molokheya-app.com/delete-account.html</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-09-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/delete-account.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/delete-account.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/delete-account.html"/>
   </url>
   <url>
     <loc>https://molokheya-app.com/ar/delete-account.html</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-09-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://molokheya-app.com/delete-account.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/delete-account.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/delete-account.html"/>
   </url>
 </urlset>
