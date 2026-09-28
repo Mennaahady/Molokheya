@@ -118,14 +118,17 @@ import generate as photo_briefs   # noqa: E402
 
 HAND = {
     "koshari":
-        "Egyptian koshari in a wide shallow bowl showing DISTINCT LAYERS: white "
+        "Egyptian koshari served in a DEEP ROUND BOWL, not heaped on a flat "
+        "plate, showing DISTINCT LAYERS: white "
         "rice and small dark BROWN lentils at the base (brown lentils, not green "
         "peas), a layer of ivory elbow macaroni, pale gold whole chickpeas, "
-        "part-covered by a thick brick-red tomato sauce poured across rather "
-        "than sitting as a flat half. Topped with a generous heaped pile of deep "
-        "amber, tightly-curled crispy fried onions - the fried onion is the "
-        "dish's signature and must be clearly visible and crisp. The layers stay "
-        "visible at the side of the bowl.",
+        "part-covered by a glossy brick-red tomato sauce LADLED OVER the top so "
+        "it runs down between the layers, never sitting as a flat pool. Topped "
+        "with a generous heaped pile of deep amber, tightly-curled crispy fried "
+        "onions - the fried onion is the dish's signature and must be clearly "
+        "visible, crisp and separate, never soft or stirred in. The strata must "
+        "stay readable against the inside wall of the bowl where the sauce has "
+        "not covered them.",
     "molokhia_chicken":
         "Egyptian molokheya: a bowl of SMOOTH, THICK, DEEP DARK GREEN soup of "
         "finely chopped jute mallow leaves, uniformly green and slightly "
@@ -208,10 +211,15 @@ HAND = {
         "and toasted cumin on the surface. NOT a broth with whole lentils "
         "floating in it. A lemon wedge, fried bread croutons and a spoon.",
     "om_ali":
-        "Egyptian om ali: a bread-and-milk pudding baked in a shallow dish, the "
-        "top a PALE GOLDEN pastry with light caramel blistering, never dirty "
-        "brown, soaked in sweet milk and studded with flaked almonds, "
-        "pistachios, raisins and desiccated coconut.",
+        "Egyptian om ali: a bread-and-pastry milk pudding baked in a shallow "
+        "dish. The surface is TORN PUFF PASTRY that has risen into uneven peaks "
+        "and ridges with deep shadow between them - deliberately craggy and "
+        "three-dimensional, never a flat smooth disc. The raised edges are "
+        "blistered and caramelised to a warm golden brown while the hollows stay "
+        "pale and milk-soaked. Cream bubbles up between the pieces. Generously "
+        "studded with flaked almonds, whole pistachios, raisins and coconut "
+        "sitting proud on the surface, not sunk into it. One corner scooped out "
+        "to show the soft soaked pastry layers underneath.",
     "basbousa":
         "Egyptian basbousa: a golden semolina cake soaked in sugar syrup, cut "
         "into diamond pieces in a round tray, each diamond topped with a single "
@@ -227,9 +235,9 @@ HAND = {
 
 # Order to spend a limited budget in: the dishes carrying the most traffic and
 # the most recognition first, so a partial run is still a usable set.
-PRIORITY = ["koshari", "molokhia_chicken", "ful_medames", "taameya", "hawawshi",
+PRIORITY = ["om_ali", "koshari", "molokhia_chicken", "ful_medames", "taameya", "hawawshi",
             "mahshi_wara2_enab", "bamia_lahma", "fattah", "kofta_meshwiya",
-            "basbousa", "om_ali", "shorbet_ads", "sayadeya", "mahshi_kromb",
+            "basbousa", "shorbet_ads", "sayadeya", "mahshi_kromb",
             "macarona_bechamel", "kunafa_bel_ashta"]
 
 
@@ -264,6 +272,13 @@ def urls_by_id():
 
 
 def ordered(meals):
+    dupes = sorted({d for d in PRIORITY if PRIORITY.count(d) > 1})
+    if dupes:
+        raise SystemExit("PRIORITY lists these twice, which silently moves them "
+                         "to the BACK of the queue: %s" % ", ".join(dupes))
+    ghosts = sorted(set(PRIORITY) - {m["id"] for m in A.MEALS})
+    if ghosts:
+        raise SystemExit("PRIORITY ids not in the seed: %s" % ", ".join(ghosts))
     rank = {d: i for i, d in enumerate(PRIORITY)}
     return sorted(meals, key=lambda m: (rank.get(m["id"], 999), m["id"]))
 
@@ -273,6 +288,7 @@ def main():
     ap.add_argument("--only", help="comma-separated meal ids")
     ap.add_argument("--limit", type=int, help="stop after N new images")
     ap.add_argument("--all", action="store_true")
+    ap.add_argument("--redo", help="comma-separated ids to regenerate even if present")
     ap.add_argument("--list", action="store_true", help="print what a run would do")
     a = ap.parse_args()
 
@@ -287,8 +303,13 @@ def main():
         raise SystemExit("pass --all, --limit N, --only <ids> or --list")
 
     os.makedirs(OUT, exist_ok=True)
+    redo = {x.strip() for x in a.redo.split(",")} if a.redo else set()
+    unknown = redo - {m["id"] for m in A.MEALS}
+    if unknown:
+        raise SystemExit("unknown --redo ids: %s" % ", ".join(sorted(unknown)))
     todo = [m for m in meals
-            if not os.path.exists(os.path.join(OUT, "%s.jpg" % m["id"]))]
+            if m["id"] in redo
+            or not os.path.exists(os.path.join(OUT, "%s.jpg" % m["id"]))]
 
     if a.list:
         print("%d dishes, %d already done, %d to go (%d credits)"
@@ -337,7 +358,7 @@ def main():
         for gid, dish in list(pending.items()):
             if gid in found:
                 path = os.path.join(OUT, "%s.jpg" % dish)
-                if not os.path.exists(path):
+                if not os.path.exists(path) or dish in redo:
                     subprocess.run(["curl", "-sS", "-o", path, found[gid]],
                                    check=False)
                     print("  %-26s %.0f KB" % (dish, os.path.getsize(path) / 1024))
