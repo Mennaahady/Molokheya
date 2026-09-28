@@ -104,9 +104,13 @@ TAIL = (" Soft light from the upper left, gentle shadow to the lower right. No "
 def plating(category):
     """Dessert takes the gold rim, everything else the brand green. Two ways,
     not five - see the note at the top of this file."""
-    rim = "gold" if category == "dessert" else "deep green"
+    if category == "dessert":
+        word, hexcode = "warm gold", P["accentGold"]
+    else:
+        word, hexcode = "deep green", P["primaryGreen"]
     return ("Top-down flat-lay composition on a plain white ceramic plate with a "
-            "thin %s rim, on a warm cream linen tablecloth." % rim)
+            "thin %s rim (%s), on a warm cream linen tablecloth."
+            % (word, hexcode))
 
 
 # Dishes whose FORM or failure mode the ingredient list cannot express. Reuses

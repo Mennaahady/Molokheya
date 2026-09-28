@@ -29,6 +29,16 @@ app/ios/Runner/GoogleService-Info.plist
 *.iml
 .DS_Store
 .claude/
+# ...except our own authored skill. Everything else under .claude/ is
+# third-party or machine-local, but this one is project knowledge and has
+# to survive a fresh checkout and reach the other sessions. Git cannot
+# un-ignore a file inside an ignored directory, so the directories are
+# re-admitted level by level and their other contents pushed back out.
+!.claude/
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/molokheya-dish-art/
 
 # Stale early scaffold, superseded by app/ — kept on disk, never committed.
 molokheya/
