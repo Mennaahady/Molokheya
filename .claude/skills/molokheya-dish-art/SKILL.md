@@ -33,9 +33,9 @@ This is why the prompt has two separable halves and why they should stay
 separable. The style half almost never changes. The dish half is where all
 the work is.
 
-## Drawing this food with code is closed — six attempts, six rejections
+## Drawing this food with code is closed — seven attempts, seven rejections
 
-Read this before proposing a seventh. Every one was rejected on **style**,
+Read this before proposing an eighth. Every one was rejected on **style**,
 not on the idea of drawing the food:
 
 | # | Attempt | Fate |
@@ -46,6 +46,7 @@ not on the idea of drawing the food:
 | 4 | Flat SVG illustrations, all 95 | `f3ae3e4`/`adddaa8` — accurate, consistent, free, and Menna said plainly she did not like them |
 | 5 | SVG, cel-shaded, three-quarter view | 2026-09-28, never committed — fixed the composition and still read as cartoon burgers |
 | 6 | claude-drawing skill, Anime engine | `ce9431e`, reverted the same day — three rounds, the closest any free route got, and the verdict was *"yuck"* |
+| 7 | claude-animation skill, brush-ink + watercolour | 2026-09-28, scratchpad only — two rounds; the engine's native paper-and-grain look desaturates everything, and food without saturation has no appetite. Least appetising of the drawn versions |
 
 Number 6 is the one that settles it. It had everything the earlier ones
 lacked — a real cast shadow, hard cel crescents, warm light, craggy crust,
@@ -54,6 +55,18 @@ it was visibly in the same category. It was still rejected. **The remaining
 gap is rendering craft, and six tries say that gap does not close by hand.**
 A better algorithm, a different engine or a fourth round is not the answer;
 the category is out. The dish art is generated or it is not made.
+
+Number 7 closed it from the other side. A different engine with a different
+aesthetic — muted watercolour instead of saturated cel — was a fair test of
+whether the *look* was the problem rather than the method. It was not: the
+watercolour read as less appetising still, and pushing its saturation up
+would only have converged on the cel result already rejected. Two engines,
+opposite registers, same verdict. There is no third register to try.
+
+Two user-scope skills from that day are still installed and will trigger on
+"draw it yourself" phrasing: `~/.claude/skills/claude-drawing` and
+`~/.claude/skills/claude-animation`. If one fires for Molokheya dish art,
+this section is the answer.
 
 FLUX photographs are a separate matter: never rejected on style, they
 reached 58 of 95 and stopped because the Hugging Face account ran out of
