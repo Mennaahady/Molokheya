@@ -33,10 +33,10 @@ This is why the prompt has two separable halves and why they should stay
 separable. The style half almost never changes. The dish half is where all
 the work is.
 
-## Four approaches were rejected before this one
+## Drawing this food with code is closed — six attempts, six rejections
 
-Read this before proposing a fifth. All four were rejected on **style**, not
-on the idea of drawing the food:
+Read this before proposing a seventh. Every one was rejected on **style**,
+not on the idea of drawing the food:
 
 | # | Attempt | Fate |
 |---|---|---|
@@ -44,11 +44,21 @@ on the idea of drawing the food:
 | 2 | `DishIllustration` | deleted in `cea2b83` with its preview tool |
 | 3 | Procedural ingredient motifs | `e5728c9`, reverted in `72f0cee` — *"they are AI too much and human irrelevant"* |
 | 4 | Flat SVG illustrations, all 95 | `f3ae3e4`/`adddaa8` — accurate, consistent, free, and Menna said plainly she did not like them |
+| 5 | SVG, cel-shaded, three-quarter view | 2026-09-28, never committed — fixed the composition and still read as cartoon burgers |
+| 6 | claude-drawing skill, Anime engine | `ce9431e`, reverted the same day — three rounds, the closest any free route got, and the verdict was *"yuck"* |
 
-A fifth route, FLUX photographs, was never rejected on style — it reached 58
-of 95 and stopped because the Hugging Face account ran out of inference
-credit. Those images are still on disk. They are photographs, so they do not
-belong in this set, but they are not evidence against anything.
+Number 6 is the one that settles it. It had everything the earlier ones
+lacked — a real cast shadow, hard cel crescents, warm light, craggy crust,
+broken-open cross-sections, correct scale — and put beside the paid render
+it was visibly in the same category. It was still rejected. **The remaining
+gap is rendering craft, and six tries say that gap does not close by hand.**
+A better algorithm, a different engine or a fourth round is not the answer;
+the category is out. The dish art is generated or it is not made.
+
+FLUX photographs are a separate matter: never rejected on style, they
+reached 58 of 95 and stopped because the Hugging Face account ran out of
+inference credit. They are photographs, so they do not belong in this set,
+but they are not evidence against anything.
 
 The SVG set is the instructive one. It was correct, complete, brand-accurate
 and cost nothing, and it still lost — because next to food photography it had
