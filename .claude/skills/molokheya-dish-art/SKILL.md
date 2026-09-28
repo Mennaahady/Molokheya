@@ -12,10 +12,11 @@ but anime style cartoonish."**
 Eleven dishes exist in this style under `social/out/dishes/anime/`. The
 generator is `tools/dish_anime/generate.py`. Start there, not from scratch.
 
-Sixteen dishes have a hand-written brief, so five are briefed and ready to
-render the moment there are credits: `mahshi_kromb`, `sayadeya`,
-`macarona_bechamel`, `shorbet_ads`, `kunafa_bel_ashta`. Run those first —
-the thinking on them is already done.
+**All 95 dishes are briefed**, in `tools/dish_anime/briefs.py`. Eleven are
+rendered; the other 84 are written and waiting on credits. There is no
+assembly fallback any more and that is deliberate — assembled prompts were
+visibly weaker, and silently spending six credits on one is worse than
+stopping. A dish with no brief now fails the run.
 
 ## The one idea that makes it work
 

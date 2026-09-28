@@ -120,122 +120,8 @@ def plating(category):
 import auto_prompts as A          # noqa: E402
 import generate as photo_briefs   # noqa: E402
 
-HAND = {
-    "koshari":
-        "Egyptian koshari served in a DEEP ROUND BOWL, not heaped on a flat "
-        "plate, showing DISTINCT LAYERS: white "
-        "rice and small dark BROWN lentils at the base (brown lentils, not green "
-        "peas), a layer of ivory elbow macaroni, pale gold whole chickpeas, "
-        "part-covered by a glossy brick-red tomato sauce LADLED OVER the top so "
-        "it runs down between the layers, never sitting as a flat pool. Topped "
-        "with a generous heaped pile of deep amber, tightly-curled crispy fried "
-        "onions - the fried onion is the dish's signature and must be clearly "
-        "visible, crisp and separate, never soft or stirred in. The strata must "
-        "stay readable against the inside wall of the bowl where the sauce has "
-        "not covered them.",
-    "molokhia_chicken":
-        "Egyptian molokheya: a bowl of SMOOTH, THICK, DEEP DARK GREEN soup of "
-        "finely chopped jute mallow leaves, uniformly green and slightly "
-        "viscous, almost velvety, like a thick puree. NOT a chunky vegetable "
-        "stew, NOT a clear broth, no visible vegetable chunks. Fried garlic and "
-        "ground coriander on the surface as small dark flecks. Beside it a small "
-        "bowl of plain white rice and pieces of boiled chicken on their own "
-        "plate, never mixed into the green.",
-    "ful_medames":
-        "Egyptian ful medames served as a thick dip, not a soup: a shallow wide "
-        "dish of SPLIT DRIED FAVA BEANS, brown-skinned and oval, NOT white "
-        "cannellini and NOT chickpeas, coarsely mashed into a dense spreadable "
-        "paste with some beans left whole, the surface spread flat and dimpled "
-        "into a shallow well holding a pool of olive oil. Thick enough to hold "
-        "the dimple, NO broth and nothing to ladle. Scattered with chopped "
-        "parsley, diced red tomato and cumin. NO fried onions - that belongs on "
-        "koshari. Torn baladi bread and a lemon wedge beside it.",
-    "taameya":
-        "Egyptian ta'meya, the fava bean falafel: thick domed rounds closer to a "
-        "puck than a flat disc, craggy fried crust in deep golden brown and "
-        "never near-black, coated in sesame seeds. Two broken open showing a "
-        "soft airy VIVID BRIGHT GREEN interior flecked with parsley, dill and "
-        "coriander. It is fava bean ta'meya, NOT chickpea falafel - the inside "
-        "must be bright green, never beige. A small bowl of tahini and sliced "
-        "tomato alongside.",
-    "hawawshi":
-        "Egyptian hawawshi: spiced minced beef with onion, green pepper and "
-        "parsley baked INSIDE a round baladi bread loaf, so it is a STUFFED "
-        "BREAD, not meat on a plate. The bread is crisp and blistered with dark "
-        "charred patches. Cut into four separated wedges so the cross-section "
-        "shows the dark layer of mince pressed between two layers of bread. The "
-        "meat is inside the bread, never loose alongside it. Pickles and a green "
-        "chilli on the side.",
-    "mahshi_wara2_enab":
-        "Egyptian mahshi wara2 enab: MANY VERY THIN, TIGHTLY ROLLED dark green "
-        "vine leaf cigars, each no thicker than a finger, packed side by side in "
-        "neat concentric rows filling a wide shallow dish, glossy with olive oil "
-        "and lemon. Thin and tightly wound, NOT fat loose parcels and NOT "
-        "swimming in sauce. Lemon slices tucked between them.",
-    "mahshi_kromb":
-        "Egyptian mahshi kromb: MANY SMALL TIGHT ROLLS of pale green cabbage "
-        "leaf, each about the size of a finger, wrapped around a rice and minced "
-        "beef filling and packed closely in rows filling a wide shallow pot, "
-        "dozens of them, glossy from the light tomato broth. Many small "
-        "individual rolls, NOT one large leaf draped over a pile of filling.",
-    "bamia_lahma":
-        "Egyptian bamia: many SMALL whole okra pods with stem ends trimmed to a "
-        "neat cone, each like a little green torpedo, staying distinctly GREEN "
-        "and glossy, half-submerged in a loose brothy orange-red tomato and "
-        "garlic sauce with tender braised beef chunks. The green pods against "
-        "the red sauce is the contrast the dish reads on, so the pods stay whole "
-        "and firm, never mushy. Chopped coriander over the top.",
-    "fattah":
-        "Egyptian fattah: white rice with crisp toasted baladi bread shards "
-        "around the edge, a red garlic-and-vinegar tomato sauce poured over the "
-        "centre, and glossy braised beef chunks on top, scattered with fried "
-        "garlic and parsley. The bread shards stay visibly crisp and separate, "
-        "never soggy.",
-    "kofta_meshwiya":
-        "Egyptian grilled kofta: long fingers of spiced minced beef and lamb "
-        "moulded onto flat metal skewers, char-grilled with dark sear marks, "
-        "laid in a row over a bed of white rice, with one skewer of grilled "
-        "onion and green pepper. Chopped parsley-and-onion salad, a lemon wedge "
-        "and baladi bread alongside.",
-    "sayadeya":
-        "Egyptian sayadeya: a bed of CARAMEL-BROWN rice deeply coloured by fried "
-        "onion and fish stock, never white rice, with two whole pan-fried white "
-        "fish on top, skin crisp and golden, scattered with more fried onion and "
-        "toasted pine nuts. A lemon wedge and a small bowl of tahini sauce.",
-    "macarona_bechamel":
-        "Egyptian macarona bechamel: a baked pasta tray cut into a square "
-        "portion so the CROSS-SECTION is visible, showing three clear layers - "
-        "penne at the base, a dark spiced minced beef layer through the middle, "
-        "and a thick pale golden bechamel top baked to a blistered brown crust. "
-        "The layers must be visible in the cut face, not a uniform white "
-        "casserole.",
-    "shorbet_ads":
-        "Egyptian lentil soup: a deep bowl of SMOOTH, THICK, GOLDEN-ORANGE "
-        "pureed red lentil soup, velvety and uniform, with a swirl of cumin oil "
-        "and toasted cumin on the surface. NOT a broth with whole lentils "
-        "floating in it. A lemon wedge, fried bread croutons and a spoon.",
-    "om_ali":
-        "Egyptian om ali: a bread-and-pastry milk pudding baked in a shallow "
-        "dish. The surface is TORN PUFF PASTRY that has risen into uneven peaks "
-        "and ridges with deep shadow between them - deliberately craggy and "
-        "three-dimensional, never a flat smooth disc. The raised edges are "
-        "blistered and caramelised to a warm golden brown while the hollows stay "
-        "pale and milk-soaked. Cream bubbles up between the pieces. Generously "
-        "studded with flaked almonds, whole pistachios, raisins and coconut "
-        "sitting proud on the surface, not sunk into it. One corner scooped out "
-        "to show the soft soaked pastry layers underneath.",
-    "basbousa":
-        "Egyptian basbousa: a golden semolina cake soaked in sugar syrup, cut "
-        "into diamond pieces in a round tray, each diamond topped with a single "
-        "blanched almond, the surface glossy with syrup and evenly pale gold, "
-        "never dry.",
-    "kunafa_bel_ashta":
-        "Egyptian kunafa: fine shredded golden-brown pastry threads baked crisp "
-        "over a thick pale cream filling, cut into a wedge so the cream layer "
-        "shows between the pastry, soaked in syrup and scattered with crushed "
-        "pistachios. The threads must read as distinct fine strands, not a solid "
-        "crust.",
-}
+from briefs import BRIEFS as HAND   # one brief per dish, all 95
+
 
 # Order to spend a limited budget in: the dishes carrying the most traffic and
 # the most recognition first, so a partial run is still a usable set.
@@ -246,12 +132,17 @@ PRIORITY = ["om_ali", "koshari", "molokhia_chicken", "ful_medames", "taameya", "
 
 
 def prompt_for(meal):
+    """Brief + plating + style. The three stay separable on purpose: the style
+    almost never changes, the plating is the branding, and the brief is where
+    all the work is."""
     brief = HAND.get(meal["id"])
     if not brief:
-        # Assembled from the dish's own ingredients, the same second-best the
-        # photo pipeline used. Weaker than a hand brief and should be reviewed.
-        brief = A.build(meal).split(" Photorealistic")[0].split(" Served in")[0]
-        brief = brief.strip()
+        # Every dish in the seed has a brief, so a miss here is a bad id
+        # rather than a gap. Assembly from the ingredient list used to cover
+        # this and it produced visibly weaker prompts - silently spending six
+        # credits on one is worse than stopping.
+        raise SystemExit("no brief for %r; add one to tools/dish_anime/briefs.py"
+                         % meal["id"])
     return brief + " " + plating(meal["category"]) + " " + STYLE + TAIL
 
 
@@ -280,9 +171,16 @@ def ordered(meals):
     if dupes:
         raise SystemExit("PRIORITY lists these twice, which silently moves them "
                          "to the BACK of the queue: %s" % ", ".join(dupes))
-    ghosts = sorted(set(PRIORITY) - {m["id"] for m in A.MEALS})
+    ids = {m["id"] for m in A.MEALS}
+    ghosts = sorted(set(PRIORITY) - ids)
     if ghosts:
         raise SystemExit("PRIORITY ids not in the seed: %s" % ", ".join(ghosts))
+    unbriefed = sorted(ids - set(HAND))
+    if unbriefed:
+        raise SystemExit("no brief for: %s" % ", ".join(unbriefed))
+    stray = sorted(set(HAND) - ids)
+    if stray:
+        raise SystemExit("briefs.py has ids not in the seed: %s" % ", ".join(stray))
     rank = {d: i for i, d in enumerate(PRIORITY)}
     return sorted(meals, key=lambda m: (rank.get(m["id"], 999), m["id"]))
 
