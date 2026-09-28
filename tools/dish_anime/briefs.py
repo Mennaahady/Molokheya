@@ -153,8 +153,10 @@ BRIEFS = {
     "never sitting as a flat pool. Topped with a generous heaped pile of deep "
     "amber, tightly-curled crispy fried onions - the fried onion is the "
     "dish's signature and must be clearly visible, crisp and separate, never "
-    "soft or stirred in. The strata must stay readable against the inside "
-    "wall of the bowl where the sauce has not covered them.",
+    "soft or stirred in. The bowl is SOLID OPAQUE WHITE CERAMIC and cannot be "
+    "seen through - no glass, no transparency, nothing visible through its "
+    "side. The layers are seen from ABOVE, in the ring of food left uncovered "
+    "around the edge of the sauce.",
 
 "molokhia_chicken":
     "Egyptian molokheya: a bowl of SMOOTH, THICK, DEEP DARK GREEN soup of "

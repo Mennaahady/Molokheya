@@ -116,10 +116,21 @@ So a brief names, in roughly this order:
 | molokheya | chicken and vegetable stew, no molokheya | smooth uniform green puree, no visible chunks; chicken on its own plate |
 | hawawshi | meat served beside the bread | baked INSIDE the loaf, cut into separated wedges showing the cross-section |
 | om ali | flat pale disc, no texture | torn puff pastry risen into peaks with shadow between; the brief had asked only for colour |
+| koshari | a **transparent** bowl, layers showing through the side | the bowl is solid opaque ceramic; the layers are seen from above, in the ring of food around the sauce |
 
 That om ali line is the general lesson: **a brief that constrains only colour
 gets colour and nothing else.** Ask for the relief, the separation, the
 cross-section — whatever the eye actually uses to read the dish.
+
+The koshari line is its mirror image, and the subtler trap. Asking to see
+something the geometry does not allow makes the model break the geometry
+rather than refuse. "The strata must stay readable against the inside wall of
+the bowl" got a glass bowl, because that is the only way a bowl shows its
+own contents through its side. **When you want an interior visible, say where
+the eye is and what it is looking past** — from above, at the edge of the
+sauce — and say plainly that the vessel is opaque. The same applies to any
+cross-section: name the cut that exposes it, or the model will invent
+transparency to obey you.
 
 ### Props are culinary reality, not the seed
 
