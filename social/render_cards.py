@@ -27,6 +27,7 @@ from brand import (CANVAS, CREAM, DARK, GOLD, GREEN_TEXT, HAIRLINE,
                    MARGIN, MUTED, PRIMARY, RADIUS_CARD, RADIUS_CHIP, chip, draw_block,
                    draw_text, font, glow, gradient, logo_lockup, rounded_icon, rule, shadow,
                    shape, text_width, wrap)
+from dish_art import has_art, hero
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEED = os.path.join(ROOT, "seed", "seed_data")
@@ -197,10 +198,42 @@ def dietary_chips(meal, t):
 
 
 # ------------------------------------------------------------------ slides ---
+HERO_H = 800
+
+
+def hero_background(meal_id, fade_from, fade_to):
+    """The dish across the top of the cover, dissolving into the brand green.
+
+    The picture is on cream and the logo and title are cream, so two scrims
+    do the work: a short one at the top for the logo, and the long fade the
+    title block sits on. The fade runs from `fade_from` to `fade_to`, which
+    the caller derives from where the title starts, so a two-line name pulls
+    the green up with it instead of printing over the plate, and a one-line
+    name leaves the dish clear instead of tinting half of it.
+    """
+    img = gradient((W, H))
+    # Crop to the band that will actually stay visible, so the middle of the
+    # plate lands in the middle of it. Cropping to a fixed height put the
+    # plate's centre on the fade and showed only its top half.
+    img.paste(hero(meal_id, W, min(HERO_H, fade_to + 70)), (0, 0))
+    green = gradient((W, H))
+    mask = Image.new("L", (W, H), 0)
+    md = ImageDraw.Draw(mask)
+    for y in range(H):
+        top = max(0.0, 1 - y / 220.0) ** 1.5 * 0.92
+        k = (y - fade_from) / max(1.0, fade_to - fade_from)
+        low = 0.0 if k <= 0 else 1.0 if k >= 1 else k * k * (3 - 2 * k)
+        md.line([0, y, W, y], fill=int(255 * max(top, low)))
+    img.paste(green, (0, 0), mask)
+    return img
+
+
 def cover(meal, t, lang):
     rtl = t["rtl"]
+    art = has_art(meal["id"])
     img = gradient((W, H))
-    glow(img, (W - 120, 150), 520)
+    if not art:
+        glow(img, (W - 120, 150), 520)
     d = ImageDraw.Draw(img)
     start = W - MARGIN if rtl else MARGIN
 
@@ -229,6 +262,14 @@ def cover(meal, t, lang):
     chip_h = 30 + 24
     group_h = chip_h + 44 + len(lines) * line_h + alt_gap + alt_h
     top = (H - 360) - 112 - group_h
+
+    if art:
+        # Background first, then everything else exactly as before, so a
+        # dish with a picture and one without share one layout.
+        img = hero_background(meal["id"], top - 190, min(HERO_H - 20, top + 30))
+        d = ImageDraw.Draw(img)
+        logo_lockup(img, d, start, MARGIN, size=62, on_dark=True, rtl=rtl, icon_path=ICON)
+        d = ImageDraw.Draw(img)
 
     chip(d, start, top, t["categories"][meal["category"]], font(30, 700),
          GOLD, None, rtl=rtl, outline=GOLD)

@@ -44,6 +44,7 @@ from brand import (CREAM, DARK, GOLD, GREEN_DEEP, ON_GREEN, PRIMARY,  # noqa: E4
 # cannot drift apart, and so the rule that gold never carries text on white
 # is enforced in one place.
 from promo_layouts import THEMES  # noqa: E402
+from dish_art import has_art, tile, tile_margin  # noqa: E402
 
 PAL = THEMES["green"]
 
@@ -55,6 +56,14 @@ OUT = os.path.join(HERE, "out", "video")
 W, H = 1080, 1920
 FPS = 30
 KCAL100_OIL = 884
+
+
+# The commit whose seed matches what the live app serves. It was HEAD until
+# 2026-09-29, when e58a0f7 committed 22 more meals that are NOT in Firestore
+# yet. Reading HEAD from then on would have every reel claim 117 dishes
+# against a live app with 95, which is the exact failure the note below was
+# written about. Move this to "HEAD" in the same change that seeds them.
+LIVE_SEED_REF = "e58a0f7~1"
 
 
 def _seed(name):
@@ -73,7 +82,7 @@ def _seed(name):
     """
     path = "seed/seed_data/%s" % name
     try:
-        out = subprocess.run(["git", "show", "HEAD:%s" % path],
+        out = subprocess.run(["git", "show", "%s:%s" % (LIVE_SEED_REF, path)],
                              cwd=ROOT, capture_output=True, check=True)
         return json.loads(out.stdout.decode("utf-8"))
     except (subprocess.CalledProcessError, FileNotFoundError):
@@ -192,6 +201,25 @@ def pop(d, y, text, size, weight, fill, a, p, spring=0.42):
            s, font=f, fill=tuple(fill) + (int(255 * a),))
 
 
+def dish(layer, y, meal_id, size, since, alpha=1.0):
+    """The dish illustration, centred, its top edge at y.
+
+    Settles in from 6% oversize over the first 0.4s. On a hard-cut ticker
+    that is all the motion the picture needs; anything more competes with
+    the price counting up beneath it.
+    """
+    if alpha <= 0.01:
+        return
+    k = 1.06 - 0.06 * ease(min(1.0, max(0.0, since) / 0.4))
+    sz = int(size * k)
+    im = tile(meal_id, sz)
+    m = tile_margin(sz)
+    if alpha < 1.0:
+        im = im.copy()
+        im.putalpha(im.getchannel("A").point(lambda v: int(v * alpha)))
+    layer.alpha_composite(im, ((W - sz) // 2 - m, y - (sz - size) // 2 - m))
+
+
 def number(d, y, value, f, fill, alpha=1.0):
     centred(d, y, str(int(round(value))), f, fill, alpha)
 
@@ -268,9 +296,16 @@ def ticker_dishes():
     the numbers climb rather than jump around.
     """
     by_id = {m["id"]: m for m in _meals()}
-    picks = ["ful_medames", "molokhia_bil_zeit", "bamia_bil_zeit",
+    # Every pick has an illustration, because the beat now shows the dish.
+    # molokhia_bil_zeit and bamia_bil_zeit left the ticker for that reason:
+    # the only molokheya and bamia pictures show chicken and beef, and a
+    # picture of the wrong dish beside a real price is worse than no picture.
+    picks = ["ful_medames", "basbousa", "om_ali",
              "taameya", "mahshi_wara2_enab", "koshari"]
-    out = [(by_id[i]["name_ar"], by_id[i]["cost_per_serving"]["egp"]) for i in picks]
+    missing = [i for i in picks if not has_art(i)]
+    if missing:
+        raise SystemExit("ticker dishes with no illustration: %s" % ", ".join(missing))
+    out = [(by_id[i]["name_ar"], by_id[i]["cost_per_serving"]["egp"], i) for i in picks]
     out.sort(key=lambda r: r[1])
     return out
 
@@ -304,14 +339,18 @@ def draw_intro(d, layer, t):
     # No preamble. A cold account gets about one second to be worth
     # stopping for, and "welcome to our app" is not it. The first thing on
     # screen is a dish everyone knows and a price nobody publishes.
-    for i, (name, cost) in enumerate(DISHES):
+    for i, (name, cost, meal_id) in enumerate(DISHES):
         s = i * TICKER_BEAT
         a = fade(t - s, TICKER_BEAT, 0.0, 0.0)
         if a:
-            centred(d, 560, name, f_dish, CREAM, a)
-            pop(d, 800, "%.1f" % (cost * ease(min(1.0, (t - s) / 0.6))), 210, 700,
+            # The dish first, then its name, then the price: the eye lands on
+            # food before it reads anything, which is the whole reason to
+            # have a picture on a cold account's first second.
+            dish(layer, 210, meal_id, 720, t - s)
+            centred(d, 990, name, f_dish, CREAM, a)
+            pop(d, 1250, "%.1f" % (cost * ease(min(1.0, (t - s) / 0.6))), 210, 700,
                 GOLD, a, min(1.0, (t - s) / 0.45))
-            centred(d, 1000, "جنيه للطبق", f_body, ON_GREEN, a)
+            centred(d, 1400, "جنيه للطبق", f_body, ON_GREEN, a)
 
     n = len(DISHES)
 
@@ -362,10 +401,11 @@ def draw_taameya(d, layer, t):
     s, L = TAAMEYA_SCENES[0]
     a = fade(t - s, L)
     if a:
-        centred(d, 430, "بتقول الطعمية بتتخن؟", f_head, CREAM, a)
+        dish(layer, 210, "taameya", 480, t - s, a)
+        centred(d, 760, "بتقول الطعمية بتتخن؟", f_head, CREAM, a)
         n = F["naive"] * ease(min(1.0, (t - s) / 1.4))
-        pop(d, 790, str(int(round(n))), 250, 700, GOLD, a, min(1.0, (t - s) / 0.7))
-        centred(d, 1010, "سعرة للطبق", f_body, ON_GREEN, a)
+        pop(d, 1080, str(int(round(n))), 250, 700, GOLD, a, min(1.0, (t - s) / 0.7))
+        centred(d, 1270, "سعرة للطبق", f_body, ON_GREEN, a)
 
     s, L = TAAMEYA_SCENES[1]
     a = fade(t - s, L, 0.25, 0.25)
@@ -419,7 +459,8 @@ def draw_taameya(d, layer, t):
     s, L = TAAMEYA_SCENES[6]
     a = fade(t - s, L, 0.25, 0.3)
     if a:
-        pop(d, 760, "الطعمية بريئة", 140, 700, GOLD, a, min(1.0, (t - s) / 0.55))
+        dish(layer, 300, "taameya", 560, t - s, a)
+        pop(d, 1040, "الطعمية بريئة", 140, 700, GOLD, a, min(1.0, (t - s) / 0.55))
 
     s, L = TAAMEYA_SCENES[7]
     a = fade(t - s, L, 0.3, 0.5)
