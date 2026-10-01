@@ -258,9 +258,10 @@ def call_to_action(d, y, a, since=99.0):
     slightly different things across four videos is how a small account
     stops looking like one voice.
     """
-    centred(d, y, "سجل في قائمة الانتظار", font(72, 700), PAL["head"], a)
+    centred(d, y, L("سجل في قائمة الانتظار", "Join the waitlist"), font(72, 700),
+            PAL["head"], a)
 
-    offer = "%d يوم ملوخية+ مجانا" % WAITLIST_DAYS
+    offer = L("%d يوم ملوخية+ مجانا", "%d days of Molokheya+, free") % WAITLIST_DAYS
     oa = a * ease(min(1.0, max(0.0, (since - 0.6) / 0.6)))
     if PAL["solid"]:
         # On white, gold is 1.7:1 and cannot be type. It covers area
@@ -276,9 +277,9 @@ def call_to_action(d, y, a, since=99.0):
         d.text((bx + bw / 2, by + bh / 2), sh, font=f,
                fill=tuple(PAL["on_panel"]) + (int(255 * oa),), anchor="mm")
     else:
-        centred(d, y + 108, offer, font(84, 700), GOLD, oa)
+        centred(d, y + 108, offer, fitted(offer, 84, 700), GOLD, oa)
 
-    centred(d, y + 238, "اضغط اللينك في البايو", font(50, 400),
+    centred(d, y + 238, L("اضغط اللينك في البايو", "Link in bio"), font(50, 400),
             PAL["closer"] if PAL["solid"] else ON_GREEN, a * 0.92)
 
 
@@ -827,6 +828,268 @@ def draw_protein(d, layer, t):
         call_to_action(d, 830, a, t - s)
 
 
+# ---------------------------------------------------------------- language
+#
+# The first five reels are Arabic only. These three render twice from one
+# script, the way the carousels do, because the English-speaking audience
+# (expats, the diaspora, people searching a dish by its English name) had
+# nothing to watch. One language per video, never mixed: a reel that
+# switches script mid-frame reads as neither.
+
+LANG = "ar"
+
+
+def L(ar, en):
+    return ar if LANG == "ar" else en
+
+
+# Short English names for the screen. The seed's name_en carries a gloss,
+# "Ta'meya (Egyptian Falafel)", which is right for a recipe page and too
+# long for a beat that is on screen for two seconds.
+EN_SHORT = {
+    "koshari": "Koshari", "hawawshi": "Hawawshi", "fattah": "Fattah",
+    "kofta_meshwiya": "Grilled Kofta", "om_ali": "Om Ali",
+    "basbousa": "Basbousa", "taameya": "Ta'meya", "ful_medames": "Ful Medames",
+}
+
+_BY_ID = {m["id"]: m for m in _meals()}
+
+
+def dish_name(meal_id):
+    return L(_BY_ID[meal_id]["name_ar"], EN_SHORT[meal_id])
+
+
+def fitted(text, size, weight, max_w=960):
+    """A font no wider than the safe area. English lines run longer than
+    their Arabic twins, and a line that leaves the frame cannot be fixed
+    after it is posted."""
+    f = font(size, weight)
+    while text_width(shape(text), f) > max_w and size > 30:
+        size -= 2
+        f = font(size, weight)
+    return f
+
+
+def need_art(ids):
+    missing = [i for i in ids if not has_art(i)]
+    if missing:
+        raise SystemExit("no illustration for: %s" % ", ".join(missing))
+
+
+# ---------------------------------------------------------- guess the price
+
+GUESS_IDS = ["koshari", "hawawshi", "fattah", "kofta_meshwiya", "om_ali"]
+need_art(GUESS_IDS)
+GUESS_BEAT = 3.4
+GUESS_REVEAL = 2.0          # seconds of question before the price lands
+GUESS_LEN = GUESS_BEAT * len(GUESS_IDS)
+GUESS_SCENES = [(i * GUESS_BEAT, GUESS_BEAT) for i in range(len(GUESS_IDS))] + [
+    (GUESS_LEN, 3.4),
+    (GUESS_LEN + 3.4, 4.6),
+]
+
+
+def draw_guess(d, layer, t):
+    n = len(GUESS_IDS)
+    if t < GUESS_LEN:
+        # The title stays up through every beat instead of taking a beat of
+        # its own: the first frame is already a dish and a question.
+        centred(d, 96, L("خمن السعر", "Guess the price"), font(70, 700), GOLD, 1.0)
+    for i, meal_id in enumerate(GUESS_IDS):
+        s = i * GUESS_BEAT
+        a = fade(t - s, GUESS_BEAT, 0.0, 0.0)
+        if not a:
+            continue
+        u = t - s
+        dish(layer, 240, meal_id, 680, u)
+        centred(d, 980, dish_name(meal_id), fitted(dish_name(meal_id), 84, 700), CREAM, a)
+        if u < GUESS_REVEAL:
+            # 3, 2, 1. The count is what makes someone commit to a number
+            # before the answer, which is the comment the reel is after.
+            k = 3 - int(u / (GUESS_REVEAL / 3.0))
+            p = (u % (GUESS_REVEAL / 3.0)) / 0.3
+            pop(d, 1250, str(max(1, k)), 190, 700, CREAM, 0.9, min(1.0, p))
+        else:
+            cost = _BY_ID[meal_id]["cost_per_serving"]["egp"]
+            pop(d, 1250, "%.0f" % cost, 230, 700, GOLD, a,
+                min(1.0, (u - GUESS_REVEAL) / 0.45))
+            centred(d, 1410, L("جنيه للطبق", "EGP per serving"), font(56, 500),
+                    ON_GREEN, a)
+
+    s, Ln = GUESS_SCENES[n]
+    a = fade(t - s, Ln)
+    if a:
+        pop(d, 700, str(N_DISHES), 240, 700, GOLD, a, min(1.0, (t - s) / 0.6))
+        centred(d, 900, L("أكلة مصرية", "Egyptian dishes"), font(76, 700), CREAM, a)
+        line = L("كل واحدة عارفين بتكلف كام", "and we know what each one costs")
+        centred(d, 1020, line, fitted(line, 56, 500), ON_GREEN, a)
+
+    s, Ln = GUESS_SCENES[n + 1]
+    a = fade(t - s, Ln, 0.3, 0.5)
+    if a:
+        brand_mark(layer, 620, a)
+        call_to_action(d, 830, a, t - s)
+
+
+# -------------------------------------------------------- which is lighter
+
+# (first, second, footnote). The lighter of each pair is worked out from the
+# seed at render time, never stated here, so a corrected recipe cannot leave
+# the reel pointing at the wrong plate.
+LIGHTER_PAIRS = [
+    ("koshari", "kofta_meshwiya",
+     ("الكفتة لوحدها، من غير رز ولا عيش", "Kofta on its own, no rice or bread")),
+    ("basbousa", "om_ali", None),
+    ("taameya", "ful_medames", None),
+]
+need_art([i for p in LIGHTER_PAIRS for i in p[:2]])
+PAIR_BEAT = 5.4
+PAIR_REVEAL = 2.4
+PAIRS_LEN = PAIR_BEAT * len(LIGHTER_PAIRS)
+LIGHTER_SCENES = [(i * PAIR_BEAT, PAIR_BEAT) for i in range(len(LIGHTER_PAIRS))] + [
+    (PAIRS_LEN, 3.2),
+    (PAIRS_LEN + 3.2, 4.6),
+]
+
+
+def _kcal(meal_id):
+    return int(round(_BY_ID[meal_id]["nutrition_per_serving"]["calories"]))
+
+
+def draw_lighter(d, layer, t):
+    n = len(LIGHTER_PAIRS)
+    size, gap = 450, 60
+    left_x = (W - 2 * size - gap) // 2
+    top = 440
+    if t < PAIRS_LEN:
+        centred(d, 250, L("مين أخف؟", "Which is lighter?"), font(84, 700), GOLD, 1.0)
+    for i, (a_id, b_id, note) in enumerate(LIGHTER_PAIRS):
+        s = i * PAIR_BEAT
+        if not fade(t - s, PAIR_BEAT, 0.0, 0.0):
+            continue
+        u = t - s
+        revealed = u >= PAIR_REVEAL
+        winner = a_id if _kcal(a_id) < _kcal(b_id) else b_id
+        # Arabic reads right to left, so the first dish goes on the right.
+        order = [b_id, a_id] if LANG == "ar" else [a_id, b_id]
+        for col, meal_id in enumerate(order):
+            x = left_x + col * (size + gap)
+            dim = 0.42 if (revealed and meal_id != winner) else 1.0
+            im = tile(meal_id, size)
+            m = tile_margin(size)
+            if dim < 1.0:
+                im = im.copy()
+                im.putalpha(im.getchannel("A").point(lambda v: int(v * dim)))
+            layer.alpha_composite(im, (x - m, top - m))
+            if revealed and meal_id == winner:
+                d.rounded_rectangle([x - 8, top - 8, x + size + 8, top + size + 8],
+                                    int(size * 0.09) + 8,
+                                    outline=tuple(GOLD) + (255,), width=10)
+            cx = x + size / 2
+            nm = dish_name(meal_id)
+            f = fitted(nm, 58, 700, size)
+            d.text((cx - text_width(shape(nm), f) / 2, top + size + 36), shape(nm),
+                   font=f, fill=tuple(CREAM) + (int(255 * dim),))
+            if revealed:
+                p = min(1.0, (u - PAIR_REVEAL) / 0.45)
+                sc = 1.0 if p >= 1 else max(0.05, 0.58 + 0.42 * overshoot(p))
+                fn = font(int(140 * sc), 700)
+                txt = str(_kcal(meal_id))
+                col_fill = GOLD if meal_id == winner else CREAM
+                d.text((cx, top + size + 230), txt, font=fn, anchor="mm",
+                       fill=tuple(col_fill) + (int(255 * dim),))
+        if not revealed:
+            pop(d, top + size + 240, L("؟", "?"), 200, 700, CREAM, 0.9,
+                min(1.0, u / 0.4))
+        else:
+            centred(d, top + size + 330, L("سعرة للطبق", "kcal per serving"),
+                    font(52, 500), ON_GREEN, 1.0)
+            if note:
+                # Said on screen because the picture shows rice and bread
+                # beside the skewers and the figure does not include them.
+                line = L(*note)
+                centred(d, top + size + 420, line, fitted(line, 44, 400), CREAM, 0.85)
+
+    s, Ln = LIGHTER_SCENES[n]
+    a = fade(t - s, Ln)
+    if a:
+        line = L("الأرقام مش دايما زي ما انت فاكر", "The numbers are not what you'd guess")
+        centred(d, 700, line, fitted(line, 76, 700), CREAM, a)
+        line = L("محسوبة بالمكونات، مش تخمين", "Counted from the ingredients, not estimated")
+        centred(d, 860, line, fitted(line, 54, 500), ON_GREEN, a)
+
+    s, Ln = LIGHTER_SCENES[n + 1]
+    a = fade(t - s, Ln, 0.3, 0.5)
+    if a:
+        brand_mark(layer, 620, a)
+        call_to_action(d, 830, a, t - s)
+
+
+# ------------------------------------------------------------ not falafel
+
+need_art(["taameya"])
+NOTFALAFEL_SCENES = [
+    (0.0, 3.0), (3.0, 4.2), (7.2, 3.6), (10.8, 4.4), (15.2, 2.8), (18.0, 4.6),
+]
+
+
+def draw_notfalafel(d, layer, t):
+    tm = _BY_ID["taameya"]
+    cost = int(round(tm["cost_per_serving"]["egp"]))
+
+    s, Ln = NOTFALAFEL_SCENES[0]
+    a = fade(t - s, Ln, 0.0, 0.3)
+    if a:
+        dish(layer, 260, "taameya", 700, t - s, a)
+        line = L("دي مش فلافل", "This is not falafel.")
+        pop(d, 1140, line, 120 if LANG == "ar" else 96, 700, GOLD, a,
+            min(1.0, (t - s) / 0.5))
+
+    s, Ln = NOTFALAFEL_SCENES[1]
+    a = fade(t - s, Ln)
+    if a:
+        line = L("الفلافل: حمص", "Falafel: chickpeas")
+        centred(d, 620, line, fitted(line, 92, 700), CREAM, a)
+        line = L("الطعمية: فول", "Ta'meya: fava beans")
+        centred(d, 820, line, fitted(line, 92, 700), GOLD,
+                a * ease(min(1.0, max(0.0, (t - s - 1.3) / 0.5))))
+
+    s, Ln = NOTFALAFEL_SCENES[2]
+    a = fade(t - s, Ln)
+    if a:
+        dish(layer, 240, "taameya", 620, t - s, a)
+        line = L("عشان كده خضرا من جوه", "That's why it is green inside")
+        centred(d, 960, line, fitted(line, 76, 700), CREAM, a)
+        line = L("فول وبقدونس وشبت وكزبرة", "Fava, parsley, dill and coriander")
+        centred(d, 1090, line, fitted(line, 54, 500), ON_GREEN, a)
+
+    s, Ln = NOTFALAFEL_SCENES[3]
+    a = fade(t - s, Ln)
+    if a:
+        rows = [
+            (L("%d جنيه للطبق" % cost, "%d EGP a plate" % cost), 0.0),
+            (L("%d جرام بروتين" % F["protein"], "%d g of protein" % F["protein"]), 0.9),
+            (L("%d سعرة" % F["corrected"], "%d kcal" % F["corrected"]), 1.8),
+        ]
+        for k, (line, delay) in enumerate(rows):
+            centred(d, 560 + k * 190, line, fitted(line, 100, 700),
+                    GOLD if k == 0 else CREAM,
+                    a * ease(min(1.0, max(0.0, (t - s - delay) / 0.5))))
+
+    s, Ln = NOTFALAFEL_SCENES[4]
+    a = fade(t - s, Ln, 0.25, 0.3)
+    if a:
+        line = L("اسمها طعمية", "It's called ta'meya.")
+        pop(d, 780, line, 150 if LANG == "ar" else 104, 700, GOLD, a,
+            min(1.0, (t - s) / 0.55))
+
+    s, Ln = NOTFALAFEL_SCENES[5]
+    a = fade(t - s, Ln, 0.3, 0.5)
+    if a:
+        brand_mark(layer, 620, a)
+        call_to_action(d, 830, a, t - s)
+
+
 VIDEOS = {
     "week": dict(scenes=WEEK_SCENES, draw=draw_week, file="week-cost.mp4",
                  theme="white",
@@ -840,12 +1103,23 @@ VIDEOS = {
                   note="the account's first post: what Molokheya is, shown not stated"),
     "taameya": dict(scenes=TAAMEYA_SCENES, draw=draw_taameya, file="taameya-1304.mp4",
                     note="the frying-oil calorie myth, 1304 against 485"),
+    # Bilingual: `langs` renders one file per language, <stem>-<lang>.mp4.
+    "guess": dict(scenes=GUESS_SCENES, draw=draw_guess, file="guess-the-price.mp4",
+                  langs=("ar", "en"),
+                  note="five dishes, a count of three, then the price"),
+    "lighter": dict(scenes=LIGHTER_SCENES, draw=draw_lighter, file="which-is-lighter.mp4",
+                    langs=("ar", "en"),
+                    note="two plates, one question: koshari is heavier than kofta"),
+    "notfalafel": dict(scenes=NOTFALAFEL_SCENES, draw=draw_notfalafel,
+                       file="not-falafel.mp4", langs=("ar", "en"),
+                       note="ta'meya is fava, not chickpea, which is why it is green"),
 }
 
 
-def render(name, spec):
-    global PAL
+def render(name, spec, lang="ar"):
+    global PAL, LANG
     PAL = THEMES[spec.get("theme", "green")]
+    LANG = lang
     scenes, draw = spec["scenes"], spec["draw"]
     duration = scenes[-1][0] + scenes[-1][1]
 
@@ -873,7 +1147,10 @@ def render(name, spec):
     bg = bg.convert("RGB")
 
     os.makedirs(OUT, exist_ok=True)
-    path = os.path.join(OUT, spec["file"])
+    fname = spec["file"]
+    if "langs" in spec:
+        fname = fname.replace(".mp4", "-%s.mp4" % lang)
+    path = os.path.join(OUT, fname)
     p = subprocess.Popen(
         ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
          "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H),
@@ -885,8 +1162,8 @@ def render(name, spec):
     p.stdin.close()
     if p.wait() != 0:
         raise SystemExit("ffmpeg failed on %s" % name)
-    print("  %-8s %-22s %5.1fs  %.1f MB" % (
-        name, spec["file"], duration, os.path.getsize(path) / 1048576))
+    print("  %-10s %-26s %5.1fs  %.1f MB" % (
+        name, fname, duration, os.path.getsize(path) / 1048576))
 
 
 def main():
@@ -907,7 +1184,8 @@ def main():
     for n in names:
         if n not in VIDEOS:
             raise SystemExit("unknown video %r, try --list" % n)
-        render(n, VIDEOS[n])
+        for lang in VIDEOS[n].get("langs", ("ar",)):
+            render(n, VIDEOS[n], lang)
     print("\n%d dishes priced in the seed, %d in the intro ticker"
           % (N_DISHES, len(DISHES)))
 
