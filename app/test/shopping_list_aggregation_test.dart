@@ -191,4 +191,77 @@ void main() {
       expect(result.single.nameEn, 'mystery_item');
     });
   });
+
+  // The stored list stays per meal (above); this is the read-only view a
+  // shopper toggles to when they need one number per ingredient.
+  group('combineShoppingListItems', () {
+    ShoppingListItem line(String meal, String ingredient, num qty, String unit, {bool purchased = false}) =>
+        ShoppingListItem(
+          id: '$meal::$ingredient::$unit',
+          ingredientId: ingredient,
+          nameAr: ingredient,
+          nameEn: ingredient,
+          quantity: qty,
+          unit: unit,
+          purchased: purchased,
+          isCustom: false,
+          mealId: meal,
+          mealNameAr: meal,
+          mealNameEn: meal,
+          mealServings: 4,
+        );
+
+    test('sums the same ingredient and unit across meals, in first-appearance order', () {
+      final combined = combineShoppingListItems([
+        line('koshari', 'coriander', 2, 'tbsp'),
+        line('koshari', 'onion', 1, 'piece'),
+        line('molokheya', 'coriander', 3, 'tbsp'),
+      ]);
+      expect(combined.map((c) => c.ingredientId), ['coriander', 'onion']);
+      expect(combined.first.quantity, 5);
+      expect(combined.first.unit, 'tbsp');
+      expect(combined.first.mealCount, 2);
+      expect(combined.first.sourceIds, {'koshari::coriander::tbsp', 'molokheya::coriander::tbsp'});
+    });
+
+    test('keeps different units of one ingredient as separate lines', () {
+      final combined = combineShoppingListItems([
+        line('a', 'oil', 2, 'cup'),
+        line('b', 'oil', 3, 'tbsp'),
+      ]);
+      expect(combined.length, 2);
+      expect(combined.map((c) => c.quantity), [2, 3]);
+    });
+
+    test('is purchased only when every meal share is purchased', () {
+      final half = combineShoppingListItems([
+        line('a', 'salt', 1, 'tsp', purchased: true),
+        line('b', 'salt', 1, 'tsp'),
+      ]).single;
+      expect(half.purchased, isFalse);
+
+      final all = combineShoppingListItems([
+        line('a', 'salt', 1, 'tsp', purchased: true),
+        line('b', 'salt', 1, 'tsp', purchased: true),
+      ]).single;
+      expect(all.purchased, isTrue);
+    });
+
+    test('leaves custom items out', () {
+      final combined = combineShoppingListItems([
+        line('a', 'salt', 1, 'tsp'),
+        const ShoppingListItem(
+          id: 'custom',
+          ingredientId: null,
+          nameAr: 'x',
+          nameEn: 'x',
+          quantity: 1,
+          unit: '',
+          purchased: false,
+          isCustom: true,
+        ),
+      ]);
+      expect(combined.single.ingredientId, 'salt');
+    });
+  });
 }

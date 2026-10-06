@@ -29,6 +29,57 @@ bool shouldRecalculateAfterProgress({
   return weightChanged || calorieChanged;
 }
 
+/// Either "you have arrived" or a rough remaining distance — the two
+/// things a goal weight can honestly tell someone.
+class GoalWeightPace {
+  final bool reached;
+
+  /// Null exactly when [reached] is true.
+  final int? daysRemaining;
+
+  const GoalWeightPace({required this.reached, this.daysRemaining});
+}
+
+/// What the goal weight implies right now, or null when it implies nothing
+/// that can be stated honestly.
+///
+/// Returns null on manual targets and whenever
+/// [shouldBlockAutomaticGoalCalculation] applies: in both cases the app is
+/// not driving calories from the goal at all, so it has no pace to quote
+/// and would be inventing one.
+GoalWeightPace? goalWeightPace(NutritionProfile profile, double currentWeightKg) {
+  if (profile.targetWeightKg == null) return null;
+
+  final blockAuto = shouldBlockAutomaticGoalCalculation(
+    isUnder18: profile.isUnder18,
+    isPregnantOrBreastfeeding: profile.isPregnantOrBreastfeeding,
+    hasMedicallyPrescribedDiet: profile.hasMedicallyPrescribedDiet,
+  );
+  if (profile.targetsAreManual || blockAuto) return null;
+
+  final calculation = calculateCalorieTarget(
+    sex: profile.sex,
+    weightKg: currentWeightKg,
+    heightCm: profile.heightCm,
+    age: profile.age,
+    activityLevel: profile.activityLevel,
+    goal: profile.goal,
+    targetWeightKg: profile.targetWeightKg,
+  );
+
+  if (calculation.goalReached) return const GoalWeightPace(reached: true);
+
+  final days = estimateDaysToGoalWeight(
+    calculation: calculation,
+    goal: profile.goal,
+    weightKg: currentWeightKg,
+    targetWeightKg: profile.targetWeightKg,
+  );
+  if (days == null) return null;
+
+  return GoalWeightPace(reached: false, daysRemaining: days);
+}
+
 /// Applies a newly-logged weight to [profile]: always updates
 /// `currentWeightKg`, and — unless the user is on manual targets or one of
 /// the safety flags blocks automatic calculation (see
@@ -54,6 +105,10 @@ NutritionProfile applyNewWeightToProfile(NutritionProfile profile, double newWei
     age: profile.age,
     activityLevel: profile.activityLevel,
     goal: profile.goal,
+    // The weight just logged is what decides whether the goal is met, so
+    // this is the path that actually retires the deficit when someone
+    // arrives.
+    targetWeightKg: profile.targetWeightKg,
   );
   final macros = suggestMacroTargets(result.recommendedCalories);
   final newTargets = NutritionTargets(

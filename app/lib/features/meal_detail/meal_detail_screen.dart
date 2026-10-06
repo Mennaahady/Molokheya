@@ -162,13 +162,6 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
-    // A premium user with a profile has an app-managed plan (see PlannerScreen
-    // and autoRegeneratePremiumPlanProvider) — manually adding a meal here
-    // would both bypass its portion/macro personalization and its one-per-
-    // category rule, so the manual "add to plan" action is Free-tier only,
-    // the same as the Planner tab's own manual controls.
-    final isAutoManagedPlan = isPremium && profile != null;
-
     // Opens at what this cook saved: the override for this recipe, else
     // their household size, else one.
     //
@@ -209,7 +202,10 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        // targetSdk 36 draws edge to edge, so the last child (the add-to-plan
+        // button) sat under the system navigation bar on gesture-nav phones.
+        // There is no bottom nav on this screen to absorb the inset.
+        padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.paddingOf(context).bottom),
         children: [
           // The category label alone opens the page. The round mark that
           // used to sit above it was a food pictogram, which read as a
@@ -383,14 +379,17 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
             showBlurredPreview: false,
             child: RecipeNutritionSection(meal: effectiveMeal, servings: servings),
           ),
-          if (!isAutoManagedPlan) ...[
-            const SizedBox(height: 24),
-            FilledButton.icon(
-              icon: const Icon(Icons.calendar_view_week),
-              label: Text(l10n.addToPlanButton),
-              onPressed: () => _pickDay(context, meal),
-            ),
-          ],
+          // For every tier. This was hidden on an auto-managed Plus plan,
+          // which meant a dish found through the roulette or the browse
+          // could not be put on the week from here, while the planner
+          // itself allowed it. Plus adds to the Free experience, never
+          // takes from it (2026-09-23).
+          const SizedBox(height: 24),
+          FilledButton.icon(
+            icon: const Icon(Icons.calendar_view_week),
+            label: Text(l10n.addToPlanButton),
+            onPressed: () => _pickDay(context, meal),
+          ),
         ],
       ),
     );

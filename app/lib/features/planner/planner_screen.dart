@@ -270,14 +270,17 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
                               labelForDay(l10n, day),
                               style: Theme.of(context).textTheme.titleMedium,
                             ),
-                            trailing: isAutoManaged
-                                ? null
-                                : IconButton(
-                                    icon: const Icon(Icons.add_circle_outline),
-                                    tooltip: l10n.addMealToDay,
-                                    onPressed: () => showAddMealSheet(context, ref, day),
-                                  ),
-                            onTap: isAutoManaged ? null : () => showAddMealSheet(context, ref, day),
+                            // Adding and removing stay available on Plus.
+                            // Auto-management used to take them away, so
+                            // upgrading lost the one thing the Free planner
+                            // did; now it only adds the reroll and the
+                            // generated week (2026-09-23).
+                            trailing: IconButton(
+                              icon: const Icon(Icons.add_circle_outline),
+                              tooltip: l10n.addMealToDay,
+                              onPressed: () => showAddMealSheet(context, ref, day),
+                            ),
+                            onTap: () => showAddMealSheet(context, ref, day),
                           ),
                           if (dayMealIds.isEmpty)
                             Padding(
@@ -297,7 +300,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
                                   child: PremiumMealCard(
                                     meal: mealsById[mealId]!,
                                     ingredientsById: ingredientsById,
-                                    onRemove: isAutoManaged ? null : () => _removeMeal(day, mealId),
+                                    onRemove: () => _removeMeal(day, mealId),
                                     onReroll: isAutoManaged ? () => _rerollMeal(day, mealId) : null,
                                   ),
                                 )

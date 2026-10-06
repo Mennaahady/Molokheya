@@ -85,7 +85,7 @@
   "rouletteSpinAgainCta": "جرّب تاني",
   "rouletteAnyCategory": "أي حاجة",
   "rouletteAnyPrice": "أي سعر",
-  "rouletteUnderPrice": "أقل من {amount}",
+  "rouletteUnderPrice": "أقل من {amount} للفرد",
   "rouletteBudgetTooltip": "حدد أقصى سعر للطبق",
   "rouletteReasonNeverCooked": "لسه ما عملتهاش قبل كده",
   "rouletteReasonNotCookedInAWhile": "بقالك {weeks} أسابيع ما عملتهاش",
@@ -235,6 +235,19 @@
   "sectionBreadGrain": "عيش وحبوب",
   "sectionOther": "أخرى",
 
+  "addSheetHiddenNote": "الأكلات اللي مش مناسبة لملفك مخفية.",
+  "addSheetFitsDay": "مناسبة لهدف اليوم",
+  "addSheetOverDay": "أكتر من هدف اليوم",
+  "addSheetRemainingCalories": "باقي لك اليوم {amount}",
+
+  "shoppingListViewByMeal": "حسب الأكلة",
+  "shoppingListViewCombined": "مجمّعة",
+  "shoppingListUsedInMeals": "{count, plural, one{لأكلة واحدة} two{لأكلتين} few{لـ{count} أكلات} many{لـ{count} أكلة} other{لـ{count} أكلة}}",
+
+  "progressSaveFailed": "تعذّر حفظ القياس. حاول مرة أخرى.",
+  "progressWaistRangeError": "أدخل محيط خصر بين {min} و{max} سم",
+  "progressBodyFatRangeError": "أدخل نسبة دهون بين {min}٪ و{max}٪",
+
   "nutritionProfileTitle": "ملفي الغذائي",
   "nutritionCreateCta": "أنشئ ملفي الغذائي",
   "nutritionEditCta": "تعديل الملف",
@@ -286,7 +299,7 @@
   "goalCustom": "استخدام أهداف غذائية مخصصة",
 
   "nutritionCalculatedTargetTitle": "الهدف اليومي التقديري",
-  "nutritionCalculationExplanationTitle": "طريقة الحساب",
+  "nutritionCalculationExplanationTitle": "تفصيل السعرات",
   "nutritionSeeCalculationSubtitle": "شوف الأرقام اللي بنينا عليها التقدير",
   "nutritionAdvancedLimitsTitle": "حدود إضافية (اختياري)",
   "nutritionRestingCalories": "احتياج السعرات وقت الراحة (تقديري)",
@@ -583,6 +596,12 @@
   "startingWeightLabel": "الوزن الأول",
   "currentWeightSummaryLabel": "الوزن الحالي",
   "goalWeightLabel": "الوزن المستهدف",
+
+  "timeToGoalWeeks": "{count, plural, one{حوالي أسبوع حتى الوزن المستهدف} two{حوالي أسبوعين حتى الوزن المستهدف} few{حوالي {count} أسابيع حتى الوزن المستهدف} many{حوالي {count} أسبوعًا حتى الوزن المستهدف} other{حوالي {count} أسبوع حتى الوزن المستهدف}}",
+
+  "timeToGoalMonths": "{count, plural, one{حوالي شهر حتى الوزن المستهدف} two{حوالي شهرين حتى الوزن المستهدف} few{حوالي {count} أشهر حتى الوزن المستهدف} many{حوالي {count} شهرًا حتى الوزن المستهدف} other{حوالي {count} شهر حتى الوزن المستهدف}}",
+
+  "goalWeightReachedNote": "تم الوصول إلى الوزن المستهدف: لا يُطبَّق أي عجز في السعرات.",
   "weightChangeLabel": "التغيّر في الوزن",
   "recentEntriesTitle": "آخر القياسات",
 

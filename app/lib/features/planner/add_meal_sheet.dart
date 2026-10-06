@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/nutrition/recipe_suitability_service.dart';
+import '../../core/subscription/subscription_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/models/enums.dart';
 import '../../data/models/meal.dart';
+import '../../data/models/nutrition_profile.dart';
 import '../../data/models/weekly_plan.dart';
 import '../../data/repositories/meal_repository.dart';
+import '../../data/repositories/nutrition_profile_repository.dart';
 import '../../data/repositories/plan_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/category_labels.dart';
 import '../../widgets/day_labels.dart';
+import '../../widgets/format_nutrition_units.dart';
 import '../../widgets/meals_by_category_list.dart' show mealCategoryOrder;
 
 /// Adding a meal to a day used to mean leaving the planner entirely for a
@@ -23,6 +28,12 @@ import '../../widgets/meals_by_category_list.dart' show mealCategoryOrder;
 /// pattern); on wider viewports (tablet/desktop/web) a bottom-anchored sheet
 /// reads as oddly stranded near the bottom of a tall window, so it shows as
 /// a centered dialog instead.
+///
+/// With a Plus profile the sheet abides by it: meals that break a hard rule
+/// (an allergy, halal, syami, an excluded ingredient) are not offered at
+/// all, and each remaining meal says whether its calories still fit what
+/// is left of the day's target. Same judgement the generator makes, so a
+/// week picked by hand and a generated week are held to one standard.
 Future<void> showAddMealSheet(BuildContext context, WidgetRef ref, String day) {
   final isWide = MediaQuery.sizeOf(context).width >= 600;
   if (isWide) {
@@ -62,6 +73,18 @@ class _AddMealSheet extends ConsumerWidget {
     await ref.read(planRepositoryProvider).save(uid, currentPlan.removeMeal(day: day, mealId: mealId));
   }
 
+  /// Calories already planned for this day, per person, so the note on
+  /// each candidate can say whether it still fits.
+  double _plannedCalories(WeeklyPlan plan, Map<String, Meal> mealsById) {
+    var total = 0.0;
+    for (final id in plan.days[day] ?? const <String>[]) {
+      final meal = mealsById[id];
+      final perServing = meal?.nutritionPerServing?.calories;
+      if (perServing != null) total += perServing;
+    }
+    return total;
+  }
+
   /// Opens a dropdown-style popup menu of [categoryMeals], anchored right
   /// below the tapped chip (found via [chipContext], which must belong to
   /// the chip itself — a plain [Builder] per chip gives each one its own
@@ -70,8 +93,10 @@ class _AddMealSheet extends ConsumerWidget {
     BuildContext chipContext,
     WidgetRef ref,
     List<Meal> categoryMeals,
-    String languageCode,
-  ) async {
+    String languageCode, {
+    required double? remainingCalories,
+  }) async {
+    final l10n = AppLocalizations.of(chipContext)!;
     final button = chipContext.findRenderObject() as RenderBox;
     final overlay = Overlay.of(chipContext).context.findRenderObject() as RenderBox;
     final position = RelativeRect.fromRect(
@@ -90,10 +115,28 @@ class _AddMealSheet extends ConsumerWidget {
       constraints: const BoxConstraints(maxHeight: 360),
       items: [
         for (final meal in categoryMeals)
-          PopupMenuItem<Meal>(value: meal, child: Text(meal.name(languageCode))),
+          PopupMenuItem<Meal>(
+            value: meal,
+            child: _MealMenuRow(
+              meal: meal,
+              languageCode: languageCode,
+              note: _noteFor(l10n, meal, remainingCalories),
+              fits: remainingCalories == null ||
+                  meal.nutritionPerServing == null ||
+                  meal.nutritionPerServing!.calories <= remainingCalories,
+            ),
+          ),
       ],
     );
     if (selected != null) await _addMeal(ref, selected);
+  }
+
+  String? _noteFor(AppLocalizations l10n, Meal meal, double? remainingCalories) {
+    final kcal = meal.nutritionPerServing?.calories;
+    if (kcal == null) return null;
+    final figure = formatKcal(l10n, kcal.round().toString());
+    if (remainingCalories == null) return figure;
+    return '$figure · ${kcal <= remainingCalories ? l10n.addSheetFitsDay : l10n.addSheetOverDay}';
   }
 
   @override
@@ -104,10 +147,26 @@ class _AddMealSheet extends ConsumerWidget {
     final plan = ref.watch(weeklyPlanProvider).valueOrNull ?? WeeklyPlan.empty();
     final addedMealIds = plan.days[day] ?? const <String>[];
     final mealsById = {for (final m in meals) m.id: m};
-    final mealsByCategory = <MealCategory, List<Meal>>{
-      for (final category in mealCategoryOrder)
-        category: meals.where((m) => m.category == category).toList(),
-    };
+
+    final isPremium = ref.watch(isPremiumProvider);
+    final NutritionProfile? profile = isPremium ? ref.watch(nutritionProfileProvider).valueOrNull : null;
+    final remainingCalories =
+        profile == null ? null : profile.targets.calories - _plannedCalories(plan, mealsById);
+
+    var hiddenCount = 0;
+    final mealsByCategory = <MealCategory, List<Meal>>{};
+    for (final category in mealCategoryOrder) {
+      final offered = <Meal>[];
+      for (final meal in meals) {
+        if (meal.category != category) continue;
+        if (profile != null && !evaluateRecipeSuitability(meal: meal, profile: profile).isAllowed) {
+          hiddenCount++;
+          continue;
+        }
+        offered.add(meal);
+      }
+      mealsByCategory[category] = offered;
+    }
 
     return SafeArea(
       child: Padding(
@@ -147,6 +206,17 @@ class _AddMealSheet extends ConsumerWidget {
             ],
             const SizedBox(height: 20),
             Text(l10n.chooseCategoryPrompt, style: Theme.of(context).textTheme.titleSmall),
+            if (remainingCalories != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                hiddenCount > 0
+                    ? '${l10n.addSheetRemainingCalories(formatKcal(l10n, remainingCalories.round().toString()))} · ${l10n.addSheetHiddenNote}'
+                    : l10n.addSheetRemainingCalories(formatKcal(l10n, remainingCalories.round().toString())),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+              ),
+            ],
             const SizedBox(height: 12),
             Wrap(
               spacing: 10,
@@ -160,8 +230,13 @@ class _AddMealSheet extends ConsumerWidget {
                         label: Text(labelForMealCategory(l10n, category)),
                         backgroundColor: colorForMealCategory(category),
                         labelStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
-                        onPressed: () =>
-                            _pickFromCategory(chipContext, ref, mealsByCategory[category]!, languageCode),
+                        onPressed: () => _pickFromCategory(
+                          chipContext,
+                          ref,
+                          mealsByCategory[category]!,
+                          languageCode,
+                          remainingCalories: remainingCalories,
+                        ),
                       ),
                     ),
               ],
@@ -169,6 +244,34 @@ class _AddMealSheet extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _MealMenuRow extends StatelessWidget {
+  final Meal meal;
+  final String languageCode;
+  final String? note;
+  final bool fits;
+
+  const _MealMenuRow({required this.meal, required this.languageCode, required this.note, required this.fits});
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(meal.name(languageCode)),
+        if (note != null)
+          Text(
+            note!,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: fits ? colorScheme.onSurfaceVariant : colorScheme.error,
+                ),
+          ),
+      ],
     );
   }
 }

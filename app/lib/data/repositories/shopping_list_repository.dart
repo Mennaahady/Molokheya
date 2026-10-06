@@ -145,6 +145,100 @@ class ShoppingListRepository {
     final updated = currentItems.where((item) => item.id != itemId).toList();
     return _save(uid, updated);
   }
+
+  /// One write for a whole combined line (see [combineShoppingListItems]),
+  /// rather than one per underlying meal line.
+  Future<void> setPurchasedForIds(
+    String uid,
+    List<ShoppingListItem> currentItems,
+    Set<String> itemIds,
+    bool purchased,
+  ) {
+    final updated = currentItems
+        .map((item) => itemIds.contains(item.id) ? item.copyWith(purchased: purchased) : item)
+        .toList();
+    return _save(uid, updated);
+  }
+
+  Future<void> removeItems(
+    String uid,
+    List<ShoppingListItem> currentItems,
+    Set<String> itemIds,
+  ) {
+    final updated = currentItems.where((item) => !itemIds.contains(item.id)).toList();
+    return _save(uid, updated);
+  }
+}
+
+/// One shopping line summed across every meal that uses the ingredient in
+/// that unit. A *view* over the stored items, never stored itself: the
+/// per-meal lines stay the source of truth so each meal keeps its own
+/// serving count and the per-meal view keeps working unchanged.
+///
+/// The ask, from a tester on 2026-09-23: "I have dried coriander under one
+/// meal and dried coriander under another; as someone holding a shopping
+/// list I need to know the total for the week."
+class CombinedShoppingLine {
+  final String key;
+  final String? ingredientId;
+  final String nameAr;
+  final String nameEn;
+  final num quantity;
+  final String unit;
+
+  /// The per-meal lines this sums, in first-appearance order.
+  final List<ShoppingListItem> sources;
+
+  const CombinedShoppingLine({
+    required this.key,
+    required this.ingredientId,
+    required this.nameAr,
+    required this.nameEn,
+    required this.quantity,
+    required this.unit,
+    required this.sources,
+  });
+
+  /// Bought only when every meal's share is bought, so ticking it in one
+  /// view and untick in the other agree.
+  bool get purchased => sources.every((s) => s.purchased);
+
+  int get mealCount => sources.map((s) => s.mealId).toSet().length;
+
+  Set<String> get sourceIds => sources.map((s) => s.id).toSet();
+
+  String name(String languageCode) => languageCode == 'ar' ? nameAr : nameEn;
+}
+
+/// Groups plan-derived items by ingredient and unit, summing quantities.
+/// Custom items are left out; they have no ingredient to merge on and the
+/// screen lists them separately in both views. Different units of the same
+/// ingredient stay separate lines rather than being converted: "2 cups"
+/// plus "3 tbsp" as one number would be a guess dressed up as a total.
+List<CombinedShoppingLine> combineShoppingListItems(List<ShoppingListItem> items) {
+  final byKey = <String, List<ShoppingListItem>>{};
+  final order = <String>[];
+  for (final item in items) {
+    if (item.isCustom || item.mealId == null) continue;
+    final key = '${item.ingredientId ?? item.nameEn}::${item.unit}';
+    final bucket = byKey.putIfAbsent(key, () {
+      order.add(key);
+      return [];
+    });
+    bucket.add(item);
+  }
+  return [
+    for (final key in order)
+      CombinedShoppingLine(
+        key: key,
+        ingredientId: byKey[key]!.first.ingredientId,
+        nameAr: byKey[key]!.first.nameAr,
+        nameEn: byKey[key]!.first.nameEn,
+        quantity: byKey[key]!.fold<num>(0, (sum, s) => sum + s.quantity),
+        unit: byKey[key]!.first.unit,
+        sources: List.unmodifiable(byKey[key]!),
+      ),
+  ];
 }
 
 final shoppingListRepositoryProvider = Provider<ShoppingListRepository>(

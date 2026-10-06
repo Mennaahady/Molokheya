@@ -100,7 +100,7 @@
   "rouletteSpinAgainCta": "Spin again",
   "rouletteAnyCategory": "Anything",
   "rouletteAnyPrice": "Any price",
-  "rouletteUnderPrice": "Under {amount}",
+  "rouletteUnderPrice": "Under {amount} a serving",
   "@rouletteUnderPrice": {
     "placeholders": { "amount": { "type": "String" } }
   },
@@ -283,6 +283,32 @@
   "sectionBreadGrain": "Bread & Grains",
   "sectionOther": "Other",
 
+  "addSheetHiddenNote": "Meals that clash with your profile are hidden.",
+  "addSheetFitsDay": "fits today's target",
+  "addSheetOverDay": "over today's target",
+  "addSheetRemainingCalories": "{amount} left for today",
+  "@addSheetRemainingCalories": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+
+  "shoppingListViewByMeal": "By meal",
+  "shoppingListViewCombined": "Combined",
+  "shoppingListUsedInMeals": "{count, plural, one{for 1 meal} other{for {count} meals}}",
+  "@shoppingListUsedInMeals": {
+    "description": "Trailing note on a combined shopping line: how many planned meals it is summed across.",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "progressSaveFailed": "Couldn't save this entry. Please try again.",
+  "progressWaistRangeError": "Enter a waist between {min} and {max} cm",
+  "@progressWaistRangeError": {
+    "placeholders": { "min": { "type": "int" }, "max": { "type": "int" } }
+  },
+  "progressBodyFatRangeError": "Enter body fat between {min}% and {max}%",
+  "@progressBodyFatRangeError": {
+    "placeholders": { "min": { "type": "int" }, "max": { "type": "int" } }
+  },
+
   "nutritionProfileTitle": "My Nutrition Profile",
   "nutritionCreateCta": "Create My Nutrition Profile",
   "nutritionEditCta": "Edit Profile",
@@ -334,7 +360,7 @@
   "goalCustom": "Use custom nutrition targets",
 
   "nutritionCalculatedTargetTitle": "Estimated Daily Target",
-  "nutritionCalculationExplanationTitle": "How this was calculated",
+  "nutritionCalculationExplanationTitle": "Calorie breakdown",
   "nutritionSeeCalculationSubtitle": "See the numbers behind your estimate",
   "nutritionAdvancedLimitsTitle": "More limits (optional)",
   "nutritionRestingCalories": "Estimated resting calorie needs",
@@ -637,6 +663,23 @@
   "startingWeightLabel": "Starting weight",
   "currentWeightSummaryLabel": "Current weight",
   "goalWeightLabel": "Goal weight",
+
+  "timeToGoalWeeks": "{count, plural, one{About 1 week to your goal weight} other{About {count} weeks to your goal weight}}",
+  "@timeToGoalWeeks": {
+    "description": "Rough pace estimate under the progress stats. Never a promise — see estimateDaysToGoalWeight.",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "timeToGoalMonths": "{count, plural, one{About 1 month to your goal weight} other{About {count} months to your goal weight}}",
+  "@timeToGoalMonths": {
+    "description": "Same estimate as timeToGoalWeeks, used once the distance stops reading sensibly in weeks.",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "goalWeightReachedNote": "Goal weight reached: no calorie deficit is being applied.",
+  "@goalWeightReachedNote": {
+    "description": "Shown instead of the pace estimate once the target is met."
+  },
   "weightChangeLabel": "Weight change",
   "recentEntriesTitle": "Recent entries",
 

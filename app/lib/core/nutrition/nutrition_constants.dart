@@ -27,6 +27,14 @@ class NutritionConstants {
   static const double loseGraduallyAdjustmentKcal = -400;
   static const double gainGraduallyAdjustmentKcal = 300;
 
+  // Energy stored in a kilogram of body tissue, for turning a daily
+  // adjustment into a rough time-to-goal. The classic figure (7700 kcal/kg,
+  // i.e. 3500 per pound) treats the change as pure fat and ignores the way
+  // expenditure falls as the body gets lighter, so a real timeline runs
+  // longer than this at the far end. Good enough for "roughly how long",
+  // which is all it is ever used for — never presented as a promise.
+  static const double kcalPerKgBodyWeight = 7700;
+
   // ---- Nutrition profile input bounds ----
   // Physiologically plausible ranges for the profile form — rejects clearly
   // impossible entries (negative age, 0kg weight, a 999cm height) before

@@ -34,18 +34,28 @@ class TexturedScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Bottom inset only. targetSdk 36 draws edge to edge, so a screen with
+    // no bottom nav (recipe, profile, settings, legal) had its last item
+    // under the gesture bar; the recipe page's "add to plan" button was
+    // the one a tester found (2026-09-23). Inside the tab shell the outer
+    // Scaffold's NavigationBar has already consumed the inset, so this
+    // adds nothing there. Top is left alone: the app bar handles it, and
+    // screens that extend behind it want the full height.
     return Scaffold(
       appBar: appBar,
       extendBodyBehindAppBar: extendBodyBehindAppBar,
       floatingActionButton: floatingActionButton,
-      body: band == null
-          ? body
-          : Column(
-              children: [
-                band!,
-                Expanded(child: body),
-              ],
-            ),
+      body: SafeArea(
+        top: false,
+        child: band == null
+            ? body
+            : Column(
+                children: [
+                  band!,
+                  Expanded(child: body),
+                ],
+              ),
+      ),
     );
   }
 }

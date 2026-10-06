@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
+import '../../widgets/format_date.dart';
 
 import '../../data/models/cooked_meal_entry.dart';
 import '../../data/models/meal.dart';
@@ -160,7 +160,7 @@ class _HistoryRow extends ConsumerWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      l10n.cookedOnLabel(DateFormat.yMMMd().format(entry.cookedAt)),
+                      l10n.cookedOnLabel(formatShortDate(context, entry.cookedAt)),
                       style: Theme.of(context)
                           .textTheme
                           .bodySmall

@@ -53,13 +53,29 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
   /// created and the user is about to land in the app; blocking them on a
   /// record of consent they just gave would be the wrong trade. Worst case
   /// the document is missing and the next release can backfill it.
-  Future<void> _recordConsent() async {
-    if (!_isSignUp) return;
+  /// [isNewAccount] and [termsAccepted] are deliberately separate.
+  ///
+  /// The screen's own sign-up/sign-in toggle used to stand in for both, and
+  /// it is wrong for both on the Google and Apple buttons, which sit on
+  /// either tab and will happily create an account while the toggle reads
+  /// "sign in". A waitlister doing exactly that got no reward: the promise
+  /// is attached to their address, not to which tab they happened to be on,
+  /// so the grant now follows the account being new.
+  ///
+  /// Consent stays tied to a real tick. Recording an agreement nobody was
+  /// shown would be worse than having no record of it.
+  Future<void> _recordConsent({
+    required bool isNewAccount,
+    required bool termsAccepted,
+  }) async {
+    if (!isNewAccount) return;
     try {
       final auth = ref.read(authServiceProvider);
       final uid = auth.currentUid;
       final firestore = ref.read(firestoreServiceProvider);
-      await firestore.recordSignUpConsent(uid: uid, marketingOptIn: _marketingOptIn);
+      if (termsAccepted) {
+        await firestore.recordSignUpConsent(uid: uid, marketingOptIn: _marketingOptIn);
+      }
 
       // Anyone who joined the waitlist was promised a reward, and asking
       // them to find and type a code is a step that loses people. Their
@@ -204,7 +220,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
           password: _passwordController.text,
         );
       }
-      await _recordConsent();
+      await _recordConsent(isNewAccount: _isSignUp, termsAccepted: _isSignUp);
       // On success, currentUserProvider emits the new user and app.dart
       // swaps to the main shell automatically — nothing else to do here.
     } catch (e) {
@@ -232,8 +248,8 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
       _errorMessage = null;
     });
     try {
-      await ref.read(authServiceProvider).signInWithGoogle();
-      await _recordConsent();
+      final isNewAccount = await ref.read(authServiceProvider).signInWithGoogle();
+      await _recordConsent(isNewAccount: isNewAccount, termsAccepted: _isSignUp);
     } catch (e) {
       if (!mounted) return;
       setState(() => _errorMessage = l10n.authGenericError(_messageFor(e)));
@@ -250,8 +266,8 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
       _errorMessage = null;
     });
     try {
-      await ref.read(authServiceProvider).signInWithApple();
-      await _recordConsent();
+      final isNewAccount = await ref.read(authServiceProvider).signInWithApple();
+      await _recordConsent(isNewAccount: isNewAccount, termsAccepted: _isSignUp);
     } on SignInWithAppleAuthorizationException catch (e) {
       // Cancelling the sheet is not an error worth showing.
       if (e.code == AuthorizationErrorCode.canceled) return;

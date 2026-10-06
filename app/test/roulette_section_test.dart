@@ -147,7 +147,7 @@ void main() {
 
     await tester.tap(find.text('Any price'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Under 20 EGP').last);
+    await tester.tap(find.text('Under 15 EGP a serving').last);
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Surprise me'));
@@ -156,6 +156,25 @@ void main() {
     expect(find.textContaining('Nothing here under'), findsOneWidget);
     // No sheet: a cap is a promise, so an over-cap dish is not offered.
     expect(find.text("Let's cook it"), findsNothing);
+  });
+
+  // PopupMenuButton drops a null selection on the floor as a cancel, so
+  // with null standing for "any price" the cap could be set but never
+  // cleared (tester, 2026-09-23).
+  testWidgets('a price cap can be cleared again from the menu', (tester) async {
+    await _pumpSection(tester);
+
+    await tester.tap(find.text('Any price'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Under 15 EGP a serving').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Any price'), findsNothing);
+
+    await tester.tap(find.text('Under 15 EGP a serving'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Any price').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Any price'), findsOneWidget);
   });
 
   testWidgets('lays out at 375 without overflowing', (tester) async {

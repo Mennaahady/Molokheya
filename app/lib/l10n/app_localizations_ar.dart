@@ -241,7 +241,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rouletteUnderPrice(String amount) {
-    return 'أقل من $amount';
+    return 'أقل من $amount للفرد';
   }
 
   @override
@@ -690,6 +690,53 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sectionOther => 'أخرى';
 
   @override
+  String get addSheetHiddenNote => 'الأكلات اللي مش مناسبة لملفك مخفية.';
+
+  @override
+  String get addSheetFitsDay => 'مناسبة لهدف اليوم';
+
+  @override
+  String get addSheetOverDay => 'أكتر من هدف اليوم';
+
+  @override
+  String addSheetRemainingCalories(String amount) {
+    return 'باقي لك اليوم $amount';
+  }
+
+  @override
+  String get shoppingListViewByMeal => 'حسب الأكلة';
+
+  @override
+  String get shoppingListViewCombined => 'مجمّعة';
+
+  @override
+  String shoppingListUsedInMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'لـ$count أكلة',
+      many: 'لـ$count أكلة',
+      few: 'لـ$count أكلات',
+      two: 'لأكلتين',
+      one: 'لأكلة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressSaveFailed => 'تعذّر حفظ القياس. حاول مرة أخرى.';
+
+  @override
+  String progressWaistRangeError(int min, int max) {
+    return 'أدخل محيط خصر بين $min و$max سم';
+  }
+
+  @override
+  String progressBodyFatRangeError(int min, int max) {
+    return 'أدخل نسبة دهون بين $min٪ و$max٪';
+  }
+
+  @override
   String get nutritionProfileTitle => 'ملفي الغذائي';
 
   @override
@@ -813,7 +860,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nutritionCalculatedTargetTitle => 'الهدف اليومي التقديري';
 
   @override
-  String get nutritionCalculationExplanationTitle => 'طريقة الحساب';
+  String get nutritionCalculationExplanationTitle => 'تفصيل السعرات';
 
   @override
   String get nutritionSeeCalculationSubtitle =>
@@ -1578,6 +1625,38 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get goalWeightLabel => 'الوزن المستهدف';
+
+  @override
+  String timeToGoalWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حوالي $count أسبوع حتى الوزن المستهدف',
+      many: 'حوالي $count أسبوعًا حتى الوزن المستهدف',
+      few: 'حوالي $count أسابيع حتى الوزن المستهدف',
+      two: 'حوالي أسبوعين حتى الوزن المستهدف',
+      one: 'حوالي أسبوع حتى الوزن المستهدف',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeToGoalMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حوالي $count شهر حتى الوزن المستهدف',
+      many: 'حوالي $count شهرًا حتى الوزن المستهدف',
+      few: 'حوالي $count أشهر حتى الوزن المستهدف',
+      two: 'حوالي شهرين حتى الوزن المستهدف',
+      one: 'حوالي شهر حتى الوزن المستهدف',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalWeightReachedNote =>
+      'تم الوصول إلى الوزن المستهدف: لا يُطبَّق أي عجز في السعرات.';
 
   @override
   String get weightChangeLabel => 'التغيّر في الوزن';

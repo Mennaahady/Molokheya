@@ -2,9 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
+import '../../widgets/format_date.dart';
 
 import '../../core/nutrition/meal_rating_service.dart';
+import '../../core/nutrition/nutrition_constants.dart';
 import '../../core/nutrition/personalized_weekly_plan_generator.dart';
 import '../../core/nutrition/progress_service.dart';
 import '../../core/theme/app_theme.dart';
@@ -52,6 +53,18 @@ class _ProgressSectionState extends ConsumerState<ProgressSection> {
     if (_isSaving) return;
     setState(() => _isSaving = true);
 
+    // All three captured before the first await, for the same reason:
+    // this section sits inside the router's ShellRoute, so
+    // Navigator.of(context) is the *tab's* navigator while showDialog
+    // pushes the loading modal onto the root. Popping the tab's navigator
+    // closed the hub page itself and left a black screen behind an
+    // undismissable modal, which is the "black screen on save" report of
+    // 2026-09-23. Saving the profile also rebuilds this widget, so nothing
+    // below may depend on `mounted` to close the modal or say it failed.
+    final rootNavigator = Navigator.of(context, rootNavigator: true);
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context)!;
+
     final uid = ref.read(currentUidProvider);
     final previousProfile = widget.profile;
     final entry = ProgressEntry(
@@ -63,6 +76,7 @@ class _ProgressSectionState extends ConsumerState<ProgressSection> {
       note: result.note,
     );
 
+    var loadingModalOpen = false;
     try {
       await ref.read(progressRepositoryProvider).add(uid, entry);
 
@@ -78,7 +92,7 @@ class _ProgressSectionState extends ConsumerState<ProgressSection> {
         await ref.read(nutritionProfileRepositoryProvider).save(uid, updatedProfile);
       } else {
         if (!mounted) return;
-        final l10n = AppLocalizations.of(context)!;
+        loadingModalOpen = true;
         unawaited(BrandedLoadingModal.show(context, title: l10n.needsChangedMessage));
 
         await ref.read(nutritionProfileRepositoryProvider).save(uid, updatedProfile);
@@ -94,8 +108,8 @@ class _ProgressSectionState extends ConsumerState<ProgressSection> {
           await ref.read(planRepositoryProvider).save(uid, regenerated);
         }
 
-        if (!mounted) return;
-        Navigator.of(context).pop(); // close the loading modal
+        loadingModalOpen = false;
+        rootNavigator.pop(); // close the loading modal
       }
 
       if (!mounted) return;
@@ -105,13 +119,17 @@ class _ProgressSectionState extends ConsumerState<ProgressSection> {
         updatedWeightKg: result.weightKg,
       );
       if (isPositive) {
-        final l10n = AppLocalizations.of(context)!;
         final delta = (previousProfile.currentWeightKg - result.weightKg).abs();
         final message = previousProfile.goal == NutritionGoal.maintain
             ? l10n.progressSteadyMessage
             : l10n.progressCloserToGoalMessage(delta.toStringAsFixed(1));
         await CelebrationModal.show(context, title: l10n.progressCelebrationTitle, message: message);
       }
+    } catch (_) {
+      // A stuck modal is worse than a failed save: it cannot be dismissed
+      // and the only way out is killing the app.
+      if (loadingModalOpen) rootNavigator.pop();
+      messenger.showSnackBar(SnackBar(content: Text(l10n.progressSaveFailed)));
     } finally {
       if (mounted) setState(() => _isSaving = false);
     }
@@ -125,6 +143,15 @@ class _ProgressSectionState extends ConsumerState<ProgressSection> {
     final currentWeight = entries.isNotEmpty ? entries.last.weightKg : widget.profile.currentWeightKg;
     final change = currentWeight - startingWeight;
     final recent = entries.reversed.take(5).toList();
+
+    // Reads from the weight actually on screen, not profile.currentWeightKg,
+    // so the line can never disagree with the stat sitting next to it.
+    final pace = goalWeightPace(widget.profile, currentWeight);
+    final paceLine = pace == null
+        ? null
+        : pace.reached
+            ? l10n.goalWeightReachedNote
+            : _paceText(l10n, pace.daysRemaining!);
 
     return Card(
       child: Padding(
@@ -172,6 +199,15 @@ class _ProgressSectionState extends ConsumerState<ProgressSection> {
                     ),
                 ],
               ),
+              if (paceLine != null) ...[
+                const SizedBox(height: 10),
+                Text(
+                  paceLine,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                ),
+              ],
               const SizedBox(height: 14),
               const Divider(height: 1),
               const SizedBox(height: 10),
@@ -182,7 +218,7 @@ class _ProgressSectionState extends ConsumerState<ProgressSection> {
                   padding: const EdgeInsets.symmetric(vertical: 3),
                   child: Row(
                     children: [
-                      Expanded(child: Text(DateFormat.yMMMd().format(entry.date))),
+                      Expanded(child: Text(formatShortDate(context, entry.date))),
                       Text(
                         formatWeightKg(l10n, entry.weightKg),
                         style: const TextStyle(fontWeight: FontWeight.w600),
@@ -195,6 +231,14 @@ class _ProgressSectionState extends ConsumerState<ProgressSection> {
         ),
       ),
     );
+  }
+
+  /// Weeks read naturally for about a quarter; past that the number stops
+  /// meaning anything ("about 63 weeks") and months are easier to hold.
+  static String _paceText(AppLocalizations l10n, int days) {
+    final weeks = (days / 7).round();
+    if (weeks <= 12) return l10n.timeToGoalWeeks(weeks < 1 ? 1 : weeks);
+    return l10n.timeToGoalMonths((days / 30.44).round());
   }
 
   Widget _stat(BuildContext context, String label, String value) {
@@ -259,9 +303,61 @@ class _AddProgressDialogState extends State<_AddProgressDialog> {
     if (picked != null) setState(() => _date = picked);
   }
 
+  // Bounds for the optional measurements. The profile form already guards
+  // weight; these two had none, and a tester saved a 20,000 cm waist and
+  // 200% body fat without a word from the app (2026-09-23).
+  static const double _minWaistCm = 30;
+  static const double _maxWaistCm = 250;
+  static const double _minBodyFatPercent = 1;
+  static const double _maxBodyFatPercent = 75;
+
+  /// Null when the field is blank (optional) or in range; the message
+  /// otherwise. Weight is the one required field, and blank is not an
+  /// error there, just not yet valid.
+  String? _weightError(AppLocalizations l10n) {
+    final text = _weightController.text.trim();
+    if (text.isEmpty) return null;
+    final value = double.tryParse(text);
+    if (value == null ||
+        value < NutritionConstants.profileMinWeightKg ||
+        value > NutritionConstants.profileMaxWeightKg) {
+      return l10n.nutritionWeightRangeError(
+        NutritionConstants.profileMinWeightKg.round(),
+        NutritionConstants.profileMaxWeightKg.round(),
+      );
+    }
+    return null;
+  }
+
+  String? _waistError(AppLocalizations l10n) {
+    final text = _waistController.text.trim();
+    if (text.isEmpty) return null;
+    final value = double.tryParse(text);
+    if (value == null || value < _minWaistCm || value > _maxWaistCm) {
+      return l10n.progressWaistRangeError(_minWaistCm.round(), _maxWaistCm.round());
+    }
+    return null;
+  }
+
+  String? _bodyFatError(AppLocalizations l10n) {
+    final text = _bodyFatController.text.trim();
+    if (text.isEmpty) return null;
+    final value = double.tryParse(text);
+    if (value == null || value < _minBodyFatPercent || value > _maxBodyFatPercent) {
+      return l10n.progressBodyFatRangeError(_minBodyFatPercent.round(), _maxBodyFatPercent.round());
+    }
+    return null;
+  }
+
+  bool _canSubmit(AppLocalizations l10n) =>
+      double.tryParse(_weightController.text.trim()) != null &&
+      _weightError(l10n) == null &&
+      _waistError(l10n) == null &&
+      _bodyFatError(l10n) == null;
+
   void _submit() {
-    final weight = double.tryParse(_weightController.text.trim());
-    if (weight == null) return;
+    if (!_canSubmit(widget.l10n)) return;
+    final weight = double.parse(_weightController.text.trim());
     Navigator.of(context).pop(
       _ProgressFormResult(
         date: _date,
@@ -278,7 +374,12 @@ class _AddProgressDialogState extends State<_AddProgressDialog> {
     final l10n = widget.l10n;
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.cardRadius)),
-      child: Padding(
+      // Scrollable, because with the keyboard up and the extra fields
+      // expanded the column was taller than the space left, and the save
+      // button was painted outside the card (tester screenshot,
+      // 2026-09-23). The dialog now shrinks to the viewport and the
+      // content scrolls inside it.
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -289,7 +390,7 @@ class _AddProgressDialogState extends State<_AddProgressDialog> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(l10n.progressDateLabel),
-              subtitle: Text(DateFormat.yMMMd().format(_date)),
+              subtitle: Text(formatShortDate(context, _date)),
               trailing: const Icon(Icons.calendar_today, size: 18),
               onTap: _pickDate,
             ),
@@ -297,7 +398,11 @@ class _AddProgressDialogState extends State<_AddProgressDialog> {
               controller: _weightController,
               autofocus: true,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              decoration: InputDecoration(labelText: l10n.progressWeightLabel),
+              decoration: InputDecoration(
+                labelText: l10n.progressWeightLabel,
+                errorText: _weightError(l10n),
+              ),
+              onChanged: (_) => setState(() {}),
             ),
             Theme(
               data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
@@ -309,13 +414,21 @@ class _AddProgressDialogState extends State<_AddProgressDialog> {
                   TextField(
                     controller: _waistController,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    decoration: InputDecoration(labelText: l10n.progressWaistLabel),
+                    decoration: InputDecoration(
+                      labelText: l10n.progressWaistLabel,
+                      errorText: _waistError(l10n),
+                    ),
+                    onChanged: (_) => setState(() {}),
                   ),
                   const SizedBox(height: 10),
                   TextField(
                     controller: _bodyFatController,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    decoration: InputDecoration(labelText: l10n.progressBodyFatLabel),
+                    decoration: InputDecoration(
+                      labelText: l10n.progressBodyFatLabel,
+                      errorText: _bodyFatError(l10n),
+                    ),
+                    onChanged: (_) => setState(() {}),
                   ),
                   const SizedBox(height: 10),
                   TextField(
@@ -329,7 +442,10 @@ class _AddProgressDialogState extends State<_AddProgressDialog> {
             const SizedBox(height: 12),
             Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: FilledButton(onPressed: _submit, child: Text(l10n.progressSaveCta)),
+              child: FilledButton(
+                onPressed: _canSubmit(l10n) ? _submit : null,
+                child: Text(l10n.progressSaveCta),
+              ),
             ),
           ],
         ),

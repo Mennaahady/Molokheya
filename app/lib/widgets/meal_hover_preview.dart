@@ -135,7 +135,7 @@ class _PreviewBubble extends StatelessWidget {
               const SizedBox(height: 10),
               Text(
                 '${l10n.prepTimeMinutes(meal.prepTimeMin)} · ${l10n.cookTimeMinutes(meal.cookTimeMin)} · '
-                '${l10n.servingsLabel} ${meal.servingsDefault}',
+                '${l10n.servingsLabel} ${meal.servingsDefault}',
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(color: colorScheme.outline),
               ),
             ],

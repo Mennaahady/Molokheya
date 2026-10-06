@@ -47,6 +47,18 @@ final autoRegeneratePremiumPlanProvider = FutureProvider<void>((ref) async {
   final matchesProfile = currentPlan?.generationContext?.matches(profile) ?? false;
   if (isCurrentWeek && matchesProfile) return;
 
+  // A plan somebody built by hand on the Free tier has no generation
+  // context, and until 2026-09-23 that read as "stale", so the moment an
+  // account went Plus and saved a profile, the week they had planned was
+  // silently replaced. Upgrading must add, not erase: a hand-built plan
+  // with meals in it is left alone, and the planner's regenerate button
+  // is the explicit way to swap it for a generated one. An empty plan, or
+  // one this generator produced earlier, still refreshes as before.
+  final isHandBuilt = currentPlan != null &&
+      currentPlan.generationContext == null &&
+      currentPlan.plannedMealIds.isNotEmpty;
+  if (isHandBuilt) return;
+
   final meals = await ref.watch(mealsProvider.future);
   final plan = generatePersonalizedWeeklyPlan(
     meals: meals,

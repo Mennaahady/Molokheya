@@ -142,12 +142,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final nutritionProfile = ref.watch(nutritionProfileProvider).valueOrNull;
     final hasPersonalizedPlan = isPremium && nutritionProfile != null;
 
-    // The free branch opens on a band holding the greeting and search, so
-    // its app bar runs flush into it. The subscriber branch has no band:
-    // its only content was the title and the plus badge, which the app bar
-    // already carries, and stacking the two read as the same bar twice.
-    // Without this, loading would paint a band that then vanished.
-    final bandLayout = !hasPersonalizedPlan;
+    // Every tier opens on the band holding the greeting and search, so the
+    // app bar runs flush into it; the loading and error states paint the
+    // same band so nothing green appears and then vanishes.
+    const bandLayout = true;
 
     return TexturedScaffold(
       appBar: GradientAppBar(
@@ -193,39 +191,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         data: (meals) {
           final mealsById = {for (final m in meals) m.id: m};
 
-          if (hasPersonalizedPlan) {
-            // Molokheya+ is the same cream app as the free tier. A dark
-            // subscriber theme was built and rejected: dark green against a
-            // brand green that is already a bright accent reads as mud, and
-            // the paid feel comes from gold fills instead (see
-            // AppTheme.goldPill and the gold cost figure below).
-            // No header band on this branch. It carried only the app title
-            // and the plus badge, both of which the green app bar directly
-            // above already shows, so it read as the same bar twice.
-            return ListView(
-              padding: EdgeInsets.zero,
-              children: [
-                const SizedBox(height: 20),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Column(children: [
-                // No separate "Today's meals" section. PlannerNutritionSummary
-                // opens on today and lists that day's meals with the same
-                // PlannedMealCard, so the two rendered the identical four
-                // cards one above the other in a single scroll.
-                PlannerNutritionSummary(
-                  plan: plan,
-                  mealsById: mealsById,
-                  targets: nutritionProfile.targets,
-                  onReroll: (day, mealId) => _rerollMeal(context, day, mealId),
-                ),
-                  ]),
-                ),
-                const SizedBox(height: 20),
-              ],
-            );
-          }
-
+          // One home for both tiers. Plus used to swap this whole page for
+          // a bare nutrition summary, so paying took away the roulette, the
+          // budget finder, "what can I cook" and the category browse: the
+          // parts people enjoyed. Now the summary of today's plan and
+          // targets takes the "for you today" slot, and everything else
+          // stays. Nothing here fights the plan: the roulette already
+          // filters on the profile, and anything added by hand from these
+          // sections is kept by the generator (see
+          // autoRegeneratePremiumPlanProvider).
           final now = DateTime.now();
           final suggestion = pickTodaySuggestion(
             plan: plan,
@@ -310,13 +284,25 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
                 child: Text(l10n.forYouTodayTitle, style: Theme.of(context).textTheme.titleMedium),
               )),
+              // Plus with a profile gets today's plan against its targets
+              // here, with reroll on each card. Not in addition to the
+              // suggestion card: that one is a single pick for the day, and
+              // the summary already lists the day, so both together showed
+              // the same meal twice in one scroll.
               _section('today-suggestion', 2, Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: TodaySuggestionCard(
-                  suggestion: suggestion,
-                  relatedMeal: suggestion.mealId != null ? mealsById[suggestion.mealId] : null,
-                  onCta: () => _openSuggestion(context, suggestion),
-                ),
+                child: hasPersonalizedPlan
+                    ? PlannerNutritionSummary(
+                        plan: plan,
+                        mealsById: mealsById,
+                        targets: nutritionProfile.targets,
+                        onReroll: (day, mealId) => _rerollMeal(context, day, mealId),
+                      )
+                    : TodaySuggestionCard(
+                        suggestion: suggestion,
+                        relatedMeal: suggestion.mealId != null ? mealsById[suggestion.mealId] : null,
+                        onCta: () => _openSuggestion(context, suggestion),
+                      ),
               )),
               if (meals.isNotEmpty) ...[
                 Padding(

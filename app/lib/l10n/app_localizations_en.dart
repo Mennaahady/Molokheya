@@ -249,7 +249,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rouletteUnderPrice(String amount) {
-    return 'Under $amount';
+    return 'Under $amount a serving';
   }
 
   @override
@@ -697,6 +697,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionOther => 'Other';
 
   @override
+  String get addSheetHiddenNote =>
+      'Meals that clash with your profile are hidden.';
+
+  @override
+  String get addSheetFitsDay => 'fits today\'s target';
+
+  @override
+  String get addSheetOverDay => 'over today\'s target';
+
+  @override
+  String addSheetRemainingCalories(String amount) {
+    return '$amount left for today';
+  }
+
+  @override
+  String get shoppingListViewByMeal => 'By meal';
+
+  @override
+  String get shoppingListViewCombined => 'Combined';
+
+  @override
+  String shoppingListUsedInMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'for $count meals',
+      one: 'for 1 meal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressSaveFailed =>
+      'Couldn\'t save this entry. Please try again.';
+
+  @override
+  String progressWaistRangeError(int min, int max) {
+    return 'Enter a waist between $min and $max cm';
+  }
+
+  @override
+  String progressBodyFatRangeError(int min, int max) {
+    return 'Enter body fat between $min% and $max%';
+  }
+
+  @override
   String get nutritionProfileTitle => 'My Nutrition Profile';
 
   @override
@@ -820,7 +866,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nutritionCalculatedTargetTitle => 'Estimated Daily Target';
 
   @override
-  String get nutritionCalculationExplanationTitle => 'How this was calculated';
+  String get nutritionCalculationExplanationTitle => 'Calorie breakdown';
 
   @override
   String get nutritionSeeCalculationSubtitle =>
@@ -1600,6 +1646,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goalWeightLabel => 'Goal weight';
+
+  @override
+  String timeToGoalWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'About $count weeks to your goal weight',
+      one: 'About 1 week to your goal weight',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeToGoalMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'About $count months to your goal weight',
+      one: 'About 1 month to your goal weight',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalWeightReachedNote =>
+      'Goal weight reached: no calorie deficit is being applied.';
 
   @override
   String get weightChangeLabel => 'Weight change';

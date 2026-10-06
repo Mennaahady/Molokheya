@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
+import 'format_date.dart';
 
 import '../core/theme/app_theme.dart';
 import '../data/models/cooked_meal_entry.dart';
@@ -61,7 +61,7 @@ class CookedSection extends ConsumerWidget {
                 children: [
                   const Icon(Icons.check_circle, color: AppTheme.secondaryGreen),
                   const SizedBox(width: 8),
-                  Expanded(child: Text(l10n.cookedOnLabel(DateFormat.yMMMd().format(latest.cookedAt)))),
+                  Expanded(child: Text(l10n.cookedOnLabel(formatShortDate(context, latest.cookedAt)))),
                   if (latest.photoPath != null) ...[
                     const SizedBox(width: 8),
                     InkWell(

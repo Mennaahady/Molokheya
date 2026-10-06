@@ -66,6 +66,32 @@ class WeeklyPlan {
     );
   }
 
+  /// Swaps [oldMealId] for [newMealId] *in place*, keeping the slot's
+  /// position in the day. [removeMeal] followed by [addMeal] cannot do
+  /// this: [addMeal] appends, so the replacement always landed at the end
+  /// of the day and the card the user had tapped showed whichever meal
+  /// slid up into its place. Rerolling breakfast looked like it had turned
+  /// into lunch (reported 2026-09-23). Servings for the old id are dropped;
+  /// the caller sets the new one's.
+  WeeklyPlan replaceMeal({required String day, required String oldMealId, required String newMealId}) {
+    final next = Map<String, List<String>>.from(days);
+    final dayMeals = List<String>.from(next[day] ?? const []);
+    final index = dayMeals.indexOf(oldMealId);
+    if (index == -1) return this;
+    dayMeals[index] = newMealId;
+    next[day] = dayMeals;
+    final nextServings = Map<String, Map<String, double>>.from(servings);
+    if (nextServings.containsKey(day)) {
+      nextServings[day] = Map<String, double>.from(nextServings[day]!)..remove(oldMealId);
+    }
+    return WeeklyPlan(
+      days: next,
+      generatedWeekStart: generatedWeekStart,
+      servings: nextServings,
+      generationContext: generationContext,
+    );
+  }
+
   WeeklyPlan removeMeal({required String day, required String mealId}) {
     final next = Map<String, List<String>>.from(days);
     next[day] = List<String>.from(next[day] ?? const [])..remove(mealId);

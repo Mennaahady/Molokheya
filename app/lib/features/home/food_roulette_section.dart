@@ -23,7 +23,19 @@ import '../../widgets/meta_line.dart';
 /// The price caps offered by the budget chip. Round numbers a shopper
 /// already thinks in rather than a slider: cost is the strongest hook in
 /// this market, and three taps beat typing on a phone.
-const List<double> rouletteBudgetCapsEgp = [20, 40, 60];
+// Per serving, which is also what the label says now. The catalogue runs
+// from 3 to 113 EGP a serving with a median of 16, so these sit at roughly
+// the 45th, 65th, 90th and 99th percentiles: each step lets in a real
+// tranche of dishes rather than crowding three caps into one band. The
+// old 20/40/60 read as "too tight" next to a plan that quotes 4-serving
+// totals of 33-112 (reported 2026-09-23).
+const List<double> rouletteBudgetCapsEgp = [15, 30, 50, 80];
+
+// PopupMenuButton treats a null selection as a cancel and never calls
+// onSelected for it, so "any price" could be chosen but never *returned
+// to* once a cap was set. A non-null stand-in fixes that; it is mapped
+// back to null at the boundary.
+const double _anyPriceSentinel = -1;
 
 /// The Food Roulette: one action that answers "what do I cook tonight".
 ///
@@ -344,15 +356,15 @@ class _BudgetChip extends StatelessWidget {
     final active = maxCostEgp != null;
     final label = active ? l10n.rouletteUnderPrice(formatCostEgp(l10n, maxCostEgp!)) : l10n.rouletteAnyPrice;
 
-    return PopupMenuButton<double?>(
+    return PopupMenuButton<double>(
       tooltip: l10n.rouletteBudgetTooltip,
-      initialValue: maxCostEgp,
-      onSelected: onChanged,
+      initialValue: maxCostEgp ?? _anyPriceSentinel,
+      onSelected: (value) => onChanged(value == _anyPriceSentinel ? null : value),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       itemBuilder: (context) => [
-        PopupMenuItem<double?>(value: null, child: Text(l10n.rouletteAnyPrice)),
+        PopupMenuItem<double>(value: _anyPriceSentinel, child: Text(l10n.rouletteAnyPrice)),
         for (final cap in rouletteBudgetCapsEgp)
-          PopupMenuItem<double?>(
+          PopupMenuItem<double>(
             value: cap,
             child: Text(l10n.rouletteUnderPrice(formatCostEgp(l10n, cap))),
           ),

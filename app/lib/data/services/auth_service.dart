@@ -58,15 +58,21 @@ class AuthService {
     return _auth.signInWithEmailAndPassword(email: email, password: password);
   }
 
-  Future<void> signInWithGoogle() async {
+  /// Returns true when this created a brand-new account, which the caller
+  /// needs in order to tell a first sign-up from a returning user. The UI's
+  /// own sign-up/sign-in toggle cannot answer that: these buttons sit on
+  /// both tabs, so a new account is routinely made while the toggle says
+  /// "sign in".
+  Future<bool> signInWithGoogle() async {
     final googleUser = await _googleSignIn.signIn();
-    if (googleUser == null) return; // user cancelled the picker
+    if (googleUser == null) return false; // user cancelled the picker
     final googleAuth = await googleUser.authentication;
     final credential = GoogleAuthProvider.credential(
       accessToken: googleAuth.accessToken,
       idToken: googleAuth.idToken,
     );
-    await _auth.signInWithCredential(credential);
+    final result = await _auth.signInWithCredential(credential);
+    return result.additionalUserInfo?.isNewUser ?? false;
   }
 
   /// Sign in with Apple.
@@ -80,7 +86,8 @@ class AuthService {
   /// random string, then returns the raw string in the identity token so
   /// Firebase can verify the credential was minted for this request and
   /// not replayed. Firebase needs the unhashed value, Apple gets the hash.
-  Future<void> signInWithApple() async {
+  /// Returns true for a brand-new account, same as [signInWithGoogle].
+  Future<bool> signInWithApple() async {
     final rawNonce = _randomNonce();
     final credential = await SignInWithApple.getAppleIDCredential(
       scopes: [
@@ -99,15 +106,16 @@ class AuthService {
     // Apple sends the name only on the very first authorisation, and never
     // again. Firebase does not store it for us, so if we do not capture it
     // here the account is permanently nameless.
+    final isNewUser = result.additionalUserInfo?.isNewUser ?? false;
     final given = credential.givenName;
     final family = credential.familyName;
-    if ((result.additionalUserInfo?.isNewUser ?? false) &&
-        (given != null || family != null)) {
+    if (isNewUser && (given != null || family != null)) {
       final name = [given, family].whereType<String>().join(' ').trim();
       if (name.isNotEmpty) {
         await result.user?.updateDisplayName(name);
       }
     }
+    return isNewUser;
   }
 
   /// Apple's flow only exists on Apple platforms. Showing the button

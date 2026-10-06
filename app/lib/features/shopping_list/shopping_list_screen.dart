@@ -4,6 +4,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../core/budget/shopping_list_cost_calculator.dart';
 import '../../core/theme/app_theme.dart';
+import '../../data/models/ingredient.dart';
 import '../../data/models/shopping_list_item.dart';
 import '../../data/repositories/ingredient_repository.dart';
 import '../../data/repositories/plan_repository.dart';
@@ -16,8 +17,26 @@ import '../../widgets/brand_header_band.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/textured_scaffold.dart';
 
+/// Which way the list is laid out: per meal (the stored shape) or with the
+/// same ingredient summed across meals. In-memory only; it is a way of
+/// looking at the list, not a fact about it, and remembering it across
+/// launches would mean one more thing to reset when it surprises someone.
+final shoppingListCombinedViewProvider = StateProvider<bool>((ref) => false);
+
 class ShoppingListScreen extends ConsumerWidget {
   const ShoppingListScreen({super.key});
+
+  Future<void> _togglePurchasedMany(WidgetRef ref, Set<String> itemIds, bool purchased) async {
+    final uid = ref.read(currentUidProvider);
+    final currentItems = ref.read(shoppingListProvider).valueOrNull?.items ?? const [];
+    await ref.read(shoppingListRepositoryProvider).setPurchasedForIds(uid, currentItems, itemIds, purchased);
+  }
+
+  Future<void> _removeMany(WidgetRef ref, Set<String> itemIds) async {
+    final uid = ref.read(currentUidProvider);
+    final currentItems = ref.read(shoppingListProvider).valueOrNull?.items ?? const [];
+    await ref.read(shoppingListRepositoryProvider).removeItems(uid, currentItems, itemIds);
+  }
 
   Future<void> _addItem(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context)!;
@@ -149,11 +168,49 @@ class ShoppingListScreen extends ConsumerWidget {
           }
 
           final costResult = calculateShoppingListCost(items: list.items, ingredientsById: ingredientsById);
+          final combined = ref.watch(shoppingListCombinedViewProvider);
 
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
             children: [
               _ShoppingListCostSummary(result: costResult),
+              if (mealOrder.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4, bottom: 8),
+                  child: SegmentedButton<bool>(
+                    segments: [
+                      ButtonSegment(value: false, label: Text(l10n.shoppingListViewByMeal)),
+                      ButtonSegment(value: true, label: Text(l10n.shoppingListViewCombined)),
+                    ],
+                    selected: {combined},
+                    showSelectedIcon: false,
+                    onSelectionChanged: (s) =>
+                        ref.read(shoppingListCombinedViewProvider.notifier).state = s.first,
+                  ),
+                ),
+              if (combined)
+                // Same ingredient, same unit, one line: what someone standing
+                // in the shop actually needs to know. Ticking a line ticks
+                // every meal's share of it.
+                for (final line in combineShoppingListItems(list.items))
+                  _ShoppingListRow(
+                    item: ShoppingListItem(
+                      id: line.key,
+                      ingredientId: line.ingredientId,
+                      nameAr: line.nameAr,
+                      nameEn: line.nameEn,
+                      quantity: line.quantity,
+                      unit: line.unit,
+                      purchased: line.purchased,
+                      isCustom: false,
+                    ),
+                    languageCode: languageCode,
+                    costEgp: _combinedCostEgp(line, ingredientsById),
+                    detail: line.mealCount > 1 ? l10n.shoppingListUsedInMeals(line.mealCount) : null,
+                    onToggle: (v) => _togglePurchasedMany(ref, line.sourceIds, v),
+                    onRemove: () => _removeMany(ref, line.sourceIds),
+                  )
+              else
               for (final mealId in mealOrder) ...[
                 _MealSectionHeader(
                   mealName: byMeal[mealId]!.first.mealName(languageCode) ?? mealId,
@@ -303,10 +360,27 @@ class _MealSectionHeader extends StatelessWidget {
   }
 }
 
+/// Sum of the per-meal costs, or null as soon as any of them is unknown:
+/// a partial number shown as a total would be wrong in the direction that
+/// matters at a till.
+double? _combinedCostEgp(CombinedShoppingLine line, Map<String, Ingredient> ingredientsById) {
+  double total = 0;
+  for (final source in line.sources) {
+    final cost = shoppingListItemCostEgp(item: source, ingredientsById: ingredientsById);
+    if (cost == null) return null;
+    total += cost;
+  }
+  return total;
+}
+
 class _ShoppingListRow extends StatelessWidget {
   final ShoppingListItem item;
   final String languageCode;
   final double? costEgp;
+
+  /// An extra trailing note on the subtitle, e.g. how many meals a combined
+  /// line covers. Null for the plain per-meal rows.
+  final String? detail;
   final ValueChanged<bool> onToggle;
   final VoidCallback onRemove;
 
@@ -314,6 +388,7 @@ class _ShoppingListRow extends StatelessWidget {
     required this.item,
     required this.languageCode,
     required this.costEgp,
+    this.detail,
     required this.onToggle,
     required this.onRemove,
   });
@@ -321,11 +396,15 @@ class _ShoppingListRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final quantityText =
+        '${formatCookingQuantity(item.quantity, Directionality.of(context))} ${localizedUnit(Localizations.localeOf(context).languageCode, item.unit, item.quantity)}';
     final subtitleText = item.isCustom
         ? null
-        : costEgp != null
-            ? '${formatCookingQuantity(item.quantity, Directionality.of(context))} ${localizedUnit(Localizations.localeOf(context).languageCode, item.unit, item.quantity)} · ${formatCostEgp(l10n, costEgp!)}'
-            : '${formatCookingQuantity(item.quantity, Directionality.of(context))} ${localizedUnit(Localizations.localeOf(context).languageCode, item.unit, item.quantity)}';
+        : [
+            quantityText,
+            if (costEgp != null) formatCostEgp(l10n, costEgp!),
+            if (detail != null) detail!,
+          ].join(' · ');
 
     return ListTile(
       contentPadding: EdgeInsets.zero,

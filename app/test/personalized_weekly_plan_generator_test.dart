@@ -350,6 +350,38 @@ void main() {
       expect(rerolled.days['mon']!.single, startsWith('main_'));
     });
 
+    // Until 2026-09-23 the replacement was appended to the day, so the
+    // card the user tapped showed the next meal down and the new one
+    // turned up at the bottom. Rerolling breakfast looked like it had
+    // become lunch.
+    test('keeps the rerolled meal in its own slot rather than moving it to the end', () {
+      final catalog = [
+        _meal('b1', MealCategory.breakfast),
+        _meal('b2', MealCategory.breakfast),
+        _meal('m1', MealCategory.mainDish),
+        _meal('m2', MealCategory.mainDish),
+        _meal('d1', MealCategory.dessert),
+      ];
+      final plan = WeeklyPlan.empty()
+          .addMeal(day: 'mon', mealId: 'b1', mealServings: 1.0)
+          .addMeal(day: 'mon', mealId: 'm1', mealServings: 1.0)
+          .addMeal(day: 'mon', mealId: 'd1', mealServings: 1.0);
+
+      final rerolled = rerollMeal(
+        currentPlan: plan,
+        day: 'mon',
+        currentMealId: 'b1',
+        meals: catalog,
+        profile: _profile(),
+        randomizer: MealRandomizer.seeded(1),
+      );
+
+      expect(rerolled.days['mon'], ['b2', 'm1', 'd1']);
+      expect(rerolled.servingsFor(day: 'mon', mealId: 'b1'), isNull);
+      expect(rerolled.servingsFor(day: 'mon', mealId: 'b2'), isNotNull);
+    });
+
+
     test('excludes the given meal ids when an alternative remains after excluding them', () {
       final catalog = _fullCatalog(); // main_1, main_2, main_3
       final profile = _profile();

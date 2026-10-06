@@ -89,7 +89,10 @@ class _PremiumMealCardState extends State<PremiumMealCard> {
                           ),
                           Text(
                             '${l10n.prepTimeMinutes(meal.prepTimeMin)} · ${l10n.cookTimeMinutes(meal.cookTimeMin)} · '
-                            '${l10n.servingsLabel} ${meal.servingsDefault}',
+                            // No-break space: on a narrow card the metadata
+                            // line wrapped between "عدد الأفراد" and its
+                            // number, leaving a lone "4" on the next line.
+                            '${l10n.servingsLabel} ${meal.servingsDefault}',
                             style: Theme.of(context)
                                 .textTheme
                                 .labelSmall

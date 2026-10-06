@@ -19,6 +19,7 @@ import '../../data/repositories/meal_repository.dart';
 import '../../data/repositories/nutrition_profile_repository.dart';
 import '../../data/repositories/plan_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/ingredient_picker_dialog.dart';
 import '../../widgets/branded_loading_modal.dart';
 import '../../widgets/format_cost.dart';
 import '../../widgets/format_nutrition_units.dart';
@@ -247,6 +248,7 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
       age: age,
       activityLevel: _activityLevel,
       goal: _goal,
+      targetWeightKg: _parse(_targetWeightController),
     );
     setState(() => _lastCalculation = result);
     if (!_manualMode && !_blockAutoCalculation) {
@@ -326,6 +328,13 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
 
     final l10n = AppLocalizations.of(context)!;
     final isNew = _isNewProfile;
+    // The modal is pushed onto the root navigator by showDialog, but this
+    // screen lives inside the router's ShellRoute, so Navigator.of(context)
+    // is the tab's own navigator. Popping that closed the tab's page and
+    // left a black screen under the modal. Captured up front, and used
+    // whether or not this widget is still mounted by the time the work is
+    // done: an orphaned modal cannot be dismissed (canPop is false).
+    final rootNavigator = Navigator.of(context, rootNavigator: true);
     unawaited(
       BrandedLoadingModal.show(
         context,
@@ -337,15 +346,15 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
     try {
       await _regeneratePlan(uid, profile);
     } catch (_) {
+      rootNavigator.pop(); // close the loading modal
       if (!mounted) return;
-      Navigator.of(context).pop(); // close the loading modal
       setState(() => _isSaving = false);
       _showGenerationError(profile);
       return;
     }
 
+    rootNavigator.pop(); // close the loading modal
     if (!mounted) return;
-    Navigator.of(context).pop(); // close the loading modal
     setState(() => _isSaving = false);
     // The generated plan itself lives on the Home tab now (see
     // NutritionHubScreen), so that — not this Profile tab — is where a
@@ -459,6 +468,10 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
                   selected: {_sex},
                   onSelectionChanged: (s) => setState(() {
                     _sex = s.first;
+                    // The pregnancy flag only exists for female profiles;
+                    // a stale true here would keep blocking the automatic
+                    // targets for a profile that can no longer see the box.
+                    if (_sex == BiologicalSex.male) _isPregnant = false;
                     _recalculate();
                   }),
                 ),
@@ -514,15 +527,19 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
                   }),
                   title: Text(l10n.nutritionUnder18Label),
                 ),
-                CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  value: _isPregnant,
-                  onChanged: (v) => setState(() {
-                    _isPregnant = v ?? false;
-                    _recalculate();
-                  }),
-                  title: Text(l10n.nutritionPregnantLabel),
-                ),
+                // Female profiles only. A male profile offered "I am
+                // pregnant or breastfeeding" was the first thing a tester
+                // screenshotted (2026-09-23).
+                if (_sex == BiologicalSex.female)
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    value: _isPregnant,
+                    onChanged: (v) => setState(() {
+                      _isPregnant = v ?? false;
+                      _recalculate();
+                    }),
+                    title: Text(l10n.nutritionPregnantLabel),
+                  ),
                 CheckboxListTile(
                   contentPadding: EdgeInsets.zero,
                   value: _hasMedicalDiet,
@@ -678,8 +695,14 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
                   ),
                   const SizedBox(height: 10),
                   _chipWrap([
+                    // noPork is a strict subset of halalOnly, and in the
+                    // catalogue the two flags never differ, so offering
+                    // both was one choice worded twice. The enum value
+                    // stays so profiles that already saved it keep
+                    // working.
                     for (final pref in ReligiousOrIngredientPreference.values)
-                      _restrictionChip(_religiousLabel(l10n, pref), pref.name, _religious, defaultStrict: true),
+                      if (pref != ReligiousOrIngredientPreference.noPork)
+                        _restrictionChip(_religiousLabel(l10n, pref), pref.name, _religious, defaultStrict: true),
                   ]),
                 ],
               ),
@@ -700,23 +723,12 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
                   onPressed: () => _addIngredient(_excludedIngredientIds, ingredients, languageCode),
                 ),
               ]),
-              const SizedBox(height: 16),
-              _sectionCard(l10n.nutritionDislikedIngredientsTitle, [
-                Text(
-                  l10n.nutritionDislikedIngredientsSubtitle,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodySmall
-                      ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
-                ),
-                const SizedBox(height: 10),
-                _ingredientChipList(_dislikedIngredientIds, ingredients, languageCode),
-                TextButton.icon(
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.nutritionAddIngredient),
-                  onPressed: () => _addIngredient(_dislikedIngredientIds, ingredients, languageCode),
-                ),
-              ]),
+              // "Ingredients you dislike" used to follow here as a second,
+              // near-identical list. Its own subtitle admitted it was "also
+              // kept out of your plan", so to a cook it was the same box
+              // twice (tester, 2026-09-23). One list now; the disliked ids
+              // are still loaded and saved so nothing already stored is
+              // lost, and the generator still reads them.
               const SizedBox(height: 24),
               FilledButton(onPressed: _isSaving || !_isFormValid ? null : _save, child: Text(l10n.nutritionSaveCta)),
               if (profile != null) ...[
@@ -885,7 +897,7 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
   Future<void> _addIngredient(List<String> targetList, List<Ingredient> ingredients, String languageCode) async {
     final selected = await showDialog<String>(
       context: context,
-      builder: (dialogContext) => _IngredientPickerDialog(ingredients: ingredients, languageCode: languageCode),
+      builder: (dialogContext) => IngredientPickerDialog(ingredients: ingredients, languageCode: languageCode),
     );
     if (selected != null) setState(() => targetList.add(selected));
   }
@@ -897,58 +909,4 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
   String _religiousLabel(AppLocalizations l10n, ReligiousOrIngredientPreference p) => religiousLabel(l10n, p);
 }
 
-class _IngredientPickerDialog extends StatefulWidget {
-  final List<Ingredient> ingredients;
-  final String languageCode;
-
-  const _IngredientPickerDialog({required this.ingredients, required this.languageCode});
-
-  @override
-  State<_IngredientPickerDialog> createState() => _IngredientPickerDialogState();
-}
-
-class _IngredientPickerDialogState extends State<_IngredientPickerDialog> {
-  String _query = '';
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final normalized = _query.trim().toLowerCase();
-    final results = normalized.isEmpty
-        ? widget.ingredients
-        : widget.ingredients.where((i) => i.name(widget.languageCode).toLowerCase().contains(normalized)).toList();
-
-    return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.cardRadius)),
-      child: SizedBox(
-        width: 400,
-        height: 500,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              TextField(
-                autofocus: true,
-                decoration: InputDecoration(hintText: l10n.searchIngredientHint, prefixIcon: const Icon(Icons.search)),
-                onChanged: (v) => setState(() => _query = v),
-              ),
-              const SizedBox(height: 8),
-              Expanded(
-                child: ListView.builder(
-                  itemCount: results.length,
-                  itemBuilder: (context, index) {
-                    final ingredient = results[index];
-                    return ListTile(
-                      title: Text(ingredient.name(widget.languageCode)),
-                      onTap: () => Navigator.of(context).pop(ingredient.id),
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
+// The ingredient picker lives in widgets/ingredient_picker_dialog.dart.

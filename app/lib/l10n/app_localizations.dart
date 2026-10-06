@@ -533,7 +533,7 @@ abstract class AppLocalizations {
   /// No description provided for @rouletteUnderPrice.
   ///
   /// In en, this message translates to:
-  /// **'Under {amount}'**
+  /// **'Under {amount} a serving'**
   String rouletteUnderPrice(String amount);
 
   /// No description provided for @rouletteBudgetTooltip.
@@ -1334,6 +1334,66 @@ abstract class AppLocalizations {
   /// **'Other'**
   String get sectionOther;
 
+  /// No description provided for @addSheetHiddenNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Meals that clash with your profile are hidden.'**
+  String get addSheetHiddenNote;
+
+  /// No description provided for @addSheetFitsDay.
+  ///
+  /// In en, this message translates to:
+  /// **'fits today\'s target'**
+  String get addSheetFitsDay;
+
+  /// No description provided for @addSheetOverDay.
+  ///
+  /// In en, this message translates to:
+  /// **'over today\'s target'**
+  String get addSheetOverDay;
+
+  /// No description provided for @addSheetRemainingCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left for today'**
+  String addSheetRemainingCalories(String amount);
+
+  /// No description provided for @shoppingListViewByMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'By meal'**
+  String get shoppingListViewByMeal;
+
+  /// No description provided for @shoppingListViewCombined.
+  ///
+  /// In en, this message translates to:
+  /// **'Combined'**
+  String get shoppingListViewCombined;
+
+  /// Trailing note on a combined shopping line: how many planned meals it is summed across.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{for 1 meal} other{for {count} meals}}'**
+  String shoppingListUsedInMeals(int count);
+
+  /// No description provided for @progressSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save this entry. Please try again.'**
+  String get progressSaveFailed;
+
+  /// No description provided for @progressWaistRangeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a waist between {min} and {max} cm'**
+  String progressWaistRangeError(int min, int max);
+
+  /// No description provided for @progressBodyFatRangeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter body fat between {min}% and {max}%'**
+  String progressBodyFatRangeError(int min, int max);
+
   /// No description provided for @nutritionProfileTitle.
   ///
   /// In en, this message translates to:
@@ -1565,7 +1625,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionCalculationExplanationTitle.
   ///
   /// In en, this message translates to:
-  /// **'How this was calculated'**
+  /// **'Calorie breakdown'**
   String get nutritionCalculationExplanationTitle;
 
   /// No description provided for @nutritionSeeCalculationSubtitle.
@@ -2989,6 +3049,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Goal weight'**
   String get goalWeightLabel;
+
+  /// Rough pace estimate under the progress stats. Never a promise — see estimateDaysToGoalWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{About 1 week to your goal weight} other{About {count} weeks to your goal weight}}'**
+  String timeToGoalWeeks(int count);
+
+  /// Same estimate as timeToGoalWeeks, used once the distance stops reading sensibly in weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{About 1 month to your goal weight} other{About {count} months to your goal weight}}'**
+  String timeToGoalMonths(int count);
+
+  /// Shown instead of the pace estimate once the target is met.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal weight reached: no calorie deficit is being applied.'**
+  String get goalWeightReachedNote;
 
   /// No description provided for @weightChangeLabel.
   ///

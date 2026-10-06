@@ -350,9 +350,16 @@ WeeklyPlan rerollMeal({
   // optimizeDayServings), not just the swapped meal in isolation —
   // otherwise a reroll could leave the day's total off target again,
   // right after generation carefully brought it on target.
-  final dayMealIds = List<String>.from(currentPlan.days[day] ?? const [])
-    ..remove(currentMealId)
-    ..add(picked.id);
+  // In place, not remove-then-add: the swap has to keep its slot, or the
+  // card that was tapped ends up showing the next meal down. See
+  // WeeklyPlan.replaceMeal.
+  final dayMealIds = List<String>.from(currentPlan.days[day] ?? const []);
+  final slotIndex = dayMealIds.indexOf(currentMealId);
+  if (slotIndex == -1) {
+    dayMealIds.add(picked.id);
+  } else {
+    dayMealIds[slotIndex] = picked.id;
+  }
   final dayMeals = <Meal>[
     for (final id in dayMealIds)
       for (final meal in meals)
@@ -360,8 +367,9 @@ WeeklyPlan rerollMeal({
   ];
   final dayServings = optimizeDayServings(dayMeals: dayMeals, calorieTarget: profile.targets.calories);
 
-  var updated = currentPlan.removeMeal(day: day, mealId: currentMealId);
+  var updated = currentPlan.replaceMeal(day: day, oldMealId: currentMealId, newMealId: picked.id);
   for (final meal in dayMeals) {
+    // addMeal on an id already in the day only updates its servings.
     updated = updated.addMeal(day: day, mealId: meal.id, mealServings: dayServings[meal.id]);
   }
   return updated;

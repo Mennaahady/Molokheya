@@ -125,6 +125,10 @@ class SettingsScreen extends ConsumerWidget {
           final matches = controller.text.trim().toUpperCase() ==
               l10n.deleteAccountConfirmWord;
           return AlertDialog(
+            // Body text plus a field; with the keyboard up on a small phone
+            // that is taller than the space left, same shape as the
+            // progress dialog overflow.
+            scrollable: true,
             title: Text(l10n.deleteAccountTitle),
             content: Column(
               mainAxisSize: MainAxisSize.min,

@@ -193,4 +193,165 @@ void main() {
       );
     });
   });
+
+  // Until 2026-09-22 the target weight reached none of this: the deficit
+  // was applied forever, including to someone who had already arrived.
+  group('calculateCalorieTarget — goal weight', () {
+    CalorieCalculationResult losing({required double weightKg, double? targetWeightKg}) =>
+        calculateCalorieTarget(
+          sex: BiologicalSex.female,
+          weightKg: weightKg,
+          heightCm: 165,
+          age: 30,
+          activityLevel: ActivityLevel.moderatelyActive,
+          goal: NutritionGoal.loseGradually,
+          targetWeightKg: targetWeightKg,
+        );
+
+    test('keeps the deficit while still above the goal weight', () {
+      final result = losing(weightKg: 80, targetWeightKg: 70);
+      expect(result.goalReached, isFalse);
+      expect(result.goalAdjustmentKcal, NutritionConstants.loseGraduallyAdjustmentKcal);
+    });
+
+    test('retires the deficit on arriving at the goal weight', () {
+      final result = losing(weightKg: 70, targetWeightKg: 70);
+      expect(result.goalReached, isTrue);
+      expect(result.goalAdjustmentKcal, 0);
+      expect(result.recommendedCalories, closeTo(result.activityAdjustedCalories, 0.001));
+    });
+
+    test('retires the deficit past the goal weight, rather than digging in', () {
+      final result = losing(weightKg: 68, targetWeightKg: 70);
+      expect(result.goalReached, isTrue);
+      expect(result.goalAdjustmentKcal, 0);
+    });
+
+    test('behaves exactly as before when no goal weight is set', () {
+      final withTarget = losing(weightKg: 80);
+      expect(withTarget.goalReached, isFalse);
+      expect(withTarget.goalAdjustmentKcal, NutritionConstants.loseGraduallyAdjustmentKcal);
+    });
+
+    test('a gain goal retires its surplus on reaching the goal weight', () {
+      final result = calculateCalorieTarget(
+        sex: BiologicalSex.male,
+        weightKg: 75,
+        heightCm: 180,
+        age: 30,
+        activityLevel: ActivityLevel.lightlyActive,
+        goal: NutritionGoal.gainGradually,
+        targetWeightKg: 74,
+      );
+      expect(result.goalReached, isTrue);
+      expect(result.goalAdjustmentKcal, 0);
+    });
+
+    test('maintain never counts as reached, whatever the target says', () {
+      final result = calculateCalorieTarget(
+        sex: BiologicalSex.female,
+        weightKg: 65,
+        heightCm: 165,
+        age: 30,
+        activityLevel: ActivityLevel.sedentary,
+        goal: NutritionGoal.maintain,
+        targetWeightKg: 65,
+      );
+      expect(result.goalReached, isFalse);
+    });
+  });
+
+  group('estimateDaysToGoalWeight', () {
+    CalorieCalculationResult losing(double weightKg, double? target) => calculateCalorieTarget(
+          sex: BiologicalSex.female,
+          weightKg: weightKg,
+          heightCm: 165,
+          age: 30,
+          activityLevel: ActivityLevel.moderatelyActive,
+          goal: NutritionGoal.loseGradually,
+          targetWeightKg: target,
+        );
+
+    test('divides the remaining kilos by the deficit actually applied', () {
+      final calculation = losing(80, 70);
+      final days = estimateDaysToGoalWeight(
+        calculation: calculation,
+        goal: NutritionGoal.loseGradually,
+        weightKg: 80,
+        targetWeightKg: 70,
+      );
+      // 10 kg at 7700 kcal/kg, divided by the 400 kcal/day deficit.
+      expect(days, (10 * NutritionConstants.kcalPerKgBodyWeight / 400).ceil());
+    });
+
+    test('uses the achieved deficit, not the nominal one, under the safety floor', () {
+      // Small, sedentary profile: the floor eats part of the 400, so the
+      // honest timeline is longer than the nominal figure implies.
+      final calculation = calculateCalorieTarget(
+        sex: BiologicalSex.female,
+        weightKg: 50,
+        heightCm: 150,
+        age: 60,
+        activityLevel: ActivityLevel.sedentary,
+        goal: NutritionGoal.loseGradually,
+        targetWeightKg: 45,
+      );
+      expect(calculation.belowSafetyFloor, isTrue);
+
+      final days = estimateDaysToGoalWeight(
+        calculation: calculation,
+        goal: NutritionGoal.loseGradually,
+        weightKg: 50,
+        targetWeightKg: 45,
+      );
+      final nominal = (5 * NutritionConstants.kcalPerKgBodyWeight / 400).ceil();
+      expect(days, isNotNull);
+      expect(days!, greaterThan(nominal));
+    });
+
+    test('is null once the goal is reached', () {
+      expect(
+        estimateDaysToGoalWeight(
+          calculation: losing(70, 70),
+          goal: NutritionGoal.loseGradually,
+          weightKg: 70,
+          targetWeightKg: 70,
+        ),
+        isNull,
+      );
+    });
+
+    test('is null with no goal weight', () {
+      expect(
+        estimateDaysToGoalWeight(
+          calculation: losing(80, null),
+          goal: NutritionGoal.loseGradually,
+          weightKg: 80,
+          targetWeightKg: null,
+        ),
+        isNull,
+      );
+    });
+
+    test('is null for maintain, which has no distance to cover', () {
+      final calculation = calculateCalorieTarget(
+        sex: BiologicalSex.female,
+        weightKg: 80,
+        heightCm: 165,
+        age: 30,
+        activityLevel: ActivityLevel.moderatelyActive,
+        goal: NutritionGoal.maintain,
+        targetWeightKg: 70,
+      );
+      expect(
+        estimateDaysToGoalWeight(
+          calculation: calculation,
+          goal: NutritionGoal.maintain,
+          weightKg: 80,
+          targetWeightKg: 70,
+        ),
+        isNull,
+      );
+    });
+  });
 }
