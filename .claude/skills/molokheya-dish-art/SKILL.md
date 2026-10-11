@@ -5,6 +5,12 @@ description: "Make or fix dish artwork for Molokheya, the Egyptian meal-planning
 
 # Molokheya dish art
 
+> **These images never go in the app.** Menna's standing rule, stated
+> 2026-09-20 and again 2026-10-11. They are for the social posts, reels and
+> carousels under `social/` and nowhere else: no asset in `app/assets`, no
+> `pubspec.yaml` entry, no widget that loads one, no meal-card thumbnail.
+> Do not propose it, and do not wire one in "just for the hero".
+
 Ninety-five Egyptian dishes, one visual set. The style was settled on
 2026-09-28 by Menna's own brief: **"realistic enough to recognize the meal
 but anime style cartoonish."**
