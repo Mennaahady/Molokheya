@@ -576,7 +576,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shoppingListTotalCaption =>
-      'ingredients on this list, at the servings set above';
+      'ingredients on this list, at the servings set per dish';
 
   @override
   String get shoppingListCostIncomplete =>

@@ -569,7 +569,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shoppingListTotalCaption =>
-      'للمكونات اللي في القائمة دي، بالكميات المحددة فوق';
+      'للمكونات اللي في القائمة دي، بالكميات المحددة لكل أكلة';
 
   @override
   String get shoppingListCostIncomplete =>

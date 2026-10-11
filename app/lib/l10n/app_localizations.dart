@@ -1103,7 +1103,7 @@ abstract class AppLocalizations {
   /// Under the shopping list total. The planner week total counts whole dishes; this counts the ingredients being bought, so the two differ by design and this says which is which.
   ///
   /// In en, this message translates to:
-  /// **'ingredients on this list, at the servings set above'**
+  /// **'ingredients on this list, at the servings set per dish'**
   String get shoppingListTotalCaption;
 
   /// No description provided for @shoppingListCostIncomplete.
