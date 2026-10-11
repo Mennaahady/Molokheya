@@ -108,7 +108,7 @@ that goes out the day the stores go live.
 |---|---|
 | 0.0 - 3.6s | The mark, settling in, gold rule drawing out from the centre |
 | 3.6 - 7.2s | خطة أكل أسبوعية / على ميزانيتك |
-| 7.2 - 12.0s | Chips: 95 أكلة مصرية, تكلفة كل طبق, سعرات وبروتين |
+| 7.2 - 12.0s | Chips: 117 أكلة مصرية, تكلفة كل طبق, سعرات وبروتين |
 | 12.0 - 15.4s | **قريبا** |
 | 15.4 - 20.4s | Mark, **سجل في قائمة الانتظار**, 90 يوم ملوخية+ مجانا, اضغط اللينك |
 
@@ -129,7 +129,7 @@ re-render; it is one line and takes a minute.
 
 ```
 ملوخية قريبا.
-95 أكلة مصرية، بتكلفة كل طبق وسعراته وبروتينه، وخطة أسبوع كاملة على ميزانيتك.
+117 أكلة مصرية، بتكلفة كل طبق وسعراته وبروتينه، وخطة أسبوع كاملة على ميزانيتك.
 
 سجل في قائمة الانتظار دلوقتي وخد 90 يوم ملوخية+ مجانا. اضغط اللينك في البايو.
 
@@ -142,7 +142,7 @@ re-render; it is one line and takes a minute.
 
 **Rendered. `python social/render_video.py --video protein`.** 25.2s, no filming.
 
-**This is the one to post first, and to pin.** The 95-dishes reel below answers "what is
+**This is the one to post first, and to pin.** The 117-dishes reel below answers "what is
 this app", which is a question nobody has asked yet. This one makes a claim a person can
 argue with, pays it off with numbers they can check, and lets Molokheya arrive at the end
 as the reason those numbers exist rather than as an announcement.
@@ -153,7 +153,7 @@ as the reason those numbers exist rather than as an announcement.
 | 3.2 - 8.0s | فول مدمس, **25 g protein**, 7.8 جنيه بس |
 | 8.0 - 12.2s | **3.2** جرام بروتين في الجنيه الواحد |
 | 12.2 - 17.6s | Bars: فول مدمس 3.2, فراخ مشوية 1.8, رز باللحمة 0.8 |
-| 17.6 - 21.2s | من 95 أكلة مصرية, **الفول رقم 1** في البروتين بالجنيه |
+| 17.6 - 21.2s | من 117 أكلة مصرية, **الفول رقم 1** في البروتين بالجنيه |
 | 21.2 - 25.2s | Brand mark and the call to action |
 
 **The comparison is picked to be hard on us, not easy.** The chicken row is the *best*
@@ -167,7 +167,7 @@ compared ful to itself.
 أرخص بروتين في مصر مش اللي في بالك.
 فول مدمس: 25 جرام بروتين بـ 7.8 جنيه. يعني 3.2 جرام بروتين في الجنيه.
 فراخ مشوية 1.8. رز باللحمة 0.8.
-من 95 أكلة مصرية حسبناها، الفول رقم 1.
+من 117 أكلة مصرية حسبناها، الفول رقم 1.
 
 ملوخية: خطة أكل أسبوعية بالتكلفة. ابدأ مجانا، اللينك في البايو.
 
@@ -176,7 +176,7 @@ compared ful to itself.
 
 ---
 
-## 0. The first post: "95 أكلة مصرية"
+## 0. The first post: "117 أكلة مصرية"
 
 **Rendered. `python social/render_video.py --video intro`.** 26.2s, no filming needed.
 
@@ -190,18 +190,18 @@ of them, hard-cut, climbing, then the payoff.
 | beat | |
 |---|---|
 | 0.0 - 10.8s | Ticker: فول مدمس 7.8, ملوخية بالزيت 9.7, بامية بالزيت 10.1, طعمية 16.5, محشي ورق عنب 16.7, كشري 20.5 |
-| 10.8 - 14.6s | **95 أكلة مصرية**, عرفنا كل واحدة بتكلف كام |
+| 10.8 - 14.6s | **117 أكلة مصرية**, عرفنا كل واحدة بتكلف كام |
 | 14.6 - 18.4s | وكمان السعرات والبروتين لكل طبق |
 | 18.4 - 22.2s | وخطة أسبوع كاملة على ميزانيتك |
 | 22.2 - 26.2s | Brand mark and the call to action |
 
-The 95 is read from HEAD rather than the working tree, so it cannot claim dishes that are
+The 117 is read from HEAD rather than the working tree, so it cannot claim dishes that are
 not in a shipped build. This is the one video whose whole job is to be worth trusting.
 
 **Caption**
 
 ```
-95 أكلة مصرية، وعرفنا كل واحدة بتكلف كام للطبق.
+117 أكلة مصرية، وعرفنا كل واحدة بتكلف كام للطبق.
 فول مدمس 7.8 جنيه. طعمية 16.5. كشري 20.5.
 وكمان السعرات والبروتين، محسوبة بالمكونات مش بالتخمين.
 

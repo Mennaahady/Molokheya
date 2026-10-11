@@ -1098,7 +1098,7 @@ VIDEOS = {
     "protein": dict(scenes=PROTEIN_SCENES, draw=draw_protein,
                     file="protein-per-pound.mp4",
                     note="cheapest protein in Egypt is ful: a claim, not a feature list"),
-    "intro": dict(scenes=INTRO_SCENES, draw=draw_intro, file="intro-95-dishes.mp4",
+    "intro": dict(scenes=INTRO_SCENES, draw=draw_intro, file="intro-dishes.mp4",
                   note="the account's first post: what Molokheya is, shown not stated"),
     "taameya": dict(scenes=TAAMEYA_SCENES, draw=draw_taameya, file="taameya-1304.mp4",
                     note="the frying-oil calorie myth, 1304 against 485"),
