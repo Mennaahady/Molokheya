@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/nutrition/planned_nutrition_service.dart';
 import '../../core/nutrition/recipe_suitability_service.dart';
 import '../../core/subscription/subscription_service.dart';
 import '../../core/theme/app_theme.dart';
@@ -83,18 +84,6 @@ class _AddMealSheet extends ConsumerWidget {
     await ref.read(planRepositoryProvider).save(uid, currentPlan.removeMeal(day: day, mealId: mealId));
   }
 
-  /// Calories already planned for this day, per person, so the note on
-  /// each candidate can say whether it still fits.
-  double _plannedCalories(WeeklyPlan plan, Map<String, Meal> mealsById) {
-    var total = 0.0;
-    for (final id in plan.days[day] ?? const <String>[]) {
-      final meal = mealsById[id];
-      final perServing = meal?.nutritionPerServing?.calories;
-      if (perServing != null) total += perServing;
-    }
-    return total;
-  }
-
   /// Opens a dropdown-style popup menu of [categoryMeals], anchored right
   /// below the tapped chip (found via [chipContext], which must belong to
   /// the chip itself — a plain [Builder] per chip gives each one its own
@@ -161,7 +150,14 @@ class _AddMealSheet extends ConsumerWidget {
     final isPremium = ref.watch(isPremiumProvider);
     final NutritionProfile? profile = isPremium ? ref.watch(nutritionProfileProvider).valueOrNull : null;
     final remainingCalories =
-        profile == null ? null : profile.targets.calories - _plannedCalories(plan, mealsById);
+        // Same scaled-portion sum Home and the nutrition hub show, so the
+        // 'left for today' figure here matches the one the user just read.
+        // Build 16 summed one serving per meal and said 186 left while Home
+        // said 10.
+        profile == null
+            ? null
+            : profile.targets.calories -
+                plannedNutritionForDay(plan: plan, day: day, mealsById: mealsById).calories;
 
     var hiddenCount = 0;
     final mealsByCategory = <MealCategory, List<Meal>>{};

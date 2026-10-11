@@ -635,6 +635,10 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
                         ButtonSegment(value: period, label: Text(_budgetPeriodLabel(l10n, period))),
                     ],
                     selected: {_budgetPeriod},
+                    // Four segments share a phone width. The selected one's
+                    // check icon pushed Arabic "أسبوع" onto two lines in
+                    // build 16; the fill already shows which is selected.
+                    showSelectedIcon: false,
                     onSelectionChanged: (selected) => setState(() => _budgetPeriod = selected.first),
                   ),
                 ],

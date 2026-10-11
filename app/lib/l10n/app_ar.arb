@@ -189,7 +189,7 @@
   "emptyShoppingListMessage": "قائمة التسوق فاضية. اعملها من خطة الأسبوع.",
   "removeItem": "إزالة",
   "shoppingListEstimatedTotalLabel": "التكلفة التقريبية الإجمالية",
-  "shoppingListTotalCaption": "للمكونات اللي في القائمة دي، بالكميات المحددة فوق",
+  "shoppingListTotalCaption": "للمكونات اللي في القائمة دي، بالكميات المحددة لكل أكلة",
   "shoppingListCostIncomplete": "بعض العناصر لسه مالهاش سعر، فالإجمالي ده تقريبي مش نهائي.",
 
   "searchIngredientTitle": "ابحث عن مكون",

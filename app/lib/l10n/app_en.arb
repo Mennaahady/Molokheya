@@ -237,7 +237,7 @@
   "emptyShoppingListMessage": "Your shopping list is empty. Generate it from your weekly plan.",
   "removeItem": "Remove",
   "shoppingListEstimatedTotalLabel": "Estimated total",
-  "shoppingListTotalCaption": "ingredients on this list, at the servings set above",
+  "shoppingListTotalCaption": "ingredients on this list, at the servings set per dish",
   "@shoppingListTotalCaption": {
     "description": "Under the shopping list total. The planner week total counts whole dishes; this counts the ingredients being bought, so the two differ by design and this says which is which."
   },

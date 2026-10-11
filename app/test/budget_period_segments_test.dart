@@ -14,6 +14,10 @@ import 'package:molokheya/l10n/app_localizations.dart';
 /// name. This pins that: every label in both languages fits one line in a
 /// quarter of a phone width, measured with the test font, which is wider
 /// than the real one, so a pass here is conservative.
+///
+/// The selector has showSelectedIcon off: with the check icon the selected
+/// segment lost about 26px and Arabic "أسبوع" still wrapped on device even
+/// though it passes the quarter-width measure below.
 void main() {
   // 375 wide, 20px horizontal padding each side, the card's own 24px, then
   // four segments. Generous rounding down.
