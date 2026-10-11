@@ -189,6 +189,7 @@
   "emptyShoppingListMessage": "قائمة التسوق فاضية. اعملها من خطة الأسبوع.",
   "removeItem": "إزالة",
   "shoppingListEstimatedTotalLabel": "التكلفة التقريبية الإجمالية",
+  "shoppingListTotalCaption": "للمكونات اللي في القائمة دي، بالكميات المحددة فوق",
   "shoppingListCostIncomplete": "بعض العناصر لسه مالهاش سعر، فالإجمالي ده تقريبي مش نهائي.",
 
   "searchIngredientTitle": "ابحث عن مكون",
@@ -239,6 +240,7 @@
   "addSheetFitsDay": "مناسبة لهدف اليوم",
   "addSheetOverDay": "أكتر من هدف اليوم",
   "addSheetRemainingCalories": "باقي لك اليوم {amount}",
+  "addSheetOverCalories": "زيادة عن هدف اليوم {amount}",
 
   "shoppingListViewByMeal": "حسب الأكلة",
   "shoppingListViewCombined": "مجمّعة",
@@ -430,7 +432,7 @@
   "nutritionBudgetPeriodMeal": "وجبة",
   "nutritionBudgetPeriodDay": "يوم",
   "nutritionBudgetPeriodWeek": "أسبوع",
-  "nutritionBudgetPeriodMonth": "شهر (4 أسابيع)",
+  "nutritionBudgetPeriodMonth": "شهر",
 
   "allergenBannerTitle": "معلومات عن مسببات الحساسية",
   "allergenBannerCrossContamination": "ممكن يتحضر في نفس المطبخ أطباق تانية فيها مسببات حساسية مش مذكورة هنا.",
@@ -563,10 +565,6 @@
   "promoCodeAlreadyRedeemed": "انت استخدمت الكود ده قبل كده.",
   "promoCodeGenericError": "حصل خطأ في استخدام الكود، حاول تاني.",
 
-  "freeTrialCta": "جرب 7 أيام مجانًا",
-  "freeTrialDescription": "جرب ملوخية+ مجانًا لمدة 7 أيام، من غير أي دفع دلوقتي.",
-  "freeTrialSuccess": "تجربتك المجانية بدأت! ملوخية+ متاحة ليك 7 أيام جاية.",
-  "freeTrialError": "حصل خطأ في بدء التجربة المجانية، حاول تاني.",
 
   "creatingPersonalizedPlanMessage": "بنجهز خطتك…",
   "creatingPersonalizedPlanSubtitle": "بنختار لك وجبات تناسب هدفك واحتياجاتك.",

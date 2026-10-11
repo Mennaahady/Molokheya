@@ -6,13 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
 import '../../data/models/entitlement.dart';
-import '../../data/repositories/free_trial_repository.dart';
 import '../../data/repositories/plan_repository.dart';
 import '../../data/repositories/promo_code_repository.dart';
 import '../../data/repositories/purchase_repository.dart';
 import '../../data/repositories/subscription_repository.dart';
 import 'entitlement_after_promo_redemption.dart';
-import 'entitlement_for_free_trial.dart';
 import 'entitlement_from_purchase.dart';
 import 'subscription_config.dart';
 
@@ -33,10 +31,9 @@ class SubscriptionService {
   final PurchaseRepository _purchases;
   final SubscriptionRepository _repository;
   final PromoCodeRepository _promoCodes;
-  final FreeTrialRepository _freeTrial;
   StreamSubscription<List<PurchaseDetails>>? _subscription;
 
-  SubscriptionService(this._ref, this._purchases, this._repository, this._promoCodes, this._freeTrial) {
+  SubscriptionService(this._ref, this._purchases, this._repository, this._promoCodes) {
     _subscription = _purchases.purchaseStream.listen(_onPurchaseUpdate, onError: (_) {});
   }
 
@@ -104,28 +101,6 @@ class SubscriptionService {
     await _repository.save(uid, updated);
     return redemption;
   }
-
-  /// Starts the one-time free trial — a fixed 7 days of premium granted
-  /// directly, with no billing involved at all (see
-  /// [entitlementForFreeTrial]). Returns false without changing anything
-  /// if this account has already claimed a trial before; true if this
-  /// call is the one that granted it.
-  ///
-  /// This is deliberately not the same thing as a real store "introductory
-  /// offer"/free-trial-then-auto-bill: that requires configuring a trial
-  /// period on the product itself in Google Play Console / App Store
-  /// Connect, which then bills the user automatically once the trial ends
-  /// — something only the store can do, not this app. What this grants is
-  /// a no-strings preview that simply expires; continuing past it means
-  /// subscribing for real.
-  Future<bool> startFreeTrial() async {
-    final uid = _ref.read(currentUidProvider);
-    final claimed = await _freeTrial.claim(uid);
-    if (!claimed) return false;
-
-    await _repository.save(uid, entitlementForFreeTrial());
-    return true;
-  }
 }
 
 final subscriptionServiceProvider = Provider<SubscriptionService>((ref) {
@@ -134,19 +109,11 @@ final subscriptionServiceProvider = Provider<SubscriptionService>((ref) {
     ref.watch(purchaseRepositoryProvider),
     ref.watch(subscriptionRepositoryProvider),
     ref.watch(promoCodeRepositoryProvider),
-    ref.watch(freeTrialRepositoryProvider),
   );
   ref.onDispose(service.dispose);
   return service;
 });
 
-/// Whether this account has ever claimed the free trial — used only to
-/// decide whether to show the trial offer at all; claiming itself always
-/// goes through [SubscriptionService.startFreeTrial].
-final hasClaimedFreeTrialProvider = StreamProvider<bool>((ref) {
-  final uid = ref.watch(currentUidProvider);
-  return ref.watch(freeTrialRepositoryProvider).hasClaimed(uid);
-});
 
 /// The entitlement the rest of the app should read — a brand-new account
 /// (no doc yet) reads as [Entitlement.free], never an error state.

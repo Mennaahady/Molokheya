@@ -34,6 +34,16 @@ import '../../widgets/meals_by_category_list.dart' show mealCategoryOrder;
 /// all, and each remaining meal says whether its calories still fit what
 /// is left of the day's target. Same judgement the generator makes, so a
 /// week picked by hand and a generated week are held to one standard.
+/// "{n} kcal left for today", or once the day is already past its target,
+/// "{n} kcal over today's target". The arithmetic below can go negative and
+/// build 15 printed it as "-99 kcal left for today", which is a correct
+/// number and a sentence nobody would say. The sign belongs in the words.
+String calorieBudgetLine(AppLocalizations l10n, double remainingCalories) {
+  final rounded = remainingCalories.round();
+  final figure = formatKcal(l10n, rounded.abs().toString());
+  return rounded < 0 ? l10n.addSheetOverCalories(figure) : l10n.addSheetRemainingCalories(figure);
+}
+
 Future<void> showAddMealSheet(BuildContext context, WidgetRef ref, String day) {
   final isWide = MediaQuery.sizeOf(context).width >= 600;
   if (isWide) {
@@ -210,8 +220,8 @@ class _AddMealSheet extends ConsumerWidget {
               const SizedBox(height: 4),
               Text(
                 hiddenCount > 0
-                    ? '${l10n.addSheetRemainingCalories(formatKcal(l10n, remainingCalories.round().toString()))} · ${l10n.addSheetHiddenNote}'
-                    : l10n.addSheetRemainingCalories(formatKcal(l10n, remainingCalories.round().toString())),
+                    ? '${calorieBudgetLine(l10n, remainingCalories)} · ${l10n.addSheetHiddenNote}'
+                    : calorieBudgetLine(l10n, remainingCalories),
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),

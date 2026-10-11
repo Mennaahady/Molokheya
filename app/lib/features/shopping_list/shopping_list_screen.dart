@@ -282,6 +282,14 @@ class _ShoppingListCostSummary extends StatelessWidget {
                 ),
               ],
             ),
+            // Home and the planner quote the week as whole dishes; this is
+            // the ingredients being bought. They differ on purpose, and
+            // without this line the lower figure here reads as a mistake.
+            const SizedBox(height: 4),
+            Text(
+              l10n.shoppingListTotalCaption,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
+            ),
             if (!result.isComplete) ...[
               const SizedBox(height: 4),
               Text(

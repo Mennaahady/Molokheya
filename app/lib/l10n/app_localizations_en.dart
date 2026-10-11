@@ -575,6 +575,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shoppingListEstimatedTotalLabel => 'Estimated total';
 
   @override
+  String get shoppingListTotalCaption =>
+      'ingredients on this list, at the servings set above';
+
+  @override
   String get shoppingListCostIncomplete =>
       'Some items don\'t have a price yet, so this total is a partial estimate.';
 
@@ -709,6 +713,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String addSheetRemainingCalories(String amount) {
     return '$amount left for today';
+  }
+
+  @override
+  String addSheetOverCalories(String amount) {
+    return '$amount over today\'s target';
   }
 
   @override
@@ -1223,7 +1232,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nutritionBudgetPeriodWeek => 'Week';
 
   @override
-  String get nutritionBudgetPeriodMonth => 'Month (4 weeks)';
+  String get nutritionBudgetPeriodMonth => 'Month';
 
   @override
   String get allergenBannerTitle => 'Allergen information';
@@ -1549,21 +1558,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get promoCodeGenericError =>
       'Something went wrong redeeming that code. Please try again.';
-
-  @override
-  String get freeTrialCta => 'Start your 7-day free trial';
-
-  @override
-  String get freeTrialDescription =>
-      'Try Molokheya+ free for 7 days, no payment required now.';
-
-  @override
-  String get freeTrialSuccess =>
-      'Your free trial has started! Molokheya+ is active for the next 7 days.';
-
-  @override
-  String get freeTrialError =>
-      'Something went wrong starting your trial. Please try again.';
 
   @override
   String get creatingPersonalizedPlanMessage => 'Creating your plan…';

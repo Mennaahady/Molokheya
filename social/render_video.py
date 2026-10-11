@@ -58,12 +58,11 @@ FPS = 30
 KCAL100_OIL = 884
 
 
-# The commit whose seed matches what the live app serves. It was HEAD until
-# 2026-09-29, when e58a0f7 committed 22 more meals that are NOT in Firestore
-# yet. Reading HEAD from then on would have every reel claim 117 dishes
-# against a live app with 95, which is the exact failure the note below was
-# written about. Move this to "HEAD" in the same change that seeds them.
-LIVE_SEED_REF = "e58a0f7~1"
+# The commit whose seed matches what the live app serves. Pinned to the
+# 95-dish commit on 2026-10-01 in the belief that the 22 meals committed in
+# e58a0f7 were not in Firestore. They were: seeded on 2026-09-23, confirmed
+# by reading the collection on 2026-10-11 (117 meals). HEAD is right again.
+LIVE_SEED_REF = "HEAD"
 
 
 def _seed(name):

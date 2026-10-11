@@ -568,6 +568,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingListEstimatedTotalLabel => 'التكلفة التقريبية الإجمالية';
 
   @override
+  String get shoppingListTotalCaption =>
+      'للمكونات اللي في القائمة دي، بالكميات المحددة فوق';
+
+  @override
   String get shoppingListCostIncomplete =>
       'بعض العناصر لسه مالهاش سعر، فالإجمالي ده تقريبي مش نهائي.';
 
@@ -701,6 +705,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String addSheetRemainingCalories(String amount) {
     return 'باقي لك اليوم $amount';
+  }
+
+  @override
+  String addSheetOverCalories(String amount) {
+    return 'زيادة عن هدف اليوم $amount';
   }
 
   @override
@@ -1213,7 +1222,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nutritionBudgetPeriodWeek => 'أسبوع';
 
   @override
-  String get nutritionBudgetPeriodMonth => 'شهر (4 أسابيع)';
+  String get nutritionBudgetPeriodMonth => 'شهر';
 
   @override
   String get allergenBannerTitle => 'معلومات عن مسببات الحساسية';
@@ -1530,20 +1539,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get promoCodeGenericError => 'حصل خطأ في استخدام الكود، حاول تاني.';
-
-  @override
-  String get freeTrialCta => 'جرب 7 أيام مجانًا';
-
-  @override
-  String get freeTrialDescription =>
-      'جرب ملوخية+ مجانًا لمدة 7 أيام، من غير أي دفع دلوقتي.';
-
-  @override
-  String get freeTrialSuccess =>
-      'تجربتك المجانية بدأت! ملوخية+ متاحة ليك 7 أيام جاية.';
-
-  @override
-  String get freeTrialError => 'حصل خطأ في بدء التجربة المجانية، حاول تاني.';
 
   @override
   String get creatingPersonalizedPlanMessage => 'بنجهز خطتك…';

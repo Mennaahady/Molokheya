@@ -1100,6 +1100,12 @@ abstract class AppLocalizations {
   /// **'Estimated total'**
   String get shoppingListEstimatedTotalLabel;
 
+  /// Under the shopping list total. The planner week total counts whole dishes; this counts the ingredients being bought, so the two differ by design and this says which is which.
+  ///
+  /// In en, this message translates to:
+  /// **'ingredients on this list, at the servings set above'**
+  String get shoppingListTotalCaption;
+
   /// No description provided for @shoppingListCostIncomplete.
   ///
   /// In en, this message translates to:
@@ -1357,6 +1363,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{amount} left for today'**
   String addSheetRemainingCalories(String amount);
+
+  /// Replaces addSheetRemainingCalories once the day is already past its calorie target, so the number never shows with a minus sign.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over today\'s target'**
+  String addSheetOverCalories(String amount);
 
   /// No description provided for @shoppingListViewByMeal.
   ///
@@ -2279,7 +2291,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionBudgetPeriodMonth.
   ///
   /// In en, this message translates to:
-  /// **'Month (4 weeks)'**
+  /// **'Month'**
   String get nutritionBudgetPeriodMonth;
 
   /// No description provided for @allergenBannerTitle.
@@ -2869,30 +2881,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong redeeming that code. Please try again.'**
   String get promoCodeGenericError;
-
-  /// No description provided for @freeTrialCta.
-  ///
-  /// In en, this message translates to:
-  /// **'Start your 7-day free trial'**
-  String get freeTrialCta;
-
-  /// No description provided for @freeTrialDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Try Molokheya+ free for 7 days, no payment required now.'**
-  String get freeTrialDescription;
-
-  /// No description provided for @freeTrialSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Your free trial has started! Molokheya+ is active for the next 7 days.'**
-  String get freeTrialSuccess;
-
-  /// No description provided for @freeTrialError.
-  ///
-  /// In en, this message translates to:
-  /// **'Something went wrong starting your trial. Please try again.'**
-  String get freeTrialError;
 
   /// No description provided for @creatingPersonalizedPlanMessage.
   ///

@@ -13129,7 +13129,7 @@
     "cost_missing_ingredient_ids": []
   },
   {
-    "id": "batates_bel_beid",
+    "id": "batates_bel_bayd",
     "name_ar": "بطاطس بالبيض",
     "name_en": "Potato and Egg Skillet",
     "description_ar": "فطار البيت الأكيد: بطاطس مقلية بتتكسر عليها بيضات في نفس الطاسة.",
@@ -13257,7 +13257,7 @@
     "cost_missing_ingredient_ids": []
   },
   {
-    "id": "beid_bel_sujuk",
+    "id": "bayd_bel_sogo",
     "name_ar": "بيض بالسجق",
     "name_en": "Eggs with Sausage",
     "description_ar": "سجق بلدي متحمّر في الطاسة وبيض مقلي فوقه، فطار يوم الجمعة.",
@@ -13385,7 +13385,7 @@
     "cost_missing_ingredient_ids": []
   },
   {
-    "id": "fiteer_bel_gebna",
+    "id": "feteer_bel_gebna",
     "name_ar": "فطير بالجبنة",
     "name_en": "Cheese Feteer",
     "description_ar": "فطير مشلتت محشي جبنة بيضاء ورومي، بيتاكل ساخن من الفرن.",
@@ -13513,7 +13513,7 @@
     "cost_missing_ingredient_ids": []
   },
   {
-    "id": "ful_eskandarani",
+    "id": "fool_eskandarani",
     "name_ar": "فول إسكندراني",
     "name_en": "Alexandrian Ful",
     "description_ar": "فول بالطماطم والفلفل الأخضر والزيت الحار على الطريقة الإسكندرانية.",
@@ -13651,7 +13651,7 @@
     "cost_missing_ingredient_ids": []
   },
   {
-    "id": "mahshi_felfel_kousa",
+    "id": "mahshi_felfel_kosa",
     "name_ar": "محشي فلفل وكوسة",
     "name_en": "Stuffed Peppers and Zucchini",
     "description_ar": "فلفل وكوسة محشيين أرز بالخضرة والطماطم، مطبوخين في شوربة على نار هادئة.",
@@ -14293,7 +14293,7 @@
     "cost_missing_ingredient_ids": []
   },
   {
-    "id": "macarona_bel_lahma_mafrouma",
+    "id": "makarona_bel_lahma_mafrouma",
     "name_ar": "مكرونة باللحمة المفرومة",
     "name_en": "Pasta with Minced Beef Sauce",
     "description_ar": "مكرونة في صلصة طماطم غنية باللحمة المفرومة والبصل، غدا سريع بيعجب الكل.",
@@ -15172,7 +15172,7 @@
     "cost_missing_ingredient_ids": []
   },
   {
-    "id": "salatet_zabadi_bel_khiar",
+    "id": "salatet_zabadi_bel_khiyar",
     "name_ar": "سلطة زبادي بالخيار",
     "name_en": "Yogurt and Cucumber Salad",
     "description_ar": "زبادي بارد بالخيار والنعناع والثوم، بيروّق أي أكلة حارة أو محشي.",
@@ -15280,7 +15280,7 @@
     "cost_missing_ingredient_ids": []
   },
   {
-    "id": "bettengan_meally_bel_toum",
+    "id": "betengan_meally_bel_toum",
     "name_ar": "باذنجان مقلي بالثوم",
     "name_en": "Fried Eggplant with Garlic",
     "description_ar": "شرائح باذنجان مقلية ومتبّلة بالثوم والخل والشطة، تتاكل في العيش أو جنب الأرز.",
@@ -16059,7 +16059,7 @@
     "cost_missing_ingredient_ids": []
   },
   {
-    "id": "goulash_bel_mikassarat",
+    "id": "goulash_bel_mekasarat",
     "name_ar": "جلاش بالمكسرات",
     "name_en": "Nut-Filled Phyllo Pastry",
     "description_ar": "طبقات جلاش بالزبدة محشية مكسرات ومشرّبة بالشربات، حلو العزومات والأعياد.",

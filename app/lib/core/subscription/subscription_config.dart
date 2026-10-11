@@ -20,11 +20,6 @@ class SubscriptionConfig {
   static const Duration monthlyPeriod = Duration(days: 30);
   static const Duration yearlyPeriod = Duration(days: 365);
 
-  /// The one-time free trial granted directly (not billed) via
-  /// SubscriptionService.startFreeTrial — see that method's docs for why
-  /// this doesn't auto-convert to a paid subscription the way a real
-  /// store-configured introductory offer would.
-  static const Duration freeTrialPeriod = Duration(days: 7);
 
   /// Suggested defaults for the store consoles — informational only, never
   /// shown to the user directly (the UI always reads the live localized

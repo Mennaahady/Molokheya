@@ -49,24 +49,6 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
     }
   }
 
-  Future<void> _startFreeTrial() async {
-    final l10n = AppLocalizations.of(context)!;
-    setState(() => _busy = true);
-    try {
-      final claimed = await ref.read(subscriptionServiceProvider).startFreeTrial();
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(claimed ? l10n.freeTrialSuccess : l10n.freeTrialError)),
-      );
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.freeTrialError)));
-      }
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
   Future<void> _restore() async {
     final l10n = AppLocalizations.of(context)!;
     setState(() => _busy = true);
@@ -89,11 +71,9 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
     final l10n = AppLocalizations.of(context)!;
     final productsAsync = ref.watch(subscriptionProductsProvider);
     final isPremium = ref.watch(isPremiumProvider);
-    final hasClaimedTrial = ref.watch(hasClaimedFreeTrialProvider).valueOrNull ?? true;
 
     // Fires on every path that grants premium (a store purchase completing
-    // asynchronously via the purchase stream, the free trial, or a promo
-    // code) — not just the button the user happened to tap. A returning
+    // asynchronously via the purchase stream, or a promo code) — not just the button the user happened to tap. A returning
     // subscriber who already has a profile (e.g. restoring on a new
     // device) isn't redirected; there's nothing to set up for them.
     ref.listen<bool>(isPremiumProvider, (previous, next) {
@@ -123,10 +103,6 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
           const SizedBox(height: 24),
           _BenefitsSection(l10n: l10n),
           const SizedBox(height: 24),
-          if (!isPremium && !hasClaimedTrial) ...[
-            _FreeTrialCard(l10n: l10n, busy: _busy, onStart: _startFreeTrial),
-            const SizedBox(height: 24),
-          ],
           if (!isPremium)
             productsAsync.when(
               loading: () => const Center(child: CircularProgressIndicator()),
@@ -255,46 +231,6 @@ class _BenefitsSection extends StatelessWidget {
                   ],
                 ),
               ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// The one-time free-trial offer — only ever shown to accounts that
-/// haven't claimed it (see [hasClaimedFreeTrialProvider]) and aren't
-/// already premium. Deliberately honest about what this is: a no-payment
-/// preview that just expires, not a store-billed trial that auto-charges
-/// afterward (see [SubscriptionService.startFreeTrial]).
-class _FreeTrialCard extends StatelessWidget {
-  final AppLocalizations l10n;
-  final bool busy;
-  final VoidCallback onStart;
-
-  const _FreeTrialCard({required this.l10n, required this.busy, required this.onStart});
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      color: AppTheme.accentGold.withValues(alpha: 0.12),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.freeTrialDescription,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.tonal(
-                onPressed: busy ? null : onStart,
-                child: Text(l10n.freeTrialCta),
-              ),
-            ),
           ],
         ),
       ),

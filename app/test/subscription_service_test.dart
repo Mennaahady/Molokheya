@@ -6,7 +6,6 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:molokheya/core/subscription/subscription_config.dart';
 import 'package:molokheya/core/subscription/subscription_service.dart';
 import 'package:molokheya/data/models/entitlement.dart';
-import 'package:molokheya/data/repositories/free_trial_repository.dart';
 import 'package:molokheya/data/repositories/plan_repository.dart';
 import 'package:molokheya/data/repositories/promo_code_repository.dart';
 import 'package:molokheya/data/repositories/purchase_repository.dart';
@@ -66,19 +65,6 @@ class _FakePromoCodeRepository implements PromoCodeRepository {
   }
 }
 
-class _FakeFreeTrialRepository implements FreeTrialRepository {
-  bool claimed = false;
-
-  @override
-  Future<bool> claim(String uid) async {
-    if (claimed) return false;
-    claimed = true;
-    return true;
-  }
-
-  @override
-  Stream<bool> hasClaimed(String uid) => Stream.value(claimed);
-}
 
 PurchaseDetails _purchase(String productId, PurchaseStatus status) => PurchaseDetails(
       productID: productId,
@@ -95,20 +81,17 @@ void main() {
   late _FakePurchaseRepository fakePurchases;
   late _FakeSubscriptionRepository fakeRepository;
   late _FakePromoCodeRepository fakePromoCodes;
-  late _FakeFreeTrialRepository fakeFreeTrial;
   late ProviderContainer container;
 
   setUp(() {
     fakePurchases = _FakePurchaseRepository();
     fakeRepository = _FakeSubscriptionRepository();
     fakePromoCodes = _FakePromoCodeRepository();
-    fakeFreeTrial = _FakeFreeTrialRepository();
     container = ProviderContainer(overrides: [
       currentUidProvider.overrideWithValue('test-uid'),
       purchaseRepositoryProvider.overrideWithValue(fakePurchases),
       subscriptionRepositoryProvider.overrideWithValue(fakeRepository),
       promoCodeRepositoryProvider.overrideWithValue(fakePromoCodes),
-      freeTrialRepositoryProvider.overrideWithValue(fakeFreeTrial),
     ]);
     // Reading the provider (for its side effect: subscribing to the fake
     // purchase stream) is all setUp needs it for.
@@ -227,37 +210,4 @@ void main() {
     });
   });
 
-  group('startFreeTrial', () {
-    test('a fresh account claiming for the first time gets a 7-day premium entitlement', () async {
-      final claimed = await container.read(subscriptionServiceProvider).startFreeTrial();
-
-      expect(claimed, isTrue);
-      expect(fakeRepository.saved, hasLength(1));
-      expect(fakeRepository.saved.single.tier, SubscriptionTier.premium);
-      expect(fakeRepository.saved.single.source, EntitlementSource.freeTrial);
-      expect(fakeRepository.saved.single.willRenew, isFalse);
-      final daysGranted = fakeRepository.saved.single.expiresAt!.difference(DateTime.now()).inDays;
-      expect(daysGranted, closeTo(7, 1));
-    });
-
-    test('an account that already claimed a trial gets nothing on a second attempt', () async {
-      fakeFreeTrial.claimed = true;
-
-      final claimed = await container.read(subscriptionServiceProvider).startFreeTrial();
-
-      expect(claimed, isFalse);
-      expect(fakeRepository.saved, isEmpty);
-    });
-
-    test('claiming twice in a row only grants the entitlement once', () async {
-      final service = container.read(subscriptionServiceProvider);
-
-      final first = await service.startFreeTrial();
-      final second = await service.startFreeTrial();
-
-      expect(first, isTrue);
-      expect(second, isFalse);
-      expect(fakeRepository.saved, hasLength(1));
-    });
-  });
 }

@@ -237,6 +237,10 @@
   "emptyShoppingListMessage": "Your shopping list is empty. Generate it from your weekly plan.",
   "removeItem": "Remove",
   "shoppingListEstimatedTotalLabel": "Estimated total",
+  "shoppingListTotalCaption": "ingredients on this list, at the servings set above",
+  "@shoppingListTotalCaption": {
+    "description": "Under the shopping list total. The planner week total counts whole dishes; this counts the ingredients being bought, so the two differ by design and this says which is which."
+  },
   "shoppingListCostIncomplete": "Some items don't have a price yet, so this total is a partial estimate.",
 
   "searchIngredientTitle": "Find an ingredient",
@@ -288,6 +292,11 @@
   "addSheetOverDay": "over today's target",
   "addSheetRemainingCalories": "{amount} left for today",
   "@addSheetRemainingCalories": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "addSheetOverCalories": "{amount} over today's target",
+  "@addSheetOverCalories": {
+    "description": "Replaces addSheetRemainingCalories once the day is already past its calorie target, so the number never shows with a minus sign.",
     "placeholders": { "amount": { "type": "String" } }
   },
 
@@ -497,7 +506,7 @@
   "nutritionBudgetPeriodMeal": "Meal",
   "nutritionBudgetPeriodDay": "Day",
   "nutritionBudgetPeriodWeek": "Week",
-  "nutritionBudgetPeriodMonth": "Month (4 weeks)",
+  "nutritionBudgetPeriodMonth": "Month",
 
   "allergenBannerTitle": "Allergen information",
   "allergenBannerCrossContamination": "This kitchen may prepare other dishes containing allergens not listed here.",
@@ -630,10 +639,6 @@
   "promoCodeAlreadyRedeemed": "You've already redeemed this code.",
   "promoCodeGenericError": "Something went wrong redeeming that code. Please try again.",
 
-  "freeTrialCta": "Start your 7-day free trial",
-  "freeTrialDescription": "Try Molokheya+ free for 7 days, no payment required now.",
-  "freeTrialSuccess": "Your free trial has started! Molokheya+ is active for the next 7 days.",
-  "freeTrialError": "Something went wrong starting your trial. Please try again.",
 
   "creatingPersonalizedPlanMessage": "Creating your plan…",
   "creatingPersonalizedPlanSubtitle": "We're preparing meals that fit your goals and lifestyle.",
