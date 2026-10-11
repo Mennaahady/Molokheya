@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/theme/app_theme.dart';
 import '../../data/models/enums.dart';
 import '../../data/models/meal.dart';
 import '../../data/repositories/meal_repository.dart';
@@ -10,6 +11,17 @@ import '../../widgets/category_labels.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/meal_card.dart';
 import '../../widgets/textured_scaffold.dart';
+
+/// The label on a selected category chip: white on the solid green fill,
+/// the same pairing the roulette filters use. Null leaves the theme's own
+/// label style for the unselected chips.
+TextStyle? _selectedChipLabel(bool selected) => selected
+    ? const TextStyle(
+        fontFamily: 'IBM Plex Sans Arabic',
+        fontWeight: FontWeight.w700,
+        color: Colors.white,
+      )
+    : null;
 
 /// Free-tier "what can I afford?" matching: enter an amount + optionally a
 /// category, see catalog meals priced at or under it (at the recipe's own
@@ -67,13 +79,23 @@ class _BudgetMealFinderScreenState extends ConsumerState<BudgetMealFinderScreen>
             children: [
               ChoiceChip(
                 label: Text(l10n.budgetMealFinderCategoryAny),
+                labelStyle: _selectedChipLabel(_selectedCategory == null),
+                selectedColor: AppTheme.primaryGreen,
+                showCheckmark: false,
                 selected: _selectedCategory == null,
                 onSelected: (_) => setState(() => _selectedCategory = null),
               ),
               for (final category in MealCategory.values)
                 ChoiceChip(
-                  avatar: Icon(iconForMealCategory(category), size: 16),
+                  avatar: Icon(
+                    iconForMealCategory(category),
+                    size: 16,
+                    color: _selectedCategory == category ? Colors.white : null,
+                  ),
                   label: Text(labelForMealCategory(l10n, category)),
+                  labelStyle: _selectedChipLabel(_selectedCategory == category),
+                  selectedColor: AppTheme.primaryGreen,
+                  showCheckmark: false,
                   selected: _selectedCategory == category,
                   onSelected: (_) => setState(() => _selectedCategory = category),
                 ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/models/nutrition_profile.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/format_nutrition_units.dart';
 import '../../widgets/format_weight.dart';
 import '../../widgets/nutrition_labels.dart';
 
@@ -55,14 +56,14 @@ class NutritionSummaryCard extends StatelessWidget {
             Row(
               children: [
                 Expanded(child: _target(context, l10n.dailyCalorieTargetLabel, '${profile.targets.calories.round()}')),
-                Expanded(child: _target(context, l10n.proteinTargetLabel, '${profile.targets.proteinGrams.round()}g')),
+                Expanded(child: _target(context, l10n.proteinTargetLabel, formatGrams(l10n, '${profile.targets.proteinGrams.round()}'))),
               ],
             ),
             const SizedBox(height: 10),
             Row(
               children: [
-                Expanded(child: _target(context, l10n.carbTargetLabel, '${profile.targets.carbsGrams.round()}g')),
-                Expanded(child: _target(context, l10n.fatTargetLabel, '${profile.targets.fatGrams.round()}g')),
+                Expanded(child: _target(context, l10n.carbTargetLabel, formatGrams(l10n, '${profile.targets.carbsGrams.round()}'))),
+                Expanded(child: _target(context, l10n.fatTargetLabel, formatGrams(l10n, '${profile.targets.fatGrams.round()}'))),
               ],
             ),
           ],

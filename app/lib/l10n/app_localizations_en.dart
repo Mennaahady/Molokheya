@@ -1170,12 +1170,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String homeWeekCostLine(String amount) {
-    return 'This week costs about $amount';
+    return 'This week\'s dishes: about $amount';
   }
 
   @override
   String homeWeekCostPartial(String amount) {
-    return 'This week costs about $amount so far';
+    return 'This week\'s dishes: about $amount so far';
   }
 
   @override

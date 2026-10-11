@@ -64,8 +64,25 @@ class _WhatCanICookScreenState extends ConsumerState<WhatCanICookScreen> {
                 children: [
                   for (final ingredient in groupedIngredients[category]!)
                     FilterChip(
-                      avatar: Icon(iconForIngredientCategory(category), size: 16),
+                      // Selected is the solid green and white label the
+                      // roulette filters already use. The default kept the
+                      // fill and only dimmed the icon, so with sixty chips
+                      // on screen nobody could see what they had picked.
+                      avatar: Icon(
+                        iconForIngredientCategory(category),
+                        size: 16,
+                        color: _selectedIngredientIds.contains(ingredient.id) ? Colors.white : null,
+                      ),
                       label: Text(ingredient.name(languageCode)),
+                      labelStyle: _selectedIngredientIds.contains(ingredient.id)
+                          ? const TextStyle(
+                              fontFamily: 'IBM Plex Sans Arabic',
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            )
+                          : null,
+                      selectedColor: AppTheme.primaryGreen,
+                      showCheckmark: false,
                       selected: _selectedIngredientIds.contains(ingredient.id),
                       onSelected: (selected) => setState(() {
                         if (selected) {

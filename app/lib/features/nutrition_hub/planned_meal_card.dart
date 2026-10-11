@@ -10,6 +10,7 @@ import '../../data/repositories/cooked_meal_repository.dart';
 import '../../data/repositories/plan_repository.dart' show currentUidProvider;
 import '../../l10n/app_localizations.dart';
 import '../../widgets/category_labels.dart';
+import '../../widgets/format_nutrition_units.dart';
 import '../../widgets/fade_slide_in.dart';
 import '../../widgets/format_cost.dart';
 import '../../widgets/format_quantity.dart';
@@ -140,11 +141,11 @@ class PlannedMealCard extends ConsumerWidget {
                     children: [
                       _macro(context, '${nutrition.calories.round()}',
                           l10n.nutritionCalories),
-                      _macro(context, '${nutrition.proteinGrams.round()}g',
+                      _macro(context, formatGrams(l10n, '${nutrition.proteinGrams.round()}'),
                           l10n.nutritionProtein),
-                      _macro(context, '${nutrition.carbsGrams.round()}g',
+                      _macro(context, formatGrams(l10n, '${nutrition.carbsGrams.round()}'),
                           l10n.nutritionCarbs),
-                      _macro(context, '${nutrition.fatGrams.round()}g',
+                      _macro(context, formatGrams(l10n, '${nutrition.fatGrams.round()}'),
                           l10n.nutritionFat),
                       if (cost != null)
                         _goldMacro(

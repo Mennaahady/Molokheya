@@ -151,6 +151,40 @@ void main() {
     }
   });
 
+  // A unit glued to the number with no space never flipped, which is why
+  // '75g' was listed as fine above. It is still the Latin letter, though, in
+  // the middle of an Arabic screen, next to figures that read "75 جم" on the
+  // card beside it. The nutrition hub carried six of these until 2026-10-11.
+  // Every unit now goes through a formatter so it is written in the reader's
+  // own language.
+  final gluedUnit = RegExp('\\}(kg|g|mg|cm|kcal|ml|min|hr)[\'"]');
+
+  test('the glued-unit pattern catches the form that shipped and spares the fix', () {
+    expect(gluedUnit.hasMatch(r"'${nutrition.proteinGrams.round()}g',"), isTrue);
+    expect(gluedUnit.hasMatch(r"'${profile.targets.fatGrams.round()}g')"), isTrue);
+    expect(gluedUnit.hasMatch(r"formatGrams(l10n, '${nutrition.proteinGrams.round()}'),"), isFalse);
+  });
+
+  test('no presentation string glues a Latin unit onto a number', () {
+    final offenders = <String>[];
+    for (final entity in Directory('lib').listSync(recursive: true)) {
+      if (entity is! File || !entity.path.endsWith('.dart')) continue;
+      final path = entity.path.replaceAll(r'\', '/');
+      if (path.contains('/l10n/') || _isFormatterDoc(path)) continue;
+      if (!_isPresentation(path)) continue;
+      final lines = entity.readAsLinesSync();
+      for (var i = 0; i < lines.length; i++) {
+        final line = lines[i];
+        if (line.trimLeft().startsWith('//')) continue;
+        if (gluedUnit.hasMatch(line)) offenders.add('$path:${i + 1}  ${line.trim()}');
+      }
+    }
+    expect(offenders, isEmpty,
+        reason: 'These print the Latin unit in an Arabic screen.\n'
+            'Use formatGrams / formatKcal / formatMilligrams:\n\n'
+            '${offenders.join('\n')}\n');
+  });
+
   test('no widget writes a number and a Latin unit as one string', () {
     final offenders = <String>[];
 

@@ -1160,12 +1160,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String homeWeekCostLine(String amount) {
-    return 'أسبوعك تكلفته حوالي $amount';
+    return 'أكلات الأسبوع: حوالي $amount';
   }
 
   @override
   String homeWeekCostPartial(String amount) {
-    return 'أسبوعك تكلفته حوالي $amount لحد دلوقتي';
+    return 'أكلات الأسبوع: حوالي $amount لحد دلوقتي';
   }
 
   @override

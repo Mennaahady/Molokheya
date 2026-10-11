@@ -2183,13 +2183,13 @@ abstract class AppLocalizations {
   /// No description provided for @homeWeekCostLine.
   ///
   /// In en, this message translates to:
-  /// **'This week costs about {amount}'**
+  /// **'This week\'s dishes: about {amount}'**
   String homeWeekCostLine(String amount);
 
   /// No description provided for @homeWeekCostPartial.
   ///
   /// In en, this message translates to:
-  /// **'This week costs about {amount} so far'**
+  /// **'This week\'s dishes: about {amount} so far'**
   String homeWeekCostPartial(String amount);
 
   /// No description provided for @budgetMealFinderTitle.

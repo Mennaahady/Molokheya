@@ -406,11 +406,11 @@
     "placeholders": { "priced": { "type": "int" }, "planned": { "type": "int" } }
   },
   "weekCostNonePriced": "مفيش ولا أكلة من أكلات الأسبوع ده ليها تقدير تكلفة لحد دلوقتي.",
-  "homeWeekCostLine": "أسبوعك تكلفته حوالي {amount}",
+  "homeWeekCostLine": "أكلات الأسبوع: حوالي {amount}",
   "@homeWeekCostLine": {
     "placeholders": { "amount": { "type": "String" } }
   },
-  "homeWeekCostPartial": "أسبوعك تكلفته حوالي {amount} لحد دلوقتي",
+  "homeWeekCostPartial": "أكلات الأسبوع: حوالي {amount} لحد دلوقتي",
   "@homeWeekCostPartial": {
     "placeholders": { "amount": { "type": "String" } }
   },

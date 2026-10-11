@@ -361,7 +361,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       // The variable-length side gets all the slack: the
                       // heading is measured first, so this takes the whole
                       // remainder — about 238 pixels at 375 width, against
-                      // the ~195 that "This week costs about 1103 EGP"
+                      // the ~220 that "This week's dishes: about 1103 EGP"
                       // needs. Under the old even split it had ~160 and a
                       // four-figure week wrapped, stranding the amount on a
                       // line of its own.

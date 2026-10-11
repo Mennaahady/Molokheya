@@ -480,11 +480,11 @@
     "placeholders": { "priced": { "type": "int" }, "planned": { "type": "int" } }
   },
   "weekCostNonePriced": "None of this week's meals have a cost estimate yet.",
-  "homeWeekCostLine": "This week costs about {amount}",
+  "homeWeekCostLine": "This week's dishes: about {amount}",
   "@homeWeekCostLine": {
     "placeholders": { "amount": { "type": "String" } }
   },
-  "homeWeekCostPartial": "This week costs about {amount} so far",
+  "homeWeekCostPartial": "This week's dishes: about {amount} so far",
   "@homeWeekCostPartial": {
     "placeholders": { "amount": { "type": "String" } }
   },
