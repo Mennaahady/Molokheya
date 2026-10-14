@@ -157,6 +157,27 @@ cadence earns it.
 
 ---
 
+### One secret the cloud build needs: the Firebase options file
+
+`app/lib/firebase_options.dart` is deliberately gitignored, so a clean
+checkout on Codemagic cannot compile (found on 2026-10-14: the first real
+build died at Analyze, the same step it would have died at on any fresh
+clone). Rather than commit the keys, the build rebuilds the file from a
+secure variable.
+
+1. Codemagic -> the Molokheya app -> **Environment variables**.
+2. Add a variable named `FIREBASE_OPTIONS_B64`, group `firebase`, and tick
+   **Secure**. The value is the file base64-encoded on a single line:
+   `python -c "import base64;print(base64.b64encode(open('app/lib/firebase_options.dart','rb').read()).decode())"`
+3. Both workflows read the `firebase` group and write the file in their
+   first step, and fail with a clear message if the variable is missing.
+
+Re-do step 2 whenever `firebase_options.dart` changes (a new platform app
+or key). The Codemagic integration is named `codemagic`, not
+`molokheya_app_store_connect`; that is the name the key was saved under.
+
+---
+
 ## 6. Agreements, Tax and Banking — start this early
 
 Molokheya+ is a paid subscription, so this is **not optional and not fast**.

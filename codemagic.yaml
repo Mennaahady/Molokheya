@@ -49,6 +49,8 @@ workflows:
       # 2026-10-14). The certificate and profile are created from the App
       # Store Connect API key by the "Set up code signing" script below,
       # which is what makes the no-Mac path work.
+      groups:
+        - firebase
       vars:
         BUNDLE_ID: com.molokheya.app
         APP_STORE_APPLE_ID: 6822555118 # the App Store Connect record, created 2026-10-14
@@ -71,6 +73,21 @@ workflows:
           LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo "0")
           echo "BUILD_NUMBER=$(( LATEST + 1 ))" >> $CM_ENV
           echo "Latest on TestFlight: $LATEST → building $(( LATEST + 1 ))"
+
+      - name: Write Firebase options
+        script: |
+          set -e
+          # lib/firebase_options.dart is deliberately not in git (see
+          # .gitignore), so a clean checkout cannot compile. It is rebuilt
+          # here from a secure Codemagic variable, base64-encoded, in the
+          # "firebase" variable group. The value is never printed.
+          if [ -z "$FIREBASE_OPTIONS_B64" ]; then
+            echo "FIREBASE_OPTIONS_B64 is not set. Add it as a secure variable in the 'firebase' group in Codemagic." >&2
+            exit 1
+          fi
+          printf '%s' "$FIREBASE_OPTIONS_B64" | (base64 --decode 2>/dev/null || base64 -D) > app/lib/firebase_options.dart
+          test -s app/lib/firebase_options.dart
+          grep -q "class DefaultFirebaseOptions" app/lib/firebase_options.dart
 
       - name: Fetch packages
         script: |
@@ -155,9 +172,25 @@ workflows:
       flutter: stable
       xcode: latest
       cocoapods: default
+      groups:
+        - firebase
     triggering:
       events: []
     scripts:
+      - name: Write Firebase options
+        script: |
+          set -e
+          # lib/firebase_options.dart is deliberately not in git (see
+          # .gitignore), so a clean checkout cannot compile. It is rebuilt
+          # here from a secure Codemagic variable, base64-encoded, in the
+          # "firebase" variable group. The value is never printed.
+          if [ -z "$FIREBASE_OPTIONS_B64" ]; then
+            echo "FIREBASE_OPTIONS_B64 is not set. Add it as a secure variable in the 'firebase' group in Codemagic." >&2
+            exit 1
+          fi
+          printf '%s' "$FIREBASE_OPTIONS_B64" | (base64 --decode 2>/dev/null || base64 -D) > app/lib/firebase_options.dart
+          test -s app/lib/firebase_options.dart
+          grep -q "class DefaultFirebaseOptions" app/lib/firebase_options.dart
       - name: Fetch packages
         script: |
           set -e
