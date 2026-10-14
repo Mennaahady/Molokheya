@@ -63,9 +63,12 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
           ? BorderRadius.zero
           : const BorderRadius.vertical(bottom: Radius.circular(28)),
       child: Container(
-        decoration: transparentBackground
-            ? const BoxDecoration(color: AppTheme.primaryGreen)
-            : const BoxDecoration(gradient: AppTheme.brandGradient),
+        // One flat green on every screen. The bar used to fade diagonally to
+        // near-black on screens without a [BrandHeaderBand], so Settings and
+        // the lists read as a different colour from Home, whose bar is flat
+        // green (reported on an iPhone, 2026-10-14). Flat green is the colour
+        // the band beneath already starts from, so nothing has a seam.
+        decoration: const BoxDecoration(color: AppTheme.primaryGreen),
         child: AppBar(
           title: Row(
             mainAxisSize: MainAxisSize.min,

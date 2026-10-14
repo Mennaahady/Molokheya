@@ -145,12 +145,6 @@ class _ReminderRow extends ConsumerWidget {
               ],
             ),
           ),
-          if (config.enabled)
-            TextButton(
-              onPressed: () => _pickTime(context, ref),
-              // 24-hour digits only: no AM/PM letters to flip in Arabic.
-              child: Text(config.time.toString()),
-            ),
           Switch(
             value: config.enabled,
             onChanged: (value) => _toggle(context, ref, value),
@@ -179,20 +173,5 @@ class _ReminderRow extends ConsumerWidget {
     }
     await controller.update(kind, config.copyWith(enabled: value));
     ref.invalidate(reminderPermissionProvider);
-  }
-
-  Future<void> _pickTime(BuildContext context, WidgetRef ref) async {
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay(hour: config.time.hour, minute: config.time.minute),
-      builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
-        child: child!,
-      ),
-    );
-    if (picked == null) return;
-    await ref
-        .read(reminderSettingsProvider.notifier)
-        .update(kind, config.copyWith(time: ReminderTime(picked.hour, picked.minute)));
   }
 }

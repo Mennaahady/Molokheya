@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemChannels;
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -84,6 +85,11 @@ class _SignedInAppState extends ConsumerState<_SignedInApp> with WidgetsBindingO
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // Arriving from the sign-in form, the keyboard can still be open.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FocusManager.instance.primaryFocus?.unfocus();
+      SystemChannels.textInput.invokeMethod<void>('TextInput.hide');
+    });
     final reminders = ref.read(reminderNotificationServiceProvider);
     // A tapped reminder opens its screen. Cold starts are handled below.
     reminders.onOpenRoute = _openReminderRoute;
@@ -128,8 +134,20 @@ class _SignedInAppState extends ConsumerState<_SignedInApp> with WidgetsBindingO
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: _localizationsDelegates,
       routerConfig: appRouter,
+      builder: _dismissKeyboardOnTap,
     );
   }
+}
+
+/// Taps outside a text field close the keyboard. Flutter does not do this on
+/// its own, and on an iPhone the keyboard from the sign-in form stayed up
+/// over Home and Settings (2026-10-14).
+Widget _dismissKeyboardOnTap(BuildContext context, Widget? child) {
+  return GestureDetector(
+    behavior: HitTestBehavior.translucent,
+    onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+    child: child ?? const SizedBox.shrink(),
+  );
 }
 
 class _SplashScreen extends StatelessWidget {

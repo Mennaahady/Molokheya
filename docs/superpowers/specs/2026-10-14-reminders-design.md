@@ -15,7 +15,10 @@ the same on Android and iOS.
    leaves the device, so neither store's privacy answers change.
 2. **Off until the user opts in.** The permission prompt comes from the
    Settings switch, never at launch.
-3. **Three reminders**, each with its own switch and time picker:
+3. **Three reminders**, each with its own switch. Times are fixed at the
+   defaults below. A time picker was built and then removed on 2026-10-14
+   after the first iPhone test: a bare "13:30" beside each switch read as
+   confusing and nobody asked to change it.
 
    | Reminder | Default | Skipped when | Opens |
    |---|---|---|---|
@@ -28,8 +31,9 @@ the same on Android and iOS.
 5. **Rolling 7-day window.** Every app open and every relevant change
    cancels all reminders and schedules the next 7 days. A user who stops
    opening the app hears nothing after a week.
-6. **Ramadan:** time pickers cover it in v1. An automatic Ramadan shift is
-   later work.
+6. **Ramadan:** not handled yet. With fixed times, the 13:30 idea nudge
+   falls in fasting hours, so an automatic Ramadan shift is the next piece
+   of work, or the time picker has to come back.
 
 ## Parts
 
@@ -42,7 +46,7 @@ the same on Android and iOS.
   permission, cancel, schedule, tap routing.
 - `lib/core/reminders/reminder_scheduler.dart`: watches settings, cooked
   log, progress, entitlement and language, and reschedules.
-- Settings screen: a Reminders section, plus a "send a test reminder" action
+- Settings screen: a Reminders section with one switch per reminder, plus a "send a test reminder" action
   so the setup can be checked on a real phone.
 - Android: POST_NOTIFICATIONS, boot persistence, inexact alarms only (no
   SCHEDULE_EXACT_ALARM, so no Play policy review), monochrome small icon,

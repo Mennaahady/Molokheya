@@ -179,6 +179,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
   }
 
   Future<void> _submitEmailForm() async {
+    FocusManager.instance.primaryFocus?.unfocus();
     final l10n = AppLocalizations.of(context)!;
     final password = _passwordController.text;
     if (!_emailPattern.hasMatch(_emailController.text.trim())) {
@@ -241,6 +242,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
   }
 
   Future<void> _submitGoogle() async {
+    FocusManager.instance.primaryFocus?.unfocus();
     final l10n = AppLocalizations.of(context)!;
     if (_blockedByTerms()) return;
     setState(() {
@@ -259,6 +261,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
   }
 
   Future<void> _submitApple() async {
+    FocusManager.instance.primaryFocus?.unfocus();
     final l10n = AppLocalizations.of(context)!;
     if (_blockedByTerms()) return;
     setState(() {
