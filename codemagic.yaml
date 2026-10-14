@@ -33,6 +33,11 @@ workflows:
   ios-testflight:
     <<: *flutter_app
     name: iOS — build and ship to TestFlight
+    # Workflow level, not under `environment`: Codemagic's schema rejects it
+    # there ("extra fields not permitted"), and `publishing: auth: integration`
+    # below needs it declared here to resolve.
+    integrations:
+      app_store_connect: molokheya_app_store_connect
     environment:
       flutter: stable
       xcode: latest
@@ -46,8 +51,6 @@ workflows:
       vars:
         BUNDLE_ID: com.molokheya.app
         APP_STORE_APPLE_ID: 6822555118 # the App Store Connect record, created 2026-10-14
-      integrations:
-        app_store_connect: molokheya_app_store_connect
 
     triggering:
       # Manual by default. Shipping a TestFlight build on every push to main
