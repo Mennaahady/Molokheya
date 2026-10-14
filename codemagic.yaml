@@ -43,12 +43,16 @@ workflows:
       flutter: stable
       xcode: latest
       cocoapods: default
-      # No `ios_signing` block on purpose. That setting makes Codemagic look
-      # for a profile that was already uploaded, before any script runs, and
-      # fails with "No matching profiles found" on a new account (build 2,
-      # 2026-10-14). The certificate and profile are created from the App
-      # Store Connect API key by the "Set up code signing" script below,
-      # which is what makes the no-Mac path work.
+      # Automatic code signing. With the App Store Connect integration above,
+      # Codemagic finds or creates the distribution certificate and the
+      # provisioning profile itself and keeps the private key, which is what
+      # makes the no-Mac path work. (The failure that looked like a problem
+      # with this block, "No matching profiles found" on 2026-10-14, was the
+      # integration not existing yet. The manual route, fetch-signing-files,
+      # needs an RSA key stored as a secret and failed without one.)
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.molokheya.app
       groups:
         - firebase
       vars:
@@ -121,15 +125,10 @@ workflows:
       - name: Set up code signing
         script: |
           set -e
-          keychain initialize
-          # Creates the cert and profile on the Apple side if missing. This is
-          # the step that replaces a Mac.
-          app-store-connect fetch-signing-files "$BUNDLE_ID" \
-            --type IOS_APP_STORE \
-            --create
-          keychain add-certificates
-          # Rewrites the Xcode project to use the profile we just fetched, and
-          # writes the export options plist the build step needs.
+          # Codemagic has already put the certificate in the keychain and
+          # downloaded the profile (see ios_signing above). This points the
+          # Xcode project at that profile and writes the export options
+          # plist the build step needs.
           cd app/ios
           xcode-project use-profiles
 
