@@ -42,12 +42,12 @@ workflows:
       flutter: stable
       xcode: latest
       cocoapods: default
-      ios_signing:
-        # Codemagic creates the distribution certificate and the provisioning
-        # profile from the API key if they do not exist yet, which is what
-        # makes the no-Mac path work.
-        distribution_type: app_store
-        bundle_identifier: com.molokheya.app
+      # No `ios_signing` block on purpose. That setting makes Codemagic look
+      # for a profile that was already uploaded, before any script runs, and
+      # fails with "No matching profiles found" on a new account (build 2,
+      # 2026-10-14). The certificate and profile are created from the App
+      # Store Connect API key by the "Set up code signing" script below,
+      # which is what makes the no-Mac path work.
       vars:
         BUNDLE_ID: com.molokheya.app
         APP_STORE_APPLE_ID: 6822555118 # the App Store Connect record, created 2026-10-14
