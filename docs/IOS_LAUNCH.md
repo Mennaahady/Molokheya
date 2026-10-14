@@ -132,7 +132,7 @@ real support surprise later.
 
 - **`ios-build-only`** — builds an unsigned `.ipa`. Needs no Apple account at
   all, so you can run it the moment the repo is connected. Run this **first**:
-  it proves the Podfile, the iOS 13 deployment target, all the plugins and
+  it proves the Podfile, the iOS 15 deployment target, all the plugins and
   the Swift build hold together, which is where first-time iOS builds
   actually break. Do not wait on enrolment to find that out.
 - **`ios-testflight`** — the real one. Signs, builds, uploads to TestFlight.
@@ -303,7 +303,7 @@ The most likely rejection reasons for this app specifically, in order:
   question, `CFBundleLocalizations` for en + ar, and portrait-only.
 - `app/ios/Runner/PrivacyInfo.xcprivacy` — new, and wired into the Xcode
   project's Resources phase, without which it would not reach the bundle.
-- `app/ios/Podfile` — new; pins iOS 13 across every pod.
+- `app/ios/Podfile` — new; pins iOS 15 across every pod (the floor Flutter 3.47 itself needs).
 - `app/ios/Runner.xcodeproj` — iPhone-only.
 - `app/ios/Runner/Base.lproj/LaunchScreen.storyboard` + LaunchImage assets —
   brand green with the mark, instead of a white flash.
