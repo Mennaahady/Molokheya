@@ -43,18 +43,15 @@ workflows:
       flutter: stable
       xcode: latest
       cocoapods: default
-      # Automatic code signing. With the App Store Connect integration above,
-      # Codemagic finds or creates the distribution certificate and the
-      # provisioning profile itself and keeps the private key, which is what
-      # makes the no-Mac path work. (The failure that looked like a problem
-      # with this block, "No matching profiles found" on 2026-10-14, was the
-      # integration not existing yet. The manual route, fetch-signing-files,
-      # needs an RSA key stored as a secret and failed without one.)
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.molokheya.app
+      # Manual code signing with the Codemagic CLI, on purpose. The
+      # automatic `ios_signing` route answered "No matching profiles found"
+      # for this brand-new account on two builds (2026-10-14) without saying
+      # why. The CLI route reaches Apple, shows what it finds, and only needs
+      # a private key for the distribution certificate, supplied below as a
+      # secure variable in the "signing" group.
       groups:
         - firebase
+        - signing
       vars:
         BUNDLE_ID: com.molokheya.app
         APP_STORE_APPLE_ID: 6822555118 # the App Store Connect record, created 2026-10-14
@@ -125,10 +122,30 @@ workflows:
       - name: Set up code signing
         script: |
           set -e
-          # Codemagic has already put the certificate in the keychain and
-          # downloaded the profile (see ios_signing above). This points the
-          # Xcode project at that profile and writes the export options
-          # plist the build step needs.
+          # The distribution certificate needs a private key that only we
+          # hold. It is stored base64-encoded, on one line, in the secure
+          # CERTIFICATE_PRIVATE_KEY_B64 variable of the "signing" group, and
+          # is never printed.
+          if [ -z "$CERTIFICATE_PRIVATE_KEY_B64" ]; then
+            echo "CERTIFICATE_PRIVATE_KEY_B64 is not set. Add it as a secure variable in the 'signing' group in Codemagic." >&2
+            exit 1
+          fi
+          KEY_FILE=/tmp/molokheya_cert_key.pem
+          printf '%s' "$CERTIFICATE_PRIVATE_KEY_B64" | (base64 --decode 2>/dev/null || base64 -D) > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+          grep -q "BEGIN RSA PRIVATE KEY" "$KEY_FILE"
+
+          keychain initialize
+          # Finds, or creates, the distribution certificate and the App Store
+          # profile for the bundle id, using the App Store Connect key from
+          # the integration above.
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --certificate-key @file:"$KEY_FILE" \
+            --create
+          keychain add-certificates
+          # Points the Xcode project at the profile just fetched and writes
+          # the export options plist the build step needs.
           cd app/ios
           xcode-project use-profiles
 

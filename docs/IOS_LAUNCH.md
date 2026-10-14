@@ -176,6 +176,25 @@ Re-do step 2 whenever `firebase_options.dart` changes (a new platform app
 or key). The Codemagic integration is named `codemagic`, not
 `molokheya_app_store_connect`; that is the name the key was saved under.
 
+### A second secret: the distribution certificate's private key
+
+The TestFlight workflow signs with the Codemagic CLI, and creating or
+reusing the distribution certificate needs an RSA private key that only we
+hold. Without it the build stops at "Set up code signing" with "Cannot save
+Signing Certificates without certificate private key".
+
+1. Generate one: `ssh-keygen -t rsa -b 2048 -m PEM -f cert_key.pem -q -N ""`
+   (the file must start with `-----BEGIN RSA PRIVATE KEY-----`).
+2. Base64-encode it on one line and add it in Codemagic as a **Secure**
+   variable named `CERTIFICATE_PRIVATE_KEY_B64`, in a group named
+   `signing`.
+3. Keep the original `.pem` in a password manager. If it is lost, the next
+   build simply creates a new certificate and the old one can be revoked,
+   but Apple allows only a few distribution certificates per account.
+
+The automatic route (`ios_signing` plus the integration) answered "No
+matching profiles found" on this new account twice and was dropped.
+
 ---
 
 ## 6. Agreements, Tax and Banking — start this early
