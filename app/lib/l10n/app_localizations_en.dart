@@ -1812,4 +1812,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get entryOptionsSemanticLabel => 'Options for this entry';
+
+  @override
+  String get reminderChannelName => 'Reminders';
+
+  @override
+  String get reminderChannelDescription =>
+      'Meal ideas, cooking log and weekly progress reminders';
+
+  @override
+  String get reminderIdeaTitle => 'Hungry and no idea what to cook?';
+
+  @override
+  String get reminderIdeaBody => 'Tap and we\'ll pick a dish for you.';
+
+  @override
+  String get reminderCookedTitle => 'What did you cook today?';
+
+  @override
+  String get reminderCookedBody =>
+      'Log it in a few taps and keep your history going.';
+
+  @override
+  String get reminderProgressTitle => 'Time to add your progress';
+
+  @override
+  String get reminderProgressBody =>
+      'A weekly check-in keeps your targets honest.';
+
+  @override
+  String get remindersSectionTitle => 'Reminders';
+
+  @override
+  String get remindersSectionSubtitle =>
+      'Gentle nudges, only when you turn them on. They are scheduled on your phone and nothing is sent anywhere.';
+
+  @override
+  String get reminderIdeaLabel => 'Meal idea';
+
+  @override
+  String get reminderIdeaHint => 'Hungry and no idea what to cook';
+
+  @override
+  String get reminderCookedLabel => 'Cooking log';
+
+  @override
+  String get reminderCookedHint => 'A prompt to log what you cooked';
+
+  @override
+  String get reminderProgressLabel => 'Weekly progress';
+
+  @override
+  String get reminderProgressHint => 'Fridays, Molokheya+ only';
+
+  @override
+  String get reminderPermissionDenied =>
+      'Notifications are off for Molokheya. You can turn them on in your phone\'s settings.';
+
+  @override
+  String get reminderOpenSettings => 'Open settings';
+
+  @override
+  String get reminderSendTest => 'Send a test reminder';
+
+  @override
+  String get reminderTestTitle => 'This is what a reminder looks like';
+
+  @override
+  String get reminderTestBody => 'You can turn each one on or off in Settings.';
 }

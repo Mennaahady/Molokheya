@@ -330,6 +330,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 FoodRouletteSection(
                   allMeals: meals,
                   onMealTap: (meal) => context.push('/meal/${meal.id}'),
+                  // Present when the "hungry and no idea what to cook?"
+                  // reminder was tapped, see app.dart.
+                  autoSpinToken: GoRouterState.of(context).uri.queryParameters['surprise'],
                   // Already watched above for the plan card. The roulette
                   // used to pick uniformly over the category and could hand
                   // someone a dish containing an allergen they declared

@@ -3307,6 +3307,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Options for this entry'**
   String get entryOptionsSemanticLabel;
+
+  /// No description provided for @reminderChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get reminderChannelName;
+
+  /// No description provided for @reminderChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal ideas, cooking log and weekly progress reminders'**
+  String get reminderChannelDescription;
+
+  /// No description provided for @reminderIdeaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hungry and no idea what to cook?'**
+  String get reminderIdeaTitle;
+
+  /// No description provided for @reminderIdeaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap and we\'ll pick a dish for you.'**
+  String get reminderIdeaBody;
+
+  /// No description provided for @reminderCookedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you cook today?'**
+  String get reminderCookedTitle;
+
+  /// No description provided for @reminderCookedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Log it in a few taps and keep your history going.'**
+  String get reminderCookedBody;
+
+  /// No description provided for @reminderProgressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to add your progress'**
+  String get reminderProgressTitle;
+
+  /// No description provided for @reminderProgressBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A weekly check-in keeps your targets honest.'**
+  String get reminderProgressBody;
+
+  /// No description provided for @remindersSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get remindersSectionTitle;
+
+  /// No description provided for @remindersSectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle nudges, only when you turn them on. They are scheduled on your phone and nothing is sent anywhere.'**
+  String get remindersSectionSubtitle;
+
+  /// No description provided for @reminderIdeaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal idea'**
+  String get reminderIdeaLabel;
+
+  /// No description provided for @reminderIdeaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hungry and no idea what to cook'**
+  String get reminderIdeaHint;
+
+  /// No description provided for @reminderCookedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking log'**
+  String get reminderCookedLabel;
+
+  /// No description provided for @reminderCookedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A prompt to log what you cooked'**
+  String get reminderCookedHint;
+
+  /// No description provided for @reminderProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly progress'**
+  String get reminderProgressLabel;
+
+  /// No description provided for @reminderProgressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fridays, Molokheya+ only'**
+  String get reminderProgressHint;
+
+  /// No description provided for @reminderPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for Molokheya. You can turn them on in your phone\'s settings.'**
+  String get reminderPermissionDenied;
+
+  /// No description provided for @reminderOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get reminderOpenSettings;
+
+  /// No description provided for @reminderSendTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test reminder'**
+  String get reminderSendTest;
+
+  /// No description provided for @reminderTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This is what a reminder looks like'**
+  String get reminderTestTitle;
+
+  /// No description provided for @reminderTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can turn each one on or off in Settings.'**
+  String get reminderTestBody;
 }
 
 class _AppLocalizationsDelegate

@@ -1,7 +1,7 @@
 name: molokheya
 description: Molokheya — weekly meal prep planner for common Egyptian meals.
 publish_to: "none"
-version: 1.0.0+17
+version: 1.0.0+18
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -39,6 +39,9 @@ dependencies:
   # re-encoding is a structural guarantee rather than a plugin flag we'd be
   # trusting. See core/images/cooked_photo_processor.dart.
   image: ^4.2.0
+  flutter_local_notifications: ^22.3.2
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
 
 dev_dependencies:
   flutter_test:

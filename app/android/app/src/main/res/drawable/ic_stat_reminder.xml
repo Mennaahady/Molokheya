@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status-bar glyph for reminders. Android wants white on transparent: it
+     tints the shape itself, and a coloured launcher icon would render as a
+     grey square. A single leaf, the Molokheya mark reduced to a silhouette. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,2.5C6.5,5 3.5,9.2 3.5,13.4C3.5,17.8 7.1,21 12,21.5C16.9,21 20.5,17.8 20.5,13.4C20.5,9.2 17.5,5 12,2.5Z M12,7.5L12,18.5L11,18.5L11,9Z" />
+</vector>

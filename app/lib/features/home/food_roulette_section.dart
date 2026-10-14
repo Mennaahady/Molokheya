@@ -59,11 +59,18 @@ class FoodRouletteSection extends ConsumerStatefulWidget {
   /// Injectable so a test can seed it and get a reproducible spin.
   final MealRandomizer randomizer;
 
+  /// Set when the person arrived by tapping the "hungry and no idea what to
+  /// cook?" reminder. A new value starts one spin, once the cooked history
+  /// has loaded. A token rather than a flag so tapping the reminder on a
+  /// second day spins again even though the page is already showing.
+  final String? autoSpinToken;
+
   FoodRouletteSection({
     super.key,
     required this.allMeals,
     required this.onMealTap,
     this.nutritionProfile,
+    this.autoSpinToken,
     MealRandomizer? randomizer,
   }) : randomizer = randomizer ?? MealRandomizer();
 
@@ -76,6 +83,9 @@ class _FoodRouletteSectionState extends ConsumerState<FoodRouletteSection> {
   /// point is to not make the user choose first.
   MealCategory? _category;
   double? _maxCostEgp;
+
+  /// The last auto-spin token that has already been acted on.
+  String? _handledAutoSpinToken;
 
   List<Meal> get _pool => _category == null
       ? widget.allMeals
@@ -151,7 +161,19 @@ class _FoodRouletteSectionState extends ConsumerState<FoodRouletteSection> {
   Widget build(BuildContext context) {
     if (widget.allMeals.isEmpty) return const SizedBox.shrink();
 
-    _cookedEntries = ref.watch(cookedMealsProvider).valueOrNull ?? const [];
+    final cookedAsync = ref.watch(cookedMealsProvider);
+    _cookedEntries = cookedAsync.valueOrNull ?? const [];
+
+    // Wait for the history before spinning: a spin before it arrives has no
+    // recency filter and tells everyone they have never cooked the dish.
+    final token = widget.autoSpinToken;
+    if (token != null && token != _handledAutoSpinToken && !cookedAsync.isLoading) {
+      _handledAutoSpinToken = token;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _spin();
+      });
+    }
+
     _favoriteIds = ref.watch(favoritesProvider).valueOrNull ?? const {};
     _ratingWeights = ref.watch(mealRatingWeightsProvider);
 

@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/localization/locale_controller.dart';
+import 'core/reminders/reminder_scheduler.dart';
 import 'core/router/app_router.dart';
 import 'core/subscription/subscription_service.dart';
 import 'core/theme/app_theme.dart';
@@ -69,21 +70,61 @@ class MolokheyaApp extends ConsumerWidget {
 /// purchase-stream listener alive for the whole session (a plain read
 /// inside MaterialApp.router's builder would work too, but this keeps the
 /// subscription wiring visually separate from routing/theme setup).
-class _SignedInApp extends ConsumerWidget {
+class _SignedInApp extends ConsumerStatefulWidget {
   final Locale locale;
 
   const _SignedInApp({required this.locale});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_SignedInApp> createState() => _SignedInAppState();
+}
+
+class _SignedInAppState extends ConsumerState<_SignedInApp> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    final reminders = ref.read(reminderNotificationServiceProvider);
+    // A tapped reminder opens its screen. Cold starts are handled below.
+    reminders.onOpenRoute = _openReminderRoute;
+    reminders.launchRoute().then((route) {
+      if (route != null) _openReminderRoute(route);
+    }).catchError((_) {});
+  }
+
+  /// Opens the screen a reminder points at. The idea reminder carries
+  /// `surprise=1`; it is swapped for a fresh token so that tapping it again
+  /// on another day starts another spin even though Home is already open.
+  void _openReminderRoute(String route) {
+    final token = DateTime.now().millisecondsSinceEpoch.toString();
+    appRouter.go(route.replaceFirst('surprise=1', 'surprise=$token'));
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Every return to the app rebuilds the seven-day window from now.
+    if (state == AppLifecycleState.resumed) {
+      ref.read(reminderRefreshTickProvider.notifier).state++;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     ref.watch(subscriptionServiceProvider);
+    ref.watch(reminderSchedulerProvider);
 
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: 'Molokheya',
       theme: AppTheme.light(),
       scrollBehavior: AppScrollBehavior(),
-      locale: locale,
+      locale: widget.locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: _localizationsDelegates,
       routerConfig: appRouter,

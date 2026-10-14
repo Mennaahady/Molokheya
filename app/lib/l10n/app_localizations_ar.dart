@@ -1794,4 +1794,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get entryOptionsSemanticLabel => 'خيارات السجل ده';
+
+  @override
+  String get reminderChannelName => 'التذكيرات';
+
+  @override
+  String get reminderChannelDescription =>
+      'أفكار أكلات وتذكير بتسجيل الأكل والتقدم الأسبوعي';
+
+  @override
+  String get reminderIdeaTitle => 'الأكل النهارده إيه؟';
+
+  @override
+  String get reminderIdeaBody => 'اختيار أكلة بضغطة واحدة.';
+
+  @override
+  String get reminderCookedTitle => 'طبخت إيه النهارده؟';
+
+  @override
+  String get reminderCookedBody => 'تسجيلها بياخد ثواني وبيكمّل سجلّ طبخك.';
+
+  @override
+  String get reminderProgressTitle => 'وقت تسجيل تقدمك';
+
+  @override
+  String get reminderProgressBody => 'المتابعة الأسبوعية بتخلي أهدافك مظبوطة.';
+
+  @override
+  String get remindersSectionTitle => 'التذكيرات';
+
+  @override
+  String get remindersSectionSubtitle =>
+      'تنبيهات خفيفة، ومش بتشتغل غير لما تفعّلها. بتتجدول على موبايلك ومفيش حاجة بتتبعت لأي مكان.';
+
+  @override
+  String get reminderIdeaLabel => 'فكرة أكلة';
+
+  @override
+  String get reminderIdeaHint => 'لما الجوع يجي ومفيش فكرة';
+
+  @override
+  String get reminderCookedLabel => 'سجل الطبخ';
+
+  @override
+  String get reminderCookedHint => 'تذكير بتسجيل اللي طبخته';
+
+  @override
+  String get reminderProgressLabel => 'التقدم الأسبوعي';
+
+  @override
+  String get reminderProgressHint => 'يوم الجمعة، لمشتركي ملوخية+ بس';
+
+  @override
+  String get reminderPermissionDenied =>
+      'إشعارات ملوخية مقفولة. بتتفتح من إعدادات الموبايل.';
+
+  @override
+  String get reminderOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get reminderSendTest => 'إرسال تذكير تجريبي';
+
+  @override
+  String get reminderTestTitle => 'كده بيبقى شكل التذكير';
+
+  @override
+  String get reminderTestBody => 'ممكن تشغّل أو توقّف كل تذكير من الإعدادات.';
 }
