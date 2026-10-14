@@ -45,7 +45,7 @@ workflows:
         bundle_identifier: com.molokheya.app
       vars:
         BUNDLE_ID: com.molokheya.app
-        APP_STORE_APPLE_ID: 0000000000 # replace once the App Store Connect record exists
+        APP_STORE_APPLE_ID: 6822555118 # the App Store Connect record, created 2026-10-14
       integrations:
         app_store_connect: molokheya_app_store_connect
 
