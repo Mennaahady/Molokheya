@@ -12,7 +12,8 @@
 #
 #   1. Teams → Integrations → Apple Developer Portal → connect an App Store
 #      Connect API key (Admin or App Manager role). Name it exactly
-#      "molokheya_app_store_connect" so the reference below resolves.
+#      "codemagic" so the reference below resolves. (Molokheya's key was saved under
+#      that name on 2026-10-14; renaming it would mean re-uploading the .p8.)
 #   2. Nothing else. No certificates to upload, no profiles to manage.
 #
 # Deliberately not here: GoogleService-Info.plist. lib/main.dart passes
@@ -37,7 +38,7 @@ workflows:
     # there ("extra fields not permitted"), and `publishing: auth: integration`
     # below needs it declared here to resolve.
     integrations:
-      app_store_connect: molokheya_app_store_connect
+      app_store_connect: codemagic
     environment:
       flutter: stable
       xcode: latest
