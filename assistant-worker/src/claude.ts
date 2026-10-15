@@ -9,6 +9,18 @@ export type ClaudeResult =
   | { kind: "plus_required" }
   | { kind: "declined" };
 
+/**
+ * The secret as the Worker should use it. A secret pasted on Windows can
+ * carry a trailing CR or spaces, and one that was never set is undefined:
+ * both must surface as a clear error at the Claude call, never as a crash
+ * that takes down every route (Cloudflare error 1101).
+ */
+export function requireApiKey(raw: string | undefined): string {
+  const key = raw?.trim();
+  if (!key) throw new Error("ANTHROPIC_API_KEY is not set on this Worker");
+  return key;
+}
+
 export interface MessagesApi {
   create(params: Anthropic.MessageCreateParamsNonStreaming): Promise<Anthropic.Message>;
 }

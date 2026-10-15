@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { askClaude, type MessagesApi } from "../src/claude";
+import { askClaude, requireApiKey, type MessagesApi } from "../src/claude";
+
+describe("requireApiKey", () => {
+  it("strips the whitespace and line endings a pasted secret can carry", () => {
+    expect(requireApiKey("  sk-ant-key\r\n")).toBe("sk-ant-key");
+  });
+
+  it("throws a clear error, rather than a TypeError, when the secret is not set", () => {
+    expect(() => requireApiKey(undefined)).toThrow(/ANTHROPIC_API_KEY is not set/);
+    expect(() => requireApiKey("   ")).toThrow(/ANTHROPIC_API_KEY is not set/);
+  });
+});
 
 function api(response: Record<string, unknown>, seen: { params?: any } = {}): MessagesApi {
   return {

@@ -201,6 +201,24 @@ describe("handleRequest", () => {
     }
   });
 
+  it("still refuses an unsigned request and handles CORS when the Claude side is misconfigured", async () => {
+    const deps = makeDeps({
+      claude: () => {
+        throw new Error("ANTHROPIC_API_KEY is not set on this Worker");
+      },
+    });
+    expect((await handleRequest(new Request("https://assistant.example/chat", { method: "POST" }), deps)).status).toBe(401);
+    const preflight = await handleRequest(
+      new Request("https://assistant.example/chat", { method: "OPTIONS", headers: { origin: ORIGIN } }),
+      deps,
+    );
+    expect(preflight.status).toBe(204);
+    // A signed-in request fails soft, not with a crash.
+    const res = await handleRequest(post({ message: "q" }), deps);
+    expect(res.status).toBe(503);
+    expect(await res.json()).toEqual({ error: "unavailable" });
+  });
+
   it("returns 503 when the entitlement lookup fails", async () => {
     const deps = makeDeps({
       isPlus: async () => {
