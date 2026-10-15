@@ -1,3 +1,6 @@
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -103,7 +106,7 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
           const SizedBox(height: 24),
           _BenefitsSection(l10n: l10n),
           const SizedBox(height: 24),
-          if (!isPremium)
+          if (!isPremium) ...[
             productsAsync.when(
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, stackTrace) => Text(error.toString()),
@@ -116,6 +119,12 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
                 onSubscribe: _subscribe,
               ),
             ),
+            const SizedBox(height: 10),
+            // App Store guideline 3.1.2: renewal and cancellation terms sit
+            // with the price and the Subscribe button, not only behind the
+            // Terms link further down.
+            _RenewalNotice(l10n: l10n),
+          ],
           const SizedBox(height: 12),
           Center(
             child: TextButton(
@@ -151,6 +160,27 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
 }
 
 enum BillingPeriodChoice { monthly, yearly }
+
+/// The auto-renewal and cancellation terms, in the wording of the store the
+/// purchase goes through. The web build has no purchase flow of its own and
+/// reads as the Google Play wording, as the rest of this screen does.
+class _RenewalNotice extends StatelessWidget {
+  final AppLocalizations l10n;
+
+  const _RenewalNotice({required this.l10n});
+
+  @override
+  Widget build(BuildContext context) {
+    final onApple = !kIsWeb && Platform.isIOS;
+    return Text(
+      onApple ? l10n.subscriptionRenewalNoticeApple : l10n.subscriptionRenewalNoticeGoogle,
+      textAlign: TextAlign.center,
+      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+    );
+  }
+}
 
 class _HeroSection extends StatelessWidget {
   final AppLocalizations l10n;

@@ -1880,4 +1880,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderTestBody => 'You can turn each one on or off in Settings.';
+
+  @override
+  String get subscriptionRenewalNoticeApple =>
+      'Renews automatically until you cancel. Cancel at least 24 hours before the period ends in your Apple ID settings. Payment is charged to your Apple ID.';
+
+  @override
+  String get subscriptionRenewalNoticeGoogle =>
+      'Renews automatically until you cancel. Cancel at least 24 hours before the period ends in Google Play, under Subscriptions. Payment is charged to your Google Play account.';
 }

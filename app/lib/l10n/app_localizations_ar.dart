@@ -1860,4 +1860,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reminderTestBody => 'ممكن تشغّل أو توقّف كل تذكير من الإعدادات.';
+
+  @override
+  String get subscriptionRenewalNoticeApple =>
+      'الاشتراك بيتجدد تلقائيًا لحد ما تلغيه. الغيه قبل نهاية المدة بـ24 ساعة على الأقل من إعدادات حساب Apple. الدفع بيتخصم من حساب Apple.';
+
+  @override
+  String get subscriptionRenewalNoticeGoogle =>
+      'الاشتراك بيتجدد تلقائيًا لحد ما تلغيه. الغيه قبل نهاية المدة بـ24 ساعة على الأقل من الاشتراكات في Google Play. الدفع بيتخصم من حساب Google Play.';
 }

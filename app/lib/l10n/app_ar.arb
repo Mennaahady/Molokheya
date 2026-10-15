@@ -677,5 +677,7 @@
   "reminderOpenSettings": "فتح الإعدادات",
   "reminderSendTest": "إرسال تذكير تجريبي",
   "reminderTestTitle": "كده بيبقى شكل التذكير",
-  "reminderTestBody": "ممكن تشغّل أو توقّف كل تذكير من الإعدادات."
+  "reminderTestBody": "ممكن تشغّل أو توقّف كل تذكير من الإعدادات.",
+  "subscriptionRenewalNoticeApple": "الاشتراك بيتجدد تلقائيًا لحد ما تلغيه. الغيه قبل نهاية المدة بـ24 ساعة على الأقل من إعدادات حساب Apple. الدفع بيتخصم من حساب Apple.",
+  "subscriptionRenewalNoticeGoogle": "الاشتراك بيتجدد تلقائيًا لحد ما تلغيه. الغيه قبل نهاية المدة بـ24 ساعة على الأقل من الاشتراكات في Google Play. الدفع بيتخصم من حساب Google Play."
 }

@@ -3433,6 +3433,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can turn each one on or off in Settings.'**
   String get reminderTestBody;
+
+  /// No description provided for @subscriptionRenewalNoticeApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews automatically until you cancel. Cancel at least 24 hours before the period ends in your Apple ID settings. Payment is charged to your Apple ID.'**
+  String get subscriptionRenewalNoticeApple;
+
+  /// No description provided for @subscriptionRenewalNoticeGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews automatically until you cancel. Cancel at least 24 hours before the period ends in Google Play, under Subscriptions. Payment is charged to your Google Play account.'**
+  String get subscriptionRenewalNoticeGoogle;
 }
 
 class _AppLocalizationsDelegate

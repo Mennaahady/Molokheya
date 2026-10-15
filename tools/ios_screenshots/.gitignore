@@ -5,3 +5,6 @@
 # Generated screenshots. Regenerate rather than version them: they go stale
 # the moment a screen changes, and they are large binaries.
 out/
+
+# Originals straight off the phone, and what fit_phone_shots.py makes from them.
+phone/

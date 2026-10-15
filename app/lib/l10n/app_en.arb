@@ -776,5 +776,7 @@
   "reminderOpenSettings": "Open settings",
   "reminderSendTest": "Send a test reminder",
   "reminderTestTitle": "This is what a reminder looks like",
-  "reminderTestBody": "You can turn each one on or off in Settings."
+  "reminderTestBody": "You can turn each one on or off in Settings.",
+  "subscriptionRenewalNoticeApple": "Renews automatically until you cancel. Cancel at least 24 hours before the period ends in your Apple ID settings. Payment is charged to your Apple ID.",
+  "subscriptionRenewalNoticeGoogle": "Renews automatically until you cancel. Cancel at least 24 hours before the period ends in Google Play, under Subscriptions. Payment is charged to your Google Play account."
 }
