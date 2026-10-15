@@ -55,6 +55,18 @@ export function parseChatRequest(body: unknown): ChatRequest | null {
   return { message, history, locale, snapshot };
 }
 
+/**
+ * Names the stage and the error class and status, nothing else: never the
+ * token, never what the user typed. Without this a 503 is a blank wall.
+ */
+function logFailure(stage: "entitlement" | "claude", err: unknown): void {
+  const e = (err ?? {}) as { name?: unknown; status?: unknown; message?: unknown };
+  const name = typeof e.name === "string" ? e.name : "Error";
+  const status = typeof e.status === "number" ? e.status : "n/a";
+  const message = typeof e.message === "string" ? e.message.slice(0, 200) : "";
+  console.error(`assistant ${stage} failed: ${name} status=${status} ${message}`);
+}
+
 function corsHeaders(origin: string | null, allowed: string[]): Record<string, string> | null {
   if (origin === null) return {}; // native apps send no Origin
   if (!allowed.includes(origin)) return null;
@@ -110,7 +122,8 @@ export async function handleRequest(req: Request, deps: Deps): Promise<Response>
   let plus: boolean;
   try {
     plus = await deps.isPlus(uid, token);
-  } catch {
+  } catch (err) {
+    logFailure("entitlement", err);
     return json(503, { error: "unavailable" }, cors);
   }
   const tier: Tier = plus ? "plus" : "free";
@@ -146,7 +159,8 @@ export async function handleRequest(req: Request, deps: Deps): Promise<Response>
       message: parsed.message,
       snapshot: plus ? parsed.snapshot : undefined,
     });
-  } catch {
+  } catch (err) {
+    logFailure("claude", err);
     // A failed call costs the user nothing.
     await Promise.all([deps.usage.release(userScope, day), deps.usage.release("global", day)]);
     return json(503, { error: "unavailable" }, cors);

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { handleRequest, parseChatRequest, type Deps } from "../src/handler";
 import { InMemoryUsageStore } from "../src/usage-store";
 import type { ClaudeResult } from "../src/claude";
@@ -166,6 +166,39 @@ describe("handleRequest", () => {
     expect(res.status).toBe(503);
     expect(await res.json()).toEqual({ error: "unavailable" });
     expect(await deps.usage.count("u:u1", "2026-10-15")).toBe(0);
+  });
+
+  it("logs which stage failed, without the token or the user's words", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const upstream = Object.assign(new Error("401 invalid x-api-key"), { name: "AuthenticationError", status: 401 });
+      await handleRequest(
+        post({ message: "my secret question about my diet" }),
+        makeDeps({
+          claude: async () => {
+            throw upstream;
+          },
+        }),
+      );
+      await handleRequest(
+        post({ message: "another private question" }),
+        makeDeps({
+          isPlus: async () => {
+            throw Object.assign(new Error("entitlement lookup failed with status 403"), { status: 403 });
+          },
+        }),
+      );
+      const lines = spy.mock.calls.map((c) => c.join(" "));
+      expect(lines.some((l) => /claude/i.test(l) && l.includes("AuthenticationError") && l.includes("401"))).toBe(true);
+      expect(lines.some((l) => /entitlement/i.test(l) && l.includes("403"))).toBe(true);
+      const all = lines.join("\n");
+      expect(all).not.toContain("Bearer");
+      expect(all).not.toContain("good");
+      expect(all).not.toContain("secret question");
+      expect(all).not.toContain("private question");
+    } finally {
+      spy.mockRestore();
+    }
   });
 
   it("returns 503 when the entitlement lookup fails", async () => {

@@ -1,4 +1,6 @@
 export class EntitlementLookupError extends Error {
+  override readonly name = "EntitlementLookupError";
+
   constructor(readonly status: number) {
     super(`entitlement lookup failed with status ${status}`);
   }

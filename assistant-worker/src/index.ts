@@ -19,7 +19,9 @@ export interface Env {
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+    // A secret pasted on Windows can carry a trailing CR or spaces, which
+    // would otherwise be sent inside the x-api-key header.
+    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY.trim() });
     return handleRequest(request, {
       allowedOrigins: env.ALLOWED_ORIGINS.split(",").map((o) => o.trim()),
       verify: (token) => verifyFirebaseToken(token, env.FIREBASE_PROJECT_ID),

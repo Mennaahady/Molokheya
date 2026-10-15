@@ -117,7 +117,22 @@ class _FloatingAssistantButtonState extends State<FloatingAssistantButton>
                 child: Transform.scale(scale: _dragging ? 1.12 : 1 + 0.03 * t, child: child),
               );
             },
-            child: const MolokheyaLogo(size: AssistantGeometry.size, rounded: true),
+            // A circle, like the logo in the app bar: rounded: true would draw
+            // the launcher-icon squircle. The shadow is added here because the
+            // circular variant carries none.
+            child: Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.28),
+                    blurRadius: 10,
+                    offset: const Offset(0, 3),
+                  ),
+                ],
+              ),
+              child: const MolokheyaLogo(size: AssistantGeometry.size),
+            ),
           ),
         ),
       ),

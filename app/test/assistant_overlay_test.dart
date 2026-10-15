@@ -7,6 +7,7 @@ import 'package:molokheya/features/assistant/assistant_controller.dart';
 import 'package:molokheya/features/assistant/assistant_overlay.dart';
 import 'package:molokheya/features/assistant/assistant_providers.dart';
 import 'package:molokheya/l10n/app_localizations.dart';
+import 'package:molokheya/widgets/molokheya_logo.dart';
 
 class _Transport implements AssistantTransport {
   Future<AssistantReply> Function() next = () async =>
@@ -112,6 +113,14 @@ void main() {
     await tester.drag(find.text('row 3'), const Offset(0, -200));
     await tester.pump();
     expect(controller.offset, greaterThan(0));
+  });
+
+  testWidgets('the floating button is a circle, not a rounded square', (tester) async {
+    await tester.pumpWidget(_app(transport: _Transport()));
+    await tester.pump();
+    final logo = tester.widget<MolokheyaLogo>(find.byType(MolokheyaLogo));
+    expect(logo.rounded, isFalse, reason: 'rounded: true draws a squircle; the button is a circle');
+    expect(find.descendant(of: find.byType(MolokheyaLogo), matching: find.byType(ClipOval)), findsOneWidget);
   });
 
   testWidgets('shows the button over the page when enabled', (tester) async {
