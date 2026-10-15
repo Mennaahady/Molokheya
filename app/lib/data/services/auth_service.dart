@@ -89,19 +89,33 @@ class AuthService {
   /// Returns true for a brand-new account, same as [signInWithGoogle].
   Future<bool> signInWithApple() async {
     final rawNonce = _randomNonce();
+    final hashedNonce = sha256.convert(utf8.encode(rawNonce)).toString();
     final credential = await SignInWithApple.getAppleIDCredential(
       scopes: [
         AppleIDAuthorizationScopes.email,
         AppleIDAuthorizationScopes.fullName,
       ],
-      nonce: sha256.convert(utf8.encode(rawNonce)).toString(),
+      nonce: hashedNonce,
     );
 
     final oauth = OAuthProvider('apple.com').credential(
       idToken: credential.identityToken,
       rawNonce: rawNonce,
     );
-    final result = await _auth.signInWithCredential(oauth);
+    final UserCredential result;
+    try {
+      result = await _auth.signInWithCredential(oauth);
+    } on FirebaseAuthException catch (e) {
+      // Firebase's own wording for a rejected Apple token ("Invalid OAuth
+      // response from apple.com") does not say which of audience, nonce or
+      // expiry was wrong, so say it. Nothing here is secret: no token is
+      // printed, only who it was issued for and whether the nonce matched.
+      // Added 2026-10-14 while Apple sign-in was failing on TestFlight.
+      throw AppleSignInDiagnostic(
+        'Firebase refused the Apple sign-in (code ${e.code}; '
+        '${appleTokenSummary(credential.identityToken, hashedNonce)})',
+      );
+    }
 
     // Apple sends the name only on the very first authorisation, and never
     // again. Firebase does not store it for us, so if we do not capture it
@@ -177,3 +191,39 @@ final currentUidProvider = Provider<String>((ref) {
   }
   return user.uid;
 });
+
+/// A sign-in failure whose message is meant to be read as it is.
+class AppleSignInDiagnostic implements Exception {
+  final String message;
+
+  const AppleSignInDiagnostic(this.message);
+
+  @override
+  String toString() => message;
+}
+
+/// Who an Apple identity token was issued for, and whether it carries the
+/// nonce we sent, without exposing the token itself. Safe to show.
+String appleTokenSummary(String? identityToken, String expectedNonce, {DateTime? now}) {
+  if (identityToken == null || identityToken.isEmpty) {
+    return 'no identity token';
+  }
+  final parts = identityToken.split('.');
+  if (parts.length != 3) return 'identity token is not a JWT';
+  try {
+    final payload = jsonDecode(
+      utf8.decode(base64Url.decode(base64Url.normalize(parts[1]))),
+    ) as Map<String, dynamic>;
+    final exp = payload['exp'];
+    final minutesLeft = exp is int
+        ? DateTime.fromMillisecondsSinceEpoch(exp * 1000)
+            .difference(now ?? DateTime.now())
+            .inMinutes
+        : null;
+    return 'aud ${payload['aud']}; iss ${payload['iss']}; '
+        'nonce ${payload['nonce'] == expectedNonce ? 'matches' : 'differs'}; '
+        'expires in ${minutesLeft ?? '?'} min';
+  } catch (_) {
+    return 'identity token could not be read';
+  }
+}
