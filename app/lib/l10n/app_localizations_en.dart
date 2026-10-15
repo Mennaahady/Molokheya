@@ -1905,7 +1905,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get assistantClose => 'Close';
 
   @override
-  String get assistantThinking => 'Thinking…';
+  String get assistantCooking1 => 'Simmering…';
+
+  @override
+  String get assistantCooking2 => 'Stirring the pot…';
+
+  @override
+  String get assistantCooking3 => 'Seasoning to taste…';
+
+  @override
+  String get assistantCooking4 => 'Chopping the onions…';
+
+  @override
+  String get assistantCooking5 => 'Letting it simmer…';
 
   @override
   String get assistantWelcome =>

@@ -3476,11 +3476,35 @@ abstract class AppLocalizations {
   /// **'Close'**
   String get assistantClose;
 
-  /// No description provided for @assistantThinking.
+  /// No description provided for @assistantCooking1.
   ///
   /// In en, this message translates to:
-  /// **'Thinking…'**
-  String get assistantThinking;
+  /// **'Simmering…'**
+  String get assistantCooking1;
+
+  /// No description provided for @assistantCooking2.
+  ///
+  /// In en, this message translates to:
+  /// **'Stirring the pot…'**
+  String get assistantCooking2;
+
+  /// No description provided for @assistantCooking3.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasoning to taste…'**
+  String get assistantCooking3;
+
+  /// No description provided for @assistantCooking4.
+  ///
+  /// In en, this message translates to:
+  /// **'Chopping the onions…'**
+  String get assistantCooking4;
+
+  /// No description provided for @assistantCooking5.
+  ///
+  /// In en, this message translates to:
+  /// **'Letting it simmer…'**
+  String get assistantCooking5;
 
   /// No description provided for @assistantWelcome.
   ///

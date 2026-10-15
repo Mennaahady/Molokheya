@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -9,6 +10,58 @@ import 'assistant_client.dart';
 import 'assistant_controller.dart';
 import 'assistant_providers.dart';
 import 'assistant_text.dart';
+
+/// The waiting line: a pot icon and a kitchen phrase that changes every
+/// couple of seconds, instead of a plain "Thinking…". Exists only while a
+/// request is in flight, so its timer never outlives the wait. With
+/// reduced motion it shows the first phrase and stays still.
+class _CookingIndicator extends StatefulWidget {
+  const _CookingIndicator({required this.phrases, required this.color});
+
+  final List<String> phrases;
+  final Color color;
+
+  @override
+  State<_CookingIndicator> createState() => _CookingIndicatorState();
+}
+
+class _CookingIndicatorState extends State<_CookingIndicator> {
+  static const _interval = Duration(milliseconds: 1600);
+
+  Timer? _timer;
+  int _index = 0;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _timer?.cancel();
+    _timer = null;
+    if (!MediaQuery.disableAnimationsOf(context)) {
+      _timer = Timer.periodic(_interval, (_) {
+        if (mounted) setState(() => _index = (_index + 1) % widget.phrases.length);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final phrase = widget.phrases[_index % widget.phrases.length];
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(Icons.soup_kitchen_outlined, size: 18, color: widget.color),
+        const SizedBox(width: 6),
+        Flexible(child: Text(phrase, style: TextStyle(color: widget.color))),
+      ],
+    );
+  }
+}
 
 class AssistantPanel extends ConsumerStatefulWidget {
   const AssistantPanel({super.key, required this.onClose, required this.onSeePlus});
@@ -112,8 +165,16 @@ class _AssistantPanelState extends ConsumerState<AssistantPanel> {
                       alignment: AlignmentDirectional.centerStart,
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 6),
-                        child: Text(l10n.assistantThinking,
-                            style: TextStyle(color: scheme.onSurface.withValues(alpha: 0.6))),
+                        child: _CookingIndicator(
+                          phrases: [
+                            l10n.assistantCooking1,
+                            l10n.assistantCooking2,
+                            l10n.assistantCooking3,
+                            l10n.assistantCooking4,
+                            l10n.assistantCooking5,
+                          ],
+                          color: scheme.onSurface.withValues(alpha: 0.65),
+                        ),
                       ),
                     ),
                 ],

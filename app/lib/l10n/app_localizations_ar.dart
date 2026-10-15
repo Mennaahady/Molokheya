@@ -1885,7 +1885,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get assistantClose => 'اقفل';
 
   @override
-  String get assistantThinking => 'بفكر…';
+  String get assistantCooking1 => 'بسوّي الأكل على نار هادية…';
+
+  @override
+  String get assistantCooking2 => 'بقلّب في الحلة…';
+
+  @override
+  String get assistantCooking3 => 'بظبّط التتبيلة…';
+
+  @override
+  String get assistantCooking4 => 'بقطّع البصل…';
+
+  @override
+  String get assistantCooking5 => 'سيبه يستوي شوية…';
 
   @override
   String get assistantWelcome =>

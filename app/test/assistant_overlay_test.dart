@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -204,6 +206,73 @@ void main() {
     expect(find.text('أهلاً! اسألني على أي حاجة في التطبيق وأنا أساعدك.'), findsOneWidget);
     final direction = Directionality.of(tester.element(find.byType(TextField)));
     expect(direction, TextDirection.rtl);
+  });
+
+  testWidgets('while waiting it cooks: kitchen phrases rotate, then the reply replaces them',
+      (tester) async {
+    final gate = Completer<AssistantReply>();
+    final transport = _Transport()..next = () => gate.future;
+    await tester.pumpWidget(_app(transport: transport));
+    await tester.pump();
+    await tester.tap(_button('Ask Molokheya'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'where is my list?');
+    await tester.tap(find.byTooltip('Send'));
+    await tester.pump();
+
+    expect(find.text('Simmering…'), findsOneWidget);
+    expect(find.text('Thinking…'), findsNothing);
+
+    await tester.pump(const Duration(milliseconds: 1700));
+    expect(find.text('Stirring the pot…'), findsOneWidget);
+    expect(find.text('Simmering…'), findsNothing);
+
+    gate.complete(const AssistantReply(reply: 'Open the Shopping tab.', used: 1, limit: 8));
+    await tester.pumpAndSettle();
+    expect(find.text('Open the Shopping tab.'), findsOneWidget);
+    expect(find.text('Stirring the pot…'), findsNothing);
+  });
+
+  testWidgets('the Arabic waiting phrases are kitchen phrases too', (tester) async {
+    final gate = Completer<AssistantReply>();
+    final transport = _Transport()..next = () => gate.future;
+    await tester.pumpWidget(_app(transport: transport, locale: const Locale('ar')));
+    await tester.pump();
+    await tester.tap(_button('اسأل ملوخية'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'فين القايمة؟');
+    await tester.tap(find.byTooltip('ابعت'));
+    await tester.pump();
+
+    expect(find.text('بسوّي الأكل على نار هادية…'), findsOneWidget);
+    expect(find.text('بفكر…'), findsNothing);
+
+    gate.complete(const AssistantReply(reply: 'افتح قائمة التسوق', used: 1, limit: 8));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('with reduced motion the phrase stays put instead of rotating', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
+    final gate = Completer<AssistantReply>();
+    final transport = _Transport()..next = () => gate.future;
+    await tester.pumpWidget(_app(transport: transport));
+    await tester.pump();
+    await tester.tap(_button('Ask Molokheya'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'hi');
+    await tester.tap(find.byTooltip('Send'));
+    await tester.pump();
+
+    await tester.pump(const Duration(milliseconds: 4000));
+    expect(find.text('Simmering…'), findsOneWidget);
+
+    gate.complete(const AssistantReply(reply: 'ok', used: 1, limit: 8));
+    await tester.pumpAndSettle();
   });
 
   testWidgets('a free user is not invited to ask about their plan', (tester) async {
