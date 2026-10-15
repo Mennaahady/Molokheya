@@ -102,7 +102,7 @@ class AuthService {
       idToken: credential.identityToken,
       rawNonce: rawNonce,
     );
-    final UserCredential result;
+    UserCredential result;
     try {
       result = await _auth.signInWithCredential(oauth);
     } on FirebaseAuthException catch (e) {
@@ -111,10 +111,24 @@ class AuthService {
       // expiry was wrong, so say it. Nothing here is secret: no token is
       // printed, only who it was issued for and whether the nonce matched.
       // Added 2026-10-14 while Apple sign-in was failing on TestFlight.
-      throw AppleSignInDiagnostic(
-        'Firebase refused the Apple sign-in (code ${e.code}; '
-        '${appleTokenSummary(credential.identityToken, hashedNonce)})',
-      );
+      final ours = 'Firebase refused the Apple sign-in (code ${e.code}; '
+          '${appleTokenSummary(credential.identityToken, hashedNonce)})';
+      // Second route, also while this is being tracked down: Firebase's own
+      // Apple flow, which makes its own nonce and passes the authorisation
+      // code as well. If this one works and the one above does not, the
+      // fault is in how the token is handed over; if both fail it is in
+      // the project's Apple configuration.
+      try {
+        final provider = AppleAuthProvider()
+          ..addScope('email')
+          ..addScope('name');
+        result = await _auth.signInWithProvider(provider);
+      } on FirebaseAuthException catch (second) {
+        throw AppleSignInDiagnostic(
+          '$ours. The built-in Firebase Apple flow also failed (code ${second.code}: '
+          '${second.message ?? 'no message'})',
+        );
+      }
     }
 
     // Apple sends the name only on the very first authorisation, and never
