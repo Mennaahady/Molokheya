@@ -27,8 +27,6 @@ dependencies:
   # requires it wherever a third-party login is offered and an account is
   # required, and we offer Google Sign-In and gate the app behind an
   # account. crypto is for the SHA-256 nonce Apple's flow requires.
-  sign_in_with_apple: ^6.1.3
-  crypto: ^3.0.6
   in_app_purchase: ^3.2.0
   intl: ^0.20.2
   firebase_storage: ^12.3.0

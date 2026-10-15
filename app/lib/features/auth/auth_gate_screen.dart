@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
-import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../../data/repositories/meal_repository.dart';
 import '../../data/services/auth_service.dart';
@@ -271,12 +270,9 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
     try {
       final isNewAccount = await ref.read(authServiceProvider).signInWithApple();
       await _recordConsent(isNewAccount: isNewAccount, termsAccepted: _isSignUp);
-    } on SignInWithAppleAuthorizationException catch (e) {
-      // Cancelling the sheet is not an error worth showing.
-      if (e.code == AuthorizationErrorCode.canceled) return;
-      if (!mounted) return;
-      setState(() => _errorMessage = l10n.authGenericError(_messageFor(e)));
     } catch (e) {
+      // Cancelling the sheet is not an error worth showing.
+      if (AuthService.isAppleSignInCancelled(e)) return;
       if (!mounted) return;
       setState(() => _errorMessage = l10n.authGenericError(_messageFor(e)));
     } finally {

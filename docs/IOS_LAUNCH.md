@@ -110,19 +110,49 @@ reviewer's hands.
 
 ## 4. Enable Apple as a Firebase sign-in provider
 
-Firebase Console → Authentication → Sign-in method → **Apple** → enable.
+What finally worked on Molokheya, found over a long TestFlight session on
+2026-10-14 and 2026-10-15. The first version of this section said to leave
+the extra fields empty. That was wrong, and it cost a day.
 
-For a native iOS app that is all it needs — leave Services ID and the OAuth
-code-flow fields empty. They are only required if you later offer Apple
-sign-in on web or Android, and `AuthService` deliberately restricts it to
-iOS/macOS (`!kIsWeb && (Platform.isIOS || Platform.isMacOS)`).
+**In Apple's developer account**
 
-**One thing to know:** Apple lets people hide their real email and get a
-`@privaterelay.appleid.com` address instead. Any mail Firebase sends those
-users — a password reset, say — bounces unless the sending domain is
-registered under Apple's *Sign in with Apple for Email Communication*. It
-does not affect sign-in itself, so it is not a launch blocker, but it is a
-real support surprise later.
+1. **App ID** `com.molokheya.app` with **Sign In with Apple** ticked.
+2. **A Sign In with Apple key** (Certificates, Identifiers & Profiles, Keys),
+   configured with the app's App ID as primary. Note its Key ID and keep the
+   `.p8`, which Apple gives once.
+3. **The Team ID**, from Membership details.
+
+**In the Firebase console** (Authentication, Sign-in method, Apple)
+
+| Field | Value |
+|---|---|
+| Enable | on |
+| Services ID | `com.molokheya.app` (the bundle id; a Services ID created for the web flow made it fail) |
+| Apple team ID | the Team ID |
+| Key ID | the Sign In with Apple key's id |
+| Private key | the contents of that key's `.p8` |
+
+The Services ID, `com.molokheya.app.signin`, that was created in Apple's
+account for the web flow is unused and harmless.
+
+**In the app**: Firebase's own flow,
+`FirebaseAuth.signInWithProvider(AppleAuthProvider())`. Do not fetch the
+identity token with the `sign_in_with_apple` package and pass it to
+`signInWithCredential`. That route sent a token that was right in every
+respect that could be checked (audience, nonce, expiry) and Firebase refused
+it as `invalid-credential` ("Invalid OAuth response from apple.com") on
+every build, while the built-in flow signed in at once.
+
+**Errors seen, in order, and what each meant**
+
+| Message | Meaning |
+|---|---|
+| The identity provider configuration is not found | the Apple provider was not enabled in Firebase |
+| Invalid OAuth response from apple.com | Firebase refused the token; see above |
+
+One more note: for Apple, the account's name arrives only on the first
+sign-in and Firebase's flow requests the `name` scope; nothing in the app
+reads the display name today.
 
 ---
 
