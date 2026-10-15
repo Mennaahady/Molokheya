@@ -1,0 +1,20 @@
+name = "molokheya-assistant"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+
+[vars]
+FIREBASE_PROJECT_ID = "molokheyaapp"
+ALLOWED_ORIGINS = "https://molokheyaapp.web.app,https://molokheya-app.com"
+
+[[durable_objects.bindings]]
+name = "USAGE"
+class_name = "UsageCounter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["UsageCounter"]
+
+[[rules]]
+type = "Text"
+globs = ["**/*.md"]
+fallthrough = true

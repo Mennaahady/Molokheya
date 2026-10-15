@@ -1,0 +1,243 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:molokheya/features/assistant/assistant_client.dart';
+import 'package:molokheya/features/assistant/assistant_controller.dart';
+import 'package:molokheya/features/assistant/assistant_overlay.dart';
+import 'package:molokheya/features/assistant/assistant_providers.dart';
+import 'package:molokheya/l10n/app_localizations.dart';
+
+class _Transport implements AssistantTransport {
+  Future<AssistantReply> Function() next = () async =>
+      const AssistantReply(reply: 'Open the Shopping tab.', used: 1, limit: 8);
+
+  @override
+  Future<AssistantReply> send({
+    required String message,
+    required List<AssistantTurn> history,
+    required String locale,
+    Map<String, dynamic>? snapshot,
+  }) =>
+      next();
+}
+
+Widget _app({
+  required _Transport transport,
+  bool enabled = true,
+  bool plus = false,
+  Locale locale = const Locale('en'),
+}) {
+  return ProviderScope(
+    overrides: [
+      assistantEnabledProvider.overrideWithValue(enabled),
+      assistantIsPlusProvider.overrideWithValue(plus),
+      assistantControllerProvider.overrideWith(
+        (ref) => AssistantController(transport: transport, snapshot: () => null, locale: () => locale.languageCode),
+      ),
+    ],
+    child: MaterialApp(
+      locale: locale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      builder: (context, child) => AssistantOverlay(child: child!),
+      home: const Scaffold(body: Center(child: Text('page'))),
+    ),
+  );
+}
+
+// Finds the button by its Semantics label without needing a semantics handle.
+Finder _button(String label) =>
+    find.byWidgetPredicate((w) => w is Semantics && w.properties.label == label);
+
+void main() {
+  setUp(() {
+    TestWidgetsFlutterBinding.ensureInitialized();
+  });
+
+  testWidgets('shows no button when the assistant is disabled', (tester) async {
+    await tester.pumpWidget(_app(transport: _Transport(), enabled: false));
+    expect(_button('Ask Molokheya'), findsNothing);
+    expect(find.text('page'), findsOneWidget);
+  });
+
+  testWidgets('the layer lets taps and scrolls reach the page underneath', (tester) async {
+    var taps = 0;
+    final controller = ScrollController();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          assistantEnabledProvider.overrideWithValue(true),
+          assistantIsPlusProvider.overrideWithValue(false),
+          assistantControllerProvider.overrideWith(
+            (ref) => AssistantController(transport: _Transport(), snapshot: () => null, locale: () => 'en'),
+          ),
+        ],
+        child: MaterialApp(
+          locale: const Locale('en'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          builder: (context, child) => AssistantOverlay(child: child!),
+          home: Scaffold(
+            body: Column(
+              children: [
+                ElevatedButton(onPressed: () => taps++, child: const Text('underneath')),
+                Expanded(
+                  child: ListView(
+                    controller: controller,
+                    children: [for (var i = 0; i < 40; i++) SizedBox(height: 80, child: Text('row $i'))],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    await tester.tap(find.text('underneath'));
+    expect(taps, 1);
+
+    await tester.drag(find.text('row 3'), const Offset(0, -200));
+    await tester.pump();
+    expect(controller.offset, greaterThan(0));
+  });
+
+  testWidgets('shows the button over the page when enabled', (tester) async {
+    await tester.pumpWidget(_app(transport: _Transport()));
+    await tester.pump();
+    expect(_button('Ask Molokheya'), findsOneWidget);
+    expect(find.text('page'), findsOneWidget);
+  });
+
+  testWidgets('dragging moves the button and it snaps to a side edge', (tester) async {
+    await tester.pumpWidget(_app(transport: _Transport()));
+    await tester.pump();
+    final finder = _button('Ask Molokheya');
+    final start = tester.getCenter(finder);
+
+    await tester.drag(finder, const Offset(-200, -150));
+    // pumpAndSettle would never return: the button's idle bob repeats forever.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 800));
+
+    final end = tester.getCenter(finder);
+    expect(end.dy, lessThan(start.dy));
+    final screen = tester.view.physicalSize / tester.view.devicePixelRatio;
+    final nearLeft = end.dx < 8 + 56 + 1;
+    final nearRight = end.dx > screen.width - 8 - 56 - 1;
+    expect(nearLeft || nearRight, isTrue, reason: 'ended at x=${end.dx}');
+  });
+
+  testWidgets('tapping opens the panel; sending shows the reply', (tester) async {
+    await tester.pumpWidget(_app(transport: _Transport()));
+    await tester.pump();
+
+    await tester.tap(_button('Ask Molokheya'));
+    await tester.pumpAndSettle();
+    expect(find.text('Hi! Ask me where to find something or how to use the app.'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'where is my list?');
+    await tester.tap(find.byTooltip('Send'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('where is my list?'), findsOneWidget);
+    expect(find.text('Open the Shopping tab.'), findsOneWidget);
+    expect(find.text('Messages left today: 7'), findsOneWidget);
+  });
+
+  testWidgets('plus_required shows the locked card with a Molokheya+ button', (tester) async {
+    final transport = _Transport()
+      ..next = () async => throw const AssistantException(AssistantErrorCode.plusRequired);
+    await tester.pumpWidget(_app(transport: transport));
+    await tester.pump();
+    await tester.tap(_button('Ask Molokheya'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'what is my plan?');
+    await tester.tap(find.byTooltip('Send'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('That one is for Molokheya+'), findsOneWidget);
+    expect(find.text('See Molokheya+'), findsOneWidget);
+  });
+
+  testWidgets('the limit error is shown in words', (tester) async {
+    final transport = _Transport()
+      ..next = () async => throw const AssistantException(AssistantErrorCode.limitReached);
+    await tester.pumpWidget(_app(transport: transport));
+    await tester.pump();
+    await tester.tap(_button('Ask Molokheya'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'hi');
+    await tester.tap(find.byTooltip('Send'));
+    await tester.pumpAndSettle();
+    expect(find.text("You've used today's messages. Come back tomorrow."), findsOneWidget);
+  });
+
+  testWidgets('the Arabic panel lays out right to left with Arabic labels', (tester) async {
+    await tester.pumpWidget(_app(transport: _Transport(), locale: const Locale('ar')));
+    await tester.pump();
+    await tester.tap(_button('اسأل ملوخية'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('أهلاً! اسألني على أي حاجة في التطبيق وأنا أساعدك.'), findsOneWidget);
+    final direction = Directionality.of(tester.element(find.byType(TextField)));
+    expect(direction, TextDirection.rtl);
+  });
+
+  testWidgets('a free user is not invited to ask about their plan', (tester) async {
+    await tester.pumpWidget(_app(transport: _Transport(), plus: false));
+    await tester.pump();
+    await tester.tap(_button('Ask Molokheya'));
+    await tester.pumpAndSettle();
+    expect(find.text('Hi! Ask me where to find something or how to use the app.'), findsOneWidget);
+    expect(find.text('You can also ask about your plan, your meals and your calories.'), findsNothing);
+  });
+
+  testWidgets('a Plus user is told they can ask about their plan', (tester) async {
+    await tester.pumpWidget(_app(transport: _Transport(), plus: true));
+    await tester.pump();
+    await tester.tap(_button('Ask Molokheya'));
+    await tester.pumpAndSettle();
+    expect(find.text('You can also ask about your plan, your meals and your calories.'), findsOneWidget);
+  });
+
+  testWidgets('the panel header stays on screen with the keyboard open on a phone', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 336);
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(_app(transport: _Transport()));
+    await tester.pump();
+    await tester.tap(_button('Ask Molokheya'));
+    await tester.pumpAndSettle();
+
+    expect(tester.getTopLeft(find.text('Ask Molokheya')).dy, greaterThanOrEqualTo(0));
+    expect(tester.getTopLeft(find.byTooltip('Close')).dy, greaterThanOrEqualTo(0));
+  });
+
+  testWidgets('the panel closes from its close button', (tester) async {
+    await tester.pumpWidget(_app(transport: _Transport()));
+    await tester.pump();
+    await tester.tap(_button('Ask Molokheya'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Close'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byType(TextField), findsNothing);
+    expect(_button('Ask Molokheya'), findsOneWidget);
+  });
+}

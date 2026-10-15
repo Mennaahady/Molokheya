@@ -1868,4 +1868,61 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get subscriptionRenewalNoticeGoogle =>
       'الاشتراك بيتجدد تلقائيًا لحد ما تلغيه. الغيه قبل نهاية المدة بـ24 ساعة على الأقل من الاشتراكات في Google Play. الدفع بيتخصم من حساب Google Play.';
+
+  @override
+  String get assistantButtonLabel => 'اسأل ملوخية';
+
+  @override
+  String get assistantTitle => 'اسأل ملوخية';
+
+  @override
+  String get assistantHint => 'اسأل عن أي حاجة في التطبيق…';
+
+  @override
+  String get assistantSend => 'ابعت';
+
+  @override
+  String get assistantClose => 'اقفل';
+
+  @override
+  String get assistantThinking => 'بفكر…';
+
+  @override
+  String get assistantWelcome =>
+      'أهلاً! اسألني على أي حاجة في التطبيق وأنا أساعدك.';
+
+  @override
+  String get assistantWelcomePlus =>
+      'وتقدر كمان تسألني عن خطتك ووجباتك والسعرات.';
+
+  @override
+  String get assistantNotice =>
+      'الردود بتيجي من خدمة ذكاء اصطناعي. من فضلك متكتبش أي معلومات خاصة.';
+
+  @override
+  String assistantRemaining(int count) {
+    return 'الرسائل المتبقية النهارده: $count';
+  }
+
+  @override
+  String get assistantLimitReached => 'خلصت رسائل النهارده. ارجع بكرة.';
+
+  @override
+  String get assistantPlusRequiredTitle => 'ده في ملوخية+';
+
+  @override
+  String get assistantPlusRequiredBody =>
+      'الأسئلة عن خطتك ووجباتك والسعرات جزء من ملوخية+.';
+
+  @override
+  String get assistantSeePlus => 'شوف ملوخية+';
+
+  @override
+  String get assistantUnavailable => 'مش قادر أرد دلوقتي. جرب تاني بعد شوية.';
+
+  @override
+  String get assistantOffline => 'مفيش اتصال. اتأكد من النت وجرب تاني.';
+
+  @override
+  String get assistantBadRequest => 'معرفتش أقرا ده. جرب سؤال أقصر.';
 }

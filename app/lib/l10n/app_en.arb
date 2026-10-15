@@ -778,5 +778,28 @@
   "reminderTestTitle": "This is what a reminder looks like",
   "reminderTestBody": "You can turn each one on or off in Settings.",
   "subscriptionRenewalNoticeApple": "Renews automatically until you cancel. Cancel at least 24 hours before the period ends in your Apple ID settings. Payment is charged to your Apple ID.",
-  "subscriptionRenewalNoticeGoogle": "Renews automatically until you cancel. Cancel at least 24 hours before the period ends in Google Play, under Subscriptions. Payment is charged to your Google Play account."
+  "subscriptionRenewalNoticeGoogle": "Renews automatically until you cancel. Cancel at least 24 hours before the period ends in Google Play, under Subscriptions. Payment is charged to your Google Play account.",
+
+  "assistantButtonLabel": "Ask Molokheya",
+  "assistantTitle": "Ask Molokheya",
+  "assistantHint": "Ask about the app…",
+  "assistantSend": "Send",
+  "assistantClose": "Close",
+  "assistantThinking": "Thinking…",
+  "assistantWelcome": "Hi! Ask me where to find something or how to use the app.",
+  "assistantWelcomePlus": "You can also ask about your plan, your meals and your calories.",
+  "assistantNotice": "Answers come from an AI service. Please don't type anything private.",
+  "assistantRemaining": "Messages left today: {count}",
+  "@assistantRemaining": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "assistantLimitReached": "You've used today's messages. Come back tomorrow.",
+  "assistantPlusRequiredTitle": "That one is for Molokheya+",
+  "assistantPlusRequiredBody": "Questions about your plan, meals and calories are part of Molokheya+.",
+  "assistantSeePlus": "See Molokheya+",
+  "assistantUnavailable": "I can't answer right now. Try again in a moment.",
+  "assistantOffline": "No connection. Check your internet and try again.",
+  "assistantBadRequest": "I couldn't read that. Try a shorter question."
 }

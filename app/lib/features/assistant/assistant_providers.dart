@@ -1,0 +1,56 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/localization/locale_controller.dart';
+import '../../core/subscription/subscription_service.dart';
+import '../../data/repositories/meal_repository.dart';
+import '../../data/repositories/nutrition_profile_repository.dart';
+import '../../data/repositories/plan_repository.dart';
+import 'assistant_client.dart';
+import 'assistant_controller.dart';
+import 'assistant_snapshot.dart';
+
+/// Empty (the default) means the assistant is off: no button, no requests.
+/// Set at build time: `--dart-define=ASSISTANT_URL=https://...`.
+const String kAssistantUrl = String.fromEnvironment('ASSISTANT_URL');
+
+final assistantEnabledProvider = Provider<bool>((ref) => kAssistantUrl.isNotEmpty);
+
+/// Whether this account may ask about its plan. The server decides for real
+/// (it reads the entitlement itself); this only decides what the panel says.
+final assistantIsPlusProvider = Provider<bool>((ref) => ref.watch(isPremiumProvider));
+
+final assistantTransportProvider = Provider<AssistantTransport>((ref) {
+  return AssistantClient(
+    baseUrl: kAssistantUrl,
+    tokenProvider: ({required bool forceRefresh}) async =>
+        FirebaseAuth.instance.currentUser?.getIdToken(forceRefresh),
+  );
+});
+
+final assistantControllerProvider =
+    StateNotifierProvider<AssistantController, AssistantState>((ref) {
+  // Watching the uid makes a new controller (an empty conversation) when a
+  // different account signs in on the same device.
+  ref.watch(currentUserProvider.select((user) => user.valueOrNull?.uid));
+
+  return AssistantController(
+    transport: ref.watch(assistantTransportProvider),
+    locale: () => ref.read(localeControllerProvider)?.languageCode ?? 'en',
+    snapshot: () {
+      if (!ref.read(isPremiumProvider)) return null;
+      final plan = ref.read(weeklyPlanProvider).valueOrNull;
+      final meals = ref.read(mealsProvider).valueOrNull;
+      if (plan == null || meals == null) return null;
+      final profile = ref.read(nutritionProfileProvider).valueOrNull;
+      return buildAssistantSnapshot(
+        plan: plan,
+        mealsById: {for (final meal in meals) meal.id: meal},
+        targets: profile?.targets,
+        goalName: profile?.goal.name,
+        languageCode: ref.read(localeControllerProvider)?.languageCode ?? 'en',
+        now: DateTime.now(),
+      );
+    },
+  );
+});

@@ -1,0 +1,4 @@
+# Copy to .dev.vars (gitignored). Use the bot's own key from console.anthropic.com.
+ANTHROPIC_API_KEY=
+# Local web builds run on port 8766 (see memory molokheya-verify-app-locally).
+ALLOWED_ORIGINS=https://molokheyaapp.web.app,https://molokheya-app.com,http://localhost:8766

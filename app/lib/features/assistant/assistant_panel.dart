@@ -1,0 +1,269 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
+import 'assistant_client.dart';
+import 'assistant_controller.dart';
+import 'assistant_providers.dart';
+import 'assistant_text.dart';
+
+class AssistantPanel extends ConsumerStatefulWidget {
+  const AssistantPanel({super.key, required this.onClose, required this.onSeePlus});
+
+  final VoidCallback onClose;
+  final VoidCallback onSeePlus;
+
+  @override
+  ConsumerState<AssistantPanel> createState() => _AssistantPanelState();
+}
+
+class _AssistantPanelState extends ConsumerState<AssistantPanel> {
+  final _input = TextEditingController();
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _input.dispose();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  Future<void> _send() async {
+    final text = _input.text;
+    if (text.trim().isEmpty) return;
+    _input.clear();
+    final future = ref.read(assistantControllerProvider.notifier).send(text);
+    _scrollToEnd();
+    await future;
+    _scrollToEnd();
+  }
+
+  void _scrollToEnd() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scroll.hasClients) {
+        _scroll.animateTo(
+          _scroll.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 180),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
+  String _errorText(AppLocalizations l10n, AssistantErrorCode code) => switch (code) {
+        AssistantErrorCode.limitReached => l10n.assistantLimitReached,
+        AssistantErrorCode.network => l10n.assistantOffline,
+        AssistantErrorCode.badRequest => l10n.assistantBadRequest,
+        _ => l10n.assistantUnavailable,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final state = ref.watch(assistantControllerProvider);
+    final scheme = Theme.of(context).colorScheme;
+    final media = MediaQuery.of(context);
+    // The overlay sits above the Scaffold, so the keyboard does not shrink
+    // media.size. Leave room for it, or the header ends up off the top.
+    final available = media.size.height - media.viewInsets.bottom - media.padding.top - 24;
+    final height = math.max(220.0, math.min(math.min(media.size.height * 0.72, 560.0), available));
+    final isPlus = ref.watch(assistantIsPlusProvider);
+
+    return Material(
+      elevation: 12,
+      borderRadius: BorderRadius.circular(24),
+      clipBehavior: Clip.antiAlias,
+      color: scheme.surface,
+      child: SizedBox(
+        height: height,
+        child: Column(
+          children: [
+            Container(
+              decoration: const BoxDecoration(gradient: AppTheme.brandGradient),
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 4, 8),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.assistantTitle,
+                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 16),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: l10n.assistantClose,
+                    icon: const Icon(Icons.close, color: Colors.white),
+                    onPressed: widget.onClose,
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: ListView(
+                controller: _scroll,
+                padding: const EdgeInsets.all(12),
+                children: [
+                  if (state.messages.isEmpty) _welcome(l10n, scheme, isPlus: isPlus),
+                  for (final message in state.messages) _bubble(context, l10n, message),
+                  if (state.sending)
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: Text(l10n.assistantThinking,
+                            style: TextStyle(color: scheme.onSurface.withValues(alpha: 0.6))),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            if (state.used != null && state.limit != null)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    l10n.assistantRemaining(math.max(0, state.limit! - state.used!)),
+                    style: TextStyle(fontSize: 12, color: scheme.onSurface.withValues(alpha: 0.7)),
+                  ),
+                ),
+              ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  l10n.assistantNotice,
+                  style: TextStyle(fontSize: 11, color: scheme.onSurface.withValues(alpha: 0.7)),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _input,
+                      enabled: !state.sending,
+                      maxLength: 500,
+                      maxLines: 3,
+                      minLines: 1,
+                      textInputAction: TextInputAction.send,
+                      onSubmitted: (_) => _send(),
+                      decoration: InputDecoration(
+                        hintText: l10n.assistantHint,
+                        counterText: '',
+                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton.filled(
+                    tooltip: l10n.assistantSend,
+                    style: IconButton.styleFrom(backgroundColor: AppTheme.primaryGreen),
+                    onPressed: state.sending ? null : _send,
+                    icon: const Icon(Icons.send_rounded, color: Colors.white),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _welcome(AppLocalizations l10n, ColorScheme scheme, {required bool isPlus}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      child: Column(
+        children: [
+          Text(l10n.assistantWelcome, textAlign: TextAlign.center),
+          // Only a Plus user is invited to ask about their plan; a free user
+          // who read this line would ask and be refused.
+          if (isPlus) ...[
+            const SizedBox(height: 6),
+            Text(
+              l10n.assistantWelcomePlus,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: scheme.onSurface.withValues(alpha: 0.7)),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _bubble(BuildContext context, AppLocalizations l10n, AssistantMessage message) {
+    final scheme = Theme.of(context).colorScheme;
+    switch (message.kind) {
+      case AssistantMessageKind.user:
+        return _bubbleBox(
+          alignment: AlignmentDirectional.centerEnd,
+          color: AppTheme.primaryGreen,
+          child: Text(
+            message.text,
+            textDirection: textDirectionFor(message.text),
+            style: const TextStyle(color: Colors.white),
+          ),
+        );
+      case AssistantMessageKind.assistant:
+        return _bubbleBox(
+          alignment: AlignmentDirectional.centerStart,
+          color: scheme.surfaceContainerHighest,
+          child: Text(
+            message.text,
+            textDirection: textDirectionFor(message.text),
+            style: TextStyle(color: scheme.onSurface),
+          ),
+        );
+      case AssistantMessageKind.error:
+        return _bubbleBox(
+          alignment: AlignmentDirectional.centerStart,
+          color: scheme.surfaceContainerHighest,
+          child: Text(_errorText(l10n, message.errorCode!), style: TextStyle(color: scheme.onSurface)),
+        );
+      case AssistantMessageKind.plusRequired:
+        return _bubbleBox(
+          alignment: AlignmentDirectional.centerStart,
+          color: scheme.surfaceContainerHighest,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.assistantPlusRequiredTitle,
+                  style: TextStyle(fontWeight: FontWeight.w700, color: scheme.onSurface)),
+              const SizedBox(height: 4),
+              Text(l10n.assistantPlusRequiredBody, style: TextStyle(color: scheme.onSurface)),
+              const SizedBox(height: 8),
+              FilledButton(
+                style: FilledButton.styleFrom(backgroundColor: AppTheme.primaryGreen),
+                onPressed: widget.onSeePlus,
+                child: Text(l10n.assistantSeePlus),
+              ),
+            ],
+          ),
+        );
+    }
+  }
+
+  Widget _bubbleBox({
+    required AlignmentGeometry alignment,
+    required Color color,
+    required Widget child,
+  }) {
+    return Align(
+      alignment: alignment,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        constraints: const BoxConstraints(maxWidth: 300),
+        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(16)),
+        child: child,
+      ),
+    );
+  }
+}

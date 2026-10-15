@@ -1,0 +1,160 @@
+import type { ClaudeResult } from "./claude";
+import { INPUT, LIMITS } from "./config";
+import { cairoDayKey } from "./day";
+import { limitFor, type Tier } from "./limits";
+import type { ChatRequest, ErrorCode, Locale, Snapshot, Turn } from "./types";
+import type { UsageStore } from "./usage-store";
+
+export interface Deps {
+  allowedOrigins: string[];
+  verify(token: string): Promise<{ uid: string }>;
+  isPlus(uid: string, idToken: string): Promise<boolean>;
+  usage: UsageStore;
+  claude(args: {
+    tier: Tier;
+    locale: Locale;
+    history: Turn[];
+    message: string;
+    snapshot?: Snapshot;
+  }): Promise<ClaudeResult>;
+  now(): Date;
+}
+
+const FALLBACK: Record<Locale, string> = {
+  en: "Sorry, I can't help with that one. Try asking where something is or how to use a feature.",
+  ar: "آسف، مقدرش أساعد في ده. جرب تسأل عن مكان حاجة أو إزاي تستخدم ميزة.",
+};
+
+export function parseChatRequest(body: unknown): ChatRequest | null {
+  if (typeof body !== "object" || body === null) return null;
+  const b = body as Record<string, unknown>;
+  if (typeof b.message !== "string") return null;
+  const message = b.message.trim();
+  if (message.length === 0 || message.length > INPUT.maxMessageChars) return null;
+
+  const locale: Locale = b.locale === "ar" ? "ar" : "en";
+
+  const history: Turn[] = [];
+  const raw = Array.isArray(b.history) ? b.history : [];
+  for (const entry of raw.slice(-INPUT.maxHistoryTurns)) {
+    if (typeof entry !== "object" || entry === null) continue;
+    const { role, content } = entry as Record<string, unknown>;
+    if ((role !== "user" && role !== "assistant") || typeof content !== "string") continue;
+    const text = content.trim().slice(0, INPUT.maxMessageChars);
+    if (text.length === 0) continue;
+    history.push({ role, content: text });
+  }
+  while (history.length > 0 && history[0].role !== "user") history.shift();
+
+  let snapshot: Snapshot | undefined;
+  if (typeof b.snapshot === "object" && b.snapshot !== null) {
+    const size = JSON.stringify(b.snapshot).length;
+    if (size <= INPUT.maxSnapshotChars) snapshot = b.snapshot as Snapshot;
+  }
+
+  return { message, history, locale, snapshot };
+}
+
+function corsHeaders(origin: string | null, allowed: string[]): Record<string, string> | null {
+  if (origin === null) return {}; // native apps send no Origin
+  if (!allowed.includes(origin)) return null;
+  return {
+    "access-control-allow-origin": origin,
+    "access-control-allow-headers": "authorization, content-type",
+    "access-control-allow-methods": "POST, OPTIONS",
+    "access-control-max-age": "86400",
+    vary: "Origin",
+  };
+}
+
+function json(
+  status: number,
+  body: { error?: ErrorCode; [key: string]: unknown },
+  headers: Record<string, string>,
+): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...headers, "content-type": "application/json; charset=utf-8" },
+  });
+}
+
+export async function handleRequest(req: Request, deps: Deps): Promise<Response> {
+  const origin = req.headers.get("origin");
+  const cors = corsHeaders(origin, deps.allowedOrigins);
+  if (cors === null) return json(403, { error: "bad_request" }, {});
+
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+  if (new URL(req.url).pathname !== "/chat" || req.method !== "POST") {
+    return json(404, { error: "bad_request" }, cors);
+  }
+
+  const authorization = req.headers.get("authorization") ?? "";
+  const token = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
+  if (token === "") return json(401, { error: "unauthorized" }, cors);
+
+  let uid: string;
+  try {
+    uid = (await deps.verify(token)).uid;
+  } catch {
+    return json(401, { error: "unauthorized" }, cors);
+  }
+
+  let parsed: ChatRequest | null;
+  try {
+    parsed = parseChatRequest(await req.json());
+  } catch {
+    parsed = null;
+  }
+  if (parsed === null) return json(400, { error: "bad_request" }, cors);
+
+  let plus: boolean;
+  try {
+    plus = await deps.isPlus(uid, token);
+  } catch {
+    return json(503, { error: "unavailable" }, cors);
+  }
+  const tier: Tier = plus ? "plus" : "free";
+  const limit = limitFor(tier);
+
+  // Reserve before spending: the check and the increment are one atomic step,
+  // so a burst of parallel requests cannot all see room under the cap.
+  const day = cairoDayKey(deps.now());
+  const userScope = `u:${uid}`;
+
+  const globalSlot = await deps.usage.reserve("global", day, LIMITS.global);
+  if (!globalSlot.allowed) {
+    const used = await deps.usage.count(userScope, day);
+    return json(429, { error: "limit_reached", scope: "global", used, limit }, cors);
+  }
+  const userSlot = await deps.usage.reserve(userScope, day, limit);
+  if (!userSlot.allowed) {
+    await deps.usage.release("global", day);
+    return json(
+      429,
+      { error: "limit_reached", scope: "user", used: userSlot.count, limit },
+      cors,
+    );
+  }
+  const used = userSlot.count;
+
+  let result: ClaudeResult;
+  try {
+    result = await deps.claude({
+      tier,
+      locale: parsed.locale,
+      history: parsed.history,
+      message: parsed.message,
+      snapshot: plus ? parsed.snapshot : undefined,
+    });
+  } catch {
+    // A failed call costs the user nothing.
+    await Promise.all([deps.usage.release(userScope, day), deps.usage.release("global", day)]);
+    return json(503, { error: "unavailable" }, cors);
+  }
+
+  if (result.kind === "plus_required") {
+    return json(403, { error: "plus_required", used, limit }, cors);
+  }
+  const reply = result.kind === "reply" ? result.text : FALLBACK[parsed.locale];
+  return json(200, { reply, used, limit }, cors);
+}

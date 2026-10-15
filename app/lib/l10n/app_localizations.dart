@@ -3445,6 +3445,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Renews automatically until you cancel. Cancel at least 24 hours before the period ends in Google Play, under Subscriptions. Payment is charged to your Google Play account.'**
   String get subscriptionRenewalNoticeGoogle;
+
+  /// No description provided for @assistantButtonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Molokheya'**
+  String get assistantButtonLabel;
+
+  /// No description provided for @assistantTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Molokheya'**
+  String get assistantTitle;
+
+  /// No description provided for @assistantHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about the app…'**
+  String get assistantHint;
+
+  /// No description provided for @assistantSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get assistantSend;
+
+  /// No description provided for @assistantClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get assistantClose;
+
+  /// No description provided for @assistantThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking…'**
+  String get assistantThinking;
+
+  /// No description provided for @assistantWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi! Ask me where to find something or how to use the app.'**
+  String get assistantWelcome;
+
+  /// No description provided for @assistantWelcomePlus.
+  ///
+  /// In en, this message translates to:
+  /// **'You can also ask about your plan, your meals and your calories.'**
+  String get assistantWelcomePlus;
+
+  /// No description provided for @assistantNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers come from an AI service. Please don\'t type anything private.'**
+  String get assistantNotice;
+
+  /// No description provided for @assistantRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages left today: {count}'**
+  String assistantRemaining(int count);
+
+  /// No description provided for @assistantLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve used today\'s messages. Come back tomorrow.'**
+  String get assistantLimitReached;
+
+  /// No description provided for @assistantPlusRequiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'That one is for Molokheya+'**
+  String get assistantPlusRequiredTitle;
+
+  /// No description provided for @assistantPlusRequiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions about your plan, meals and calories are part of Molokheya+.'**
+  String get assistantPlusRequiredBody;
+
+  /// No description provided for @assistantSeePlus.
+  ///
+  /// In en, this message translates to:
+  /// **'See Molokheya+'**
+  String get assistantSeePlus;
+
+  /// No description provided for @assistantUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t answer right now. Try again in a moment.'**
+  String get assistantUnavailable;
+
+  /// No description provided for @assistantOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check your internet and try again.'**
+  String get assistantOffline;
+
+  /// No description provided for @assistantBadRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'I couldn\'t read that. Try a shorter question.'**
+  String get assistantBadRequest;
 }
 
 class _AppLocalizationsDelegate

@@ -9,6 +9,7 @@ import 'core/router/app_router.dart';
 import 'core/subscription/subscription_service.dart';
 import 'core/theme/app_theme.dart';
 import 'data/services/auth_service.dart';
+import 'features/assistant/assistant_overlay.dart';
 import 'features/auth/auth_gate_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'l10n/app_localizations.dart';
@@ -134,7 +135,8 @@ class _SignedInAppState extends ConsumerState<_SignedInApp> with WidgetsBindingO
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: _localizationsDelegates,
       routerConfig: appRouter,
-      builder: _dismissKeyboardOnTap,
+      builder: (context, child) =>
+          AssistantOverlay(child: _dismissKeyboardOnTap(context, child)),
     );
   }
 }

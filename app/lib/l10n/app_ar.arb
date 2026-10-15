@@ -679,5 +679,28 @@
   "reminderTestTitle": "كده بيبقى شكل التذكير",
   "reminderTestBody": "ممكن تشغّل أو توقّف كل تذكير من الإعدادات.",
   "subscriptionRenewalNoticeApple": "الاشتراك بيتجدد تلقائيًا لحد ما تلغيه. الغيه قبل نهاية المدة بـ24 ساعة على الأقل من إعدادات حساب Apple. الدفع بيتخصم من حساب Apple.",
-  "subscriptionRenewalNoticeGoogle": "الاشتراك بيتجدد تلقائيًا لحد ما تلغيه. الغيه قبل نهاية المدة بـ24 ساعة على الأقل من الاشتراكات في Google Play. الدفع بيتخصم من حساب Google Play."
+  "subscriptionRenewalNoticeGoogle": "الاشتراك بيتجدد تلقائيًا لحد ما تلغيه. الغيه قبل نهاية المدة بـ24 ساعة على الأقل من الاشتراكات في Google Play. الدفع بيتخصم من حساب Google Play.",
+
+  "assistantButtonLabel": "اسأل ملوخية",
+  "assistantTitle": "اسأل ملوخية",
+  "assistantHint": "اسأل عن أي حاجة في التطبيق…",
+  "assistantSend": "ابعت",
+  "assistantClose": "اقفل",
+  "assistantThinking": "بفكر…",
+  "assistantWelcome": "أهلاً! اسألني على أي حاجة في التطبيق وأنا أساعدك.",
+  "assistantWelcomePlus": "وتقدر كمان تسألني عن خطتك ووجباتك والسعرات.",
+  "assistantNotice": "الردود بتيجي من خدمة ذكاء اصطناعي. من فضلك متكتبش أي معلومات خاصة.",
+  "assistantRemaining": "الرسائل المتبقية النهارده: {count}",
+  "@assistantRemaining": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "assistantLimitReached": "خلصت رسائل النهارده. ارجع بكرة.",
+  "assistantPlusRequiredTitle": "ده في ملوخية+",
+  "assistantPlusRequiredBody": "الأسئلة عن خطتك ووجباتك والسعرات جزء من ملوخية+.",
+  "assistantSeePlus": "شوف ملوخية+",
+  "assistantUnavailable": "مش قادر أرد دلوقتي. جرب تاني بعد شوية.",
+  "assistantOffline": "مفيش اتصال. اتأكد من النت وجرب تاني.",
+  "assistantBadRequest": "معرفتش أقرا ده. جرب سؤال أقصر."
 }

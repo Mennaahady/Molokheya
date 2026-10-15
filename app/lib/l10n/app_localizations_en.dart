@@ -1888,4 +1888,65 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get subscriptionRenewalNoticeGoogle =>
       'Renews automatically until you cancel. Cancel at least 24 hours before the period ends in Google Play, under Subscriptions. Payment is charged to your Google Play account.';
+
+  @override
+  String get assistantButtonLabel => 'Ask Molokheya';
+
+  @override
+  String get assistantTitle => 'Ask Molokheya';
+
+  @override
+  String get assistantHint => 'Ask about the app…';
+
+  @override
+  String get assistantSend => 'Send';
+
+  @override
+  String get assistantClose => 'Close';
+
+  @override
+  String get assistantThinking => 'Thinking…';
+
+  @override
+  String get assistantWelcome =>
+      'Hi! Ask me where to find something or how to use the app.';
+
+  @override
+  String get assistantWelcomePlus =>
+      'You can also ask about your plan, your meals and your calories.';
+
+  @override
+  String get assistantNotice =>
+      'Answers come from an AI service. Please don\'t type anything private.';
+
+  @override
+  String assistantRemaining(int count) {
+    return 'Messages left today: $count';
+  }
+
+  @override
+  String get assistantLimitReached =>
+      'You\'ve used today\'s messages. Come back tomorrow.';
+
+  @override
+  String get assistantPlusRequiredTitle => 'That one is for Molokheya+';
+
+  @override
+  String get assistantPlusRequiredBody =>
+      'Questions about your plan, meals and calories are part of Molokheya+.';
+
+  @override
+  String get assistantSeePlus => 'See Molokheya+';
+
+  @override
+  String get assistantUnavailable =>
+      'I can\'t answer right now. Try again in a moment.';
+
+  @override
+  String get assistantOffline =>
+      'No connection. Check your internet and try again.';
+
+  @override
+  String get assistantBadRequest =>
+      'I couldn\'t read that. Try a shorter question.';
 }
