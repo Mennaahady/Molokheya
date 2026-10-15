@@ -513,7 +513,11 @@ class _ComparisonSection extends StatelessWidget {
       l10n.compareFavorites,
       l10n.compareShoppingList,
       l10n.compareBasicPlanner,
-      l10n.compareBasicNutrition,
+      // "Basic nutrition information" used to close this list. Free users
+      // see no nutrition at all: the recipe's section, the hub and the
+      // profile are all behind PremiumGuard, and the Play listing was
+      // corrected for the same claim on 2026-09-20. Found on a free-account
+      // TestFlight pass, 2026-10-15.
     ];
     final premiumRows = [
       l10n.comparePersonalizedProfile,

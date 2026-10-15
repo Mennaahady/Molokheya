@@ -65,7 +65,7 @@ Browse the full catalogue of Egyptian recipes by category
 Build your own weekly plan, day by day
 Turn that plan into one shopping list automatically
 Save the dishes you come back to
-See nutrition on every recipe
+See the cost of every recipe, per serving, before you shop
 Keep a log of what you actually cooked
 
 MOLOKHEYA+
