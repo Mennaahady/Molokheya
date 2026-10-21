@@ -66,6 +66,12 @@ IMPLAUSIBLE_SERVING_CALORIES = 1500
 # Same constants as app/test/tool_nutrition_data_quality.dart.
 PURE_FAT_CALORIE_SHARE = 0.85
 SUSPICIOUS_FAT_CALORIE_SHARE = 0.35
+# Healthy-eating limits per serving, used for the decisions list. Sodium is a
+# little under half the 2000 mg daily limit, so one dish does not use up the day.
+SODIUM_LIMIT_MG = 900
+SUGAR_LIMIT_G = 15
+SERVING_KCAL_LIMIT = 650
+SAT_FAT_LIMIT_G = 10
 # A frying bath is at least this heavy in one pot; a spoon of oil is not.
 FRYING_BATH_GRAMS = 150
 
@@ -416,6 +422,18 @@ def run(meals_path, ingredients_path):
             fat.append(f"{m['id']} ({' + '.join(fat_ids)} {round(fat_cal / total * 100)}%)")
     r.decision(f"Added fat above {round(SUSPICIOUS_FAT_CALORIE_SHARE * 100)}% of calories: "
                "is the fat eaten, or a frying medium?", fat)
+
+    # Healthy-eating limits per serving. Reported, not failed: a dessert may
+    # reasonably carry sugar and a feast dish more calories, but it should be a
+    # choice someone made.
+    def over(key, limit):
+        return [f"{m['id']} ({m['nutrition_per_serving'][key]:.0f})" for m in meals
+                if not bad_nutrition(m) and m["nutrition_per_serving"][key] > limit]
+
+    r.decision(f"Sodium above {SODIUM_LIMIT_MG} mg per serving", over("sodium_mg", SODIUM_LIMIT_MG))
+    r.decision(f"Sugars above {SUGAR_LIMIT_G} g per serving (fruit counts)", over("sugar_g", SUGAR_LIMIT_G))
+    r.decision(f"Calories above {SERVING_KCAL_LIMIT} per serving", over("calories", SERVING_KCAL_LIMIT))
+    r.decision(f"Saturated fat above {SAT_FAT_LIMIT_G} g per serving", over("sat_fat_g", SAT_FAT_LIMIT_G))
 
     weight_diffs = []
     for iid, (unit, grams) in sorted(price_doc_unit_weights().items()):

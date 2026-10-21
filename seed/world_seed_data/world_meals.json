@@ -301,7 +301,7 @@
       },
       {
         "ingredient_id": "olives",
-        "quantity": 60,
+        "quantity": 40,
         "unit": "g"
       },
       {
@@ -321,7 +321,7 @@
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1,
+        "quantity": 0.5,
         "unit": "tsp"
       }
     ],
@@ -422,7 +422,7 @@
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1.5,
+        "quantity": 1,
         "unit": "tsp"
       },
       {
@@ -543,7 +543,7 @@
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1.5,
+        "quantity": 1,
         "unit": "tsp"
       },
       {
@@ -619,7 +619,7 @@
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1,
+        "quantity": 0.75,
         "unit": "tsp"
       },
       {
@@ -654,7 +654,7 @@
       },
       {
         "ingredient_id": "mozzarella",
-        "quantity": 250,
+        "quantity": 200,
         "unit": "g"
       },
       {
@@ -735,17 +735,17 @@
       },
       {
         "ingredient_id": "mozzarella",
-        "quantity": 80,
+        "quantity": 60,
         "unit": "g"
       },
       {
         "ingredient_id": "vegetable_oil",
-        "quantity": 3,
+        "quantity": 2,
         "unit": "tbsp"
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1,
+        "quantity": 0.5,
         "unit": "tsp"
       },
       {
@@ -887,8 +887,8 @@
       },
       {
         "ingredient_id": "sugar",
-        "quantity": 0.75,
-        "unit": "cup"
+        "quantity": 6,
+        "unit": "tbsp"
       },
       {
         "ingredient_id": "eggs",
@@ -897,8 +897,8 @@
       },
       {
         "ingredient_id": "vegetable_oil",
-        "quantity": 0.5,
-        "unit": "cup"
+        "quantity": 6,
+        "unit": "tbsp"
       },
       {
         "ingredient_id": "baking_powder",
@@ -963,7 +963,7 @@
     "ingredients": [
       {
         "ingredient_id": "tortilla_wrap",
-        "quantity": 8,
+        "quantity": 6,
         "unit": "piece"
       },
       {
@@ -988,7 +988,7 @@
       },
       {
         "ingredient_id": "mozzarella",
-        "quantity": 150,
+        "quantity": 80,
         "unit": "g"
       },
       {
@@ -1008,12 +1008,12 @@
       },
       {
         "ingredient_id": "vegetable_oil",
-        "quantity": 2,
+        "quantity": 1,
         "unit": "tbsp"
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1,
+        "quantity": 0.25,
         "unit": "tsp"
       }
     ],
@@ -1074,7 +1074,7 @@
       },
       {
         "ingredient_id": "mozzarella",
-        "quantity": 150,
+        "quantity": 110,
         "unit": "g"
       },
       {
@@ -1084,7 +1084,7 @@
       },
       {
         "ingredient_id": "green_pepper",
-        "quantity": 1,
+        "quantity": 2,
         "unit": "piece"
       },
       {
@@ -1099,12 +1099,12 @@
       },
       {
         "ingredient_id": "vegetable_oil",
-        "quantity": 3,
+        "quantity": 2,
         "unit": "tbsp"
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1,
+        "quantity": 0.25,
         "unit": "tsp"
       }
     ],
@@ -1195,12 +1195,12 @@
       },
       {
         "ingredient_id": "vegetable_oil",
-        "quantity": 3,
+        "quantity": 2,
         "unit": "tbsp"
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1,
+        "quantity": 0.5,
         "unit": "tsp"
       }
     ],
@@ -1296,7 +1296,7 @@
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1.5,
+        "quantity": 1,
         "unit": "tsp"
       }
     ],
@@ -1338,8 +1338,8 @@
     "cuisine": "mexican",
     "name_ar": "تاكو اللحمة المفرومة",
     "name_en": "Beef Tacos",
-    "description_ar": "لحمة مفرومة متبلة في تورتيلا طرية مع خس وطماطم وصوص زبادي بالليمون.",
-    "description_en": "Spiced mince in soft tortillas with fresh lettuce, tomato and a lemony yogurt sauce.",
+    "description_ar": "لحمة مفرومة وفاصوليا متبلة في تورتيلا طرية مع خس وطماطم وصوص زبادي بالليمون.",
+    "description_en": "Spiced mince and beans in soft tortillas with fresh lettuce, tomato and a lemony yogurt sauce.",
     "category": "mainDish",
     "prep_time_min": 15,
     "cook_time_min": 20,
@@ -1347,13 +1347,18 @@
     "ingredients": [
       {
         "ingredient_id": "tortilla_wrap",
-        "quantity": 8,
+        "quantity": 6,
         "unit": "piece"
       },
       {
         "ingredient_id": "ground_beef",
-        "quantity": 250,
+        "quantity": 200,
         "unit": "g"
+      },
+      {
+        "ingredient_id": "kidney_beans_canned",
+        "quantity": 0.5,
+        "unit": "can"
       },
       {
         "ingredient_id": "onion",
@@ -1402,7 +1407,7 @@
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1,
+        "quantity": 0.5,
         "unit": "tsp"
       }
     ],
@@ -1419,8 +1424,8 @@
       },
       {
         "order": 3,
-        "text_ar": "أضف الكمون والبابريكا والملح وقلّب 3 دقائق.",
-        "text_en": "Add the cumin, paprika and salt and stir for 3 minutes."
+        "text_ar": "أضف الفاصوليا المصفّاة والكمون والبابريكا والملح، واهرس نصفها بالشوكة، وقلّب 3 دقائق.",
+        "text_en": "Add the drained beans, cumin, paprika and salt, mash half the beans with a fork, and stir for 3 minutes."
       },
       {
         "order": 4,
@@ -1453,7 +1458,7 @@
     "ingredients": [
       {
         "ingredient_id": "chicken_breast",
-        "quantity": 350,
+        "quantity": 300,
         "unit": "g"
       },
       {
@@ -1468,7 +1473,7 @@
       },
       {
         "ingredient_id": "tortilla_wrap",
-        "quantity": 8,
+        "quantity": 6,
         "unit": "piece"
       },
       {
@@ -1498,12 +1503,12 @@
       },
       {
         "ingredient_id": "vegetable_oil",
-        "quantity": 3,
+        "quantity": 2,
         "unit": "tbsp"
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1,
+        "quantity": 0.5,
         "unit": "tsp"
       }
     ],
@@ -1604,7 +1609,7 @@
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1.5,
+        "quantity": 0.75,
         "unit": "tsp"
       }
     ],
@@ -1660,7 +1665,7 @@
       },
       {
         "ingredient_id": "tortilla_wrap",
-        "quantity": 3,
+        "quantity": 2,
         "unit": "piece"
       },
       {
@@ -1710,7 +1715,7 @@
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1.5,
+        "quantity": 0.75,
         "unit": "tsp"
       }
     ],
@@ -1766,7 +1771,7 @@
       },
       {
         "ingredient_id": "butter",
-        "quantity": 30,
+        "quantity": 15,
         "unit": "g"
       },
       {
@@ -1776,7 +1781,7 @@
       },
       {
         "ingredient_id": "white_cheese",
-        "quantity": 80,
+        "quantity": 60,
         "unit": "g"
       },
       {
@@ -1857,7 +1862,7 @@
       },
       {
         "ingredient_id": "sugar",
-        "quantity": 5,
+        "quantity": 3,
         "unit": "tbsp"
       },
       {
@@ -1934,12 +1939,12 @@
       },
       {
         "ingredient_id": "carrot",
-        "quantity": 1,
+        "quantity": 2,
         "unit": "piece"
       },
       {
         "ingredient_id": "green_peas",
-        "quantity": 100,
+        "quantity": 150,
         "unit": "g"
       },
       {
@@ -2166,7 +2171,7 @@
       },
       {
         "ingredient_id": "soy_sauce",
-        "quantity": 3,
+        "quantity": 2,
         "unit": "tbsp"
       },
       {
@@ -2236,18 +2241,23 @@
         "unit": "g"
       },
       {
+        "ingredient_id": "carrot",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
         "ingredient_id": "rice",
         "quantity": 2,
         "unit": "cup"
       },
       {
         "ingredient_id": "soy_sauce",
-        "quantity": 4,
+        "quantity": 2,
         "unit": "tbsp"
       },
       {
         "ingredient_id": "sugar",
-        "quantity": 2,
+        "quantity": 1,
         "unit": "tbsp"
       },
       {
@@ -2277,7 +2287,7 @@
       },
       {
         "ingredient_id": "cucumber",
-        "quantity": 1,
+        "quantity": 2,
         "unit": "piece"
       },
       {
@@ -2294,8 +2304,8 @@
       },
       {
         "order": 2,
-        "text_ar": "قطّع الفراخ مكعبات متوسطة.",
-        "text_en": "Cut the chicken into medium cubes."
+        "text_ar": "قطّع الفراخ مكعبات متوسطة والجزر أعواداً رفيعة.",
+        "text_en": "Cut the chicken into medium cubes and the carrot into thin sticks."
       },
       {
         "order": 3,
@@ -2304,8 +2314,8 @@
       },
       {
         "order": 4,
-        "text_ar": "حمّر الفراخ في الزيت الساخن 6 دقائق حتى تنضج.",
-        "text_en": "Brown the chicken in hot oil for 6 minutes until cooked."
+        "text_ar": "حمّر الفراخ والجزر في الزيت الساخن 6 دقائق حتى تنضج الفراخ.",
+        "text_en": "Brown the chicken and carrot in hot oil for 6 minutes until the chicken is cooked."
       },
       {
         "order": 5,
@@ -2444,7 +2454,7 @@
       },
       {
         "ingredient_id": "carrot",
-        "quantity": 1,
+        "quantity": 2,
         "unit": "piece"
       },
       {
@@ -2464,7 +2474,7 @@
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1,
+        "quantity": 0.75,
         "unit": "tsp"
       }
     ],
@@ -2540,7 +2550,7 @@
       },
       {
         "ingredient_id": "carrot",
-        "quantity": 1,
+        "quantity": 2,
         "unit": "piece"
       },
       {
@@ -2550,7 +2560,7 @@
       },
       {
         "ingredient_id": "sugar",
-        "quantity": 3,
+        "quantity": 2,
         "unit": "tbsp"
       },
       {
@@ -2627,12 +2637,17 @@
     "ingredients": [
       {
         "ingredient_id": "beef_cubes",
-        "quantity": 250,
+        "quantity": 200,
         "unit": "g"
       },
       {
         "ingredient_id": "green_pepper",
         "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "carrot",
+        "quantity": 2,
         "unit": "piece"
       },
       {
@@ -2642,7 +2657,7 @@
       },
       {
         "ingredient_id": "soy_sauce",
-        "quantity": 3,
+        "quantity": 2,
         "unit": "tbsp"
       },
       {
@@ -2689,8 +2704,8 @@
       },
       {
         "order": 3,
-        "text_ar": "قطّع الفلفل والبصل شرائح عريضة.",
-        "text_en": "Cut the peppers and onions into wide strips."
+        "text_ar": "قطّع الفلفل والبصل والجزر شرائح عريضة.",
+        "text_en": "Cut the peppers, onions and carrots into wide strips."
       },
       {
         "order": 4,
@@ -2699,8 +2714,8 @@
       },
       {
         "order": 5,
-        "text_ar": "في نفس المقلاة قلّب الثوم والزنجبيل والبصل والفلفل 4 دقائق.",
-        "text_en": "In the same pan stir the garlic, ginger, onion and pepper for 4 minutes."
+        "text_ar": "في نفس المقلاة قلّب الثوم والزنجبيل والبصل والفلفل والجزر 4 دقائق.",
+        "text_en": "In the same pan stir the garlic, ginger, onion, pepper and carrot for 4 minutes."
       },
       {
         "order": 6,
@@ -2829,11 +2844,6 @@
         "unit": "cup"
       },
       {
-        "ingredient_id": "sugar",
-        "quantity": 2,
-        "unit": "tbsp"
-      },
-      {
         "ingredient_id": "eggs",
         "quantity": 1,
         "unit": "piece"
@@ -2873,8 +2883,8 @@
       },
       {
         "order": 2,
-        "text_ar": "أضف البيض واللبن والسكر وقلّب.",
-        "text_en": "Add the egg, milk and sugar and stir."
+        "text_ar": "أضف البيض واللبن وقلّب.",
+        "text_en": "Add the egg and milk and stir."
       },
       {
         "order": 3,
@@ -2942,7 +2952,7 @@
       },
       {
         "ingredient_id": "olive_oil",
-        "quantity": 3,
+        "quantity": 2,
         "unit": "tbsp"
       },
       {
@@ -3038,7 +3048,7 @@
       },
       {
         "ingredient_id": "olive_oil",
-        "quantity": 3,
+        "quantity": 2,
         "unit": "tbsp"
       },
       {
@@ -3104,7 +3114,7 @@
       },
       {
         "ingredient_id": "vegetable_oil",
-        "quantity": 4,
+        "quantity": 3,
         "unit": "tbsp"
       },
       {
@@ -3114,7 +3124,7 @@
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1.5,
+        "quantity": 1,
         "unit": "tsp"
       }
     ],
@@ -3195,7 +3205,7 @@
       },
       {
         "ingredient_id": "vegetable_oil",
-        "quantity": 4,
+        "quantity": 3,
         "unit": "tbsp"
       },
       {
@@ -3251,7 +3261,7 @@
       },
       {
         "ingredient_id": "bread_baladi",
-        "quantity": 3,
+        "quantity": 2,
         "unit": "piece"
       },
       {
@@ -3276,7 +3286,7 @@
       },
       {
         "ingredient_id": "vegetable_oil",
-        "quantity": 2,
+        "quantity": 1,
         "unit": "tbsp"
       },
       {
@@ -3291,7 +3301,7 @@
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1,
+        "quantity": 0.5,
         "unit": "tsp"
       }
     ],
@@ -3397,7 +3407,7 @@
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1.5,
+        "quantity": 1,
         "unit": "tsp"
       }
     ],
@@ -3463,7 +3473,7 @@
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1,
+        "quantity": 0.75,
         "unit": "tsp"
       },
       {
@@ -3568,13 +3578,18 @@
         "unit": "g"
       },
       {
+        "ingredient_id": "green_peas",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
         "ingredient_id": "vegetable_oil",
-        "quantity": 3,
+        "quantity": 2,
         "unit": "tbsp"
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1.5,
+        "quantity": 1,
         "unit": "tsp"
       }
     ],
@@ -3601,8 +3616,8 @@
       },
       {
         "order": 5,
-        "text_ar": "أعد الفراخ وأضف ثلاثة أكواب ماء ساخن.",
-        "text_en": "Return the chicken and add three cups of hot water."
+        "text_ar": "أعد الفراخ وأضف البسلة وثلاثة أكواب ماء ساخن.",
+        "text_en": "Return the chicken and add the peas and three cups of hot water."
       },
       {
         "order": 6,
@@ -3670,7 +3685,7 @@
       },
       {
         "ingredient_id": "salt",
-        "quantity": 1.5,
+        "quantity": 1,
         "unit": "tsp"
       }
     ],
@@ -3731,7 +3746,7 @@
       },
       {
         "ingredient_id": "sugar",
-        "quantity": 0.75,
+        "quantity": 0.5,
         "unit": "cup"
       },
       {
