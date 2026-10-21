@@ -1,118 +1,156 @@
-# World Kitchen: cheap non-Egyptian meals, kept apart from the Egyptian catalogue
+# International Kitchens: Italian, Mexican, Asian and Lebanese, kept apart from the Egyptian catalogue
 
-Proposed 2026-10-21, after Menna asked for "a section where they can cook
-meals that are not Egyptian: like Surprise me, for Asian, Italian, Mexican
-and American, with the same everything: cheap, from the cupboard, calorie
-calculated and addable to the personal plan". Ships in version 1.1, after
-1.0 is live on both stores. **Not approved yet.**
+Proposed 2026-10-21 from Menna's brief: "international kitchens and a dropdown
+that has the flags: Italian, Mexican, Asian, Lebanese. Make it all easy, almost
+everyone in Egypt makes them anyway. Ten recipes for each cuisine, and it can
+be an option in their plan if they pick a country." Ships in version 1.1,
+after 1.0 is live on both stores. **Decisions below were confirmed by Menna on
+2026-10-21. The dish list is waiting for her review.**
 
 ## Goal
 
-Let people cook familiar foreign dishes with the app's own machinery (cost
-per serving in EGP, what can I cook from my cupboard, Surprise me, calories,
-the weekly plan) without diluting what the app is: real Egyptian home cooking.
+Let people cook familiar foreign dishes with the app's own machinery (cost per
+serving in EGP, what can I cook from my cupboard, Surprise me, calories, the
+weekly plan) without diluting what the app is: real Egyptian home cooking.
 
-## The one finding that shapes everything
+## The finding that shapes everything
 
-Every screen reads the same `meals` collection through `mealsProvider`, and
-nothing filters by cuisine. Two consequences:
+Every screen reads one `meals` collection through `mealsProvider`, and nothing
+filters by cuisine. Foreign recipes added there would appear at once in the
+live 1.0 apps, including the build under App Review, and would break the store
+description. So the foreign recipes live in **their own collections** that 1.0
+never reads.
 
-1. **Adding foreign meals to `meals` would put them in the live 1.0 apps**,
-   including the build Apple is reviewing, on every screen, immediately. It
-   would break the store description ("not a global recipe app") for people
-   already using the app.
-2. In the new app it would mix cuisines into Home, the budget finder, the
-   roulette and the generated weekly plan.
+## Decisions
 
-So the foreign recipes live in **their own collections** that 1.0 never reads.
-
-## Decisions (defaults, for Menna to change)
-
-| Question | Default |
+| Question | Decision |
 |---|---|
-| Name | World Kitchen / مطابخ العالم |
-| Kitchens | Italian, Asian, Mexican, American |
-| First batch | 6 dishes per kitchen, 24 in all, each hand-checked |
-| Entry point | A card on Home under the budget finder, opening its own screen |
-| What it reuses | Surprise me, the budget finder, "what can I cook" from the cupboard |
-| Free or Plus | Everything free to browse and cook; calories and the personal plan keep today's Plus rules |
-| Generated weekly plan | Stays Egyptian only; a person adds a World dish to a day by hand |
+| Name | International Kitchens, المطابخ العالمية |
+| Kitchens | Italian, Mexican, Asian, Lebanese. American was dropped. |
+| Size | 10 dishes per kitchen, 40 in all, each hand-checked |
+| Picker | A dropdown with flags, Egypt first |
+| Flags | Egypt, Italy, Mexico and Lebanon have flags. Asian has none, so it uses a globe |
+| Free or Plus | Browsing and cooking are free. Calories and the personal plan follow today's Plus rules |
+| Weekly plan | Two ways in: pick a kitchen when adding a dish by hand, and for Plus choose kitchens for the generated plan |
 | Recipes | Written and checked by a person. Never AI-generated |
-| Pork and alcohol | None, ever. Every World recipe is halal-safe |
-| Release | Version 1.1, built on a branch, nothing pushed until approved |
+| Pork and alcohol | None in any recipe, so every dish is halal-safe |
+| Release | Version 1.1, built in a separate worktree, nothing pushed until approved |
+
+## The dropdown and where it appears
+
+1. **International Kitchens screen**, reached from a card on Home under the
+   budget finder. The dropdown picks one kitchen or "All". Under it: Surprise
+   me for that kitchen, a cupboard search and a budget search, all over the
+   chosen pool.
+2. **Add-a-meal sheet in the planner.** A kitchen dropdown, Egypt by default.
+   Picking Italy lists the Italian dishes to add to that day. Works for Free
+   and Plus, and the calories show wherever they show today.
+3. **Plan settings, Plus.** "Kitchens in my weekly plan": tick any of the four.
+   Egypt is always on and cannot be switched off.
+
+## How a chosen kitchen reaches the generated plan
+
+The generator already takes a list of meals and a map of weights, so it needs
+no change. The app passes it the Egyptian catalogue plus the chosen kitchens'
+dishes, and multiplies the weight of the chosen kitchens' dishes so they make
+up roughly a third of the week's picks. Egyptian dishes stay the majority.
+The choice is stored on the phone, in preferences. Changing it offers to
+regenerate the week, because a plan built before the change does not include
+the new dishes.
 
 ## Data
 
-- `world_meals`: same document shape as `meals`, plus `cuisine`
-  (`italian`, `asian`, `mexican`, `american`). Ids are permanent, as for meals.
-- `world_ingredients`: only the ingredients the Egyptian catalogue lacks
-  (about 25 to 30: soy sauce, ginger, noodles, tortillas' flour is already
-  there, oregano, canned corn and so on). Staples such as rice, onion, garlic,
-  chicken and tomato keep their existing ids and are shared.
-- Both carry the existing fields: nutrition per 100 g, allergen tags, price
-  in EGP per 100 g, source and review date. Nothing about prices or nutrition
-  is invented: nutrition from a reference table, prices from current Egyptian
-  shop prices, both dated, as the existing ingredients are.
-- `firestore.rules`: public read for the two new collections, no writes. This
-  is a production deploy of the rules, and is Menna's explicit step.
-- `seed_firestore.js` seeds both from new files under `seed/seed_data/`.
-  Running it against production is also Menna's explicit step.
-- `Meal.fromJson` reads `cuisine` and treats a missing one as `egyptian`, so
-  old and new documents both parse.
+- `world_meals`: the same shape as `meals`, plus `cuisine` (`italian`,
+  `mexican`, `asian`, `lebanese`). Ids are permanent.
+- `world_ingredients`: only what the Egyptian catalogue lacks, about 25 items,
+  listed below. Staples such as rice, onion, garlic, chicken, tomato, flour
+  and eggs keep their existing ids.
+- Every record carries nutrition per 100 g, allergen tags, a price in EGP per
+  100 g, and a source and review date, as the existing ones do. Nutrition
+  comes from a reference table and prices from current Egyptian shop prices,
+  both dated, and nothing is invented.
+- `Meal.fromJson` reads `cuisine` and treats a missing one as `egyptian`.
+- `firestore.rules`: public read for the two new collections, no writes. The
+  nutrition profile rule needs no change, since the chosen kitchens are kept
+  on the phone. Deploying the rules and running the seed are production steps
+  and are Menna's explicit go.
 
 ## App
 
-- `mealsProvider` keeps meaning "the Egyptian catalogue", so the 17 places
-  that browse, filter, generate and pick keep working unchanged.
-- New `worldMealsProvider` reads `world_meals`.
-- New `allMealsProvider` joins the two, and the places that **look a meal up
-  by id** switch to it: the planner and its totals, the shopping list, the
-  meal detail screen, favorites, history and progress. Without that, a World
-  dish added to the plan would vanish from it.
-- Ingredients are merged the same way, so cost, nutrition and the shopping
-  list work for both.
-- New screen `/world`: kitchen chips, Surprise me for the chosen kitchen with
-  the same price cap and category filters, a cupboard search and a budget
-  search over the World pool. These reuse the existing screens by giving
-  them a meal pool, with Egyptian as the default, so there is no second copy
-  of any of them.
-- Meal detail shows the kitchen as a small label. Nothing else changes there.
+- `mealsProvider` keeps meaning the Egyptian catalogue, so the 17 places that
+  browse, filter, generate and pick are unchanged.
+- New `worldMealsProvider`, and `allMealsProvider` joining the two. The places
+  that look a meal up by id switch to the joined one: the planner and its
+  totals, the shopping list, meal detail, favorites, history and progress.
+  Without that, a dish added to the plan would vanish from it.
+- Ingredients are merged the same way, so cost, nutrition and the shopping list
+  work for both catalogues.
+- The cupboard search and the budget finder take a meal pool, with the
+  Egyptian catalogue as the default, so there is no second copy of either.
+- Meal detail shows the kitchen and its flag as a small label.
+- The card on Home hides itself if the new collections cannot be read.
 
-## Content rules for the first 24
+## New ingredients, about 25
 
-- Cheap and cupboard-friendly: target a median under 35 EGP per serving and
-  none above 60, computed by the same cost engine as the Egyptian dishes.
+olive_oil, pasta_spaghetti, tuna_canned, mozzarella, oregano_dried,
+basil_dried, apple, banana, tortilla_wrap, kidney_beans_canned,
+sweet_corn_canned, paprika, cinnamon_ground, soy_sauce, ginger_fresh,
+egg_noodles, sesame_oil, spring_onion, mint_fresh, sumac, zaatar, turmeric,
+seven_spice, and a spring-roll wrapper if phyllo is too different.
+
+## The 40 dishes
+
+Egyptian dishes that already exist are not repeated: hummus, baba ghanoush,
+kofta, shawarma, shish tawook, lentil soup and milk pudding are skipped.
+
+**Italian.** Spaghetti aglio e olio; pasta pomodoro with basil; penne
+arrabbiata; spaghetti with tuna; pasta e fagioli; minestrone; margherita
+pizza from home dough; potato and onion frittata; tomato bruschetta; apple
+cake.
+
+**Mexican.** Bean and cheese burrito; chicken quesadilla; huevos rancheros;
+Mexican red rice; beef tacos; chicken fajitas; rice and bean bowl; chicken
+tortilla soup; corn cup; churros.
+
+**Asian.** Egg fried rice; chicken chow mein; vegetable stir-fry with rice;
+chicken teriyaki rice bowl; egg drop soup; chicken congee; sweet and sour
+chicken; beef and pepper stir-fry; vegetable spring rolls; banana fritters.
+
+**Lebanese.** Tabbouleh; fattoush; mujaddara; batata harra; chickpea fatteh;
+lahm bi ajeen; manakish zaatar; chicken and rice; lemon lentil and chard
+soup; sfouf turmeric cake.
+
+## Content rules
+
+- Cheap and cupboard-friendly: a median under 35 EGP per serving and none
+  above 60, computed by the same cost engine as the Egyptian dishes.
 - Made from things sold in ordinary Egyptian shops. A dish that needs a
   specialist ingredient is dropped, not stocked.
 - Bilingual names and steps, in the house dialect rules, no em dashes.
 - Nutrition computed from ingredients, with the existing plausibility gate on
-  frying fat, so a figure that cannot be right does not ship.
+  frying fat. Churros, spring rolls and banana fritters need a consumed
+  fraction for the frying oil, as ta'meya has.
 
 ## Failure modes
 
-- Collections empty or unreachable: the World card hides itself, nothing else
-  is affected.
-- An old plan references a World dish on a device that lacks the collection:
-  the day shows an unavailable dish, not a crash.
-- A dish with a missing ingredient price: shown as partial cost, as today.
+- Collections empty or unreachable: the card and the dropdown options hide
+  themselves, and nothing else is affected.
+- A saved plan that references a dish this device cannot load shows an
+  unavailable dish, not a crash.
+- A dish with a missing ingredient price shows a partial cost, as today.
 
 ## Testing
 
-- Unit: the join of the two catalogues, the lookup by id across both, the
-  cuisine default, and that the Egyptian pool never contains a World dish.
-- Data: a script that checks every World recipe for pork, alcohol, missing
-  prices and missing allergen tags before it can be seeded.
-- Device: the 1.0 app, pointed at the real project after seeding, must show
-  no change. That is the test that protects the live app.
+- Unit: the join of the catalogues, lookup by id across both, the cuisine
+  default, that the Egyptian pool never contains a foreign dish, and that
+  chosen kitchens raise the share of foreign dishes in a generated week.
+- Data: a script that checks every recipe for pork, alcohol, missing prices
+  and missing allergen tags before it can be seeded.
+- Device: the 1.0 app, pointed at the real project after seeding, must show no
+  change. That test protects the live app.
 
 ## Not in this change
 
-AI-generated recipes, user-made recipes, other cuisines, mixing World dishes
-into the generated plan, and any change to the store listing. The listing
-stays Egyptian first; one line mentioning World Kitchen can follow once it is
-live.
-
-## Open for Menna
-
-The name, the four kitchens, the size of the first batch, and whether a World
-dish may ever appear in the generated weekly plan.
+AI-generated recipes, user-made recipes, other cuisines, and any change to the
+store listing. The listing stays Egyptian first, and one line about
+International Kitchens can follow once it is live.
