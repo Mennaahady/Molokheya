@@ -1,0 +1,3801 @@
+[
+  {
+    "id": "spaghetti_aglio_e_olio",
+    "cuisine": "italian",
+    "name_ar": "سباجتي بالثوم وزيت الزيتون",
+    "name_en": "Spaghetti Aglio e Olio",
+    "description_ar": "تلات مكونات وبس: ثوم وزيت زيتون وشوية شطة. أرخص وأسرع عشا في روما، وفي بيتك كمان.",
+    "description_en": "Garlic, olive oil and a little chili: the cheapest dinner in Rome and in your kitchen.",
+    "category": "mainDish",
+    "prep_time_min": 10,
+    "cook_time_min": 15,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "pasta_spaghetti",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 6,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "olive_oil",
+        "quantity": 4,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "chili_flakes",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "parsley",
+        "quantity": 0.5,
+        "unit": "bunch"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "اغلي ماء كتير في حلة كبيرة وأضف الملح، ثم اسلق السباجتي حتى تصبح متماسكة قليلاً.",
+        "text_en": "Boil plenty of water in a large pot, add the salt, and cook the spaghetti until just firm."
+      },
+      {
+        "order": 2,
+        "text_ar": "قبل ما تصفيها، خذ كوب صغير من ماء السلق واحتفظ به.",
+        "text_en": "Before draining, scoop out a small cup of the cooking water and keep it."
+      },
+      {
+        "order": 3,
+        "text_ar": "قطّع الثوم شرائح رفيعة وسخّن زيت الزيتون على نار هادئة.",
+        "text_en": "Slice the garlic thinly and warm the olive oil over low heat."
+      },
+      {
+        "order": 4,
+        "text_ar": "أضف الثوم والشطة وحرّكهما دقيقة واحدة فقط حتى يصفر الثوم، ولا تتركه يحترق.",
+        "text_en": "Add the garlic and chili and stir for one minute only, until the garlic turns pale gold. Do not let it burn."
+      },
+      {
+        "order": 5,
+        "text_ar": "ضع السباجتي في المقلاة مع نصف كوب من ماء السلق وقلّب على النار حتى تتغطى بالصوص.",
+        "text_en": "Toss the spaghetti into the pan with half a cup of cooking water and stir over the heat until coated."
+      },
+      {
+        "order": 6,
+        "text_ar": "أضف البقدونس المفروم وقدّمها فوراً ساخنة.",
+        "text_en": "Add the chopped parsley and serve at once, hot."
+      }
+    ]
+  },
+  {
+    "id": "pasta_pomodoro",
+    "cuisine": "italian",
+    "name_ar": "مكرونة بصلصة الطماطم والريحان",
+    "name_en": "Pasta Pomodoro with Basil",
+    "description_ar": "صلصة طماطم طازجة مسبّكة على نار هادية لحد ما تحلى، على سباجتي سخنة.",
+    "description_en": "Fresh tomato sauce cooked down until sweet, over spaghetti.",
+    "category": "mainDish",
+    "prep_time_min": 10,
+    "cook_time_min": 30,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "pasta_spaghetti",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "tomato",
+        "quantity": 6,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "tomato_paste",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 3,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "olive_oil",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "basil_dried",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "sugar",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "black_pepper",
+        "quantity": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "قطّع الطماطم مكعبات صغيرة، واقطع البصل ناعماً واهرس الثوم.",
+        "text_en": "Dice the tomatoes small, chop the onion fine and crush the garlic."
+      },
+      {
+        "order": 2,
+        "text_ar": "سخّن الزيت في حلة وحمّر البصل حتى يذبل، ثم أضف الثوم نصف دقيقة.",
+        "text_en": "Heat the oil in a pot and cook the onion until soft, then add the garlic for half a minute."
+      },
+      {
+        "order": 3,
+        "text_ar": "أضف الطماطم ومعجون الطماطم والريحان والملح والفلفل والسكر.",
+        "text_en": "Add the tomatoes, tomato paste, basil, salt, pepper and sugar."
+      },
+      {
+        "order": 4,
+        "text_ar": "اتركها على نار هادية 20 دقيقة وقلّب من وقت لآخر حتى تثخن الصلصة.",
+        "text_en": "Simmer for 20 minutes, stirring now and then, until the sauce thickens."
+      },
+      {
+        "order": 5,
+        "text_ar": "اسلق السباجتي في ماء مملّح وصفّيها.",
+        "text_en": "Cook the spaghetti in salted water and drain it."
+      },
+      {
+        "order": 6,
+        "text_ar": "اخلط السباجتي بالصلصة وقطرة زيت الزيتون وقدّمها ساخنة.",
+        "text_en": "Toss the spaghetti with the sauce and the olive oil, and serve hot."
+      }
+    ]
+  },
+  {
+    "id": "pasta_arrabbiata",
+    "cuisine": "italian",
+    "name_ar": "مكرونة أرابياتا الحارة",
+    "name_en": "Pasta Arrabbiata",
+    "description_ar": "صلصة طماطم حراقة على أصولها، من اللي في المطبخ عندك.",
+    "description_en": "A tomato sauce with a real kick, made from the cupboard.",
+    "category": "mainDish",
+    "prep_time_min": 10,
+    "cook_time_min": 25,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "pasta_macaroni",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "tomato",
+        "quantity": 6,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "tomato_paste",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 4,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "chili_flakes",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "oregano_dried",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "parsley",
+        "quantity": 0.5,
+        "unit": "bunch"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "قطّع الطماطم مكعبات واهرس الثوم.",
+        "text_en": "Dice the tomatoes and crush the garlic."
+      },
+      {
+        "order": 2,
+        "text_ar": "سخّن الزيت وقلّب الثوم مع الشطة نصف دقيقة على نار متوسطة.",
+        "text_en": "Heat the oil and stir the garlic with the chili for half a minute over medium heat."
+      },
+      {
+        "order": 3,
+        "text_ar": "أضف الطماطم ومعجون الطماطم والأوريجانو والملح.",
+        "text_en": "Add the tomatoes, tomato paste, oregano and salt."
+      },
+      {
+        "order": 4,
+        "text_ar": "اتركها تسبك على نار هادية 20 دقيقة حتى تثخن.",
+        "text_en": "Simmer for 20 minutes until thick."
+      },
+      {
+        "order": 5,
+        "text_ar": "اسلق المكرونة في ماء مملّح وصفّيها.",
+        "text_en": "Cook the pasta in salted water and drain."
+      },
+      {
+        "order": 6,
+        "text_ar": "اخلطها بالصلصة ورشّ البقدونس المفروم فوقها.",
+        "text_en": "Mix it into the sauce and sprinkle the chopped parsley over the top."
+      }
+    ]
+  },
+  {
+    "id": "spaghetti_tuna",
+    "cuisine": "italian",
+    "name_ar": "سباجتي بالتونة والطماطم",
+    "name_en": "Spaghetti with Tuna",
+    "description_ar": "علبتين تونة وطماطم وزيتون، والعشا جاهز في 20 دقيقة.",
+    "description_en": "Two tins of tuna, tomatoes and olives, and dinner is done in 20 minutes.",
+    "category": "mainDish",
+    "prep_time_min": 10,
+    "cook_time_min": 20,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "pasta_spaghetti",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "tuna_canned",
+        "quantity": 2,
+        "unit": "can"
+      },
+      {
+        "ingredient_id": "tomato",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 3,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "olives",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "olive_oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "parsley",
+        "quantity": 1,
+        "unit": "bunch"
+      },
+      {
+        "ingredient_id": "chili_flakes",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "اسلق السباجتي في ماء مملّح وصفّيها واحتفظ بنصف كوب من ماء السلق.",
+        "text_en": "Cook the spaghetti in salted water and drain it, keeping half a cup of the water."
+      },
+      {
+        "order": 2,
+        "text_ar": "قطّع الطماطم مكعبات صغيرة والزيتون حلقات، واهرس الثوم.",
+        "text_en": "Dice the tomatoes small, slice the olives and crush the garlic."
+      },
+      {
+        "order": 3,
+        "text_ar": "سخّن زيت الزيتون وقلّب الثوم والشطة نصف دقيقة، ثم أضف الطماطم واتركها 8 دقائق.",
+        "text_en": "Warm the olive oil, stir the garlic and chili for half a minute, then add the tomatoes and cook 8 minutes."
+      },
+      {
+        "order": 4,
+        "text_ar": "صفّي التونة وفتّتها وأضفها مع الزيتون وقلّب دقيقتين.",
+        "text_en": "Drain and flake the tuna, add it with the olives and stir for two minutes."
+      },
+      {
+        "order": 5,
+        "text_ar": "ضع السباجتي في المقلاة مع القليل من ماء السلق وقلّب حتى تتغطى.",
+        "text_en": "Add the spaghetti to the pan with a little cooking water and toss until coated."
+      },
+      {
+        "order": 6,
+        "text_ar": "رشّ البقدونس المفروم وقدّمها.",
+        "text_en": "Scatter the chopped parsley and serve."
+      }
+    ]
+  },
+  {
+    "id": "pasta_e_fagioli",
+    "cuisine": "italian",
+    "name_ar": "شوربة المكرونة والفاصوليا",
+    "name_en": "Pasta e Fagioli",
+    "description_ar": "شوربة إيطالي تقيلة بالفاصوليا والمكرونة، بتشبّع العيلة بمصاريف قليلة.",
+    "description_en": "A thick Italian bean and pasta soup that feeds a family for very little.",
+    "category": "soupStew",
+    "prep_time_min": 15,
+    "cook_time_min": 60,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "white_beans_dried",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "pasta_macaroni",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "tomato",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "tomato_paste",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "carrot",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 3,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "olive_oil",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "oregano_dried",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "black_pepper",
+        "quantity": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "انقع الفاصوليا في ماء طوال الليل ثم صفّها.",
+        "text_en": "Soak the beans in water overnight, then drain them."
+      },
+      {
+        "order": 2,
+        "text_ar": "اسلق الفاصوليا في ماء جديد نحو 45 دقيقة حتى تطرى.",
+        "text_en": "Boil the beans in fresh water for about 45 minutes until tender."
+      },
+      {
+        "order": 3,
+        "text_ar": "في حلة تانية سخّن الزيت وحمّر البصل والجزر المفروم والثوم.",
+        "text_en": "In another pot heat the oil and cook the chopped onion, carrot and garlic."
+      },
+      {
+        "order": 4,
+        "text_ar": "أضف الطماطم المقطعة ومعجون الطماطم والأوريجانو واتركها 10 دقائق.",
+        "text_en": "Add the diced tomatoes, tomato paste and oregano and cook 10 minutes."
+      },
+      {
+        "order": 5,
+        "text_ar": "صبّ الفاصوليا مع ماء سلقها على الخضار وأضف الملح والفلفل.",
+        "text_en": "Pour in the beans with their cooking water, then add the salt and pepper."
+      },
+      {
+        "order": 6,
+        "text_ar": "أضف المكرونة واتركها تنضج 10 دقائق وقلّب حتى لا تلزق.",
+        "text_en": "Add the pasta and cook 10 minutes, stirring so it does not stick."
+      },
+      {
+        "order": 7,
+        "text_ar": "قدّم الشوربة ساخنة مع رشّة زيت زيتون.",
+        "text_en": "Serve hot with a drizzle of olive oil."
+      }
+    ]
+  },
+  {
+    "id": "minestrone",
+    "cuisine": "italian",
+    "name_ar": "شوربة المينستروني",
+    "name_en": "Minestrone",
+    "description_ar": "أي خضار في التلاجة، مسبّك في طبق شوربة كامل.",
+    "description_en": "Whatever vegetables are in the fridge, simmered into a full bowl.",
+    "category": "soupStew",
+    "prep_time_min": 15,
+    "cook_time_min": 40,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "potato",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "carrot",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "zucchini",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "green_beans",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "tomato",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 3,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "pasta_macaroni",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "white_beans_dried",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "olive_oil",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "oregano_dried",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "black_pepper",
+        "quantity": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "انقع الفاصوليا طوال الليل واسلقها حتى تطرى، ثم احتفظ بها مع ماء سلقها.",
+        "text_en": "Soak the beans overnight and boil them until tender, keeping them with their water."
+      },
+      {
+        "order": 2,
+        "text_ar": "قطّع البطاطس والجزر والكوسة مكعبات صغيرة، والفاصوليا الخضراء قطع قصيرة.",
+        "text_en": "Dice the potato, carrot and zucchini small and cut the green beans short."
+      },
+      {
+        "order": 3,
+        "text_ar": "سخّن الزيت وحمّر البصل والثوم المفروم.",
+        "text_en": "Heat the oil and cook the chopped onion and garlic."
+      },
+      {
+        "order": 4,
+        "text_ar": "أضف البطاطس والجزر والطماطم المقطعة والأوريجانو وقلّب 5 دقائق.",
+        "text_en": "Add the potato, carrot, diced tomatoes and oregano and stir for 5 minutes."
+      },
+      {
+        "order": 5,
+        "text_ar": "اسكب لترين من الماء مع الفاصوليا وماءها واتركها تغلي 20 دقيقة.",
+        "text_en": "Pour in two litres of water along with the beans and their liquid and simmer 20 minutes."
+      },
+      {
+        "order": 6,
+        "text_ar": "أضف الكوسة والفاصوليا الخضراء والمكرونة والملح والفلفل، واتركها 10 دقائق.",
+        "text_en": "Add the zucchini, green beans, pasta, salt and pepper, and cook 10 minutes."
+      },
+      {
+        "order": 7,
+        "text_ar": "قدّمها ساخنة مع رشّة زيت زيتون.",
+        "text_en": "Serve hot with a drizzle of olive oil."
+      }
+    ]
+  },
+  {
+    "id": "margherita_pizza",
+    "cuisine": "italian",
+    "name_ar": "بيتزا مارجريتا بعجينة البيت",
+    "name_en": "Margherita Pizza from Home Dough",
+    "description_ar": "عجينة بيتي حقيقية وصلصة طماطم سريعة وموتزاريلا: بيتزتين من الفرن.",
+    "description_en": "Real dough, a quick tomato sauce and mozzarella: two pizzas from the oven.",
+    "category": "mainDish",
+    "prep_time_min": 90,
+    "cook_time_min": 20,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "flour",
+        "quantity": 3,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "yeast",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "sugar",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "tomato",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "tomato_paste",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 2,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "oregano_dried",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "basil_dried",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "mozzarella",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "olive_oil",
+        "quantity": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "اخلط الدقيق والخميرة والسكر والملح، وأضف الزيت وكوباً من الماء الدافئ تدريجياً.",
+        "text_en": "Mix the flour, yeast, sugar and salt, then add the oil and a cup of warm water gradually."
+      },
+      {
+        "order": 2,
+        "text_ar": "اعجن العجينة 8 دقائق حتى تصبح ناعمة ولا تلزق، ثم غطّها واتركها ساعة لتتضاعف.",
+        "text_en": "Knead for 8 minutes until smooth and not sticky, then cover and rest for an hour until doubled."
+      },
+      {
+        "order": 3,
+        "text_ar": "اهرس الطماطم والثوم مع معجون الطماطم والأوريجانو والريحان وقليل من الملح لعمل الصلصة.",
+        "text_en": "Crush the tomatoes and garlic with the tomato paste, oregano, basil and a pinch of salt for the sauce."
+      },
+      {
+        "order": 4,
+        "text_ar": "سخّن الفرن على 230 درجة مئوية، وقسّم العجينة نصفين وافردها دائرتين رفيعتين.",
+        "text_en": "Heat the oven to 230 degrees Celsius, halve the dough and roll two thin rounds."
+      },
+      {
+        "order": 5,
+        "text_ar": "وزّع الصلصة على الدائرتين ثم الموتزاريلا.",
+        "text_en": "Spread the sauce over both rounds and top with the mozzarella."
+      },
+      {
+        "order": 6,
+        "text_ar": "اخبزهما 12 إلى 15 دقيقة حتى تذوب الجبنة وتحمرّ الحواف.",
+        "text_en": "Bake 12 to 15 minutes until the cheese melts and the edges brown."
+      },
+      {
+        "order": 7,
+        "text_ar": "رشّ زيت الزيتون وقطّعها وقدّمها فوراً.",
+        "text_en": "Drizzle the olive oil, slice and serve at once."
+      }
+    ]
+  },
+  {
+    "id": "potato_onion_frittata",
+    "cuisine": "italian",
+    "name_ar": "فريتاتا البطاطس والبصل",
+    "name_en": "Potato and Onion Frittata",
+    "description_ar": "أومليت إيطالي تخين بيخلص في الفرن، للفطار أو العشا.",
+    "description_en": "A thick Italian omelette that finishes in the oven, for breakfast or dinner.",
+    "category": "breakfast",
+    "prep_time_min": 10,
+    "cook_time_min": 25,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "eggs",
+        "quantity": 6,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "potato",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "parsley",
+        "quantity": 0.5,
+        "unit": "bunch"
+      },
+      {
+        "ingredient_id": "mozzarella",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "black_pepper",
+        "quantity": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "قشّر البطاطس واقطعها شرائح رفيعة جداً، وقطّع البصل حلقات.",
+        "text_en": "Peel the potatoes and slice them very thin, and cut the onion into rings."
+      },
+      {
+        "order": 2,
+        "text_ar": "سخّن الزيت في مقلاة تدخل الفرن وقلّب البطاطس والبصل على نار متوسطة 12 دقيقة حتى تطرى.",
+        "text_en": "Heat the oil in an oven-safe pan and cook the potato and onion over medium heat for 12 minutes until soft."
+      },
+      {
+        "order": 3,
+        "text_ar": "اخفق البيض مع الملح والفلفل والبقدونس المفروم.",
+        "text_en": "Beat the eggs with the salt, pepper and chopped parsley."
+      },
+      {
+        "order": 4,
+        "text_ar": "اسكب البيض على البطاطس ووزّع الموتزاريلا فوقه.",
+        "text_en": "Pour the eggs over the potatoes and scatter the mozzarella on top."
+      },
+      {
+        "order": 5,
+        "text_ar": "اتركها على النار 3 دقائق ثم ادخلها فرناً ساخناً 10 دقائق حتى تثبت وتحمرّ.",
+        "text_en": "Leave on the heat for 3 minutes, then bake in a hot oven for 10 minutes until set and golden."
+      },
+      {
+        "order": 6,
+        "text_ar": "قطّعها شرائح وقدّمها دافئة أو باردة.",
+        "text_en": "Cut into wedges and serve warm or cold."
+      }
+    ]
+  },
+  {
+    "id": "tomato_bruschetta",
+    "cuisine": "italian",
+    "name_ar": "بروشيتا الطماطم",
+    "name_en": "Tomato Bruschetta",
+    "description_ar": "عيش محمّص مقرمش مع طماطم طازجة وثوم وزيت زيتون.",
+    "description_en": "Crisp toasted bread, fresh tomato, garlic and olive oil.",
+    "category": "side",
+    "prep_time_min": 10,
+    "cook_time_min": 8,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "bread_baladi",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "tomato",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 2,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "basil_dried",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "olive_oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "black_pepper",
+        "quantity": 0.25,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "قطّع العيش مثلثات واحمّصها في الفرن 8 دقائق حتى تقرمش.",
+        "text_en": "Cut the bread into wedges and toast in the oven for 8 minutes until crisp."
+      },
+      {
+        "order": 2,
+        "text_ar": "افرك كل قطعة بفصّ ثوم مقشّر وهي ساخنة.",
+        "text_en": "Rub each piece with a peeled garlic clove while it is hot."
+      },
+      {
+        "order": 3,
+        "text_ar": "قطّع الطماطم مكعبات صغيرة جداً وصفّها من العصير الزائد.",
+        "text_en": "Dice the tomatoes very small and drain off the extra juice."
+      },
+      {
+        "order": 4,
+        "text_ar": "اخلطها بالريحان وزيت الزيتون والملح والفلفل.",
+        "text_en": "Mix with the basil, olive oil, salt and pepper."
+      },
+      {
+        "order": 5,
+        "text_ar": "ضع الخليط على العيش قبل التقديم مباشرة حتى لا يلين.",
+        "text_en": "Spoon it over the bread just before serving so it stays crisp."
+      }
+    ]
+  },
+  {
+    "id": "apple_cake",
+    "cuisine": "italian",
+    "name_ar": "كيكة التفاح بالقرفة",
+    "name_en": "Apple Cake",
+    "description_ar": "كيكة طرية بقطع التفاح والقرفة، من غير مضرب كهربا.",
+    "description_en": "A soft cake studded with apple and cinnamon, no mixer needed.",
+    "category": "dessert",
+    "prep_time_min": 15,
+    "cook_time_min": 40,
+    "servings_default": 8,
+    "ingredients": [
+      {
+        "ingredient_id": "apple",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "flour",
+        "quantity": 2,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "sugar",
+        "quantity": 0.75,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "eggs",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "baking_powder",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "cinnamon_ground",
+        "quantity": 1.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "milk",
+        "quantity": 0.5,
+        "unit": "cup"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "سخّن الفرن على 180 درجة مئوية ودهّن قالباً بالزيت.",
+        "text_en": "Heat the oven to 180 degrees Celsius and grease a cake tin."
+      },
+      {
+        "order": 2,
+        "text_ar": "قشّر التفاح وقطّعه مكعبات صغيرة وقلّبه مع نصف القرفة.",
+        "text_en": "Peel and dice the apples small and toss them with half the cinnamon."
+      },
+      {
+        "order": 3,
+        "text_ar": "اخفق البيض مع السكر حتى يصبح فاتحاً، ثم أضف الزيت واللبن.",
+        "text_en": "Whisk the eggs and sugar until pale, then add the oil and milk."
+      },
+      {
+        "order": 4,
+        "text_ar": "أضف الدقيق والبيكنج باودر وباقي القرفة وقلّب بملعقة حتى تتجانس العجينة.",
+        "text_en": "Fold in the flour, baking powder and the rest of the cinnamon until just combined."
+      },
+      {
+        "order": 5,
+        "text_ar": "أضف التفاح واسكب الخليط في القالب.",
+        "text_en": "Fold in the apple and pour the batter into the tin."
+      },
+      {
+        "order": 6,
+        "text_ar": "اخبزها 40 دقيقة حتى تنضج وتخرج السكينة جافة من الوسط.",
+        "text_en": "Bake 40 minutes until a knife comes out clean from the middle."
+      }
+    ]
+  },
+  {
+    "id": "bean_cheese_burrito",
+    "cuisine": "mexican",
+    "name_ar": "بوريتو الفاصوليا والجبنة",
+    "name_en": "Bean and Cheese Burrito",
+    "description_ar": "رز وفاصوليا وجبنة دايبة ملفوفين في تورتيلا سخنة.",
+    "description_en": "Rice, beans and melted cheese rolled in a warm tortilla.",
+    "category": "mainDish",
+    "prep_time_min": 15,
+    "cook_time_min": 20,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "tortilla_wrap",
+        "quantity": 8,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "kidney_beans_canned",
+        "quantity": 1,
+        "unit": "can"
+      },
+      {
+        "ingredient_id": "rice",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "tomato",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "mozzarella",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 2,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "cumin",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "paprika",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "اسلق الرز في كوبين من الماء مع رشة ملح حتى ينشف الماء.",
+        "text_en": "Cook the rice in two cups of water with a pinch of salt until the water is absorbed."
+      },
+      {
+        "order": 2,
+        "text_ar": "سخّن الزيت وحمّر البصل المفروم والثوم، ثم أضف الطماطم المقطعة.",
+        "text_en": "Heat the oil and cook the chopped onion and garlic, then add the diced tomatoes."
+      },
+      {
+        "order": 3,
+        "text_ar": "أضف الفاصوليا المصفّاة والكمون والبابريكا والملح، واهرس نصفها بالشوكة.",
+        "text_en": "Add the drained beans, cumin, paprika and salt, and mash half of them with a fork."
+      },
+      {
+        "order": 4,
+        "text_ar": "سخّن التورتيلا دقيقة في مقلاة جافة لتلين.",
+        "text_en": "Warm the tortillas for a minute in a dry pan until soft."
+      },
+      {
+        "order": 5,
+        "text_ar": "ضع في كل تورتيلا رز وفاصوليا وجبنة مبشورة، وثنِّ الجوانب ولفّها.",
+        "text_en": "Put rice, beans and grated cheese on each tortilla, fold the sides in and roll up."
+      },
+      {
+        "order": 6,
+        "text_ar": "حمّر اللفائف في المقلاة دقيقتين على كل جانب حتى تذوب الجبنة.",
+        "text_en": "Brown the rolls in the pan for two minutes a side until the cheese melts."
+      }
+    ]
+  },
+  {
+    "id": "chicken_quesadilla",
+    "cuisine": "mexican",
+    "name_ar": "كيساديلا الفراخ",
+    "name_en": "Chicken Quesadilla",
+    "description_ar": "تورتيلا مقرمشة مطوية بفراخ متبّلة وجبنة بتتمطّ.",
+    "description_en": "A crisp folded tortilla full of spiced chicken and stretchy cheese.",
+    "category": "mainDish",
+    "prep_time_min": 15,
+    "cook_time_min": 20,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "tortilla_wrap",
+        "quantity": 6,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "chicken_breast",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "mozzarella",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "green_pepper",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "paprika",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "cumin",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "قطّع الفراخ مكعبات صغيرة وتبّلها بالبابريكا والكمون والملح.",
+        "text_en": "Cut the chicken into small cubes and season with the paprika, cumin and salt."
+      },
+      {
+        "order": 2,
+        "text_ar": "سخّن ملعقة زيت وقلّب الفراخ حتى تنضج تماماً، ثم أخرجها.",
+        "text_en": "Heat a spoon of oil and cook the chicken through, then take it out."
+      },
+      {
+        "order": 3,
+        "text_ar": "في نفس المقلاة قلّب البصل والفلفل شرائح 5 دقائق.",
+        "text_en": "In the same pan cook the sliced onion and pepper for 5 minutes."
+      },
+      {
+        "order": 4,
+        "text_ar": "افرد تورتيلا، وضع على نصفها جبنة وفراخ وخضار وجبنة مرة أخرى، ثم اطوِها.",
+        "text_en": "Lay a tortilla flat, put cheese, chicken, vegetables and more cheese on half, then fold over."
+      },
+      {
+        "order": 5,
+        "text_ar": "حمّرها في مقلاة بقليل من الزيت دقيقتين على كل وجه حتى تقرمش.",
+        "text_en": "Brown in a pan with a little oil for two minutes a side until crisp."
+      },
+      {
+        "order": 6,
+        "text_ar": "قطّعها مثلثات وقدّمها ساخنة.",
+        "text_en": "Cut into wedges and serve hot."
+      }
+    ]
+  },
+  {
+    "id": "huevos_rancheros",
+    "cuisine": "mexican",
+    "name_ar": "بيض رانتشيروس",
+    "name_en": "Huevos Rancheros",
+    "description_ar": "بيض مقلي على تورتيلا مع صلصة طماطم حراقة: فطار بنكهة.",
+    "description_en": "Fried eggs on a tortilla with a hot tomato sauce: breakfast with a kick.",
+    "category": "breakfast",
+    "prep_time_min": 10,
+    "cook_time_min": 20,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "eggs",
+        "quantity": 8,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "tortilla_wrap",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "tomato",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "green_pepper",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 2,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "chili_flakes",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "cumin",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "سخّن ملعقة زيت وقلّب البصل والفلفل والثوم المفروم حتى يذبلوا.",
+        "text_en": "Heat a spoon of oil and cook the chopped onion, pepper and garlic until soft."
+      },
+      {
+        "order": 2,
+        "text_ar": "أضف الطماطم المبشورة والشطة والكمون والملح، واتركها 12 دقيقة حتى تثخن.",
+        "text_en": "Add the grated tomatoes, chili, cumin and salt and simmer 12 minutes until thick."
+      },
+      {
+        "order": 3,
+        "text_ar": "حمّر التورتيلا في مقلاة بقليل من الزيت حتى تقرمش قليلاً.",
+        "text_en": "Crisp the tortillas lightly in a pan with a little oil."
+      },
+      {
+        "order": 4,
+        "text_ar": "اقلِ البيض في مقلاة منفصلة بالطريقة التي يحبها كل واحد.",
+        "text_en": "Fry the eggs in a separate pan the way each person likes them."
+      },
+      {
+        "order": 5,
+        "text_ar": "ضع على كل تورتيلا بيضتين ثم اسكب الصلصة الحارة فوقها وقدّمها.",
+        "text_en": "Put two eggs on each tortilla, spoon the hot sauce over and serve."
+      }
+    ]
+  },
+  {
+    "id": "mexican_red_rice",
+    "cuisine": "mexican",
+    "name_ar": "رز مكسيكي أحمر",
+    "name_en": "Mexican Red Rice",
+    "description_ar": "رز متسوّي في الطماطم لحد ما كل حبة تبقى حمرا ومفلفلة.",
+    "description_en": "Rice cooked in tomato until every grain is red and fluffy.",
+    "category": "side",
+    "prep_time_min": 10,
+    "cook_time_min": 25,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "rice",
+        "quantity": 2,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "tomato",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 3,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "carrot",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "green_peas",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "tomato_paste",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "cumin",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "paprika",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "اهرس الطماطم والبصل والثوم في الخلاط مع معجون الطماطم حتى تصبح ناعمة.",
+        "text_en": "Blend the tomatoes, onion and garlic with the tomato paste until smooth."
+      },
+      {
+        "order": 2,
+        "text_ar": "اغسل الرز وصفّه، ثم حمّره في الزيت الساخن 3 دقائق حتى يتغير لونه.",
+        "text_en": "Rinse and drain the rice, then fry it in hot oil for 3 minutes until it turns pale gold."
+      },
+      {
+        "order": 3,
+        "text_ar": "أضف الخليط المهروس والكمون والبابريكا والملح، وقلّب دقيقة.",
+        "text_en": "Add the blended tomato mix, cumin, paprika and salt, and stir for a minute."
+      },
+      {
+        "order": 4,
+        "text_ar": "أضف الجزر مكعبات صغيرة والبسلة وثلاثة أكواب ماء ساخن.",
+        "text_en": "Add the diced carrot, the peas and three cups of hot water."
+      },
+      {
+        "order": 5,
+        "text_ar": "غطّها واتركها على نار هادية 18 دقيقة حتى ينشف الماء وينضج الرز.",
+        "text_en": "Cover and cook on low heat for 18 minutes until the water is gone and the rice is done."
+      },
+      {
+        "order": 6,
+        "text_ar": "قلّب بشوكة وقدّمه.",
+        "text_en": "Fluff with a fork and serve."
+      }
+    ]
+  },
+  {
+    "id": "beef_tacos",
+    "cuisine": "mexican",
+    "name_ar": "تاكو اللحمة المفرومة",
+    "name_en": "Beef Tacos",
+    "description_ar": "لحمة مفرومة متبلة في تورتيلا طرية مع خس وطماطم وصوص زبادي بالليمون.",
+    "description_en": "Spiced mince in soft tortillas with fresh lettuce, tomato and a lemony yogurt sauce.",
+    "category": "mainDish",
+    "prep_time_min": 15,
+    "cook_time_min": 20,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "tortilla_wrap",
+        "quantity": 8,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "ground_beef",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "tomato",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "lettuce",
+        "quantity": 0.5,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 2,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "cumin",
+        "quantity": 1.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "paprika",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "yogurt",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "lemon",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "سخّن الزيت وحمّر البصل المفروم والثوم.",
+        "text_en": "Heat the oil and cook the chopped onion and garlic."
+      },
+      {
+        "order": 2,
+        "text_ar": "أضف اللحمة المفرومة وفتّتها وقلّبها حتى يتغير لونها وينشف سائلها.",
+        "text_en": "Add the mince, break it up and cook until browned and the liquid has dried."
+      },
+      {
+        "order": 3,
+        "text_ar": "أضف الكمون والبابريكا والملح وقلّب 3 دقائق.",
+        "text_en": "Add the cumin, paprika and salt and stir for 3 minutes."
+      },
+      {
+        "order": 4,
+        "text_ar": "اخلط الزبادي مع عصير الليمون ورشة ملح لعمل الصوص.",
+        "text_en": "Stir the yogurt with the lemon juice and a pinch of salt for the sauce."
+      },
+      {
+        "order": 5,
+        "text_ar": "قطّع الخس شرائح رفيعة والطماطم مكعبات صغيرة.",
+        "text_en": "Shred the lettuce and dice the tomatoes small."
+      },
+      {
+        "order": 6,
+        "text_ar": "سخّن التورتيلا ثم احشيها باللحمة والخضار واسكب الصوص فوقها.",
+        "text_en": "Warm the tortillas, then fill with the meat and vegetables and spoon the sauce over."
+      }
+    ]
+  },
+  {
+    "id": "chicken_fajitas",
+    "cuisine": "mexican",
+    "name_ar": "فاهيتا الفراخ",
+    "name_en": "Chicken Fajitas",
+    "description_ar": "شرائح فراخ متبلة مع فلفل حلو بتتشوح في المقلاة.",
+    "description_en": "Strips of spiced chicken and sweet peppers that sizzle in the pan.",
+    "category": "mainDish",
+    "prep_time_min": 15,
+    "cook_time_min": 20,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "chicken_breast",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "green_pepper",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "tortilla_wrap",
+        "quantity": 8,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "paprika",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "cumin",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 3,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "lemon",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "yogurt",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "قطّع الفراخ شرائح طويلة وتبّلها بالبابريكا والكمون والثوم المهروس وعصير الليمون والملح.",
+        "text_en": "Slice the chicken in long strips and season with the paprika, cumin, crushed garlic, lemon juice and salt."
+      },
+      {
+        "order": 2,
+        "text_ar": "اتركها 15 دقيقة على الأقل لتتشرّب النكهة.",
+        "text_en": "Leave it at least 15 minutes to take on the flavour."
+      },
+      {
+        "order": 3,
+        "text_ar": "قطّع الفلفل والبصل شرائح عريضة.",
+        "text_en": "Cut the peppers and onions into wide strips."
+      },
+      {
+        "order": 4,
+        "text_ar": "سخّن مقلاة كبيرة جداً بالزيت، وقلّب الفراخ على نار عالية 7 دقائق حتى تنضج.",
+        "text_en": "Heat a very large pan with the oil and cook the chicken over high heat for 7 minutes until done."
+      },
+      {
+        "order": 5,
+        "text_ar": "أضف الفلفل والبصل وقلّب 5 دقائق حتى يطرى مع بقاء قرمشته.",
+        "text_en": "Add the peppers and onions and stir for 5 minutes until soft but still a little crisp."
+      },
+      {
+        "order": 6,
+        "text_ar": "قدّمها مع التورتيلا الساخنة والزبادي.",
+        "text_en": "Serve with warm tortillas and the yogurt."
+      }
+    ]
+  },
+  {
+    "id": "rice_bean_bowl",
+    "cuisine": "mexican",
+    "name_ar": "طبق الرز والفاصوليا والذرة",
+    "name_en": "Rice and Bean Bowl",
+    "description_ar": "رز متبّل عليه فاصوليا وذرة وطماطم وعصرة ليمون.",
+    "description_en": "Spiced rice topped with beans, corn, tomato and a squeeze of lemon.",
+    "category": "mainDish",
+    "prep_time_min": 10,
+    "cook_time_min": 25,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "rice",
+        "quantity": 1.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "kidney_beans_canned",
+        "quantity": 1,
+        "unit": "can"
+      },
+      {
+        "ingredient_id": "sweet_corn_canned",
+        "quantity": 1,
+        "unit": "can"
+      },
+      {
+        "ingredient_id": "tomato",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "lemon",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "coriander_fresh",
+        "quantity": 1,
+        "unit": "bunch"
+      },
+      {
+        "ingredient_id": "cumin",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "paprika",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "قلّب الرز المغسول في ملعقة زيت دقيقتين ثم أضف كوبين ونصف من الماء والملح.",
+        "text_en": "Stir the rinsed rice in a spoon of oil for two minutes, then add two and a half cups of water and the salt."
+      },
+      {
+        "order": 2,
+        "text_ar": "غطّه واتركه على نار هادية 18 دقيقة حتى ينضج.",
+        "text_en": "Cover and cook on low heat for 18 minutes until done."
+      },
+      {
+        "order": 3,
+        "text_ar": "حمّر نصف البصل المفروم في ملعقة زيت وأضف الفاصوليا المصفّاة والكمون والبابريكا.",
+        "text_en": "Cook half the chopped onion in a spoon of oil and add the drained beans, cumin and paprika."
+      },
+      {
+        "order": 4,
+        "text_ar": "اتركها 5 دقائق على نار هادية.",
+        "text_en": "Let it cook gently for 5 minutes."
+      },
+      {
+        "order": 5,
+        "text_ar": "قطّع الطماطم والبصل الباقي مكعبات صغيرة واخلطها بالذرة وعصير ليمونة وكزبرة مفرومة.",
+        "text_en": "Dice the tomatoes and the rest of the onion and mix with the corn, the juice of one lemon and chopped coriander."
+      },
+      {
+        "order": 6,
+        "text_ar": "وزّع الرز في الأطباق وضع الفاصوليا والسلطة فوقه وقدّم الليمون الباقي على الجنب.",
+        "text_en": "Divide the rice among bowls, top with the beans and the salad and serve the other lemon on the side."
+      }
+    ]
+  },
+  {
+    "id": "chicken_tortilla_soup",
+    "cuisine": "mexican",
+    "name_ar": "شوربة الفراخ بالتورتيلا",
+    "name_en": "Chicken Tortilla Soup",
+    "description_ar": "شوربة طماطم وكمون بفراخ مشدّدة وشرائح تورتيلا مقرمشة.",
+    "description_en": "A tomato and cumin broth with shredded chicken and crunchy tortilla strips.",
+    "category": "soupStew",
+    "prep_time_min": 15,
+    "cook_time_min": 35,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "chicken_breast",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "tortilla_wrap",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "tomato",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 4,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "sweet_corn_canned",
+        "quantity": 0.5,
+        "unit": "can"
+      },
+      {
+        "ingredient_id": "cumin",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "paprika",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "lemon",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "coriander_fresh",
+        "quantity": 0.5,
+        "unit": "bunch"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "سخّن ملعقة زيت وحمّر البصل والثوم المفروم.",
+        "text_en": "Heat a spoon of oil and cook the chopped onion and garlic."
+      },
+      {
+        "order": 2,
+        "text_ar": "أضف الطماطم المبشورة والكمون والبابريكا وقلّب 5 دقائق.",
+        "text_en": "Add the grated tomatoes, cumin and paprika and stir for 5 minutes."
+      },
+      {
+        "order": 3,
+        "text_ar": "أضف الفراخ وأربعة أكواب ماء والملح، واتركها تغلي 20 دقيقة.",
+        "text_en": "Add the chicken, four cups of water and the salt, and simmer 20 minutes."
+      },
+      {
+        "order": 4,
+        "text_ar": "أخرج الفراخ وفتّتها ثم أعدها للشوربة مع الذرة.",
+        "text_en": "Take out the chicken, shred it and return it to the soup with the corn."
+      },
+      {
+        "order": 5,
+        "text_ar": "قطّع التورتيلا شرائح وحمّرها في ملعقة زيت في الفرن أو المقلاة حتى تقرمش.",
+        "text_en": "Cut the tortillas in strips and crisp them with a spoon of oil in the oven or a pan."
+      },
+      {
+        "order": 6,
+        "text_ar": "قدّم الشوربة بعصرة ليمون وكزبرة مفرومة وشرائح التورتيلا فوقها.",
+        "text_en": "Serve with a squeeze of lemon, chopped coriander and the tortilla strips on top."
+      }
+    ]
+  },
+  {
+    "id": "mexican_corn_cup",
+    "cuisine": "mexican",
+    "name_ar": "كوب الذرة المكسيكي",
+    "name_en": "Mexican Corn Cup",
+    "description_ar": "ذرة سخنة بالزبدة مع زبادي وجبنة وشطة وليمون في كوب.",
+    "description_en": "Warm buttery corn with yogurt, cheese, chili and lemon, eaten from a cup.",
+    "category": "side",
+    "prep_time_min": 5,
+    "cook_time_min": 10,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "sweet_corn_canned",
+        "quantity": 2,
+        "unit": "can"
+      },
+      {
+        "ingredient_id": "butter",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "yogurt",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "white_cheese",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "lemon",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "chili_flakes",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "paprika",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "صفّي الذرة جيداً.",
+        "text_en": "Drain the corn well."
+      },
+      {
+        "order": 2,
+        "text_ar": "ذوّب الزبدة في مقلاة وحمّر الذرة 6 دقائق على نار عالية حتى تأخذ لوناً ذهبياً.",
+        "text_en": "Melt the butter in a pan and brown the corn over high heat for 6 minutes until golden."
+      },
+      {
+        "order": 3,
+        "text_ar": "وزّع الذرة في أكواب.",
+        "text_en": "Spoon the corn into cups."
+      },
+      {
+        "order": 4,
+        "text_ar": "فوق كل كوب ضع ملعقة زبادي وجبنة بيضاء مفتتة.",
+        "text_en": "Top each cup with a spoon of yogurt and crumbled white cheese."
+      },
+      {
+        "order": 5,
+        "text_ar": "رشّ الشطة والبابريكا والملح وعصرة ليمون وقدّمها فوراً.",
+        "text_en": "Sprinkle the chili, paprika and salt, squeeze lemon over and serve at once."
+      }
+    ]
+  },
+  {
+    "id": "churros",
+    "cuisine": "mexican",
+    "name_ar": "تشوروس بالقرفة",
+    "name_en": "Churros",
+    "description_ar": "أصابع عجين مقلية مقرمشة متغطية بسكر وقرفة.",
+    "description_en": "Crisp fried dough sticks rolled in cinnamon sugar.",
+    "category": "dessert",
+    "prep_time_min": 15,
+    "cook_time_min": 20,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "flour",
+        "quantity": 1.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "butter",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "eggs",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "sugar",
+        "quantity": 5,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "cinnamon_ground",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 1.5,
+        "unit": "cup",
+        "consumed_fraction": 0.1
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "اغلِ كوباً من الماء مع الزبدة والملح وملعقة سكر.",
+        "text_en": "Bring a cup of water to the boil with the butter, salt and a spoon of sugar."
+      },
+      {
+        "order": 2,
+        "text_ar": "اسكب الدقيق دفعة واحدة وقلّب بقوة حتى تتكون كرة عجين ناعمة.",
+        "text_en": "Tip in the flour all at once and stir hard until a smooth ball of dough forms."
+      },
+      {
+        "order": 3,
+        "text_ar": "اتركها تبرد 5 دقائق ثم أضف البيض واحدة تلو الأخرى وقلّب حتى تتماسك العجينة.",
+        "text_en": "Cool for 5 minutes, then beat in the eggs one at a time until the dough is glossy."
+      },
+      {
+        "order": 4,
+        "text_ar": "املأ كيس تزيين بالعجينة وشكّل أصابع بطول 10 سنتيمتر.",
+        "text_en": "Fill a piping bag with the dough and pipe sticks about 10 centimetres long."
+      },
+      {
+        "order": 5,
+        "text_ar": "سخّن الزيت جيداً واقلِ الأصابع على دفعات حتى تصبح ذهبية، ثم صفّها على ورق مطبخ.",
+        "text_en": "Heat the oil well and fry the sticks in batches until golden, then drain on paper."
+      },
+      {
+        "order": 6,
+        "text_ar": "اخلط باقي السكر مع القرفة وقلّب فيه الأصابع وهي ساخنة.",
+        "text_en": "Mix the rest of the sugar with the cinnamon and roll the hot sticks in it."
+      }
+    ]
+  },
+  {
+    "id": "egg_fried_rice",
+    "cuisine": "asian",
+    "name_ar": "رز مقلي بالبيض",
+    "name_en": "Egg Fried Rice",
+    "description_ar": "رز بايت وبيض مقلّب وخضار، متشوّحين في صلصة الصويا.",
+    "description_en": "Day-old rice, scrambled egg and vegetables, tossed in soy sauce.",
+    "category": "mainDish",
+    "prep_time_min": 10,
+    "cook_time_min": 15,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "rice",
+        "quantity": 2,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "eggs",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "carrot",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "green_peas",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 2,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "soy_sauce",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "sesame_oil",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "black_pepper",
+        "quantity": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "اسلق الرز وافرده على صينية ليبرد، والأفضل أن يكون من اليوم السابق.",
+        "text_en": "Cook the rice and spread it on a tray to cool, ideally the day before."
+      },
+      {
+        "order": 2,
+        "text_ar": "قطّع الجزر مكعبات صغيرة جداً والبصل ناعماً واهرس الثوم.",
+        "text_en": "Dice the carrot very small, chop the onion fine and crush the garlic."
+      },
+      {
+        "order": 3,
+        "text_ar": "سخّن ملعقتين زيت في مقلاة كبيرة واقلِ البيض المخفوق ثم فتّته وأخرجه.",
+        "text_en": "Heat two spoons of oil in a large pan, scramble the beaten eggs, break them up and take them out."
+      },
+      {
+        "order": 4,
+        "text_ar": "في نفس المقلاة قلّب البصل والثوم والجزر والبسلة على نار عالية 4 دقائق.",
+        "text_en": "In the same pan stir the onion, garlic, carrot and peas over high heat for 4 minutes."
+      },
+      {
+        "order": 5,
+        "text_ar": "أضف الرز وقلّبه بقوة 3 دقائق حتى يسخن ويفلفل.",
+        "text_en": "Add the rice and toss hard for 3 minutes until hot and loose."
+      },
+      {
+        "order": 6,
+        "text_ar": "أضف الصويا والفلفل والبيض وزيت السمسم، وقلّب دقيقة وقدّمه.",
+        "text_en": "Add the soy sauce, pepper, egg and sesame oil, toss for a minute and serve."
+      }
+    ]
+  },
+  {
+    "id": "chicken_chow_mein",
+    "cuisine": "asian",
+    "name_ar": "تشاو مين بالفراخ",
+    "name_en": "Chicken Chow Mein",
+    "description_ar": "نودلز مشوحة بالفراخ والخضار المقرمشة، بسباجتي عادية.",
+    "description_en": "Noodle-style stir-fry with chicken and crunchy vegetables, made with ordinary spaghetti.",
+    "category": "mainDish",
+    "prep_time_min": 15,
+    "cook_time_min": 20,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "pasta_spaghetti",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "chicken_breast",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "cabbage",
+        "quantity": 0.25,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "carrot",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 3,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "ginger_fresh",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "soy_sauce",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "sesame_oil",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "black_pepper",
+        "quantity": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "اسلق السباجتي حتى تنضج وصفّها وقلّبها بملعقة من الزيت حتى لا تلزق.",
+        "text_en": "Cook the spaghetti, drain it and toss with a spoon of oil so it does not stick."
+      },
+      {
+        "order": 2,
+        "text_ar": "قطّع الفراخ شرائح رفيعة والجزر أعواداً والكرنب شرائح والبصل حلقات.",
+        "text_en": "Slice the chicken thin, cut the carrot in sticks, shred the cabbage and slice the onion."
+      },
+      {
+        "order": 3,
+        "text_ar": "سخّن ملعقة زيت وقلّب الفراخ على نار عالية 5 دقائق حتى تنضج، ثم أخرجها.",
+        "text_en": "Heat a spoon of oil and cook the chicken over high heat for 5 minutes, then take it out."
+      },
+      {
+        "order": 4,
+        "text_ar": "سخّن باقي الزيت وقلّب الثوم والزنجبيل المبشور والبصل والجزر والكرنب 5 دقائق.",
+        "text_en": "Heat the rest of the oil and stir the garlic, grated ginger, onion, carrot and cabbage for 5 minutes."
+      },
+      {
+        "order": 5,
+        "text_ar": "أضف السباجتي والفراخ والصويا والفلفل وقلّب جيداً 3 دقائق.",
+        "text_en": "Add the spaghetti, chicken, soy sauce and pepper and toss well for 3 minutes."
+      },
+      {
+        "order": 6,
+        "text_ar": "رشّ زيت السمسم وقدّمها ساخنة.",
+        "text_en": "Drizzle the sesame oil and serve hot."
+      }
+    ]
+  },
+  {
+    "id": "vegetable_stir_fry_rice",
+    "cuisine": "asian",
+    "name_ar": "خضار مشوّح بالرز",
+    "name_en": "Vegetable Stir-fry with Rice",
+    "description_ar": "خضار سريعة ولامعة في صوص زنجبيل وصويا، فوق رز أبيض.",
+    "description_en": "Quick glossy vegetables in a ginger soy sauce, served over plain rice.",
+    "category": "mainDish",
+    "prep_time_min": 15,
+    "cook_time_min": 20,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "rice",
+        "quantity": 2,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "carrot",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "cabbage",
+        "quantity": 0.25,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "green_pepper",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "zucchini",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "green_beans",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 3,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "ginger_fresh",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "soy_sauce",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "cornstarch",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "sesame_oil",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "اسلق الرز وأبقه دافئاً.",
+        "text_en": "Cook the rice and keep it warm."
+      },
+      {
+        "order": 2,
+        "text_ar": "قطّع كل الخضار شرائح متساوية حتى تنضج معاً.",
+        "text_en": "Cut all the vegetables into even strips so they cook together."
+      },
+      {
+        "order": 3,
+        "text_ar": "اخلط الصويا والنشا وربع كوب ماء لعمل الصوص.",
+        "text_en": "Stir the soy sauce, cornstarch and a quarter cup of water into a sauce."
+      },
+      {
+        "order": 4,
+        "text_ar": "سخّن الزيت في مقلاة كبيرة على نار عالية وقلّب الثوم والزنجبيل 20 ثانية.",
+        "text_en": "Heat the oil in a large pan over high heat and stir the garlic and ginger for 20 seconds."
+      },
+      {
+        "order": 5,
+        "text_ar": "أضف الجزر والفاصوليا والبصل أولاً 3 دقائق، ثم باقي الخضار 3 دقائق أخرى.",
+        "text_en": "Add the carrot, beans and onion first for 3 minutes, then the other vegetables for 3 more."
+      },
+      {
+        "order": 6,
+        "text_ar": "اسكب الصوص وقلّب دقيقة حتى يلمع، ثم رشّ زيت السمسم وقدّمه فوق الرز.",
+        "text_en": "Pour in the sauce and toss for a minute until glossy, then drizzle the sesame oil and serve over the rice."
+      }
+    ]
+  },
+  {
+    "id": "chicken_teriyaki_bowl",
+    "cuisine": "asian",
+    "name_ar": "طبق التيرياكي بالفراخ",
+    "name_en": "Chicken Teriyaki Rice Bowl",
+    "description_ar": "فراخ مغطاة بصوص صويا حلو ومالح فوق رز مع خيار.",
+    "description_en": "Chicken glazed in a sweet and salty soy sauce over rice with cucumber.",
+    "category": "mainDish",
+    "prep_time_min": 15,
+    "cook_time_min": 20,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "chicken_breast",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "rice",
+        "quantity": 2,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "soy_sauce",
+        "quantity": 4,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "sugar",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "honey",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "ginger_fresh",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 3,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "cornstarch",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "sesame_seeds",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "cucumber",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "اسلق الرز وأبقه دافئاً.",
+        "text_en": "Cook the rice and keep it warm."
+      },
+      {
+        "order": 2,
+        "text_ar": "قطّع الفراخ مكعبات متوسطة.",
+        "text_en": "Cut the chicken into medium cubes."
+      },
+      {
+        "order": 3,
+        "text_ar": "اخلط الصويا والسكر والعسل والزنجبيل المبشور والثوم المهروس والنشا مع نصف كوب ماء.",
+        "text_en": "Stir the soy sauce, sugar, honey, grated ginger, crushed garlic and cornstarch with half a cup of water."
+      },
+      {
+        "order": 4,
+        "text_ar": "حمّر الفراخ في الزيت الساخن 6 دقائق حتى تنضج.",
+        "text_en": "Brown the chicken in hot oil for 6 minutes until cooked."
+      },
+      {
+        "order": 5,
+        "text_ar": "اسكب الصوص وقلّب 3 دقائق حتى يثخن ويغطي الفراخ.",
+        "text_en": "Pour in the sauce and stir for 3 minutes until it thickens and coats the chicken."
+      },
+      {
+        "order": 6,
+        "text_ar": "وزّع الرز في الأطباق وضع الفراخ فوقه مع شرائح الخيار ورشّة سمسم.",
+        "text_en": "Divide the rice among bowls, top with the chicken, cucumber slices and a sprinkle of sesame."
+      }
+    ]
+  },
+  {
+    "id": "egg_drop_soup",
+    "cuisine": "asian",
+    "name_ar": "شوربة البيض الصينية",
+    "name_en": "Egg Drop Soup",
+    "description_ar": "شرايط بيض ناعمة في مرق خفيف بالزنجبيل والصويا، جاهزة في 20 دقيقة.",
+    "description_en": "Silky ribbons of egg in a light ginger and soy broth, ready in 20 minutes.",
+    "category": "soupStew",
+    "prep_time_min": 5,
+    "cook_time_min": 20,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "eggs",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "chicken_breast",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "soy_sauce",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "ginger_fresh",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "cornstarch",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "sesame_oil",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "black_pepper",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "اغلِ ستة أكواب ماء مع قطعة الفراخ والبصل المقطع والزنجبيل 15 دقيقة لعمل مرق.",
+        "text_en": "Boil six cups of water with the chicken, sliced onion and ginger for 15 minutes to make a broth."
+      },
+      {
+        "order": 2,
+        "text_ar": "أخرج الفراخ وفتّتها وصفِّ المرق.",
+        "text_en": "Take out the chicken, shred it and strain the broth."
+      },
+      {
+        "order": 3,
+        "text_ar": "أعد المرق على النار وأضف الصويا والملح والفلفل والفراخ المفتتة.",
+        "text_en": "Return the broth to the heat and add the soy sauce, salt, pepper and shredded chicken."
+      },
+      {
+        "order": 4,
+        "text_ar": "ذوّب النشا في نصف كوب ماء بارد وصبّه في المرق وهو يغلي وقلّب حتى يثخن قليلاً.",
+        "text_en": "Dissolve the cornstarch in half a cup of cold water and pour it into the boiling broth, stirring until slightly thick."
+      },
+      {
+        "order": 5,
+        "text_ar": "اخفق البيض وصبّه ببطء على شكل خيط في الشوربة مع التقليب الهادئ.",
+        "text_en": "Beat the eggs and pour them in a thin stream into the soup while stirring gently."
+      },
+      {
+        "order": 6,
+        "text_ar": "أطفئ النار ورشّ زيت السمسم وقدّمها ساخنة.",
+        "text_en": "Turn off the heat, drizzle in the sesame oil and serve hot."
+      }
+    ]
+  },
+  {
+    "id": "chicken_congee",
+    "cuisine": "asian",
+    "name_ar": "جونجي الفراخ (شوربة الرز)",
+    "name_en": "Chicken Congee",
+    "description_ar": "عصيدة رز مريحة بالفراخ والزنجبيل، مناسبة للفطار ولما تكون تعبان.",
+    "description_en": "A comforting rice porridge with chicken and ginger, loved at breakfast and when you feel unwell.",
+    "category": "soupStew",
+    "prep_time_min": 10,
+    "cook_time_min": 50,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "rice",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "chicken_breast",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "ginger_fresh",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "carrot",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "soy_sauce",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "sesame_oil",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "black_pepper",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "اغسل الرز وضعه في حلة مع ثمانية أكواب ماء.",
+        "text_en": "Rinse the rice and put it in a pot with eight cups of water."
+      },
+      {
+        "order": 2,
+        "text_ar": "أضف الفراخ والزنجبيل والبصل المقطع والملح، واتركها تغلي ثم خفف النار.",
+        "text_en": "Add the chicken, ginger, sliced onion and salt, bring to the boil, then lower the heat."
+      },
+      {
+        "order": 3,
+        "text_ar": "اتركها 40 دقيقة وقلّب من وقت لآخر حتى يتفتت الرز ويصبح قوامها كريمياً.",
+        "text_en": "Cook 40 minutes, stirring now and then, until the rice breaks down and it turns creamy."
+      },
+      {
+        "order": 4,
+        "text_ar": "أخرج الفراخ وفتّتها وأعدها إلى الحلة مع الجزر المبشور.",
+        "text_en": "Take out the chicken, shred it and return it to the pot with the grated carrot."
+      },
+      {
+        "order": 5,
+        "text_ar": "اتركها 5 دقائق أخرى ثم أضف الصويا والفلفل.",
+        "text_en": "Cook 5 more minutes, then stir in the soy sauce and pepper."
+      },
+      {
+        "order": 6,
+        "text_ar": "اسكبها في أطباق وأضف قطرات زيت السمسم.",
+        "text_en": "Ladle into bowls and add a few drops of sesame oil."
+      }
+    ]
+  },
+  {
+    "id": "sweet_sour_chicken",
+    "cuisine": "asian",
+    "name_ar": "فراخ بالصوص الحلو والحامض",
+    "name_en": "Sweet and Sour Chicken",
+    "description_ar": "فراخ مقرمشة وفلفل في صوص طماطم وخل لامع، فوق رز.",
+    "description_en": "Crisp fried chicken and peppers in a glossy tomato and vinegar sauce, over rice.",
+    "category": "mainDish",
+    "prep_time_min": 20,
+    "cook_time_min": 30,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "chicken_breast",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "cornstarch",
+        "quantity": 4,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "eggs",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "green_pepper",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "carrot",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "tomato_paste",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "sugar",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "vinegar",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "soy_sauce",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 2,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "rice",
+        "quantity": 1.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 1.5,
+        "unit": "cup",
+        "consumed_fraction": 0.1
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "اسلق الرز وأبقه دافئاً.",
+        "text_en": "Cook the rice and keep it warm."
+      },
+      {
+        "order": 2,
+        "text_ar": "قطّع الفراخ مكعبات صغيرة وقلّبها مع البيض والنشا حتى تتغطى.",
+        "text_en": "Cut the chicken into small cubes and toss with the egg and cornstarch until coated."
+      },
+      {
+        "order": 3,
+        "text_ar": "اقلِ الفراخ في الزيت الساخن على دفعات حتى تصبح مقرمشة ذهبية وصفّها على ورق مطبخ.",
+        "text_en": "Fry the chicken in hot oil in batches until crisp and golden and drain on paper."
+      },
+      {
+        "order": 4,
+        "text_ar": "اخلط معجون الطماطم والسكر والخل والصويا وكوباً من الماء لعمل الصوص.",
+        "text_en": "Stir the tomato paste, sugar, vinegar, soy sauce and a cup of water into a sauce."
+      },
+      {
+        "order": 5,
+        "text_ar": "في مقلاة بملعقة زيت قلّب الثوم والبصل والفلفل والجزر مقطعة مكعبات 4 دقائق.",
+        "text_en": "In a pan with a spoon of oil stir the garlic and the onion, pepper and carrot cut in squares for 4 minutes."
+      },
+      {
+        "order": 6,
+        "text_ar": "اسكب الصوص واتركه يغلي حتى يثخن، ثم أضف الفراخ وقلّب نصف دقيقة وقدّمها فوق الرز.",
+        "text_en": "Pour in the sauce and let it bubble until thick, add the chicken, toss for half a minute and serve over the rice."
+      }
+    ]
+  },
+  {
+    "id": "beef_pepper_stir_fry",
+    "cuisine": "asian",
+    "name_ar": "لحمة بالفلفل الملون مشوّحة",
+    "name_en": "Beef and Pepper Stir-fry",
+    "description_ar": "شرائح لحمة رفيعة متشوّحة بسرعة مع فلفل وبصل في صوص صويا وزنجبيل.",
+    "description_en": "Thin strips of beef seared fast with peppers and onions in a soy and ginger sauce.",
+    "category": "mainDish",
+    "prep_time_min": 15,
+    "cook_time_min": 20,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "beef_cubes",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "green_pepper",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "soy_sauce",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "ginger_fresh",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 3,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "cornstarch",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "rice",
+        "quantity": 2,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "black_pepper",
+        "quantity": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "اسلق الرز وأبقه دافئاً.",
+        "text_en": "Cook the rice and keep it warm."
+      },
+      {
+        "order": 2,
+        "text_ar": "قطّع اللحمة شرائح رفيعة جداً عكس الألياف، وقلّبها مع ملعقة صويا والنشا.",
+        "text_en": "Slice the beef very thin against the grain and toss with a spoon of soy sauce and the cornstarch."
+      },
+      {
+        "order": 3,
+        "text_ar": "قطّع الفلفل والبصل شرائح عريضة.",
+        "text_en": "Cut the peppers and onions into wide strips."
+      },
+      {
+        "order": 4,
+        "text_ar": "سخّن مقلاة على نار عالية جداً بملعقتين زيت وقلّب اللحمة 3 دقائق فقط، ثم أخرجها.",
+        "text_en": "Heat a pan until very hot with two spoons of oil and sear the beef for only 3 minutes, then take it out."
+      },
+      {
+        "order": 5,
+        "text_ar": "في نفس المقلاة قلّب الثوم والزنجبيل والبصل والفلفل 4 دقائق.",
+        "text_en": "In the same pan stir the garlic, ginger, onion and pepper for 4 minutes."
+      },
+      {
+        "order": 6,
+        "text_ar": "أعد اللحمة وأضف باقي الصويا والفلفل الأسود وقلّب دقيقتين، وقدّمها مع الرز.",
+        "text_en": "Return the beef, add the rest of the soy sauce and the black pepper, toss two minutes and serve with the rice."
+      }
+    ]
+  },
+  {
+    "id": "vegetable_spring_rolls",
+    "cuisine": "asian",
+    "name_ar": "سبرينج رولز بالخضار",
+    "name_en": "Vegetable Spring Rolls",
+    "description_ar": "لفائف مقرمشة بالكرنب والجزر والزنجبيل في عجين رفيع.",
+    "description_en": "Crisp rolls of cabbage, carrot and ginger wrapped in thin pastry.",
+    "category": "side",
+    "prep_time_min": 30,
+    "cook_time_min": 20,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "phyllo_dough",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "cabbage",
+        "quantity": 0.25,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "carrot",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 2,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "ginger_fresh",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "soy_sauce",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "cornstarch",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "black_pepper",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 1.5,
+        "unit": "cup",
+        "consumed_fraction": 0.1
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "قطّع الكرنب والجزر والبصل شرائح رفيعة جداً.",
+        "text_en": "Shred the cabbage, carrot and onion very thin."
+      },
+      {
+        "order": 2,
+        "text_ar": "سخّن ملعقة زيت وقلّب الثوم والزنجبيل ثم الخضار 4 دقائق حتى تذبل قليلاً.",
+        "text_en": "Heat a spoon of oil and stir the garlic and ginger, then the vegetables, for 4 minutes until slightly wilted."
+      },
+      {
+        "order": 3,
+        "text_ar": "أضف الصويا والفلفل واتركها تبرد تماماً وصفِّها من السائل.",
+        "text_en": "Add the soy sauce and pepper, let cool completely and drain off any liquid."
+      },
+      {
+        "order": 4,
+        "text_ar": "اخلط النشا مع ملعقتين ماء لعمل معجون لاصق.",
+        "text_en": "Mix the cornstarch with two spoons of water into a sticking paste."
+      },
+      {
+        "order": 5,
+        "text_ar": "ضع ملعقتين من الحشو على طرف كل شريحة عجين، ثنِّ الجانبين ولفّها وألصق الطرف بالمعجون.",
+        "text_en": "Put two spoons of filling at the end of each pastry strip, fold in the sides, roll up and seal with the paste."
+      },
+      {
+        "order": 6,
+        "text_ar": "اقلِ اللفائف في زيت ساخن حتى تصبح ذهبية مقرمشة وصفّها على ورق مطبخ.",
+        "text_en": "Fry the rolls in hot oil until golden and crisp and drain on paper."
+      }
+    ]
+  },
+  {
+    "id": "banana_fritters",
+    "cuisine": "asian",
+    "name_ar": "فطائر الموز المقلية",
+    "name_en": "Banana Fritters",
+    "description_ar": "موز في عجينة خفيفة مقلي لحد ما يدهّب، وعليه عسل.",
+    "description_en": "Banana in a light batter, fried until golden and finished with honey.",
+    "category": "dessert",
+    "prep_time_min": 10,
+    "cook_time_min": 15,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "banana",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "flour",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "sugar",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "eggs",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "baking_powder",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "milk",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "cinnamon_ground",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "honey",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 1.5,
+        "unit": "cup",
+        "consumed_fraction": 0.12
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "اهرس الموز بالشوكة في وعاء.",
+        "text_en": "Mash the bananas with a fork in a bowl."
+      },
+      {
+        "order": 2,
+        "text_ar": "أضف البيض واللبن والسكر وقلّب.",
+        "text_en": "Add the egg, milk and sugar and stir."
+      },
+      {
+        "order": 3,
+        "text_ar": "أضف الدقيق والبيكنج باودر والقرفة وقلّب حتى تحصل على عجينة سميكة.",
+        "text_en": "Add the flour, baking powder and cinnamon and stir to a thick batter."
+      },
+      {
+        "order": 4,
+        "text_ar": "سخّن الزيت جيداً.",
+        "text_en": "Heat the oil well."
+      },
+      {
+        "order": 5,
+        "text_ar": "ضع ملاعق من العجينة في الزيت واقلها حتى تصبح ذهبية من الجانبين.",
+        "text_en": "Drop spoonfuls of batter into the oil and fry until golden on both sides."
+      },
+      {
+        "order": 6,
+        "text_ar": "صفّها على ورق مطبخ وقدّمها بالعسل.",
+        "text_en": "Drain on paper and serve with the honey."
+      }
+    ]
+  },
+  {
+    "id": "tabbouleh",
+    "cuisine": "lebanese",
+    "name_ar": "تبولة",
+    "name_en": "Tabbouleh",
+    "description_ar": "سلطة بقدونس بالطماطم والنعناع وشوية برغل، حادّة بالليمون.",
+    "description_en": "Parsley salad with tomato, mint and a little bulgur, sharp with lemon.",
+    "category": "side",
+    "prep_time_min": 25,
+    "cook_time_min": 0,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "parsley",
+        "quantity": 4,
+        "unit": "bunch"
+      },
+      {
+        "ingredient_id": "mint_fresh",
+        "quantity": 1,
+        "unit": "bunch"
+      },
+      {
+        "ingredient_id": "tomato",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "bulgur",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "lemon",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "olive_oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "انقع البرغل في ماء بارد 15 دقيقة ثم اعصره جيداً.",
+        "text_en": "Soak the bulgur in cold water for 15 minutes, then squeeze it dry."
+      },
+      {
+        "order": 2,
+        "text_ar": "اغسل البقدونس والنعناع وجففهما جيداً، ثم افرمهما فرماً ناعماً جداً بسكين حادة.",
+        "text_en": "Wash and dry the parsley and mint thoroughly, then chop very fine with a sharp knife."
+      },
+      {
+        "order": 3,
+        "text_ar": "قطّع الطماطم مكعبات صغيرة جداً والبصل ناعماً.",
+        "text_en": "Dice the tomatoes very small and chop the onion fine."
+      },
+      {
+        "order": 4,
+        "text_ar": "اخلط كل المكونات مع البرغل في وعاء كبير.",
+        "text_en": "Combine everything with the bulgur in a large bowl."
+      },
+      {
+        "order": 5,
+        "text_ar": "أضف عصير الليمون وزيت الزيتون والملح وقلّب، وقدّمها باردة مع ورق الخس.",
+        "text_en": "Add the lemon juice, olive oil and salt, toss and serve cold with lettuce leaves."
+      }
+    ]
+  },
+  {
+    "id": "fattoush",
+    "cuisine": "lebanese",
+    "name_ar": "فتوش",
+    "name_en": "Fattoush",
+    "description_ar": "سلطة مقرمشة بعيش محمّص وتتبيلة سماق وليمون.",
+    "description_en": "Crisp salad with toasted bread and a tangy sumac and lemon dressing.",
+    "category": "side",
+    "prep_time_min": 15,
+    "cook_time_min": 8,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "lettuce",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "tomato",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "cucumber",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "green_pepper",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "bread_baladi",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "sumac",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "mint_dried",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "lemon",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "olive_oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "قطّع العيش مربعات واحمّصها في الفرن 8 دقائق حتى تصبح مقرمشة.",
+        "text_en": "Cut the bread into squares and toast in the oven for 8 minutes until crisp."
+      },
+      {
+        "order": 2,
+        "text_ar": "قطّع الخس والطماطم والخيار والفلفل مكعبات متوسطة والبصل شرائح رفيعة.",
+        "text_en": "Chop the lettuce, tomato, cucumber and pepper into medium pieces and slice the onion thin."
+      },
+      {
+        "order": 3,
+        "text_ar": "اخلط عصير الليمون وزيت الزيتون والسماق والنعناع الناشف والملح لعمل التتبيلة.",
+        "text_en": "Whisk the lemon juice, olive oil, sumac, dried mint and salt into a dressing."
+      },
+      {
+        "order": 4,
+        "text_ar": "اخلط الخضار مع التتبيلة وقلّب.",
+        "text_en": "Toss the vegetables with the dressing."
+      },
+      {
+        "order": 5,
+        "text_ar": "أضف العيش المحمّص قبل التقديم مباشرة حتى يظل مقرمشاً.",
+        "text_en": "Add the toasted bread right before serving so it stays crisp."
+      }
+    ]
+  },
+  {
+    "id": "mujaddara",
+    "cuisine": "lebanese",
+    "name_ar": "مجدّرة",
+    "name_en": "Mujaddara",
+    "description_ar": "عدس ورز متوّجين ببصل محمّر غامق: رخيص ومشبّع وطعمه حلو.",
+    "description_en": "Lentils and rice crowned with deeply browned onions: cheap, filling and very good.",
+    "category": "mainDish",
+    "prep_time_min": 15,
+    "cook_time_min": 40,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "brown_lentils",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "rice",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 4,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "cumin",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "اسلق العدس في ثلاثة أكواب ماء 20 دقيقة حتى يكاد ينضج.",
+        "text_en": "Boil the lentils in three cups of water for 20 minutes until almost done."
+      },
+      {
+        "order": 2,
+        "text_ar": "قطّع البصل شرائح رفيعة وحمّره في الزيت على نار متوسطة 20 دقيقة حتى يصبح بنياً غامقاً ومقرمشاً.",
+        "text_en": "Slice the onions thin and fry them in the oil over medium heat for 20 minutes until deep brown and crisp."
+      },
+      {
+        "order": 3,
+        "text_ar": "أخرج نصف البصل جانباً للتزيين.",
+        "text_en": "Set half the onions aside for the topping."
+      },
+      {
+        "order": 4,
+        "text_ar": "أضف الرز المغسول والكمون والملح وباقي البصل مع زيته إلى العدس، وأضف كوباً ونصفاً من الماء.",
+        "text_en": "Add the rinsed rice, cumin, salt and the remaining onions with their oil to the lentils, with a cup and a half of water."
+      },
+      {
+        "order": 5,
+        "text_ar": "غطّها واتركها على نار هادية 18 دقيقة حتى ينضج الرز.",
+        "text_en": "Cover and cook on low heat for 18 minutes until the rice is done."
+      },
+      {
+        "order": 6,
+        "text_ar": "اقلبها في طبق وضع البصل المقرمش فوقها وقدّمها مع سلطة وزبادي.",
+        "text_en": "Turn out onto a dish, top with the crisp onions and serve with salad and yogurt."
+      }
+    ]
+  },
+  {
+    "id": "batata_harra",
+    "cuisine": "lebanese",
+    "name_ar": "بطاطس حرّة",
+    "name_en": "Batata Harra",
+    "description_ar": "مكعبات بطاطس مقلية مقرمشة، متشوّحة بالثوم والكزبرة والليمون والشطة.",
+    "description_en": "Cubed potatoes fried until crisp, tossed with garlic, coriander, lemon and chili.",
+    "category": "side",
+    "prep_time_min": 15,
+    "cook_time_min": 30,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "potato",
+        "quantity": 6,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 6,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "coriander_fresh",
+        "quantity": 1,
+        "unit": "bunch"
+      },
+      {
+        "ingredient_id": "chili_flakes",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "paprika",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "lemon",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 4,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "قشّر البطاطس وقطّعها مكعبات متوسطة واسلقها 7 دقائق في ماء مملّح ثم صفّها وجفّفها.",
+        "text_en": "Peel and cube the potatoes, boil them 7 minutes in salted water, then drain and dry them."
+      },
+      {
+        "order": 2,
+        "text_ar": "سخّن الزيت في مقلاة كبيرة وقلّب البطاطس على نار عالية 15 دقيقة حتى تصبح ذهبية ومقرمشة.",
+        "text_en": "Heat the oil in a large pan and fry the potatoes over high heat for 15 minutes until golden and crisp."
+      },
+      {
+        "order": 3,
+        "text_ar": "أضف الثوم المفروم والشطة والبابريكا وقلّب دقيقة.",
+        "text_en": "Add the chopped garlic, chili and paprika and stir for a minute."
+      },
+      {
+        "order": 4,
+        "text_ar": "أطفئ النار وأضف الكزبرة المفرومة وعصير الليمون والملح.",
+        "text_en": "Turn off the heat and add the chopped coriander, lemon juice and salt."
+      },
+      {
+        "order": 5,
+        "text_ar": "قلّب وقدّمها ساخنة.",
+        "text_en": "Toss and serve hot."
+      }
+    ]
+  },
+  {
+    "id": "chickpea_fatteh",
+    "cuisine": "lebanese",
+    "name_ar": "فتّة الحمص",
+    "name_en": "Chickpea Fatteh",
+    "description_ar": "حمص سخن فوق عيش محمّص، مغطى بزبادي بالثوم والطحينة.",
+    "description_en": "Warm chickpeas over toasted bread, covered in garlicky yogurt and tahini.",
+    "category": "mainDish",
+    "prep_time_min": 15,
+    "cook_time_min": 20,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "chickpeas_canned",
+        "quantity": 2,
+        "unit": "can"
+      },
+      {
+        "ingredient_id": "bread_baladi",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "yogurt",
+        "quantity": 1.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "tahini",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 3,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "lemon",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "cumin",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "paprika",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "قطّع العيش مربعات واحمّصه في الفرن حتى يقرمش.",
+        "text_en": "Cut the bread into squares and toast in the oven until crisp."
+      },
+      {
+        "order": 2,
+        "text_ar": "اهرس الثوم مع الملح واخلطه بالزبادي والطحينة وعصير الليمون.",
+        "text_en": "Crush the garlic with the salt and stir into the yogurt with the tahini and lemon juice."
+      },
+      {
+        "order": 3,
+        "text_ar": "سخّن الحمص المصفّى في ماء قليل مع الكمون 5 دقائق.",
+        "text_en": "Warm the drained chickpeas in a little water with the cumin for 5 minutes."
+      },
+      {
+        "order": 4,
+        "text_ar": "ضع العيش في طبق عميق وفوقه الحمص مع قليل من مائه.",
+        "text_en": "Lay the bread in a deep dish and top with the chickpeas and a little of their liquid."
+      },
+      {
+        "order": 5,
+        "text_ar": "اسكب صوص الزبادي فوقه.",
+        "text_en": "Spoon the yogurt sauce over the top."
+      },
+      {
+        "order": 6,
+        "text_ar": "سخّن الزيت مع البابريكا ثانية واحدة وصبّه فوق الطبق وقدّمه فوراً.",
+        "text_en": "Heat the oil with the paprika for a moment, pour it over the dish and serve at once."
+      }
+    ]
+  },
+  {
+    "id": "lahm_bi_ajeen",
+    "cuisine": "lebanese",
+    "name_ar": "لحم بعجين",
+    "name_en": "Lahm bi Ajeen",
+    "description_ar": "عجينة رفيعة عليها لحمة مفرومة متبلة بالطماطم، مخبوزة لحد ما الأطراف تقرمش.",
+    "description_en": "Thin dough topped with spiced minced beef and tomato, baked until the edges crisp.",
+    "category": "mainDish",
+    "prep_time_min": 90,
+    "cook_time_min": 15,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "flour",
+        "quantity": 3,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "yeast",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "sugar",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "ground_beef",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "tomato",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "tomato_paste",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "seven_spice",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "parsley",
+        "quantity": 1,
+        "unit": "bunch"
+      },
+      {
+        "ingredient_id": "lemon",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "اخلط الدقيق والخميرة والسكر ونصف ملعقة ملح، وأضف ملعقة زيت وكوباً من الماء الدافئ.",
+        "text_en": "Mix the flour, yeast, sugar and half a spoon of salt, then add a spoon of oil and a cup of warm water."
+      },
+      {
+        "order": 2,
+        "text_ar": "اعجن 8 دقائق وغطّ العجينة واتركها ساعة لتتضاعف.",
+        "text_en": "Knead 8 minutes, cover and rest an hour until doubled."
+      },
+      {
+        "order": 3,
+        "text_ar": "اخلط اللحمة المفرومة مع الطماطم المقطعة صغيراً والبصل المبشور ومعجون الطماطم والسبع بهارات والملح والبقدونس المفروم والزيت الباقي.",
+        "text_en": "Mix the mince with the finely diced tomatoes, grated onion, tomato paste, seven spice, salt, chopped parsley and the rest of the oil."
+      },
+      {
+        "order": 4,
+        "text_ar": "سخّن الفرن على 230 درجة مئوية وقسّم العجينة ثماني كرات وافردها أقراصاً رفيعة.",
+        "text_en": "Heat the oven to 230 degrees Celsius, divide the dough into eight balls and roll thin rounds."
+      },
+      {
+        "order": 5,
+        "text_ar": "وزّع الحشو على الأقراص بطبقة رقيقة ليغطيها.",
+        "text_en": "Spread a thin layer of the filling over each round."
+      },
+      {
+        "order": 6,
+        "text_ar": "اخبزها 12 دقيقة حتى تحمرّ الحواف وقدّمها مع الليمون.",
+        "text_en": "Bake 12 minutes until the edges brown and serve with the lemon."
+      }
+    ]
+  },
+  {
+    "id": "manakish_zaatar",
+    "cuisine": "lebanese",
+    "name_ar": "مناقيش الزعتر",
+    "name_en": "Manakish Zaatar",
+    "description_ar": "عيش طري مدهون بالزعتر والزيت: فطار لبناني أصيل.",
+    "description_en": "Soft flatbreads brushed with zaatar and oil: the Lebanese breakfast.",
+    "category": "breakfast",
+    "prep_time_min": 90,
+    "cook_time_min": 12,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "flour",
+        "quantity": 3,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "yeast",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "sugar",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "zaatar",
+        "quantity": 6,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "olive_oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "tomato",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "cucumber",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "اخلط الدقيق والخميرة والسكر والملح وأضف الزيت وكوباً من الماء الدافئ.",
+        "text_en": "Mix the flour, yeast, sugar and salt, then add the oil and a cup of warm water."
+      },
+      {
+        "order": 2,
+        "text_ar": "اعجن 8 دقائق وغطّ العجينة واتركها ساعة.",
+        "text_en": "Knead 8 minutes, cover and rest for an hour."
+      },
+      {
+        "order": 3,
+        "text_ar": "اخلط الزعتر مع زيت الزيتون ليصبح معجوناً.",
+        "text_en": "Stir the zaatar with the olive oil into a paste."
+      },
+      {
+        "order": 4,
+        "text_ar": "سخّن الفرن على 230 درجة مئوية، وقسّم العجينة ست كرات وافردها أقراصاً بسمك نصف سنتيمتر.",
+        "text_en": "Heat the oven to 230 degrees Celsius, divide the dough into six balls and roll rounds half a centimetre thick."
+      },
+      {
+        "order": 5,
+        "text_ar": "افرد معجون الزعتر على الأقراص واترك حافة صغيرة.",
+        "text_en": "Spread the zaatar paste over the rounds, leaving a small rim."
+      },
+      {
+        "order": 6,
+        "text_ar": "اخبزها 10 دقائق حتى تنضج وقدّمها مع الطماطم والخيار.",
+        "text_en": "Bake 10 minutes until done and serve with the tomato and cucumber."
+      }
+    ]
+  },
+  {
+    "id": "lebanese_chicken_rice",
+    "cuisine": "lebanese",
+    "name_ar": "رز بالفراخ على الطريقة اللبنانية",
+    "name_en": "Lebanese Chicken and Rice",
+    "description_ar": "فراخ ورز بالسبع بهارات والقرفة وشعرية محمّرة.",
+    "description_en": "Chicken and rice with seven spice, cinnamon and toasted vermicelli.",
+    "category": "mainDish",
+    "prep_time_min": 15,
+    "cook_time_min": 45,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "chicken_breast",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "rice",
+        "quantity": 2,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "seven_spice",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "cinnamon_stick",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "vermicelli",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "قطّع الفراخ مكعبات وتبّلها بنصف السبع بهارات والملح.",
+        "text_en": "Cut the chicken into cubes and season with half the seven spice and salt."
+      },
+      {
+        "order": 2,
+        "text_ar": "سخّن الزيت وحمّر الفراخ والبصل المفروم 8 دقائق.",
+        "text_en": "Heat the oil and brown the chicken and chopped onion for 8 minutes."
+      },
+      {
+        "order": 3,
+        "text_ar": "أخرج الفراخ، ثم حمّر الشعرية في نفس الزيت حتى تصبح بنية.",
+        "text_en": "Take out the chicken, then brown the vermicelli in the same oil until brown."
+      },
+      {
+        "order": 4,
+        "text_ar": "أضف الرز المغسول وعود القرفة وباقي السبع بهارات وقلّب دقيقتين.",
+        "text_en": "Add the rinsed rice, cinnamon stick and the rest of the seven spice and stir for two minutes."
+      },
+      {
+        "order": 5,
+        "text_ar": "أعد الفراخ وأضف ثلاثة أكواب ماء ساخن.",
+        "text_en": "Return the chicken and add three cups of hot water."
+      },
+      {
+        "order": 6,
+        "text_ar": "غطّه واتركه على نار هادية 20 دقيقة حتى ينضج، ثم قلّب وقدّمه.",
+        "text_en": "Cover and cook on low heat for 20 minutes until done, then fluff and serve."
+      }
+    ]
+  },
+  {
+    "id": "lemon_lentil_chard_soup",
+    "cuisine": "lebanese",
+    "name_ar": "شوربة العدس والسلق بالليمون",
+    "name_en": "Lemon Lentil and Chard Soup",
+    "description_ar": "عدس بالسلق وكتير ليمون: الشوربة اللي بيطبخوها طول الشتا في لبنان.",
+    "description_en": "Lentils with chard and a lot of lemon: the soup people cook all winter in Lebanon.",
+    "category": "soupStew",
+    "prep_time_min": 15,
+    "cook_time_min": 40,
+    "servings_default": 4,
+    "ingredients": [
+      {
+        "ingredient_id": "brown_lentils",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "swiss_chard",
+        "quantity": 1,
+        "unit": "bunch"
+      },
+      {
+        "ingredient_id": "onion",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "garlic",
+        "quantity": 4,
+        "unit": "clove"
+      },
+      {
+        "ingredient_id": "potato",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "lemon",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "ingredient_id": "coriander_fresh",
+        "quantity": 1,
+        "unit": "bunch"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "cumin",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 1.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "قطّع البصل وحمّره في الزيت حتى يذبل.",
+        "text_en": "Chop the onion and cook it in the oil until soft."
+      },
+      {
+        "order": 2,
+        "text_ar": "أضف نصف الثوم المفروم والكزبرة المفرومة وقلّب دقيقة.",
+        "text_en": "Add half the chopped garlic and half the chopped coriander and stir for a minute."
+      },
+      {
+        "order": 3,
+        "text_ar": "أضف العدس المغسول والبطاطس مكعبات وستة أكواب ماء والكمون والملح.",
+        "text_en": "Add the rinsed lentils, the cubed potato, six cups of water, the cumin and the salt."
+      },
+      {
+        "order": 4,
+        "text_ar": "اتركها على نار هادية 25 دقيقة حتى يطرى العدس.",
+        "text_en": "Simmer 25 minutes until the lentils are soft."
+      },
+      {
+        "order": 5,
+        "text_ar": "أضف السلق المقطع ناعماً واتركه 5 دقائق.",
+        "text_en": "Add the finely chopped chard and cook 5 minutes."
+      },
+      {
+        "order": 6,
+        "text_ar": "أضف باقي الثوم والكزبرة وعصير الليمون وقدّمها ساخنة.",
+        "text_en": "Stir in the rest of the garlic, coriander and the lemon juice and serve hot."
+      }
+    ]
+  },
+  {
+    "id": "sfouf_turmeric_cake",
+    "cuisine": "lebanese",
+    "name_ar": "صفوف بالكركم",
+    "name_en": "Sfouf Turmeric Cake",
+    "description_ar": "كيكة سميد دهبية خفيفة الحلاوة وطرية، عليها سمسم.",
+    "description_en": "A golden semolina cake, lightly sweet and moist, topped with sesame.",
+    "category": "dessert",
+    "prep_time_min": 15,
+    "cook_time_min": 35,
+    "servings_default": 8,
+    "ingredients": [
+      {
+        "ingredient_id": "semolina",
+        "quantity": 1.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "flour",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "sugar",
+        "quantity": 0.75,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "milk",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 5,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "turmeric",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "baking_powder",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "tahini",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "sesame_seeds",
+        "quantity": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "text_ar": "سخّن الفرن على 180 درجة مئوية ودهّن صينية بالطحينة.",
+        "text_en": "Heat the oven to 180 degrees Celsius and grease a tray with the tahini."
+      },
+      {
+        "order": 2,
+        "text_ar": "اخلط السميد والدقيق والسكر والكركم والبيكنج باودر في وعاء.",
+        "text_en": "Mix the semolina, flour, sugar, turmeric and baking powder in a bowl."
+      },
+      {
+        "order": 3,
+        "text_ar": "أضف اللبن والزيت وقلّب حتى تتجانس العجينة.",
+        "text_en": "Add the milk and oil and stir until smooth."
+      },
+      {
+        "order": 4,
+        "text_ar": "اتركها تستريح 15 دقيقة حتى يتشرّب السميد.",
+        "text_en": "Let it rest 15 minutes so the semolina can swell."
+      },
+      {
+        "order": 5,
+        "text_ar": "اسكبها في الصينية وانثر السمسم فوقها.",
+        "text_en": "Pour it into the tray and scatter the sesame on top."
+      },
+      {
+        "order": 6,
+        "text_ar": "اخبزها 30 دقيقة حتى تصبح ذهبية، ثم قطّعها مربعات وهي دافئة.",
+        "text_en": "Bake 30 minutes until golden, then cut into squares while still warm."
+      }
+    ]
+  }
+]
