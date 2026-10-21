@@ -14,7 +14,6 @@ import 'package:molokheya/data/repositories/plan_repository.dart';
 import 'package:molokheya/features/home/international_kitchens_card.dart';
 import 'package:molokheya/features/international_kitchens/international_kitchens_screen.dart';
 import 'package:molokheya/l10n/app_localizations.dart';
-import 'package:molokheya/widgets/cuisine_labels.dart';
 
 // 375x812: the width that matters, since Android is most Egyptian handsets.
 const Size _phone = Size(375, 812);
