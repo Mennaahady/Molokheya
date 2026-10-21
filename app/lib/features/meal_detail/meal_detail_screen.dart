@@ -6,6 +6,7 @@ import '../../core/nutrition/allergen_derivation_service.dart';
 import '../../core/nutrition/recipe_nutrition_calculator.dart';
 import '../../core/subscription/subscription_service.dart';
 import '../../core/theme/app_theme.dart';
+import '../../data/models/enums.dart';
 import '../../data/models/ingredient.dart';
 import '../../data/models/meal.dart';
 import '../../data/repositories/favorites_repository.dart';
@@ -19,6 +20,7 @@ import '../../l10n/app_localizations.dart';
 import '../../widgets/allergen_banner.dart';
 import '../../widgets/category_labels.dart';
 import '../../widgets/cooked_section.dart';
+import '../../widgets/cuisine_labels.dart';
 import '../../widgets/day_labels.dart';
 import '../../widgets/format_quantity.dart';
 import '../../widgets/format_unit.dart';
@@ -226,6 +228,18 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
           ),
+          // Which kitchen the dish is from, for the foreign ones only, so an
+          // Egyptian dish's page is exactly what it was.
+          if (meal.cuisine != Cuisine.egyptian) ...[
+            const SizedBox(height: 6),
+            Text(
+              flaggedCuisineLabel(l10n, meal.cuisine),
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+            ),
+          ],
           const SizedBox(height: 20),
           if (meal.description(languageCode).isNotEmpty) ...[
             Text(

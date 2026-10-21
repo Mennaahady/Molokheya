@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/budget_meal_finder/budget_meal_finder_screen.dart';
 import '../../features/favorites/favorites_screen.dart';
 import '../../features/history/history_screen.dart';
+import '../../features/international_kitchens/international_kitchens_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/legal/privacy_policy_screen.dart';
 import '../../features/legal/terms_of_service_screen.dart';
@@ -70,13 +71,18 @@ final GoRouter appRouter = GoRouter(
     // file is untouched if this ever needs to come back.
     GoRoute(
       path: '/what-can-i-cook',
-      pageBuilder: (context, state) =>
-          fadeSlidePage(state, const WhatCanICookScreen()),
+      pageBuilder: (context, state) => fadeSlidePage(
+          state, WhatCanICookScreen(kitchen: state.uri.queryParameters['kitchen'])),
     ),
     GoRoute(
       path: '/budget-meal-finder',
+      pageBuilder: (context, state) => fadeSlidePage(
+          state, BudgetMealFinderScreen(kitchen: state.uri.queryParameters['kitchen'])),
+    ),
+    GoRoute(
+      path: '/kitchens',
       pageBuilder: (context, state) =>
-          fadeSlidePage(state, const BudgetMealFinderScreen()),
+          fadeSlidePage(state, const InternationalKitchensScreen()),
     ),
     GoRoute(
       path: '/nutrition-profile',

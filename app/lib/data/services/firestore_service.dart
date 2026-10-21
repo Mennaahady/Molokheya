@@ -22,6 +22,20 @@ class FirestoreService {
         toFirestore: Meal.toFirestore,
       );
 
+  /// The International Kitchens dishes. A separate collection, not extra
+  /// documents in `meals`, so the 1.0 apps that read `meals` never see a
+  /// dish they were not built to show.
+  CollectionReference<Meal> get worldMeals => _db.collection('world_meals').withConverter<Meal>(
+        fromFirestore: Meal.fromFirestore,
+        toFirestore: Meal.toFirestore,
+      );
+
+  CollectionReference<Ingredient> get worldIngredients =>
+      _db.collection('world_ingredients').withConverter<Ingredient>(
+            fromFirestore: Ingredient.fromFirestore,
+            toFirestore: Ingredient.toFirestore,
+          );
+
   CollectionReference<Ingredient> get ingredients =>
       _db.collection('ingredients').withConverter<Ingredient>(
             fromFirestore: Ingredient.fromFirestore,

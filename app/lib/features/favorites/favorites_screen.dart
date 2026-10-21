@@ -18,7 +18,8 @@ class FavoritesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final mealsAsync = ref.watch(mealsProvider);
+    // A favorite may be a dish from any kitchen.
+    final mealsAsync = ref.watch(allMealsProvider);
     final favoriteIds = ref.watch(favoritesProvider).valueOrNull ?? const <String>{};
 
     return TexturedScaffold(

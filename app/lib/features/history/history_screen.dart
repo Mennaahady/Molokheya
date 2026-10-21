@@ -34,7 +34,8 @@ class HistoryScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final languageCode = Localizations.localeOf(context).languageCode;
-    final mealsAsync = ref.watch(mealsProvider);
+    // A cooked dish may be from any kitchen, so history looks up in all of them.
+    final mealsAsync = ref.watch(allMealsProvider);
     final entriesAsync = ref.watch(cookedMealsProvider);
 
     return TexturedScaffold(

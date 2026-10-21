@@ -9,6 +9,7 @@ import '../../core/nutrition/nutrition_calculation_service.dart';
 import '../../core/nutrition/nutrition_constants.dart';
 import '../../core/nutrition/personalized_weekly_plan_generator.dart';
 import '../../core/nutrition/plan_invalidation.dart';
+import '../../core/nutrition/plan_kitchens.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/models/enums.dart';
 import '../../data/models/ingredient.dart';
@@ -378,11 +379,16 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
   }
 
   Future<void> _regeneratePlan(String uid, NutritionProfile profile) async {
-    final meals = await ref.read(mealsProvider.future);
+    final pool = buildPlanPool(
+      egyptian: await ref.read(mealsProvider.future),
+      world: await ref.read(worldMealsProvider.future),
+      kitchens: ref.read(planKitchensProvider),
+      ratingWeights: ref.read(mealRatingWeightsProvider),
+    );
     final generatedPlan = generatePersonalizedWeeklyPlan(
-      meals: meals,
+      meals: pool.meals,
       profile: profile,
-      mealRatingWeights: ref.read(mealRatingWeightsProvider),
+      mealRatingWeights: pool.weights,
     )
         .withGeneratedWeekStart(currentWeekStartId())
         .withGenerationContext(NutritionPlanGenerationContext.fromProfile(profile));

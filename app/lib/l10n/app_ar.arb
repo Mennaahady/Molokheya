@@ -679,5 +679,27 @@
   "reminderTestTitle": "كده بيبقى شكل التذكير",
   "reminderTestBody": "ممكن تشغّل أو توقّف كل تذكير من الإعدادات.",
   "subscriptionRenewalNoticeApple": "الاشتراك بيتجدد تلقائيًا لحد ما تلغيه. الغيه قبل نهاية المدة بـ24 ساعة على الأقل من إعدادات حساب Apple. الدفع بيتخصم من حساب Apple.",
-  "subscriptionRenewalNoticeGoogle": "الاشتراك بيتجدد تلقائيًا لحد ما تلغيه. الغيه قبل نهاية المدة بـ24 ساعة على الأقل من الاشتراكات في Google Play. الدفع بيتخصم من حساب Google Play."
+  "subscriptionRenewalNoticeGoogle": "الاشتراك بيتجدد تلقائيًا لحد ما تلغيه. الغيه قبل نهاية المدة بـ24 ساعة على الأقل من الاشتراكات في Google Play. الدفع بيتخصم من حساب Google Play.",
+
+  "cuisineEgyptian": "مصري",
+  "cuisineItalian": "إيطالي",
+  "cuisineMexican": "مكسيكي",
+  "cuisineAsian": "آسيوي",
+  "cuisineLebanese": "لبناني",
+  "kitchenAllOption": "كل المطابخ",
+  "kitchenPickerLabel": "المطبخ",
+  "kitchenNoDishes": "مفيش أكلات للمطبخ ده لسه.",
+  "internationalKitchensTitle": "المطابخ العالمية",
+  "internationalKitchensSubtitle": "أكلات إيطالية ومكسيكية وآسيوية ولبنانية، سهلة وبمكونات موجودة في أي محل في مصر.",
+  "internationalKitchensCta": "استكشف",
+  "kitchenToolsHeading": "دوّر في المطبخ ده",
+  "kitchenCupboardCta": "أطبخ إيه؟",
+  "kitchenBudgetCta": "دوّر بالميزانية",
+  "kitchenDishesHeading": "كل الأكلات",
+  "planKitchensTitle": "المطابخ في خطتي الأسبوعية",
+  "planKitchensSubtitle": "الأكل المصري موجود في خطتك دايمًا. اختار مطبخ عشان أكلاته تدخل كمان، حوالي تلت الأسبوع.",
+  "planKitchensRegeneratePrompt": "خطة الأسبوع اتعملت قبل التغيير ده. تعملها من جديد بالمطابخ الجديدة؟",
+  "planKitchensRegenerateCta": "اعملها من جديد",
+  "planKitchensKeepCta": "سيب الأسبوع زي ما هو",
+  "addSheetKitchenLabel": "المطبخ"
 }

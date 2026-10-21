@@ -29,7 +29,11 @@ TextStyle? _selectedChipLabel(bool selected) => selected
 /// WhatCanICookScreen — selection is local to this screen (nothing
 /// persisted), matching against the live meal catalog.
 class BudgetMealFinderScreen extends ConsumerStatefulWidget {
-  const BudgetMealFinderScreen({super.key});
+  /// The kitchen to search in: null for the Egyptian catalogue (the default),
+  /// `all`, or a [Cuisine] name. See [mealPoolProvider].
+  final String? kitchen;
+
+  const BudgetMealFinderScreen({super.key, this.kitchen});
 
   @override
   ConsumerState<BudgetMealFinderScreen> createState() => _BudgetMealFinderScreenState();
@@ -49,7 +53,7 @@ class _BudgetMealFinderScreenState extends ConsumerState<BudgetMealFinderScreen>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final meals = ref.watch(mealsProvider).valueOrNull ?? const [];
+    final meals = ref.watch(mealPoolProvider(widget.kitchen));
 
     final amountEgp = _amountEgp;
     final matches = amountEgp == null ? const <Meal>[] : _matchingMeals(meals, _selectedCategory, amountEgp);

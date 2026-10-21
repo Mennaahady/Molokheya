@@ -169,6 +169,11 @@ class Meal {
   final String nameAr;
   final String nameEn;
   final MealCategory category;
+
+  /// The kitchen this dish comes from. [Cuisine.egyptian] unless the record
+  /// says otherwise, which is what lets the original catalogue, saved plans
+  /// and old caches keep working untouched.
+  final Cuisine cuisine;
   final int prepTimeMin;
   final int cookTimeMin;
   final int servingsDefault;
@@ -222,6 +227,7 @@ class Meal {
     required this.nameAr,
     required this.nameEn,
     required this.category,
+    this.cuisine = Cuisine.egyptian,
     required this.prepTimeMin,
     required this.cookTimeMin,
     required this.servingsDefault,
@@ -264,6 +270,7 @@ class Meal {
         nameAr: nameAr,
         nameEn: nameEn,
         category: category,
+        cuisine: cuisine,
         prepTimeMin: prepTimeMin,
         cookTimeMin: cookTimeMin,
         servingsDefault: servingsDefault,
@@ -290,6 +297,7 @@ class Meal {
         nameAr: json['name_ar'] as String,
         nameEn: json['name_en'] as String,
         category: mealCategoryFromId(json['category'] as String),
+        cuisine: cuisineFromId(json['cuisine'] as String?),
         prepTimeMin: (json['prep_time_min'] as num).toInt(),
         cookTimeMin: (json['cook_time_min'] as num).toInt(),
         servingsDefault: (json['servings_default'] as num).toInt(),
@@ -338,6 +346,7 @@ class Meal {
         'name_ar': nameAr,
         'name_en': nameEn,
         'category': category.name,
+        'cuisine': cuisine.name,
         'prep_time_min': prepTimeMin,
         'cook_time_min': cookTimeMin,
         'servings_default': servingsDefault,

@@ -28,6 +28,7 @@ import 'budget_meal_finder_card.dart';
 import 'category_browse_buttons.dart';
 import 'food_roulette_section.dart';
 import 'home_hero_section.dart';
+import 'international_kitchens_card.dart';
 import 'today_suggestion_card.dart';
 import 'week_planner_preview.dart';
 import 'what_can_i_cook_card.dart';
@@ -189,7 +190,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           Center(child: Text(error.toString())),
         ),
         data: (meals) {
-          final mealsById = {for (final m in meals) m.id: m};
+          // `meals` is the Egyptian catalogue, the pool Home suggests and
+          // spins from. The plan may hold a dish from any kitchen, so the
+          // lookup behind its cost, preview and summary uses all of them.
+          final allMeals = ref.watch(allMealsProvider).valueOrNull ?? meals;
+          final mealsById = {for (final m in allMeals) m.id: m};
+          final hasWorldMeals = ref.watch(worldMealsProvider).valueOrNull?.isNotEmpty ?? false;
 
           // One home for both tiers. Plus used to swap this whole page for
           // a bare nutrition summary, so paying took away the roulette, the
@@ -344,6 +350,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
                 child: BudgetMealFinderCard(onTap: () => context.push('/budget-meal-finder')),
               )),
+              // Hidden unless the International Kitchens collections could
+              // be read, so Home is exactly what it was if they cannot.
+              if (hasWorldMeals)
+                _section('kitchens', 4, Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
+                  child: InternationalKitchensCard(onTap: () => context.push('/kitchens')),
+                )),
               _section('week-heading', 5, Padding(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
                 child: Row(

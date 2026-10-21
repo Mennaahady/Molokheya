@@ -5,6 +5,7 @@ import '../../data/repositories/nutrition_profile_repository.dart';
 import '../../data/repositories/plan_repository.dart';
 import 'meal_rating_service.dart';
 import 'personalized_weekly_plan_generator.dart';
+import 'plan_kitchens.dart';
 
 /// Meal ids already shown for a given (day, category) "pick something
 /// different" session — ephemeral, in-memory only (resets on app
@@ -30,7 +31,22 @@ Future<bool> rerollPlannedMeal(
   if (profile == null) return false;
   final currentPlan = ref.read(weeklyPlanProvider).valueOrNull;
   if (currentPlan == null) return false;
-  final meals = await ref.read(mealsProvider.future);
+  // Candidates are the Egyptian dishes plus the chosen kitchens', exactly as
+  // the generator sees them. The dish being replaced is added if it is not
+  // already there, because it may come from a kitchen that has since been
+  // switched off, and rerollMeal has to find it to know its category.
+  final pool = buildPlanPool(
+    egyptian: await ref.read(mealsProvider.future),
+    world: await ref.read(worldMealsProvider.future),
+    kitchens: ref.read(planKitchensProvider),
+    ratingWeights: ref.read(mealRatingWeightsProvider),
+  );
+  final allMeals = await ref.read(allMealsProvider.future);
+  final meals = [
+    ...pool.meals,
+    for (final meal in allMeals)
+      if (meal.id == mealId && !pool.meals.any((m) => m.id == mealId)) meal,
+  ];
 
   String? category;
   for (final meal in meals) {
@@ -51,7 +67,7 @@ Future<bool> rerollPlannedMeal(
     meals: meals,
     profile: profile,
     excludedMealIds: exclusions,
-    mealRatingWeights: ref.read(mealRatingWeightsProvider),
+    mealRatingWeights: pool.weights,
   );
   if (identical(updatedPlan, currentPlan)) return false;
 

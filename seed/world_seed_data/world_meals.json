@@ -73,7 +73,50 @@
         "text_ar": "أضف البقدونس المفروم وقدّمها فوراً ساخنة.",
         "text_en": "Add the chopped parsley and serve at once, hot."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 500.2099999999999,
+      "protein_g": 13.47925,
+      "carbs_g": 76.75012500000001,
+      "fat_g": 15.142500000000002,
+      "sat_fat_g": 2.1868750000000006,
+      "fiber_g": 3.5748750000000005,
+      "sugar_g": 2.834375,
+      "sodium_mg": 591.005,
+      "serving_size_g": 124.375
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 14.645500000000002
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "pasta_pomodoro",
@@ -174,7 +217,50 @@
         "text_ar": "اخلط السباجتي بالصلصة وقطرة زيت الزيتون وقدّمها ساخنة.",
         "text_en": "Toss the spaghetti with the sauce and the olive oil, and serve hot."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 518.46275,
+      "protein_g": 15.345250000000002,
+      "carbs_g": 87.19940000000001,
+      "fat_g": 12.318175000000002,
+      "sat_fat_g": 1.6823500000000002,
+      "fiber_g": 6.221975,
+      "sugar_g": 10.166975,
+      "sodium_mg": 600.728,
+      "serving_size_g": 331.55
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 11.431
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "pasta_arrabbiata",
@@ -265,7 +351,50 @@
         "text_ar": "اخلطها بالصلصة ورشّ البقدونس المفروم فوقها.",
         "text_en": "Mix it into the sauce and sprinkle the chopped parsley over the top."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 513.4775000000001,
+      "protein_g": 15.47025,
+      "carbs_g": 85.418375,
+      "fat_g": 12.63975,
+      "sat_fat_g": 1.703875,
+      "fiber_g": 6.327625,
+      "sugar_g": 8.652624999999997,
+      "sodium_mg": 604.7175,
+      "serving_size_g": 313.125
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 10.209000000000001
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "spaghetti_tuna",
@@ -356,7 +485,50 @@
         "text_ar": "رشّ البقدونس المفروم وقدّمها.",
         "text_en": "Scatter the chopped parsley and serve."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 610.2074999999999,
+      "protein_g": 34.993500000000004,
+      "carbs_g": 81.56549999999999,
+      "fat_g": 15.42975,
+      "sat_fat_g": 2.3,
+      "fiber_g": 5.4,
+      "sugar_g": 6.02425,
+      "sodium_mg": 629.6274999999999,
+      "serving_size_g": 321.75
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": true,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 44.23049999999999
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "pasta_e_fagioli",
@@ -467,7 +639,50 @@
         "text_ar": "قدّم الشوربة ساخنة مع رشّة زيت زيتون.",
         "text_en": "Serve hot with a drizzle of olive oil."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 477.16999999999996,
+      "protein_g": 19.249499999999998,
+      "carbs_g": 75.44675000000002,
+      "fat_g": 11.79775,
+      "sat_fat_g": 1.6275000000000004,
+      "fiber_g": 11.249749999999997,
+      "sugar_g": 6.807500000000001,
+      "sodium_mg": 611.1674999999999,
+      "serving_size_g": 251.125
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 11.766000000000002
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "minestrone",
@@ -588,7 +803,50 @@
         "text_ar": "قدّمها ساخنة مع رشّة زيت زيتون.",
         "text_en": "Serve hot with a drizzle of olive oil."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 393.88,
+      "protein_g": 13.38225,
+      "carbs_g": 62.2085,
+      "fat_g": 11.55325,
+      "sat_fat_g": 1.5510000000000004,
+      "fiber_g": 10.724,
+      "sugar_g": 9.19625,
+      "sodium_mg": 625.3399999999999,
+      "serving_size_g": 386.125
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 14.004750000000001
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "margherita_pizza",
@@ -699,7 +957,50 @@
         "text_ar": "رشّ زيت الزيتون وقطّعها وقدّمها فوراً.",
         "text_en": "Drizzle the olive oil, slice and serve at once."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 614.9002500000001,
+      "protein_g": 22.51725,
+      "carbs_g": 79.3554,
+      "fat_g": 22.856425,
+      "sat_fat_g": 8.1861,
+      "fiber_g": 4.4094750000000005,
+      "sugar_g": 4.695975,
+      "sodium_mg": 759.698,
+      "serving_size_g": 255.925
+    },
+    "tags": {
+      "contains_milk": true,
+      "contains_lactose": true,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 17.3635
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "potato_onion_frittata",
@@ -785,7 +1086,50 @@
         "text_ar": "قطّعها شرائح وقدّمها دافئة أو باردة.",
         "text_en": "Cut into wedges and serve warm or cold."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 325.5075,
+      "protein_g": 15.78975,
+      "carbs_g": 26.162625,
+      "fat_g": 17.68325,
+      "sat_fat_g": 5.2158750000000005,
+      "fiber_g": 3.480125,
+      "sugar_g": 2.6658750000000007,
+      "sodium_mg": 502.485,
+      "serving_size_g": 257.375
+    },
+    "tags": {
+      "contains_milk": true,
+      "contains_lactose": true,
+      "contains_gluten": false,
+      "contains_wheat": false,
+      "contains_egg": true,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 15.496500000000003
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "tomato_bruschetta",
@@ -861,7 +1205,50 @@
         "text_ar": "ضع الخليط على العيش قبل التقديم مباشرة حتى لا يلين.",
         "text_en": "Spoon it over the bread just before serving so it stays crisp."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 353.10150000000004,
+      "protein_g": 9.80625,
+      "carbs_g": 51.358149999999995,
+      "fat_g": 12.6398,
+      "sat_fat_g": 1.8543500000000002,
+      "fiber_g": 7.455100000000001,
+      "sugar_g": 4.566725,
+      "sodium_mg": 702.4504999999999,
+      "serving_size_g": 225.675
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 11.313
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "apple_cake",
@@ -947,7 +1334,50 @@
         "text_ar": "اخبزها 40 دقيقة حتى تنضج وتخرج السكينة جافة من الوسط.",
         "text_en": "Bake 40 minutes until a knife comes out clean from the middle."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 315.8003749999999,
+      "protein_g": 6.29125,
+      "carbs_g": 44.069925,
+      "fat_g": 13.23785,
+      "sat_fat_g": 2.2894625,
+      "fiber_g": 2.7226125000000003,
+      "sugar_g": 17.352225,
+      "sodium_mg": 140.07375000000002,
+      "serving_size_g": 154.1125
+    },
+    "tags": {
+      "contains_milk": true,
+      "contains_lactose": true,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": true,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 10.264375
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "bean_cheese_burrito",
@@ -1048,7 +1478,50 @@
         "text_ar": "حمّر اللفائف في المقلاة دقيقتين على كل جانب حتى تذوب الجبنة.",
         "text_en": "Brown the rolls in the pan for two minutes a side until the cheese melts."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 570.2950000000002,
+      "protein_g": 19.187875000000002,
+      "carbs_g": 91.12100000000001,
+      "fat_g": 14.353874999999999,
+      "sat_fat_g": 5.156125,
+      "fiber_g": 7.966375000000001,
+      "sugar_g": 6.406125,
+      "sodium_mg": 860.75,
+      "serving_size_g": 289.25
+    },
+    "tags": {
+      "contains_milk": true,
+      "contains_lactose": true,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 26.289625
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "chicken_quesadilla",
@@ -1139,7 +1612,50 @@
         "text_ar": "قطّعها مثلثات وقدّمها ساخنة.",
         "text_en": "Cut into wedges and serve hot."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 456.6175,
+      "protein_g": 26.722125,
+      "carbs_g": 41.31099999999999,
+      "fat_g": 20.524625,
+      "sat_fat_g": 6.818625,
+      "fiber_g": 3.715625,
+      "sugar_g": 5.240875,
+      "sodium_mg": 782.0574999999999,
+      "serving_size_g": 253.5
+    },
+    "tags": {
+      "contains_milk": true,
+      "contains_lactose": true,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": true,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 31.197625
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "huevos_rancheros",
@@ -1230,7 +1746,50 @@
         "text_ar": "ضع على كل تورتيلا بيضتين ثم اسكب الصلصة الحارة فوقها وقدّمها.",
         "text_en": "Put two eggs on each tortilla, spoon the hot sauce over and serve."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 390.11999999999995,
+      "protein_g": 18.214499999999994,
+      "carbs_g": 33.657,
+      "fat_g": 20.637500000000003,
+      "sat_fat_g": 5.287000000000001,
+      "fiber_g": 3.9785,
+      "sugar_g": 7.0794999999999995,
+      "sodium_mg": 730.0799999999999,
+      "serving_size_g": 335.75
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": true,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 21.198
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "mexican_red_rice",
@@ -1331,7 +1890,50 @@
         "text_ar": "قلّب بشوكة وقدّمه.",
         "text_en": "Fluff with a fork and serve."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 494.8225,
+      "protein_g": 9.680625000000001,
+      "carbs_g": 87.30350000000001,
+      "fat_g": 11.713375,
+      "sat_fat_g": 1.591375,
+      "fiber_g": 4.960875,
+      "sugar_g": 6.374124999999999,
+      "sodium_mg": 607.5275,
+      "serving_size_g": 271.875
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": false,
+      "contains_wheat": false,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 9.211625000000002
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "beef_tacos",
@@ -1442,7 +2044,50 @@
         "text_ar": "سخّن التورتيلا ثم احشيها باللحمة والخضار واسكب الصوص فوقها.",
         "text_en": "Warm the tortillas, then fill with the meat and vegetables and spoon the sauce over."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 463.74375,
+      "protein_g": 19.465,
+      "carbs_g": 51.603125,
+      "fat_g": 20.641250000000003,
+      "sat_fat_g": 6.990500000000001,
+      "fiber_g": 6.766125,
+      "sugar_g": 7.9825,
+      "sodium_mg": 854.6775,
+      "serving_size_g": 332.5
+    },
+    "tags": {
+      "contains_milk": true,
+      "contains_lactose": true,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": true,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 36.934125
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "chicken_fajitas",
@@ -1543,7 +2188,50 @@
         "text_ar": "قدّمها مع التورتيلا الساخنة والزبادي.",
         "text_en": "Serve with warm tortillas and the yogurt."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 434.11875,
+      "protein_g": 25.465624999999996,
+      "carbs_g": 48.513625000000005,
+      "fat_g": 15.923125000000002,
+      "sat_fat_g": 3.922125,
+      "fiber_g": 5.3645,
+      "sugar_g": 8.729625,
+      "sodium_mg": 777.785,
+      "serving_size_g": 344.375
+    },
+    "tags": {
+      "contains_milk": true,
+      "contains_lactose": true,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": true,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 33.379000000000005
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "rice_bean_bowl",
@@ -1644,7 +2332,50 @@
         "text_ar": "وزّع الرز في الأطباق وضع الفاصوليا والسلطة فوقه وقدّم الليمون الباقي على الجنب.",
         "text_en": "Divide the rice among bowls, top with the beans and the salad and serve the other lemon on the side."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 477.22625000000005,
+      "protein_g": 13.0745,
+      "carbs_g": 88.65325000000003,
+      "fat_g": 8.939250000000001,
+      "sat_fat_g": 1.2473750000000001,
+      "fiber_g": 9.231500000000002,
+      "sugar_g": 7.6987499999999995,
+      "sodium_mg": 725.50375,
+      "serving_size_g": 357.375
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": false,
+      "contains_wheat": false,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 28.889625
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "chicken_tortilla_soup",
@@ -1750,7 +2481,50 @@
         "text_ar": "قدّم الشوربة بعصرة ليمون وكزبرة مفرومة وشرائح التورتيلا فوقها.",
         "text_en": "Serve with a squeeze of lemon, chopped coriander and the tortilla strips on top."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 277.77,
+      "protein_g": 18.705625,
+      "carbs_g": 27.31575,
+      "fat_g": 11.280375000000001,
+      "sat_fat_g": 1.994125,
+      "fiber_g": 4.221875000000001,
+      "sugar_g": 6.713875000000001,
+      "sodium_mg": 681.6925,
+      "serving_size_g": 297.25
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": true,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 28.130625
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "mexican_corn_cup",
@@ -1831,7 +2605,50 @@
         "text_ar": "رشّ الشطة والبابريكا والملح وعصرة ليمون وقدّمها فوراً.",
         "text_en": "Sprinkle the chili, paprika and salt, squeeze lemon over and serve at once."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 189.43124999999998,
+      "protein_g": 6.63825,
+      "carbs_g": 25.136625,
+      "fat_g": 8.663499999999999,
+      "sat_fat_g": 5.09125,
+      "fiber_g": 3.8171250000000003,
+      "sugar_g": 6.885000000000001,
+      "sodium_mg": 693.525,
+      "serving_size_g": 190.5
+    },
+    "tags": {
+      "contains_milk": true,
+      "contains_lactose": true,
+      "contains_gluten": false,
+      "contains_wheat": false,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 27.283375
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "churros",
@@ -1913,7 +2730,50 @@
         "text_ar": "اخلط باقي السكر مع القرفة وقلّب فيه الأصابع وهي ساخنة.",
         "text_en": "Mix the rest of the sugar with the cinnamon and roll the hot sticks in it."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 388.22875,
+      "protein_g": 8.094125,
+      "carbs_g": 45.84952499999999,
+      "fat_g": 19.13655,
+      "sat_fat_g": 7.065275000000001,
+      "fiber_g": 1.610775,
+      "sugar_g": 9.639925,
+      "sodium_mg": 182.945,
+      "serving_size_g": 100.45
+    },
+    "tags": {
+      "contains_milk": true,
+      "contains_lactose": true,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": true,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 13.197750000000001
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "egg_fried_rice",
@@ -2009,7 +2869,50 @@
         "text_ar": "أضف الصويا والفلفل والبيض وزيت السمسم، وقلّب دقيقة وقدّمه.",
         "text_en": "Add the soy sauce, pepper, egg and sesame oil, toss for a minute and serve."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 573.4025,
+      "protein_g": 16.3205,
+      "carbs_g": 86.3725,
+      "fat_g": 17.330750000000002,
+      "sat_fat_g": 3.30075,
+      "fiber_g": 4.603250000000001,
+      "sugar_g": 5.071,
+      "sodium_mg": 594.3199999999999,
+      "serving_size_g": 260.375
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": true,
+      "contains_sesame": true,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": true,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 17.86125
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "chicken_chow_mein",
@@ -2110,7 +3013,50 @@
         "text_ar": "رشّ زيت السمسم وقدّمها ساخنة.",
         "text_en": "Drizzle the sesame oil and serve hot."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 505.11749999999995,
+      "protein_g": 26.393249999999995,
+      "carbs_g": 66.43025000000002,
+      "fat_g": 14.624,
+      "sat_fat_g": 2.1344999999999996,
+      "fiber_g": 5.35625,
+      "sugar_g": 6.5,
+      "sodium_mg": 806.9475,
+      "serving_size_g": 279.875
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": true,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": true,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": true,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 26.761250000000004
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "vegetable_stir_fry_rice",
@@ -2221,7 +3167,50 @@
         "text_ar": "اسكب الصوص وقلّب دقيقة حتى يلمع، ثم رشّ زيت السمسم وقدّمه فوق الرز.",
         "text_en": "Pour in the sauce and toss for a minute until glossy, then drizzle the sesame oil and serve over the rice."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 522.35,
+      "protein_g": 10.35375,
+      "carbs_g": 91.90875,
+      "fat_g": 12.80825,
+      "sat_fat_g": 1.7615,
+      "fiber_g": 6.4475,
+      "sugar_g": 8.063,
+      "sodium_mg": 539.1925,
+      "serving_size_g": 367.125
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": true,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": true,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 14.758750000000001
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "chicken_teriyaki_bowl",
@@ -2327,7 +3316,50 @@
         "text_ar": "وزّع الرز في الأطباق وضع الفراخ فوقه مع شرائح الخيار ورشّة سمسم.",
         "text_en": "Divide the rice among bowls, top with the chicken, cucumber slices and a sprinkle of sesame."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 560.74625,
+      "protein_g": 23.12825,
+      "carbs_g": 92.03124999999999,
+      "fat_g": 10.646,
+      "sat_fat_g": 1.63375,
+      "fiber_g": 2.8127500000000003,
+      "sugar_g": 10.876750000000001,
+      "sodium_mg": 541.7925,
+      "serving_size_g": 352.125
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": true,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": true,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": true,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 28.0675
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "egg_drop_soup",
@@ -2418,7 +3450,50 @@
         "text_ar": "أطفئ النار ورشّ زيت السمسم وقدّمها ساخنة.",
         "text_en": "Turn off the heat, drizzle in the sesame oil and serve hot."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 125.60749999999999,
+      "protein_g": 11.4285,
+      "carbs_g": 7.164000000000001,
+      "fat_g": 5.4350000000000005,
+      "sat_fat_g": 1.48575,
+      "fiber_g": 0.64875,
+      "sugar_g": 1.3510000000000004,
+      "sodium_mg": 851.1300000000001,
+      "serving_size_g": 105.625
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": true,
+      "contains_sesame": true,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": true,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": true,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 15.330250000000001
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "chicken_congee",
@@ -2509,7 +3584,50 @@
         "text_ar": "اسكبها في أطباق وأضف قطرات زيت السمسم.",
         "text_en": "Ladle into bowls and add a few drops of sesame oil."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 266.075,
+      "protein_g": 15.51925,
+      "carbs_g": 43.04599999999999,
+      "fat_g": 2.88,
+      "sat_fat_g": 0.5622499999999999,
+      "fiber_g": 2.0420000000000003,
+      "sugar_g": 2.67125,
+      "sodium_mg": 730.3499999999999,
+      "serving_size_g": 162.25
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": true,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": true,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": true,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 17.86475
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "sweet_sour_chicken",
@@ -2621,7 +3739,50 @@
         "text_ar": "اسكب الصوص واتركه يغلي حتى يثخن، ثم أضف الفراخ وقلّب نصف دقيقة وقدّمها فوق الرز.",
         "text_en": "Pour in the sauce and let it bubble until thick, add the chicken, toss for half a minute and serve over the rice."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 540.0182500000001,
+      "protein_g": 25.493125,
+      "carbs_g": 80.417,
+      "fat_g": 12.109125,
+      "sat_fat_g": 2.048825,
+      "fiber_g": 3.874875,
+      "sugar_g": 11.917375000000003,
+      "sodium_mg": 334.49875,
+      "serving_size_g": 326.55
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": true,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": true,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": true,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 34.0275
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "beef_pepper_stir_fry",
@@ -2722,7 +3883,50 @@
         "text_ar": "أعد اللحمة وأضف باقي الصويا والفلفل الأسود وقلّب دقيقتين، وقدّمها مع الرز.",
         "text_en": "Return the beef, add the rest of the soy sauce and the black pepper, toss two minutes and serve with the rice."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 624.72,
+      "protein_g": 22.171,
+      "carbs_g": 89.44575,
+      "fat_g": 19.02275,
+      "sat_fat_g": 4.55525,
+      "fiber_g": 4.731999999999999,
+      "sugar_g": 6.064500000000001,
+      "sodium_mg": 555.6175000000001,
+      "serving_size_g": 342.5
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": true,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": true,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 31.2475
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "vegetable_spring_rolls",
@@ -2819,7 +4023,50 @@
         "text_ar": "اقلِ اللفائف في زيت ساخن حتى تصبح ذهبية مقرمشة وصفّها على ورق مطبخ.",
         "text_en": "Fry the rolls in hot oil until golden and crisp and drain on paper."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 312.362,
+      "protein_g": 6.611750000000001,
+      "carbs_g": 44.637499999999996,
+      "fat_g": 11.95775,
+      "sat_fat_g": 1.632075,
+      "fiber_g": 4.109999999999999,
+      "sugar_g": 4.5745,
+      "sodium_mg": 829.0649999999999,
+      "serving_size_g": 198.175
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": true,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 19.017500000000002
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "banana_fritters",
@@ -2906,7 +4153,50 @@
         "text_ar": "صفّها على ورق مطبخ وقدّمها بالعسل.",
         "text_en": "Drain on paper and serve with the honey."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 361.04314999999997,
+      "protein_g": 7.1185,
+      "carbs_g": 57.6232,
+      "fat_g": 12.6804,
+      "sat_fat_g": 2.4159650000000004,
+      "fiber_g": 4.146825000000001,
+      "sugar_g": 20.65665,
+      "sodium_mg": 138.0175,
+      "serving_size_g": 210.635
+    },
+    "tags": {
+      "contains_milk": true,
+      "contains_lactose": true,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": true,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 22.30425
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "tabbouleh",
@@ -2987,7 +4277,50 @@
         "text_ar": "أضف عصير الليمون وزيت الزيتون والملح وقلّب، وقدّمها باردة مع ورق الخس.",
         "text_en": "Add the lemon juice, olive oil and salt, toss and serve cold with lettuce leaves."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 195.10000000000002,
+      "protein_g": 5.88175,
+      "carbs_g": 30.57375,
+      "fat_g": 7.78025,
+      "sat_fat_g": 1.0290000000000001,
+      "fiber_g": 8.88525,
+      "sugar_g": 5.8405000000000005,
+      "sodium_mg": 615.8375,
+      "serving_size_g": 268.5
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 16.68825
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "fattoush",
@@ -3083,7 +4416,50 @@
         "text_ar": "أضف العيش المحمّص قبل التقديم مباشرة حتى يظل مقرمشاً.",
         "text_en": "Add the toasted bread right before serving so it stays crisp."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 262.6225,
+      "protein_g": 8.206750000000001,
+      "carbs_g": 42.34975000000001,
+      "fat_g": 8.7665,
+      "sat_fat_g": 1.1785,
+      "fiber_g": 8.859,
+      "sugar_g": 9.3035,
+      "sodium_mg": 802.2075,
+      "serving_size_g": 471.25
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 16.756000000000004
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "mujaddara",
@@ -3159,7 +4535,50 @@
         "text_ar": "اقلبها في طبق وضع البصل المقرمش فوقها وقدّمها مع سلطة وزبادي.",
         "text_en": "Turn out onto a dish, top with the crisp onions and serve with salad and yogurt."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 476.4675,
+      "protein_g": 16.390749999999997,
+      "carbs_g": 77.88300000000001,
+      "fat_g": 11.57325,
+      "sat_fat_g": 1.5505000000000002,
+      "fiber_g": 7.65975,
+      "sugar_g": 5.6377500000000005,
+      "sodium_mg": 591.8025,
+      "serving_size_g": 216.75
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": false,
+      "contains_wheat": false,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 7.803
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "batata_harra",
@@ -3240,7 +4659,50 @@
         "text_ar": "قلّب وقدّمها ساخنة.",
         "text_en": "Toss and serve hot."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 305.1575,
+      "protein_g": 5.8531249999999995,
+      "carbs_g": 48.363,
+      "fat_g": 11.024125,
+      "sat_fat_g": 1.387125,
+      "fiber_g": 6.674625,
+      "sugar_g": 2.6293749999999996,
+      "sodium_mg": 601.75,
+      "serving_size_g": 294.625
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": false,
+      "contains_wheat": false,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 8.781125000000001
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "chickpea_fatteh",
@@ -3336,7 +4798,50 @@
         "text_ar": "سخّن الزيت مع البابريكا ثانية واحدة وصبّه فوق الطبق وقدّمه فوراً.",
         "text_en": "Heat the oil with the paprika for a moment, pour it over the dish and serve at once."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 428.85374999999993,
+      "protein_g": 18.006249999999998,
+      "carbs_g": 58.509875,
+      "fat_g": 14.458749999999998,
+      "sat_fat_g": 3.4312500000000004,
+      "fiber_g": 12.266375,
+      "sugar_g": 10.771500000000001,
+      "sodium_mg": 834.01,
+      "serving_size_g": 286.5
+    },
+    "tags": {
+      "contains_milk": true,
+      "contains_lactose": true,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": true,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 21.013375
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "lahm_bi_ajeen",
@@ -3442,7 +4947,50 @@
         "text_ar": "اخبزها 12 دقيقة حتى تحمرّ الحواف وقدّمها مع الليمون.",
         "text_en": "Bake 12 minutes until the edges brown and serve with the lemon."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 607.1500000000001,
+      "protein_g": 20.52325,
+      "carbs_g": 81.847,
+      "fat_g": 21.880499999999998,
+      "sat_fat_g": 5.53025,
+      "fiber_g": 5.313000000000001,
+      "sugar_g": 5.4625,
+      "sodium_mg": 631.375,
+      "serving_size_g": 279.0
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": true,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 24.847
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "manakish_zaatar",
@@ -3533,7 +5081,50 @@
         "text_ar": "اخبزها 10 دقائق حتى تنضج وقدّمها مع الطماطم والخيار.",
         "text_en": "Bake 10 minutes until done and serve with the tomato and cucumber."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 523.565,
+      "protein_g": 12.32475,
+      "carbs_g": 82.02775,
+      "fat_g": 16.259500000000003,
+      "sat_fat_g": 2.2185,
+      "fiber_g": 5.66775,
+      "sugar_g": 4.42525,
+      "sodium_mg": 614.3775,
+      "serving_size_g": 256.625
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": true,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 14.985
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "lebanese_chicken_rice",
@@ -3624,7 +5215,50 @@
         "text_ar": "غطّه واتركه على نار هادية 20 دقيقة حتى ينضج، ثم قلّب وقدّمه.",
         "text_en": "Cover and cook on low heat for 20 minutes until done, then fluff and serve."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 571.87375,
+      "protein_g": 26.509999999999998,
+      "carbs_g": 91.09625,
+      "fat_g": 9.97,
+      "sat_fat_g": 1.6123750000000001,
+      "fiber_g": 3.9268750000000003,
+      "sugar_g": 2.9562500000000003,
+      "sodium_mg": 623.1825,
+      "serving_size_g": 242.625
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": true,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 25.4005
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "lemon_lentil_chard_soup",
@@ -3720,7 +5354,50 @@
         "text_ar": "أضف باقي الثوم والكزبرة وعصير الليمون وقدّمها ساخنة.",
         "text_en": "Stir in the rest of the garlic, coriander and the lemon juice and serve hot."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 346.68999999999994,
+      "protein_g": 15.080000000000002,
+      "carbs_g": 50.371500000000005,
+      "fat_g": 11.52,
+      "sat_fat_g": 1.461,
+      "fiber_g": 9.349499999999999,
+      "sugar_g": 5.3565,
+      "sodium_mg": 701.1700000000001,
+      "serving_size_g": 262.0
+    },
+    "tags": {
+      "contains_milk": false,
+      "contains_lactose": false,
+      "contains_gluten": false,
+      "contains_wheat": false,
+      "contains_egg": false,
+      "contains_sesame": false,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 9.6705
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   },
   {
     "id": "sfouf_turmeric_cake",
@@ -3811,6 +5488,49 @@
         "text_ar": "اخبزها 30 دقيقة حتى تصبح ذهبية، ثم قطّعها مربعات وهي دافئة.",
         "text_en": "Bake 30 minutes until golden, then cut into squares while still warm."
       }
-    ]
+    ],
+    "nutrition_per_serving": {
+      "calories": 304.95249999999993,
+      "protein_g": 6.304499999999999,
+      "carbs_g": 43.9045625,
+      "fat_g": 11.7840625,
+      "sat_fat_g": 2.0175,
+      "fiber_g": 1.8179999999999998,
+      "sugar_g": 14.260250000000001,
+      "sodium_mg": 121.091875,
+      "serving_size_g": 95.25
+    },
+    "tags": {
+      "contains_milk": true,
+      "contains_lactose": true,
+      "contains_gluten": true,
+      "contains_wheat": true,
+      "contains_egg": false,
+      "contains_sesame": true,
+      "contains_peanuts": false,
+      "contains_tree_nuts": false,
+      "contains_soy": false,
+      "contains_fish": false,
+      "contains_shellfish": false,
+      "contains_red_meat": false,
+      "contains_poultry": false,
+      "contains_alcohol": false,
+      "contains_pork": false,
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "is_halal": true
+    },
+    "nutrition_source": "computed_from_ingredients",
+    "nutrition_status": "calculated",
+    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_data_complete": true,
+    "nutrition_missing_ingredient_ids": [],
+    "cost_per_serving": {
+      "egp": 4.200874999999999
+    },
+    "cost_source": "computed_from_ingredients",
+    "cost_status": "calculated",
+    "cost_data_complete": true,
+    "cost_missing_ingredient_ids": []
   }
 ]

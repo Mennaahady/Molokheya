@@ -1888,4 +1888,70 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get subscriptionRenewalNoticeGoogle =>
       'Renews automatically until you cancel. Cancel at least 24 hours before the period ends in Google Play, under Subscriptions. Payment is charged to your Google Play account.';
+
+  @override
+  String get cuisineEgyptian => 'Egyptian';
+
+  @override
+  String get cuisineItalian => 'Italian';
+
+  @override
+  String get cuisineMexican => 'Mexican';
+
+  @override
+  String get cuisineAsian => 'Asian';
+
+  @override
+  String get cuisineLebanese => 'Lebanese';
+
+  @override
+  String get kitchenAllOption => 'All kitchens';
+
+  @override
+  String get kitchenPickerLabel => 'Kitchen';
+
+  @override
+  String get kitchenNoDishes => 'No dishes to show for this kitchen yet.';
+
+  @override
+  String get internationalKitchensTitle => 'International Kitchens';
+
+  @override
+  String get internationalKitchensSubtitle =>
+      'Italian, Mexican, Asian and Lebanese dishes, made easy with ingredients from any shop in Egypt.';
+
+  @override
+  String get internationalKitchensCta => 'Explore';
+
+  @override
+  String get kitchenToolsHeading => 'Search in this kitchen';
+
+  @override
+  String get kitchenCupboardCta => 'What can I cook?';
+
+  @override
+  String get kitchenBudgetCta => 'Find by budget';
+
+  @override
+  String get kitchenDishesHeading => 'All the dishes';
+
+  @override
+  String get planKitchensTitle => 'Kitchens in my weekly plan';
+
+  @override
+  String get planKitchensSubtitle =>
+      'Egyptian dishes are always in your plan. Tick a kitchen to bring its dishes in too, about a third of the week.';
+
+  @override
+  String get planKitchensRegeneratePrompt =>
+      'Your week was planned before this change. Plan it again with the new kitchens?';
+
+  @override
+  String get planKitchensRegenerateCta => 'Plan again';
+
+  @override
+  String get planKitchensKeepCta => 'Keep this week';
+
+  @override
+  String get addSheetKitchenLabel => 'Kitchen';
 }

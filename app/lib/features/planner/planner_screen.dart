@@ -6,6 +6,7 @@ import '../../core/budget/weekly_plan_cost_calculator.dart';
 import '../../core/nutrition/auto_regenerate_premium_plan.dart';
 import '../../core/nutrition/meal_rating_service.dart';
 import '../../core/nutrition/personalized_weekly_plan_generator.dart';
+import '../../core/nutrition/plan_kitchens.dart';
 import '../../core/nutrition/reroll_meal_action.dart';
 import '../../core/subscription/subscription_service.dart';
 import '../../data/models/meal.dart';
@@ -68,11 +69,16 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
   Future<void> _regenerateNow() async {
     final profile = ref.read(nutritionProfileProvider).valueOrNull;
     if (profile == null) return;
-    final meals = await ref.read(mealsProvider.future);
+    final pool = buildPlanPool(
+      egyptian: await ref.read(mealsProvider.future),
+      world: await ref.read(worldMealsProvider.future),
+      kitchens: ref.read(planKitchensProvider),
+      ratingWeights: ref.read(mealRatingWeightsProvider),
+    );
     final plan = generatePersonalizedWeeklyPlan(
-      meals: meals,
+      meals: pool.meals,
       profile: profile,
-      mealRatingWeights: ref.read(mealRatingWeightsProvider),
+      mealRatingWeights: pool.weights,
     )
         .withGeneratedWeekStart(currentWeekStartId())
         .withGenerationContext(NutritionPlanGenerationContext.fromProfile(profile));
@@ -81,7 +87,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
   }
 
   Future<void> _generateShoppingList(WeeklyPlan plan) async {
-    final meals = ref.read(mealsProvider).valueOrNull ?? const <Meal>[];
+    final meals = ref.read(allMealsProvider).valueOrNull ?? const <Meal>[];
     final ingredients = ref.read(ingredientsProvider).valueOrNull ?? const [];
     final ingredientsById = {for (final i in ingredients) i.id: i};
     final selectedMealIds = <String>{
@@ -108,7 +114,8 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
     final l10n = AppLocalizations.of(context)!;
     final languageCode = Localizations.localeOf(context).languageCode;
     final planAsync = ref.watch(weeklyPlanProvider);
-    final meals = ref.watch(mealsProvider).valueOrNull ?? const <Meal>[];
+    // Every kitchen, because a week may hold a dish from any of them.
+    final meals = ref.watch(allMealsProvider).valueOrNull ?? const <Meal>[];
     final mealsById = {for (final m in meals) m.id: m};
     final ingredients = ref.watch(ingredientsProvider).valueOrNull ?? const [];
     final ingredientsById = {for (final i in ingredients) i.id: i};
