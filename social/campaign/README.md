@@ -18,7 +18,7 @@ The design is in `docs/superpowers/specs/2026-10-23-social-campaign-design.md`.
 - Python packages: `pip install -r social/requirements.txt`
 - Chrome or Edge. It is found by itself on Windows, macOS and Linux; if yours is somewhere
   else, set `CHROME` to its path (`CHROME=/path/to/chrome`).
-- `ffmpeg` and `ffprobe` on the PATH, for the three videos only.
+- `ffmpeg` on the PATH, for the 14 videos only (`ffprobe` too, if you run the tests).
 
 ## The launch date
 
@@ -33,7 +33,7 @@ Run from the repo root.
 | Command | What it does | What it refuses |
 |---|---|---|
 | `python social/campaign/cli.py check` | Copy, figure, rotation and shape rules. No Chrome, no date needed. Exit 1 if anything is wrong. | n/a |
-| `python social/campaign/cli.py render [--only cd-07 ...]` | Runs the rules, then every post, language and size to PNG and the three videos, under `social/out/campaign/<id>/<lang>/`. A post is listed in `manifest.json` only when all its files are done. | No launch date, a rule failing, no Chrome, no ffmpeg (checked before the first shot). A failed shot leaves no half file. |
+| `python social/campaign/cli.py render [--only cd-07 ...]` | Runs the rules, then every post, language and size (feed, vertical, story) to PNG and the 14 videos, under `social/out/campaign/<id>/<lang>/`. A post is listed in `manifest.json` only when all its files are done. | No launch date, a rule failing, no Chrome, no ffmpeg (checked before the first shot). A failed shot leaves no half file. |
 | `python social/campaign/cli.py review` | Writes `social/out/campaign/review.html`: every post per channel and language with its caption and the catalog value beside each figure. Open it and read all of it. | No launch date. |
 | `python social/campaign/cli.py approve` | Freezes what you reviewed: the launch date, a digest of every image and video, a digest of every caption, checklist and the calendar, in `approved.json`. | No launch date, any rule failing, any file missing or empty, a post rendered from older copy than now, or no review sheet for exactly this render and these captions. |
 | `python social/campaign/cli.py handoff [--dest DIR] [--replace]` | Copies the approved render into `social/out/handoff/` (or `--dest`). | Not approved; any image, caption, checklist, day, dish or catalog price changed since approval; a changed launch date; a rule failing now; a destination that is a file, inside the render folder, or a folder it did not make. |
@@ -69,17 +69,18 @@ The call to action changes once:
 - `day+00`: the post carries the store badges and the caption names the stores, both only for
   stores whose URL is set in `tools/landing_page/stores.json`. Both are unset until the listings are
   live, so until then the words say "Download Molokheya" and name no store. Set a URL and the captions
-  and badges name it, and you render, review and approve again.
-- The 90 days of Molokheya+ is for the waitlist only: `check` fails any post from launch day on that mentions it. Change
-  the bio link to the **new landing page** on each platform *before* you post it. That is a
-  manual step on each platform.
+  and badges name it, and you render, review and approve again. Change the bio link to the **new
+  landing page** on each platform *before* you post it. That is a manual step on each platform.
 - `day+01` onward: download only. The waitlist is never mentioned again.
+- The 90 days of Molokheya+ is for the waitlist only: `check` fails any post from launch day on that mentions it.
+- The two teaser posts (`t-world`, `t-log`) say "coming soon" and nothing else about timing; `check` fails a
+  teaser that names a version or a date, and any post that mentions the assistant or the camera.
 
 ## How it is put together
 
 | File | Job |
 |---|---|
-| `campaign.json` | The launch date, the circle of 11 dishes and the 23 posts |
+| `campaign.json` | The launch date, the circle of 11 dishes and the 31 posts |
 | `plan.py` | Loads the calendar, deals the dishes out by walking the circle, checks shape and rotation |
 | `figures.py` | Prices, calories and the nutrition gate from the catalog, so a post cannot disagree with the app |
 | `posts_copy.py` | All Arabic and English text; placeholders are filled from the catalog |

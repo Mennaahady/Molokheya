@@ -123,6 +123,34 @@ class Stores(Fixture):
         self.assertEqual(rules.check_copy(self.campaign, self.dishes), [])
 
 
+class RecipeCaptions(Fixture):
+    """Recipe posts used the Instagram card builder's captions, which say "Dinner tonight" and tag #DinnerIdeas."""
+
+    def recipes(self):
+        return [p for p in self.campaign.posts if p.kind == "recipe"]
+
+    def test_no_recipe_caption_says_dinner_or_lunch_in_the_words_or_the_tags(self):
+        for post in self.recipes():
+            for lang in ("en", "ar"):
+                body, tags = posts_copy.recipe_caption(post, lang)
+                for text in (body, tags):
+                    self.assertIsNone(rules.DINNER[lang].search(text), (post.id, lang, text[:80]))
+
+    def test_a_recipe_caption_carries_the_campaign_ask_and_the_dish_facts(self):
+        post = self.recipes()[0]
+        for lang in ("en", "ar"):
+            body, tags = posts_copy.recipe_caption(post, lang)
+            self.assertIn(posts_copy.call_text(post, lang), body)
+            self.assertTrue(tags.startswith("#"))
+            self.assertLessEqual(len(body + "\n\n" + tags), rules.CAPTION_LIMIT + 400)
+
+    def test_the_dinner_rule_now_reaches_recipe_captions(self):
+        from unittest import mock
+        with mock.patch.object(posts_copy, "recipe_caption", return_value=("Dinner tonight: Koshari. Download.", "#a")):
+            problems = rules.check_copy(self.campaign, self.dishes)
+        self.assertTrue(any("w2-1" in p and "caption" in p and "dinner" in p for p in problems), problems[:3])
+
+
 class Teasers(Fixture):
     """Posts about the 1.1 features: only "coming soon", never a version or a date, never what is not built."""
 
@@ -146,6 +174,18 @@ class Teasers(Fixture):
         self.assertFlags(self.problems("cd-06", "en", "caption", "Ask our assistant. Join the waitlist."), "cd-06", "en", "not live")
         self.assertFlags(self.problems("lw-02", "en", "caption", "Point the camera at your plate. Download"), "lw-02", "en", "not live")
         self.assertFlags(self.problems("lw-02", "ar", "caption", "اسأل المساعد. حمل ملوخية."), "lw-02", "ar", "not live")
+
+    def test_shared_strings_and_chips_also_obey_the_not_live_and_version_rules(self):
+        chips = copy.deepcopy(posts_copy.TEASER_CHIPS)
+        chips["t-world"]["en"][0] = "Camera"
+        self.assertTrue(any("teaser chips" in p and "not live" in p for p in rules.check_shared(self.dishes, chips=chips)))
+        shared = copy.deepcopy(posts_copy.SHARED)
+        shared["soon"]["en"] = "In 1.1, December"
+        self.assertTrue(any("soon" in p and "version" in p for p in rules.check_shared(self.dishes, shared=shared)))
+        self.assertEqual(rules.check_shared(self.dishes), [])
+
+    def test_a_head_that_promises_a_photo_calorie_count_is_flagged(self):
+        self.assertFlags(self.problems("t-log", "en", "head", "Snap a photo,\nget calories."), "t-log", "en", "not live")
 
     def test_teaser_chips_are_checked_like_the_rest(self):
         chips = copy.deepcopy(posts_copy.TEASER_CHIPS)

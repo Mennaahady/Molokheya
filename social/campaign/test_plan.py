@@ -45,6 +45,11 @@ class Calendar(unittest.TestCase):
         for p in self.campaign.posts:
             self.assertEqual(len(p.dishes), p.dish_count, p.id)
 
+    def test_two_posts_cannot_share_a_day(self):
+        posts = tuple(dataclasses.replace(p, offset=9) if p.id == "w2-2" else p for p in self.campaign.posts)
+        problems = plan.check_shape(dataclasses.replace(self.campaign, posts=posts))
+        self.assertTrue(any("share" in p and "w2-2" in p and "w2-4" in p for p in problems), problems)
+
     def test_rotation_holds(self):
         self.assertEqual(plan.check_rotation(self.campaign), [])
 

@@ -6,7 +6,7 @@ rendered to a PNG by render.py. Fonts, the stylesheets and the anime plates are 
 files addressed by file:// URL, so a render never touches the network and always looks the
 same.
 
-Nine kinds of post, each built by one function below: sign, prices, board, ticket, card,
+Eleven kinds of post, each built by one function below: sign, prices, board, ticket, card,
 collage, dish, recipe (four slides) and statement. Every figure comes from the catalog
 through figures.py and every word from posts_copy.py; this file decides only where they go.
 """
@@ -287,7 +287,7 @@ def build_html(post, lang, fmt, dishes, copy=None, slide=0, meals=None, beat=0, 
 
     `meals` is (meals, ingredient_index) as render_cards.load() returns it; `stores` is the dict
     tools/landing_page/stores.json holds. Both default to the real files. `beat` is 0 for a normal
-    post; the three starred posts have beats 1 to 3 for their video frames."""
+    post; the 14 starred posts have beats 1 to 3 for their video frames."""
     if beat and not post.video:
         raise ValueError("%s has no video beats" % post.id)
     stores = load_stores() if stores is None else stores

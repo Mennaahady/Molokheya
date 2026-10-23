@@ -55,8 +55,10 @@ def candidate_paths():
 
 def find_chrome():
     pinned = os.environ.get("CHROME")
-    if pinned and Path(pinned).exists():
-        return pinned
+    if pinned:
+        if Path(pinned).exists():
+            return pinned
+        sys.exit("CHROME=%s does not exist. Fix the path, or unset CHROME to let the tool look for Chrome or Edge itself." % pinned)
     for candidate in candidate_paths():
         if Path(candidate).exists():
             return candidate
@@ -198,6 +200,9 @@ FIT_SCRIPT = """<script>
 window.addEventListener('load', function () {
   var out = [], W = document.body.clientWidth, c = document.querySelector('.content'), f = document.querySelector('.foot');
   if (c && c.scrollHeight > c.clientHeight + 1) out.push('content is ' + (c.scrollHeight - c.clientHeight) + 'px taller than its space');
+  document.querySelectorAll('.signboard').forEach(function (b) {
+    if (b.scrollWidth > b.clientWidth + 1) out.push("a sign's text spills " + (b.scrollWidth - b.clientWidth) + 'px past its board');
+  });
   if (c && f) {
     c.querySelectorAll('*').forEach(function (e) {
       var r = e.getBoundingClientRect();
@@ -258,7 +263,7 @@ def render_beat(post, lang, beat, out_path, dishes, chrome=None):
 
 
 def build_video(post, lang, out_root, dishes, chrome=None):
-    """<out_root>/<post id>/<lang>/video.mp4: the three beats joined by slides and a fade.
+    """<out_root>/<post id>/<lang>/video.mp4: the three beats (frames) joined by slides and a fade.
     1080 x 1920, 30 fps, 8s, silent, H.264 in yuv420p with the index up front for phones."""
     if not post.video:
         raise ValueError("%s is not a starred post; only the posts marked video get one" % post.id)

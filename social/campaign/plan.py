@@ -98,6 +98,12 @@ def check_shape(campaign):
     launch = [p.offset for p in campaign.posts if p.phase == "launch"]
     if launch != list(range(0, 7)):
         problems.append("launch week offsets are %s, expected 0 to 6" % launch)
+    by_day = {}
+    for p in campaign.posts:
+        by_day.setdefault(p.offset, []).append(p.id)
+    for day, ids in sorted(by_day.items()):
+        if len(ids) > 1:
+            problems.append("posts %s share day %+d: their hand-off folders would overwrite each other" % (" and ".join(ids), day))
     if len(set(campaign.circle)) != len(campaign.circle):
         problems.append("the dish circle repeats a dish")
     for p in campaign.posts:

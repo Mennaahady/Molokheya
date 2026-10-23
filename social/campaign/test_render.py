@@ -57,6 +57,16 @@ class Guards(Fixture):
             render.candidate_paths = saved
             restore(old)
 
+    def test_a_chrome_variable_that_points_nowhere_is_an_error_not_a_silent_other_browser(self):
+        old = os.environ.get("CHROME")
+        os.environ["CHROME"] = "/nowhere/chrome"
+        try:
+            with self.assertRaises(SystemExit) as raised:
+                render.find_chrome()
+            self.assertIn("CHROME", str(raised.exception))
+        finally:
+            restore(old)
+
     def test_a_failed_render_leaves_no_png(self):
         with tempfile.TemporaryDirectory() as tmp:
             script = Path(tmp) / "fail.sh"
@@ -144,6 +154,23 @@ class Fit(Fixture):
         with tempfile.TemporaryDirectory() as scratch:
             found = self.problems(self.by_id["cd-07"], "en", "feed", scratch, copy=c)
         self.assertTrue(found, "an overflowing post must be reported")
+
+    def test_video_frames_and_the_closing_recipe_slide_fit_too(self):
+        """The wordmark on the end card and the closing slide is drawn outside the sign posts' own size rules."""
+        failures = []
+        with tempfile.TemporaryDirectory() as scratch:
+            for post in self.campaign.posts:
+                for lang in ("en", "ar"):
+                    for beat in ((1, 2, 3) if post.video else ()):
+                        found = self.problems(post, lang, "vertical", scratch, beat=beat)
+                        if found:
+                            failures.append("%s %s beat %d: %s" % (post.id, lang, beat, "; ".join(found[:2])))
+                    if post.kind == "recipe":
+                        for fmt in ("feed", "vertical", "story"):
+                            found = self.problems(post, lang, fmt, scratch, slide=3)
+                            if found:
+                                failures.append("%s %s %s closing slide: %s" % (post.id, lang, fmt, "; ".join(found[:2])))
+        self.assertEqual(failures, [])
 
     def test_every_post_fits_in_both_languages_and_sizes(self):
         failures = []

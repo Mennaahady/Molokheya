@@ -213,7 +213,8 @@ SOON_WORDS = {"en": ["coming soon"], "ar": ["قريبا"]}
 VERSION_WORDS = {"en": ["1.1", "version", "update", "release", "next month", "next week"],
                  "ar": ["الاصدار", "الإصدار", "تحديث", "الشهر الجاي"]}
 # Features that are not built or not live: no post may mention them at all.
-NOT_LIVE_WORDS = {"en": ["assistant", "camera", "photo of your plate"], "ar": ["المساعد", "كاميرا"]}
+NOT_LIVE_WORDS = {"en": ["assistant", "camera", "photo of your", "a photo", "from a photo", "from photos"],
+                  "ar": ["المساعد", "كاميرا", "من صورة", "من الصور"]}
 COPY["t-world"] = _post(
     ("World Kitchens,\ncoming soon.",
      "40 easy dishes from Italy, Mexico, Asia and Lebanon, with ingredients from any shop in Egypt.",
@@ -328,6 +329,28 @@ def call_text(post, lang, stores=None):
     """The closing ask of a post's caption, with the stores filled in."""
     calls = WAITLIST_CALL if post.phase == "countdown" else DOWNLOAD_CALL
     return calls[lang].format(**store_words(lang, stores))
+
+
+RECIPE_HOOK = {"en": "Recipe of the week: {name}.", "ar": "وصفة الأسبوع: {name}."}
+# The card builder's own category tags (#DinnerIdeas, #غدا) would call every main dish dinner or lunch.
+DROPPED_RECIPE_TAGS = {"#DinnerIdeas", "#غدا"}
+
+
+def recipe_caption(post, lang, stores=None):
+    """(body, tags) for a recipe post: the campaign's hook, the dish's own description and numbers from
+    social/captions.py, then this campaign's ask. The card builder's own hook and call to action are not used,
+    because its hooks say "Dinner tonight" and its call to action is not the campaign's."""
+    import captions
+    import render_cards
+    meals, _ = render_cards.load()
+    meal = next(m for m in meals if m["id"] == post.dishes[0])
+    f = captions.facts(meal)
+    f["name"] = meal["name_ar"] if lang == "ar" else meal["name_en"]
+    description = meal["description_ar"] if lang == "ar" else meal["description_en"]
+    stats = "\n".join(line.format(**f) for line in captions.STATS[lang])
+    body = "\n\n".join([RECIPE_HOOK[lang].format(name=f["name"]), description, stats, call_text(post, lang, stores)])
+    tags = " ".join(t for t in captions.hashtags(meal, lang) if t not in DROPPED_RECIPE_TAGS)
+    return body, tags
 
 
 def context(post, lang, dishes, stores=None):

@@ -159,10 +159,7 @@ def caption_parts(post, lang, dishes):
     """(body, tags) as they are posted. Recipe posts use the recipe caption builder, whose last
     paragraph is its hashtags."""
     if post.kind == "recipe":
-        meals, _ = render_cards.load()
-        meal = next(m for m in meals if m["id"] == post.dishes[0])
-        body, _, tags = captions.build(meal, lang)["caption"].rpartition("\n\n")
-        return body, tags
+        return posts_copy.recipe_caption(post, lang)
     return (posts_copy.render_text(post, lang, "caption", dishes), posts_copy.render_text(post, lang, "tags", dishes))
 
 
@@ -194,6 +191,8 @@ def tiktok_caption(caption, tags, call=None, limit=TIKTOK_LIMIT):
     for sentence in re.split(r"(?<=[.!?؟])\s+", caption.split("\n\n")[0].strip()):
         if sentence and sentence not in sentences:
             sentences.append(sentence)
+    if call and not any(call in sentence for sentence in sentences):
+        sentences.append(call)          # the ask lives in a later paragraph (recipe captions): bring it along
     ask = next((i for i, sentence in enumerate(sentences) if call and call in sentence), None)
     order = ([ask] if ask is not None else []) + [0] + list(range(1, len(sentences)))
     chosen = []
@@ -240,14 +239,19 @@ def checklist(campaign, post, lang, channel, attach):
         lines += ["Post this one as a VIDEO:", "  1. video.mp4",
                   "The vertical still in this folder is a spare cover. TikTok cannot mix a video and photos:",
                   "do not mix them in one post."]
-    else:
+    elif channel == "tiktok":
         lines.append("Attach, in this order:")
         for n, name in enumerate(attach, 1):
-            if name.startswith("story"):
-                what = "Story: add the link sticker, to the %s" % ("waitlist page" if post.phase == "countdown" else "download page")
-            else:
-                what = kinds[1] if name.endswith(".mp4") else kinds[0]
-            lines.append("  %d. %s   (%s)" % (n, name, what))
+            lines.append("  %d. %s   (%s)" % (n, name, kinds[0]))
+    else:
+        page = "waitlist page" if post.phase == "countdown" else "download page"
+        stills = [n for n in attach if n.startswith("feed")]
+        stories = [n for n in attach if n.startswith("story")]
+        lines.append("These are separate posts. Post any or all of them:")
+        lines.append("  %s: %s   (caption: caption.txt)" % ("Feed carousel" if len(stills) > 1 else "Feed post", ", ".join(stills)))
+        lines.append("  Story: %s   (no caption; add the link sticker, to the %s)" % (", ".join(stories), page))
+        if "video.mp4" in attach:
+            lines.append("  Reel: video.mp4   (caption: caption.txt)")
     caption_file = "caption-tiktok.txt" if channel == "tiktok" else "caption.txt"
     lines += ["", "Caption: open %s, copy all of it, paste." % caption_file, ""]
     if post.phase == "countdown":
@@ -286,6 +290,8 @@ def _safe_destination(dest, root, replace):
     resolved, base = dest.resolve(), Path(root).resolve()
     if resolved == base or base in resolved.parents:
         raise HandoffRefused("%s is inside the render folder %s; its copies would change the digest. Choose a folder outside it" % (dest, root))
+    if resolved in base.parents:
+        raise HandoffRefused("%s contains the render folder %s; replacing it would delete the render. Choose another folder" % (dest, root))
     if not dest.exists() or not any(dest.iterdir()):
         return
     if not (dest / MARKER).exists():

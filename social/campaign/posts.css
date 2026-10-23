@@ -37,7 +37,7 @@ html[dir="rtl"] .head { letter-spacing: 0; line-height: 1.18; }
 
 /* the sign, at feed size */
 .signboard { width: 100%; box-sizing: border-box; }
-.signboard .big.latin { font-size: 190px; }
+.signboard .big.latin { font-size: 150px; }
 .signboard .big.arabic { font-size: 190px; }
 .signboard .small.arabic { font-size: 60px; }
 .signboard .small.latin { font-size: 34px; }

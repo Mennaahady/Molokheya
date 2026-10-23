@@ -8,14 +8,14 @@ channels; `docs/superpowers/plans/2026-10-23-social-campaign-more.md` records it
 two "coming soon" teasers and a full-bleed hero look. Nothing is scheduled or posted,
 and the launch date is unset, so every command except `check` refuses until it is given.
 This spec was corrected after the build to match what was built: weeks 2 to 4 run on
-fixed days, no dish is pinned to a post idea, and there are nine post kinds.
+fixed days, no dish is pinned to a post idea, and there are eleven post kinds.
 
 ## Goal
 
 Run a one-week countdown to launch and a month of posts after it, on Instagram,
 TikTok and Facebook, in the new Shopfront look so the feed matches the new
-landing page exactly. Arabic first, English alongside. About 23 posts: 7 for the
-countdown, then 16 from launch day through the first month.
+landing page exactly. Arabic first, English alongside. 31 posts: 7 for the
+countdown, then 24 from launch day through the first month.
 
 ## Decisions
 
@@ -25,7 +25,7 @@ countdown, then 16 from launch day through the first month.
    posting time: Menna picks when each one goes out. The existing Instagram
    pipeline (`social/publish.py`, `queue.json`) is not used.
 2. **Three phases.** Countdown (day -7 to -1), launch week (day 0 to +6), then
-   weeks 2 to 4 at three posts a week.
+   weeks 2 to 4 at five posts a week (plus two 1.1 teasers).
 3. **Call to action changes once, on launch day.**
    - Countdown: join the waitlist on the current page for the 90 days of
      Molokheya+. The old page stays up until launch.
@@ -149,7 +149,7 @@ All new code lives in `social/campaign/`, separate from the current pipeline.
 
 - **Times:** none. Menna chooses when each post goes out. Folders are labelled by
   day relative to launch, not by clock time.
-- **TikTok:** the three starred posts are videos. The other days go up as
+- **TikTok:** the 14 starred posts are videos. The other days go up as
   photo-mode posts from the vertical stills.
 - **Failure:** missing Chrome or ffmpeg stops with a message. A render never half
   succeeds silently.
@@ -162,11 +162,11 @@ All new code lives in `social/campaign/`, separate from the current pipeline.
 ## Testing
 
 - Unit tests on the calendar: the launch date drives every date; the phases come
-  to exactly 7 countdown, 7 launch-week and 9 weeks 2 to 4 posts.
+  to exactly 7 countdown, 7 launch-week and 17 weeks 2 to 4 posts (no two on the same day).
 - Unit tests on the guardrails above, including a fixture that breaks each rule.
 - A smoke test renders every template in both languages and both sizes and checks
   the image dimensions.
-- A contact sheet of all 23 posts for a human look before anything is approved.
+- A contact sheet of all 31 posts for a human look before anything is approved.
 
 ## Open questions
 

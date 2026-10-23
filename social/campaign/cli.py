@@ -34,7 +34,7 @@ def parser():
     p.add_argument("--out", default=paths.OUT, help="where the render goes (default %(default)s)")
     sub = p.add_subparsers(dest="command", required=True)
     sub.add_parser("check", help="the copy, figure and rotation rules")
-    r = sub.add_parser("render", help="images for every post, and the three videos")
+    r = sub.add_parser("render", help="images for every post, and the 14 videos")
     r.add_argument("--only", nargs="+", metavar="ID", help="render only these post ids")
     sub.add_parser("review", help="write review.html next to the render")
     sub.add_parser("approve", help="freeze the reviewed render")
@@ -64,8 +64,8 @@ def main(argv=None):
     except SystemExit as error:
         print(error, file=sys.stderr)
         return 2
-    dishes = figures.load_dishes()
     try:
+        dishes = figures.load_dishes()
         if args.command == "check":
             problems = rules.check_all(campaign, dishes)
             for problem in problems:
@@ -89,8 +89,9 @@ def main(argv=None):
             print("%d folders under %s" % (len(folders), args.dest))
         return 0
     except (plan.LaunchDateMissing, handoff.HandoffRefused, render.RenderError, ValueError, OSError, KeyError,
-            subprocess.SubprocessError) as error:
-        print("REFUSED" if not isinstance(error, render.RenderError) else "FAILED", error, file=sys.stderr)
+            subprocess.SubprocessError, ImportError) as error:
+        failed = isinstance(error, (render.RenderError, subprocess.SubprocessError, ImportError))
+        print("FAILED" if failed else "REFUSED", error, file=sys.stderr)
         return 2
     except SystemExit as error:
         print(error, file=sys.stderr)

@@ -45,9 +45,8 @@ def _font_cmap():
 def _caption(post, lang, dishes, copy, stores=None):
     """The caption as it will be posted. Recipe posts use the carousel caption builder."""
     if post.kind == "recipe":
-        meals, _ = render_cards.load()
-        meal = next(m for m in meals if m["id"] == post.dishes[0])
-        return captions.build(meal, lang)["caption"]
+        body, tags = posts_copy.recipe_caption(post, lang, stores)
+        return body + "\n\n" + tags
     return posts_copy.render_text(post, lang, "caption", dishes, copy=copy, stores=stores)
 
 
@@ -91,8 +90,6 @@ def check_copy(campaign, dishes, copy=None, stores=None):
                 if len(value.split("\n")) > MAX_HEAD_LINES:
                     problems.append("%s: %s runs over %d lines" % (where, field, MAX_HEAD_LINES))
             for field, value in text.items():
-                if post.kind == "recipe" and field == "caption":
-                    continue                    # the recipe caption builder's own hashtags (#غدا) are not this campaign's copy
                 if DINNER[lang].search(value):
                     problems.append("%s: %s says dinner, but the dishes include breakfast and dessert; say meal" % (where, field))
             if lang == "en":
@@ -177,6 +174,13 @@ def check_shared(dishes, shared=None, chips=None):
                 if text[m.start():m.start() + 13].lower() != "free to start":
                     problems.append("%s: says \"free\"; the house rule is \"free to start\"" % where)
         low = text.lower()
+        for word in posts_copy.NOT_LIVE_WORDS[lang]:
+            if word in low:
+                problems.append("%s: mentions %r, which is not live" % (where, word))
+        if name in ("teaser chips", "soon"):
+            for word in posts_copy.VERSION_WORDS[lang]:
+                if word in low:
+                    problems.append("%s: names a version or a date (%r)" % (where, word))
         for claim in posts_copy.INSTALL_CLAIMS[lang]:
             if claim in low:
                 problems.append("%s: claims there is nothing to install" % where)

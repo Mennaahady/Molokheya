@@ -214,6 +214,12 @@ class Refusals(Fixture):
             handoff.write(moved, self.root, self.dest, self.dishes)
         self.assertIn("launch date", str(raised.exception))
 
+    def test_handoff_refuses_a_destination_that_contains_the_render_folder(self):
+        self.approved()
+        with self.assertRaises(handoff.HandoffRefused) as raised:
+            handoff.write(self.campaign, self.root, self.root.parent, self.dishes)
+        self.assertIn("contains", str(raised.exception))
+
     def test_handoff_refuses_a_destination_that_is_a_file(self):
         self.approved()
         self.dest.write_text("a file")
@@ -308,8 +314,6 @@ class Layout(Fixture):
 
     def test_tiktok_cut_keeps_the_ask_in_every_post_that_has_one(self):
         for post in self.campaign.posts:
-            if post.kind == "recipe":
-                continue
             for lang in ("en", "ar"):
                 text = (self.dest / "tiktok" / handoff.day_folder(post.offset) / lang / "caption-tiktok.txt").read_text(encoding="utf-8")
                 self.assertIn(handoff._call_sentence(post, lang), text, (post.id, lang))
@@ -353,6 +357,15 @@ class Layout(Fixture):
         text = handoff.tiktok_caption("x" * 400, "#a #b")
         self.assertLessEqual(len(text), 150)
         self.assertTrue(text.endswith("#a #b"))
+
+    def test_the_instagram_checklist_names_three_separate_posts_and_which_takes_the_caption(self):
+        text = (self.dest / "instagram" / "day-07" / "en" / "checklist.txt").read_text(encoding="utf-8")
+        for line in ("Feed post: feed.png", "Story: story.png", "Reel: video.mp4"):
+            self.assertIn(line, text)
+        self.assertIn("separate posts", text)
+        carousel = (self.dest / "instagram" / "day+08" / "en" / "checklist.txt").read_text(encoding="utf-8")
+        self.assertIn("Feed carousel: feed-1.png, feed-2.png, feed-3.png, feed-4.png", carousel)
+        self.assertIn("Story: story-1.png", carousel)
 
     def test_checklist_names_the_files_the_caption_and_the_link(self):
         before = (self.dest / "instagram" / "day-07" / "en" / "checklist.txt").read_text(encoding="utf-8")
@@ -428,6 +441,10 @@ class Cli(Fixture):
         self.assertEqual(cli.main(args + ["handoff", "--dest", str(target)]), 2)
         (self.root / "approved.json").write_text("{}")
         self.assertEqual(cli.main(args + ["handoff", "--dest", str(self.dest)]), 2)
+
+    def test_cli_turns_a_catalog_failure_into_a_refusal(self):
+        with mock.patch.object(figures, "load_dishes", side_effect=OSError("catalog unreadable")):
+            self.assertEqual(cli.main(["check"]), 2)
 
     def test_cli_launch_override_is_checked(self):
         self.assertEqual(cli.main(["--launch", "not-a-date", "check"]), 2)
