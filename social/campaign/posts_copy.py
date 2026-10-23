@@ -1,0 +1,227 @@
+"""Every word on a campaign post, Arabic and English, and the captions that go with them.
+
+Copy lives apart from layout because it gets argued with far more often. A reviewer
+who does not read Python should still be able to read this file. Named posts_copy
+rather than copy because social/campaign sits first on sys.path and a module called
+copy would shadow the standard library's.
+
+Rules the file follows, enforced by rules.py:
+
+- Before launch (day -7 to -1) a post asks for the waitlist and never mentions
+  downloading. From day 0 it asks to download and never mentions the waitlist.
+- No em dashes. "Free to start", never "free" on its own; the 90 day offer is "on us"
+  in English. Arabic is Egyptian dialect, in the voice of landing/ar/index.html.
+- `head` and `support` are drawn on the image, so no diacritics in them. `caption`
+  and `tags` are text the platform sets itself.
+
+Nothing numeric is typed. Placeholders are filled from the catalog by render_text:
+
+    {d1}..{d6}   dish names, in post order, in the post's language
+    {p1}..{p6}   their prices, "21 EGP" or "21 جنيه"
+    {k1}..{k6}   their calories
+    {total}      the price of all the post's dishes added up
+    {count}      how many dishes the post shows
+    {days}       "7 days" / "7 أيام", for the countdown
+    {kcal}       the daily target of the default Molokheya card on the landing page
+
+Recipe posts take their caption from captions.build, the same builder the recipe
+carousels use, so they carry no `caption` here.
+"""
+
+import functools
+
+import paths  # noqa: F401
+
+import figures
+
+WAITLIST_CALL = {
+    "en": "Join the waitlist for 90 days of Molokheya+ on us. Link in bio.",
+    "ar": "سجل في قائمة الانتظار وخد 90 يوم Molokheya+ مجانا. اللينك في البايو.",
+}
+DOWNLOAD_CALL = {
+    "en": "Download Molokheya on the App Store and Google Play. Free to start. Link in bio.",
+    "ar": "حمل ملوخية من App Store و Google Play. ابدأ مجانا. اللينك في البايو.",
+}
+TAGS = {
+    "en": "#Molokheya #EgyptianFood #HomeCooking #MealPlanning",
+    "ar": "#ملوخية #أكل_مصري #اكل_بيتي #مطبخ_مصري",
+}
+
+# Words that may not appear before day 0 (store), or from day 0 on (waitlist).
+STORE_WORDS = {
+    "en": ["download", "app store", "google play", "play store", "open app", "out now", "available now"],
+    "ar": ["تحميل", "حمّل", "حمل التطبيق", "حمل ملوخية", "نزل التطبيق", "نزّل", "افتح التطبيق",
+           "متاح دلوقتي", "وصلت", "app store", "google play"],
+}
+WAITLIST_WORDS = {"en": ["waitlist"], "ar": ["قائمة الانتظار"]}
+INSTALL_CLAIMS = {
+    "en": ["nothing to install", "no install", "no app to install", "nothing to download"],
+    "ar": ["مفيش حاجة تنزلها", "من غير ما تنزل", "من غير تحميل"],
+}
+
+
+def _post(en, ar, tags=True):
+    """en and ar are (head, support, caption) or (head, support) for a recipe post."""
+    out = {}
+    for lang, parts in (("en", en), ("ar", ar)):
+        entry = {"head": parts[0], "support": parts[1], "tags": TAGS[lang] if tags else ""}
+        if len(parts) > 2:
+            entry["caption"] = parts[2]
+        out[lang] = entry
+    return out
+
+
+W_EN, W_AR = WAITLIST_CALL["en"], WAITLIST_CALL["ar"]
+D_EN, D_AR = DOWNLOAD_CALL["en"], DOWNLOAD_CALL["ar"]
+TRIO = "{d1} {p1}. {d2} {p2}. {d3} {p3}."
+
+COPY = {
+    # ---- countdown -------------------------------------------------------------
+    "cd-07": _post(
+        ("Your week of dinner,\nsorted.", "Molokheya is coming. {days} to go.",
+         "A week to go. Real Egyptian recipes, planned day by day, with one shopping list and the cost of every plate. " + W_EN),
+        ("أكل أسبوعك كله،\nمتظبط.", "ملوخية قربت. فاضل {days}.",
+         "فاضل أسبوع. وصفات مصرية حقيقية، متخططة يوم بيوم، مع قايمة تسوق واحدة وتكلفة كل طبق. " + W_AR)),
+    "cd-06": _post(
+        ("What does dinner\ncost?", TRIO,
+         "Every plate in Molokheya has a price per serving, in Egyptian pounds, before you shop: {d1} {p1}, {d2} {p2}, {d3} {p3}. " + W_EN),
+        ("الغدا\nبكام؟", TRIO,
+         "كل طبق في ملوخية ليه سعر للفرد بالجنيه قبل ما تروح السوق: {d1} {p1}، {d2} {p2}، {d3} {p3}. " + W_AR)),
+    "cd-05": _post(
+        ("Your week,\non one board.", "{count} dinners, one total: {total}.",
+         "Plan the week on one board and see the total in EGP before you shop. This one: {count} dinners for {total}. " + W_EN),
+        ("أسبوعك كله،\nعلى سبورة واحدة.", "{count} وجبات، وإجمالي واحد: {total}.",
+         "خطط أسبوعك على سبورة واحدة وشوف الإجمالي بالجنيه قبل ما تشتري. دي {count} وجبات بـ {total}. " + W_AR)),
+    "cd-04": _post(
+        ("One shopping list,\nmade for you.", "Every ingredient from the week, added up.",
+         "Pick your dinners and Molokheya builds one shopping list, scaled to how many you are feeding. " + W_EN),
+        ("قايمة تسوق واحدة،\nبتتكتب لوحدها.", "كل مكونات الأسبوع، متجمعة.",
+         "اختار أكلاتك وملوخية بتعملك قايمة تسوق واحدة، والكميات متظبطة على عدد اللي هتأكلهم. " + W_AR)),
+    "cd-03": _post(
+        ("Your numbers,\nworked out.", "{kcal} kcal a day, from your age, weight and goal. A Molokheya+ feature.",
+         "Set your profile once and Molokheya works out your daily calories and macros, then keeps every suggestion inside your allergies and preferences. That part is Molokheya+. An estimate for general information, not medical advice. " + W_EN),
+        ("أرقامك،\nمتحسوبة.", "{kcal} كالوري في اليوم، من سنك ووزنك وهدفك. ميزة في Molokheya+.",
+         "اعمل ملفك مرة واحدة وملوخية بتحسب سعراتك وماكروزك كل يوم، وبتخلي كل اقتراح جوه حساسيتك وتفضيلاتك. الجزء ده في Molokheya+. تقدير للمعلومات العامة، مش نصيحة طبية. " + W_AR)),
+    "cd-02": _post(
+        ("The food you\ngrew up eating.", "{d1}, {d2}, {d3} and {d4}.",
+         "Real Egyptian home recipes, in Arabic and English, with no shortcuts. " + W_EN),
+        ("الأكل اللي\nاتربينا عليه.", "{d1} و{d2} و{d3} و{d4}.",
+         "وصفات مصرية بيتي حقيقية، بالعربي والإنجليزي، من غير اختصارات. " + W_AR)),
+    "cd-01": _post(
+        ("Tomorrow.", "Last call for the waitlist: 90 days of Molokheya+ on us.",
+         "Molokheya arrives tomorrow. Real Egyptian dinners, one shopping list and the price of every plate. Last call: " + W_EN),
+        ("بكرة.", "آخر فرصة في قائمة الانتظار: 90 يوم Molokheya+ مجانا.",
+         "ملوخية بكرة. أكل مصري حقيقي، وقايمة تسوق واحدة، وسعر كل طبق. آخر فرصة: " + W_AR)),
+    # ---- launch week -----------------------------------------------------------
+    "launch-00": _post(
+        ("It's here.", "Molokheya is on the App Store and Google Play. Free to start.",
+         "Molokheya is here. Plan your week of real Egyptian dinners, with one shopping list and the cost of every plate. " + D_EN),
+        ("وصلت.", "ملوخية على App Store و Google Play. ابدأ مجانا.",
+         "ملوخية وصلت. خطط أسبوعك على أكل مصري حقيقي، مع قايمة تسوق واحدة وتكلفة كل طبق. " + D_AR)),
+    "lw-01": _post(
+        ("Three dinners,\nthree prices.", TRIO,
+         "Every plate has a price per serving: {d1} {p1}, {d2} {p2}, {d3} {p3}. " + D_EN),
+        ("تلات أكلات،\nتلات أسعار.", TRIO,
+         "كل طبق ليه سعر للفرد: {d1} {p1}، {d2} {p2}، {d3} {p3}. " + D_AR)),
+    "lw-02": _post(
+        ("{d1}", "{p1} a serving, {k1} kcal.",
+         "{d1}: {p1} a serving and {k1} kcal, with the full recipe in the app. " + D_EN),
+        ("{d1}", "{p1} للفرد، {k1} كالوري.",
+         "{d1}: {p1} للفرد و{k1} كالوري، والوصفة كاملة في التطبيق. " + D_AR)),
+    "lw-03": _post(
+        ("Your week for\n{total}.", "{count} real Egyptian dinners, planned.",
+         "{count} dinners, one board, {total} for the week. Plan yours in the app. " + D_EN),
+        ("أسبوعك بـ\n{total}.", "{count} وجبات مصرية حقيقية، متخططة.",
+         "{count} وجبات، سبورة واحدة، و{total} للأسبوع. اعمل أسبوعك في التطبيق. " + D_AR)),
+    "lw-04": _post(
+        ("Plan. List. Shop.", "Three steps from \"what's for dinner\" to one list.",
+         "Pick your dinners, get one shopping list, see the cost before you shop. " + D_EN),
+        ("خطط. قايمة. اشتري.", "3 خطوات من \"نطبخ إيه\" لقايمة واحدة.",
+         "اختار أكلاتك، وخد قايمة تسوق واحدة، وشوف التكلفة قبل ما تشتري. " + D_AR)),
+    "lw-05": _post(
+        ("Free to start.\nMolokheya+ is optional.", "Plan your week, get your list and see every price. Add calories and macros with Molokheya+.",
+         "Everything you need to plan the week is free to start. Molokheya+ is the optional upgrade for calorie and macro targets, allergy filters and a plan that adapts to you. " + D_EN),
+        ("ابدأ مجانا.\nوالاشتراك اختياري.", "خطط أسبوعك، وخد قايمة تسوقك، وشوف كل سعر. وزود السعرات والماكروز مع Molokheya+.",
+         "كل اللي تحتاجه عشان تخطط أسبوعك تبدأ بيه مجانا. و Molokheya+ هو الاشتراك الاختياري للسعرات والماكروز وفلترة الحساسية وخطة بتتظبط عليك. " + D_AR)),
+    "lw-06": _post(
+        ("Thank you for\nyour first week.", "Tell us what you cooked.",
+         "A week of real Egyptian dinners. Thank you for planning with us. Tell us what you cooked. " + D_EN),
+        ("شكرا على\nأول أسبوع.", "قولنا طبخت إيه.",
+         "أسبوع من الأكل المصري الحقيقي. شكرا إنك خططت معانا. قولنا طبخت إيه. " + D_AR)),
+}
+
+# ---- weeks 2 to 4: a recipe, a price post and a board each week ---------------
+for _week in (2, 3, 4):
+    COPY["w%d-1" % _week] = _post(
+        ("Recipe of the week", "{d1}: ingredients, nutrition and cost per serving."),
+        ("وصفة الأسبوع", "{d1}: المكونات والتغذية وسعر الفرد."), tags=False)
+
+COPY["w2-2"] = _post(
+    ("What's for dinner?\n{p1}, {p2} or {p3}.", "{d1}, {d2} or {d3}.",
+     "What's for dinner? {d1} is {p1}, {d2} is {p2}, {d3} is {p3} a serving. " + D_EN),
+    ("نطبخ إيه؟\n{p1} ولا {p2} ولا {p3}.", "{d1} ولا {d2} ولا {d3}.",
+     "نطبخ إيه؟ {d1} بـ {p1}، {d2} بـ {p2}، {d3} بـ {p3} للفرد. " + D_AR))
+COPY["w3-2"] = _post(
+    ("Dinner by budget.", TRIO,
+     "Pick dinner by budget: {d1} {p1}, {d2} {p2}, {d3} {p3} a serving. " + D_EN),
+    ("الغدا على قد\nالميزانية.", TRIO,
+     "اختار الغدا على قد ميزانيتك: {d1} {p1}، {d2} {p2}، {d3} {p3} للفرد. " + D_AR))
+COPY["w4-2"] = _post(
+    ("The price is on\nevery plate.", TRIO,
+     "Every plate shows its price per serving. {d1} {p1}, {d2} {p2}, {d3} {p3}. " + D_EN),
+    ("السعر مكتوب\nعلى كل طبق.", TRIO,
+     "كل طبق سعره مكتوب للفرد. {d1} {p1}، {d2} {p2}، {d3} {p3}. " + D_AR))
+COPY["w2-3"] = _post(
+    ("Plan your weekend.", "{count} dinners, {total} in all.",
+     "Plan the weekend on one board: {count} dinners, {total} in all. " + D_EN),
+    ("خطط ويك إندك.", "{count} وجبات، إجماليها {total}.",
+     "خطط ويك إندك على سبورة واحدة: {count} وجبات، إجماليها {total}. " + D_AR))
+COPY["w3-3"] = _post(
+    ("Next week's\ndinners.", "{count} dinners, {total} in all.",
+     "Next week on one board: {count} dinners, {total} in all. " + D_EN),
+    ("غدا الأسبوع\nالجاي.", "{count} وجبات، إجماليها {total}.",
+     "الأسبوع الجاي على سبورة واحدة: {count} وجبات، إجماليها {total}. " + D_AR))
+COPY["w4-3"] = _post(
+    ("Dinner for the\nwhole week.", "{count} dinners, {total} in all.",
+     "The whole week on one board: {count} dinners, {total} in all. " + D_EN),
+    ("غدا الأسبوع\nكله.", "{count} وجبات، إجماليها {total}.",
+     "الأسبوع كله على سبورة واحدة: {count} وجبات، إجماليها {total}. " + D_AR))
+
+
+class _Strict(dict):
+    def __missing__(self, key):
+        raise KeyError("unknown placeholder {%s}" % key)
+
+
+@functools.lru_cache(maxsize=1)
+def _landing_defaults():
+    """The default Molokheya card, computed by landing/calc.js through Node, as the page does."""
+    import build_pages
+    return build_pages.load_defaults()
+
+
+def days_phrase(lang, post):
+    n = -post.offset if post.offset < 0 else 0
+    if lang == "en":
+        return "%d %s" % (n, "day" if n == 1 else "days")
+    return "يوم واحد" if n == 1 else "يومين" if n == 2 else "%d أيام" % n
+
+
+def context(post, lang, dishes):
+    shown = [dishes[i] for i in post.dishes]
+    ctx = _Strict(count=len(shown), total=figures.price(lang, figures.week_total(shown)),
+                  days=days_phrase(lang, post))
+    for i, d in enumerate(shown, 1):
+        ctx["d%d" % i] = d.ar if lang == "ar" else d.en
+        ctx["p%d" % i] = figures.price(lang, d.cost)
+        ctx["k%d" % i] = d.kcal
+    return ctx
+
+
+def render_text(post, lang, field, dishes, copy=None):
+    """One field of a post's copy with every placeholder filled from the catalog."""
+    raw = (copy or COPY)[post.id][lang][field]
+    ctx = context(post, lang, dishes)
+    if "{kcal}" in raw:
+        ctx["kcal"] = "{:,}".format(round(_landing_defaults()["target"]["final"]))
+    return raw.format_map(ctx)

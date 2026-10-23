@@ -1,0 +1,109 @@
+import copy
+import unittest
+
+import figures
+import plan
+import posts_copy
+import rules
+
+
+class Fixture(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.campaign = plan.load_campaign()
+        cls.dishes = figures.load_dishes()
+        cls.by_id = {p.id: p for p in cls.campaign.posts}
+
+    def broken(self, post_id, lang, field, value):
+        """The real copy with one field replaced (or removed when value is None)."""
+        c = copy.deepcopy(posts_copy.COPY)
+        if value is None:
+            del c[post_id][lang][field]
+        else:
+            c[post_id][lang][field] = value
+        return c
+
+    def problems(self, post_id, lang, field, value):
+        return rules.check_copy(self.campaign, self.dishes, copy=self.broken(post_id, lang, field, value))
+
+    def assertFlags(self, problems, post_id, lang, word):
+        hits = [p for p in problems if post_id in p and lang in p and word.lower() in p.lower()]
+        self.assertTrue(hits, "expected a problem naming %s, %s and %r in %s" % (post_id, lang, word, problems))
+
+
+class Resolving(Fixture):
+    def test_prices_and_names_come_from_the_catalog(self):
+        post = self.by_id["cd-06"]
+        for lang in ("en", "ar"):
+            text = posts_copy.render_text(post, lang, "support", self.dishes)
+            for dish_id in post.dishes:
+                self.assertIn(figures.price(lang, self.dishes[dish_id].cost), text)
+
+    def test_days_to_go_reads_naturally_in_both_languages(self):
+        said = {pid: posts_copy.days_phrase(lang, self.by_id[pid])
+                for lang in ("en",) for pid in ("cd-07", "cd-01")}
+        self.assertEqual(said, {"cd-07": "7 days", "cd-01": "1 day"})
+        ar = {pid: posts_copy.days_phrase("ar", self.by_id[pid]) for pid in ("cd-07", "cd-03", "cd-02", "cd-01")}
+        self.assertEqual(ar, {"cd-07": "7 أيام", "cd-03": "3 أيام", "cd-02": "يومين", "cd-01": "يوم واحد"})
+
+    def test_an_unknown_placeholder_is_an_error(self):
+        c = self.broken("cd-07", "en", "head", "Hello {zzz}")
+        with self.assertRaises(KeyError):
+            posts_copy.render_text(self.by_id["cd-07"], "en", "head", self.dishes, copy=c)
+
+
+class Rules(Fixture):
+    def test_every_post_has_both_languages_and_every_field(self):
+        self.assertFlags(self.problems("cd-04", "ar", "support", None), "cd-04", "ar", "support")
+        c = copy.deepcopy(posts_copy.COPY)
+        del c["cd-05"]["en"]
+        problems = rules.check_copy(self.campaign, self.dishes, copy=c)
+        self.assertFlags(problems, "cd-05", "en", "missing")
+
+    def test_no_em_dash(self):
+        self.assertFlags(self.problems("cd-04", "en", "caption", "One list — made for you. Join the waitlist."), "cd-04", "en", "em dash")
+
+    def test_no_diacritics_in_drawn_text_but_captions_may_carry_them(self):
+        self.assertFlags(self.problems("cd-04", "ar", "head", "قايمةً"), "cd-04", "ar", "diacritic")
+        ok = posts_copy.COPY["cd-04"]["ar"]["caption"] + " مجانًا"
+        self.assertEqual([p for p in self.problems("cd-04", "ar", "caption", ok) if "diacritic" in p], [])
+
+    def test_free_only_as_free_to_start(self):
+        self.assertFlags(self.problems("cd-04", "en", "support", "It is free."), "cd-04", "en", "free")
+        self.assertEqual([p for p in self.problems("cd-04", "en", "support", "Free to start.") if "free" in p.lower()], [])
+
+    def test_never_nothing_to_install(self):
+        self.assertFlags(self.problems("cd-04", "en", "support", "Nothing to install."), "cd-04", "en", "install")
+
+    def test_countdown_posts_have_no_store_words(self):
+        for lang, word in (("en", "Download it on the App Store"), ("ar", "حمّل التطبيق")):
+            self.assertFlags(self.problems("cd-05", lang, "caption", "x " + word + ". " + posts_copy.WAITLIST_CALL[lang]), "cd-05", lang, "store")
+
+    def test_launch_on_posts_have_no_waitlist_words(self):
+        for lang, word in (("en", "waitlist"), ("ar", "قائمة الانتظار")):
+            self.assertFlags(self.problems("lw-03", lang, "caption", "Join the " + word + ". Download"), "lw-03", lang, "waitlist")
+
+    def test_countdown_posts_ask_for_the_waitlist(self):
+        self.assertFlags(self.problems("cd-05", "en", "caption", "Plan your week."), "cd-05", "en", "waitlist")
+
+    def test_launch_day_asks_to_download(self):
+        self.assertFlags(self.problems("launch-00", "ar", "caption", "ملوخية وصلت."), "launch-00", "ar", "download")
+
+    def test_glyphs_are_covered(self):
+        self.assertFlags(self.problems("cd-04", "en", "head", "One 中 list"), "cd-04", "en", "glyph")
+
+    def test_caption_length(self):
+        self.assertFlags(self.problems("cd-04", "en", "caption", "x" * 601 + " waitlist"), "cd-04", "en", "600")
+
+    def test_unresolved_placeholders_are_flagged(self):
+        self.assertFlags(self.problems("cd-04", "en", "head", "One {zzz} list"), "cd-04", "en", "placeholder")
+
+    def test_head_is_at_most_three_lines(self):
+        self.assertFlags(self.problems("cd-04", "en", "head", "a\nb\nc\nd"), "cd-04", "en", "lines")
+
+    def test_real_copy_passes(self):
+        self.assertEqual(rules.check_all(self.campaign, self.dishes), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
