@@ -235,3 +235,10 @@ def build_video(post, lang, out_root, dishes, chrome=None):
         finally:
             part.unlink(missing_ok=True)
     return target
+
+
+def build_videos(campaign, out_root, dishes, only=None):
+    """The video for every starred post (both languages), or only those in `only`."""
+    plan.require_launch(campaign)
+    chosen = [p for p in campaign.posts if p.video and (not only or p.id in set(only))]
+    return [build_video(post, lang, out_root, dishes) for post in chosen for lang in ("en", "ar")]

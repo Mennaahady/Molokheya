@@ -1,0 +1,284 @@
+import dataclasses
+import datetime as dt
+import json
+import os
+import re
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import cli
+import figures
+import handoff
+import plan
+import posts_copy
+import render
+import review
+import rules
+
+LAUNCH = dt.date(2026, 12, 1)
+CHANNELS = ("instagram", "tiktok", "facebook")
+STARRED = ("cd-07", "cd-01", "launch-00")
+
+
+class Fixture(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        base = plan.load_campaign()
+        cls.campaign = dataclasses.replace(base, launch=LAUNCH)
+        cls.undated = base
+        cls.dishes = figures.load_dishes()
+        cls.by_id = {p.id: p for p in cls.campaign.posts}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name) / "render"
+        self.dest = Path(self.tmp.name) / "handoff"
+        for rel in handoff.expected_files(self.campaign, self.root):
+            rel.parent.mkdir(parents=True, exist_ok=True)
+            rel.write_bytes(b"fake " + str(rel).encode())
+
+    def approved(self):
+        handoff.approve(self.campaign, self.root)
+
+    def write(self, **kw):
+        return handoff.write(self.campaign, self.root, self.dest, self.dishes, **kw)
+
+
+class Digest(Fixture):
+    def test_digest_changes_when_a_file_changes(self):
+        before = handoff.digest(self.root)
+        self.assertEqual(before, handoff.digest(self.root))
+        target = next(iter(handoff.expected_files(self.campaign, self.root)))
+        target.write_bytes(b"different")
+        self.assertNotEqual(before, handoff.digest(self.root))
+
+    def test_digest_changes_when_a_file_is_renamed(self):
+        before = handoff.digest(self.root)
+        target = self.root / "cd-06" / "en" / "feed.png"
+        target.rename(target.with_name("other.png"))
+        self.assertNotEqual(before, handoff.digest(self.root))
+
+
+class Approval(Fixture):
+    def test_approve_refuses_without_a_launch_date(self):
+        with self.assertRaises(plan.LaunchDateMissing):
+            handoff.approve(self.undated, self.root)
+
+    def test_approve_records_the_launch_date_digest_and_posts(self):
+        path = handoff.approve(self.campaign, self.root)
+        data = json.loads(path.read_text())
+        self.assertEqual(data["launch"], "2026-12-01")
+        self.assertEqual(data["digest"], handoff.digest(self.root))
+        self.assertEqual(data["posts"], [p.id for p in self.campaign.posts])
+
+    def test_approve_refuses_when_the_rules_fail(self):
+        with mock.patch.object(rules, "check_all", return_value=["cd-04 en: broken"]):
+            with self.assertRaises(handoff.HandoffRefused) as raised:
+                handoff.approve(self.campaign, self.root)
+        self.assertIn("cd-04 en: broken", str(raised.exception))
+        self.assertFalse((self.root / "approved.json").exists())
+
+    def test_approve_refuses_when_something_was_not_rendered(self):
+        (self.root / "cd-06" / "ar" / "vertical.png").unlink()
+        with self.assertRaises(handoff.HandoffRefused) as raised:
+            handoff.approve(self.campaign, self.root)
+        self.assertIn("cd-06", str(raised.exception))
+
+
+class Refusals(Fixture):
+    def test_handoff_refuses_before_approval(self):
+        with self.assertRaises(handoff.HandoffRefused) as raised:
+            self.write()
+        self.assertIn("approve", str(raised.exception))
+        self.assertFalse(self.dest.exists())
+
+    def test_handoff_refuses_after_a_file_changes(self):
+        self.approved()
+        (self.root / "cd-03" / "en" / "feed.png").write_bytes(b"edited after approval")
+        with self.assertRaises(handoff.HandoffRefused) as raised:
+            self.write()
+        self.assertIn("digest", str(raised.exception))
+        self.assertFalse(self.dest.exists())
+
+    def test_handoff_refuses_when_a_file_is_missing_or_empty(self):
+        self.approved()
+        (self.root / "cd-03" / "en" / "feed.png").write_bytes(b"")
+        with self.assertRaises(handoff.HandoffRefused) as raised:
+            self.write()
+        self.assertIn("cd-03", str(raised.exception))
+        (self.root / "cd-03" / "en" / "feed.png").unlink()
+        with self.assertRaises(handoff.HandoffRefused) as raised:
+            self.write()
+        self.assertIn("cd-03", str(raised.exception))
+
+    def test_handoff_refuses_when_the_launch_date_changed(self):
+        self.approved()
+        moved = dataclasses.replace(self.campaign, launch=LAUNCH + dt.timedelta(days=3))
+        with self.assertRaises(handoff.HandoffRefused) as raised:
+            handoff.write(moved, self.root, self.dest, self.dishes)
+        self.assertIn("launch date", str(raised.exception))
+
+    def test_handoff_will_not_write_into_a_folder_it_did_not_make(self):
+        self.approved()
+        self.dest.mkdir()
+        (self.dest / "mine.txt").write_text("keep")
+        with self.assertRaises(handoff.HandoffRefused):
+            self.write()
+        with self.assertRaises(handoff.HandoffRefused):
+            self.write(replace=True)
+        self.assertTrue((self.dest / "mine.txt").exists())
+
+    def test_replace_swaps_a_previous_handoff(self):
+        self.approved()
+        self.write()
+        (self.dest / "instagram" / "stale.txt").write_text("old")
+        self.write(replace=True)
+        self.assertFalse((self.dest / "instagram" / "stale.txt").exists())
+
+
+class Layout(Fixture):
+    def setUp(self):
+        super().setUp()
+        self.approved()
+        self.write()
+
+    def names(self, channel, offset, lang):
+        folder = self.dest / channel / handoff.day_folder(offset) / lang
+        return sorted(p.name for p in folder.iterdir())
+
+    def test_folder_layout_and_names(self):
+        self.assertEqual(sorted(p.name for p in self.dest.iterdir() if p.is_dir()), sorted(CHANNELS))
+        self.assertEqual(handoff.day_folder(-7), "day-07")
+        self.assertEqual(handoff.day_folder(0), "day+00")
+        self.assertEqual(handoff.day_folder(1), "day+01")
+        want = sorted(handoff.day_folder(p.offset) for p in self.campaign.posts)
+        for channel in CHANNELS:
+            self.assertEqual(sorted(p.name for p in (self.dest / channel).iterdir() if p.is_dir()), want)
+        self.assertEqual(self.names("instagram", -6, "en"), ["caption.txt", "checklist.txt", "feed.png"])
+        self.assertEqual(self.names("tiktok", -6, "ar"), ["caption-tiktok.txt", "checklist.txt", "vertical.png"])
+
+    def test_tiktok_gets_vertical_stills_and_a_video_only_for_starred_posts(self):
+        for post in self.campaign.posts:
+            for lang in ("en", "ar"):
+                tiktok = self.names("tiktok", post.offset, lang)
+                stills = [n for n in tiktok if n.startswith("vertical")]
+                self.assertEqual(len(stills), post.slides, (post.id, tiktok))
+                self.assertEqual("video.mp4" in tiktok, post.id in STARRED, (post.id, tiktok))
+                self.assertFalse([n for n in tiktok if n.startswith("feed")])
+                for channel in ("instagram", "facebook"):
+                    names = self.names(channel, post.offset, lang)
+                    self.assertEqual(len([n for n in names if n.startswith("feed")]), post.slides, (post.id, channel))
+                    self.assertEqual("video.mp4" in names, post.id in STARRED, (post.id, channel))
+                    self.assertFalse([n for n in names if n.startswith("vertical")])
+
+    def test_a_recipe_carousel_keeps_its_slide_order(self):
+        names = self.names("instagram", 8, "en")
+        self.assertEqual([n for n in names if n.startswith("feed")], ["feed-1.png", "feed-2.png", "feed-3.png", "feed-4.png"])
+
+    def test_instagram_and_facebook_share_one_caption_and_it_carries_the_tags(self):
+        post = self.by_id["cd-07"]
+        for lang in ("en", "ar"):
+            folder = "day-07/%s/caption.txt" % lang
+            instagram = (self.dest / "instagram" / folder).read_text(encoding="utf-8")
+            facebook = (self.dest / "facebook" / folder).read_text(encoding="utf-8")
+            self.assertEqual(instagram, facebook)
+            self.assertEqual(instagram.strip(),
+                             posts_copy.render_text(post, lang, "caption", self.dishes) + "\n\n" + posts_copy.render_text(post, lang, "tags", self.dishes))
+
+    def test_tiktok_caption_is_short(self):
+        for post in self.campaign.posts:
+            for lang in ("en", "ar"):
+                text = (self.dest / "tiktok" / handoff.day_folder(post.offset) / lang / "caption-tiktok.txt").read_text(encoding="utf-8").strip()
+                self.assertLessEqual(len(text), 150, (post.id, lang, len(text)))
+                self.assertIn("#", text)
+                self.assertNotIn("\n", text)
+
+    def test_tiktok_caption_keeps_the_ask_when_it_fits(self):
+        text = handoff.tiktok_caption("A week to go. Lots of detail that is long enough to crowd the limit out. Join the waitlist. Link in bio.",
+                                      "#Molokheya #EgyptianFood", call="Join the waitlist.")
+        self.assertIn("Join the waitlist.", text)
+        self.assertLessEqual(len(text), 150)
+        self.assertTrue(text.endswith("#Molokheya #EgyptianFood"))
+
+    def test_tiktok_caption_never_exceeds_the_limit_on_an_awkward_input(self):
+        text = handoff.tiktok_caption("x" * 400, "#a #b")
+        self.assertLessEqual(len(text), 150)
+        self.assertTrue(text.endswith("#a #b"))
+
+    def test_checklist_names_the_files_the_caption_and_the_link(self):
+        before = (self.dest / "instagram" / "day-07" / "en" / "checklist.txt").read_text(encoding="utf-8")
+        self.assertIn("feed.png", before)
+        self.assertIn("video.mp4", before)
+        self.assertIn("caption.txt", before)
+        self.assertIn("waitlist", before.lower())
+        self.assertIn("2026-11-24", before)
+        after = (self.dest / "instagram" / "day+01" / "en" / "checklist.txt").read_text(encoding="utf-8")
+        self.assertIn("download", after.lower())
+        self.assertNotIn("waitlist", after.lower())
+
+    def test_no_clock_times_anywhere(self):
+        for path in self.dest.rglob("*.txt"):
+            self.assertIsNone(re.search(r"\b\d{1,2}:\d{2}\b", path.read_text(encoding="utf-8")), path)
+
+
+class ReviewSheet(Fixture):
+    def test_review_sheet_lists_all_23_posts_and_both_languages(self):
+        path = review.build(self.campaign, self.root, self.dishes)
+        self.assertEqual(path, self.root / "review.html")
+        html = path.read_text(encoding="utf-8")
+        for post in self.campaign.posts:
+            self.assertIn('data-post="%s"' % post.id, html)
+            for lang in ("en", "ar"):
+                self.assertIn('data-post="%s" data-lang="%s"' % (post.id, lang), html)
+        self.assertEqual(html.count("data-lang="), 46)
+        self.assertIn(handoff.digest(self.root)[:12], html)
+
+    def test_review_sheet_shows_the_catalog_value_beside_each_figure(self):
+        html = review.build(self.campaign, self.root, self.dishes).read_text(encoding="utf-8")
+        koshari = self.dishes["koshari"]
+        self.assertIn(figures.price("en", koshari.cost), html)
+        self.assertIn("%d kcal" % koshari.kcal, html)
+
+    def test_review_sheet_refuses_without_a_launch_date(self):
+        with self.assertRaises(plan.LaunchDateMissing):
+            review.build(self.undated, self.root, self.dishes)
+
+
+class Cli(Fixture):
+    def test_cli_check_runs_without_chrome(self):
+        old = os.environ.get("CHROME")
+        os.environ["CHROME"] = "/nowhere/chrome"
+        try:
+            self.assertEqual(cli.main(["check"]), 0)
+        finally:
+            if old is None:
+                os.environ.pop("CHROME", None)
+            else:
+                os.environ["CHROME"] = old
+
+    def test_cli_refuses_to_render_without_a_launch_date(self):
+        self.assertEqual(cli.main(["--out", str(self.root), "render", "--only", "cd-07"]), 2)
+
+    def test_cli_launch_override_is_checked(self):
+        self.assertEqual(cli.main(["--launch", "not-a-date", "check"]), 2)
+
+    def test_the_whole_flow_without_chrome_from_a_fake_render(self):
+        out = str(self.root)
+        args = ["--launch", "2026-12-01", "--out", out]
+        self.assertEqual(cli.main(args + ["review"]), 0)
+        self.assertEqual(cli.main(args + ["handoff", "--dest", str(self.dest)]), 2, "not approved yet")
+        self.assertEqual(cli.main(args + ["approve"]), 0)
+        self.assertEqual(cli.main(args + ["handoff", "--dest", str(self.dest)]), 0)
+        self.assertTrue((self.dest / "instagram" / "day-07" / "en" / "feed.png").exists())
+
+
+class Videos(Fixture):
+    def test_build_videos_only_covers_starred_posts(self):
+        self.assertEqual(render.build_videos(self.campaign, self.root, self.dishes, only=["cd-06"]), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
