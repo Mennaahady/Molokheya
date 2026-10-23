@@ -1934,4 +1934,76 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get addSheetKitchenLabel => 'المطبخ';
+
+  @override
+  String get eatenTodayTitle => 'اللي أكلته النهارده';
+
+  @override
+  String eatenTodayOfTarget(String eaten, String target) {
+    return '$eaten من $target';
+  }
+
+  @override
+  String get eatenTodayNothing => 'لسه ماسجلتش حاجة النهارده.';
+
+  @override
+  String get eatenTodayPartial =>
+      'في أكلات لسه مفيهاش بيانات سعرات، فالمجموع ده ناقص.';
+
+  @override
+  String get logMealCta => 'سجّل اللي أكلته';
+
+  @override
+  String get logMealTitle => 'سجّل وجبة';
+
+  @override
+  String get logMealSearchHint => 'دوّر على أكلة…';
+
+  @override
+  String get logMealPortionHeading => 'أكلت كام؟';
+
+  @override
+  String get logPortionHalf => 'نص حصة';
+
+  @override
+  String get logPortionOne => 'حصة واحدة';
+
+  @override
+  String get logPortionOneAndHalf => 'حصة ونص';
+
+  @override
+  String get logPortionTwo => 'حصتين';
+
+  @override
+  String get logMealCaloriesLabel => 'السعرات حسب وصفة التطبيق بالكمية دي';
+
+  @override
+  String logMealServingWeight(String weight) {
+    return 'الحصة الواحدة حوالي $weight';
+  }
+
+  @override
+  String get logMealNoCalorieData => 'الأكلة دي لسه مفيهاش بيانات سعرات.';
+
+  @override
+  String get logMealConfirm => 'سجّلها';
+
+  @override
+  String get logMealLogged => 'اتسجلت.';
+
+  @override
+  String get logMealPickDishFirst => 'اختار أكلة الأول.';
+
+  @override
+  String get logMealCameraCta => 'صوّر الطبق';
+
+  @override
+  String get logMealRecognizing => 'بنبص على طبقك…';
+
+  @override
+  String get logMealLooksLike => 'شكلها واحدة من دول';
+
+  @override
+  String get logMealRecognizeFailed =>
+      'مقدرناش نعرف الأكلة دي. دوّر عليها بالاسم.';
 }

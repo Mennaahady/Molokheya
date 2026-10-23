@@ -12,6 +12,7 @@ import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/molokheya_logo.dart';
 import '../../widgets/premium_guard.dart';
 import '../../widgets/textured_scaffold.dart';
+import 'eaten_today_card.dart';
 import 'nutrition_summary_card.dart';
 import 'progress_section.dart';
 
@@ -74,6 +75,8 @@ class NutritionHubScreen extends ConsumerWidget {
                     ),
                   ),
                   NutritionSummaryCard(profile: profile),
+                  const SizedBox(height: 16),
+                  EatenTodayCard(profile: profile),
                   const SizedBox(height: 16),
                   ProgressSection(profile: profile, entries: progressEntries),
                 ],

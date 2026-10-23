@@ -1954,4 +1954,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addSheetKitchenLabel => 'Kitchen';
+
+  @override
+  String get eatenTodayTitle => 'Eaten today';
+
+  @override
+  String eatenTodayOfTarget(String eaten, String target) {
+    return '$eaten of $target';
+  }
+
+  @override
+  String get eatenTodayNothing => 'Nothing logged yet today.';
+
+  @override
+  String get eatenTodayPartial =>
+      'Some dishes have no calorie data yet, so this total is partial.';
+
+  @override
+  String get logMealCta => 'Log what I ate';
+
+  @override
+  String get logMealTitle => 'Log a meal';
+
+  @override
+  String get logMealSearchHint => 'Search for a dish…';
+
+  @override
+  String get logMealPortionHeading => 'How much did you eat?';
+
+  @override
+  String get logPortionHalf => 'Half a serving';
+
+  @override
+  String get logPortionOne => '1 serving';
+
+  @override
+  String get logPortionOneAndHalf => '1½ servings';
+
+  @override
+  String get logPortionTwo => '2 servings';
+
+  @override
+  String get logMealCaloriesLabel =>
+      'Calories for the Molokheya recipe at this portion';
+
+  @override
+  String logMealServingWeight(String weight) {
+    return 'One serving is about $weight';
+  }
+
+  @override
+  String get logMealNoCalorieData => 'This dish has no calorie data yet.';
+
+  @override
+  String get logMealConfirm => 'Log it';
+
+  @override
+  String get logMealLogged => 'Logged.';
+
+  @override
+  String get logMealPickDishFirst => 'Pick a dish to log.';
+
+  @override
+  String get logMealCameraCta => 'Photograph the plate';
+
+  @override
+  String get logMealRecognizing => 'Looking at your plate…';
+
+  @override
+  String get logMealLooksLike => 'Looks like one of these';
+
+  @override
+  String get logMealRecognizeFailed =>
+      'Couldn\'t tell what this is. Search for it by name instead.';
 }

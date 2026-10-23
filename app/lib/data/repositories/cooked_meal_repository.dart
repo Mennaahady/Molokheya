@@ -36,6 +36,21 @@ class CookedMealRepository {
     return entry;
   }
 
+  /// Logs a portion the person ate ("I had one and a half servings of this"),
+  /// as opposed to [logCooked], which records only that it was made. Only
+  /// entries made here count towards the day's eaten total.
+  Future<CookedMealEntry> logEaten(String uid, String mealId, double servings, {DateTime? at}) async {
+    final when = at ?? DateTime.now();
+    final entry = CookedMealEntry(
+      id: when.microsecondsSinceEpoch.toString(),
+      mealId: mealId,
+      cookedAt: when,
+      servings: servings,
+    );
+    await _firestore.cookedMeals(uid).doc(entry.id).set(entry);
+    return entry;
+  }
+
   Future<void> setRating(String uid, String entryId, int rating) =>
       _firestore.cookedMeals(uid).doc(entryId).update({'rating': rating});
 
