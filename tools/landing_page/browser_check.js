@@ -200,7 +200,36 @@ async function planner(browser, base) {
   }
 }
 
-const SUITES = { layout, planner };
+/* ---------------- app.js: analytics and the support link ---------------- */
+async function app(browser, base) {
+  for (const lang of Object.keys(PAGES)) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await context.route('**/*', (route) => (route.request().url().startsWith(base) ? route.continue() : route.abort()));
+    const page = await context.newPage();
+    const errors = [], requested = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
+    page.on('request', (r) => requested.push(r.url()));
+    // Links to the store and a mailto: would navigate away; stop that without stopping app.js hearing the click.
+    await page.addInitScript(() => document.addEventListener('click', (e) => { if (e.target.closest('a[data-cta], #support-link')) e.preventDefault(); }, true));
+    await page.goto(base + PAGES[lang], { waitUntil: 'load' });
+
+    check(`${lang}: no request to the Firebase SDK`, !requested.some((u) => /firebasejs|gstatic\.com\/firebase/.test(u)), requested.filter((u) => /firebase/.test(u)).join(' '));
+    check(`${lang}: no script or console errors`, errors.length === 0, errors.join(' | '));
+
+    await page.click('[data-cta="play-store"]');
+    const events = await page.evaluate(() => Array.from(window.dataLayer || []).map((e) => Array.from(e)));
+    check(`${lang}: Play badge click is tracked as open_app_click`, events.some((e) => e[0] === 'event' && e[1] === 'open_app_click' && e[2] && e[2].placement === 'play-store'), JSON.stringify(events.slice(-2)));
+
+    await page.click('#support-link');
+    await page.waitForFunction(() => document.getElementById('toast').textContent !== '', null, { timeout: 3000 }).catch(() => {});
+    const toast = await page.evaluate(() => ({ cls: document.getElementById('toast').className, text: document.getElementById('toast').textContent }));
+    check(`${lang}: support link shows the address in the toast`, /\bshow\b/.test(toast.cls) && toast.text.includes('support@molokheya-app.com'), JSON.stringify(toast));
+    await context.close();
+  }
+}
+
+const SUITES = { layout, planner, app };
 
 (async () => {
   const wanted = process.argv.slice(2);
