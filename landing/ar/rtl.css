@@ -1,46 +1,32 @@
-/* RTL overrides for the Arabic homepage.
+/* RTL overrides for the Arabic homepage, layered on ../home.css.
  *
- * Layered on top of ../home.css, which is shared with the English page. This
- * file should stay short: anything that needs an override here is usually a
- * place where home.css used left/right instead of a logical property, and
- * fixing it there is better than adding a rule here.
- *
- * The typeface is already IBM Plex Sans Arabic on both pages, so nothing about
- * fonts belongs in this file.
+ * Kept short on purpose: home.css uses logical properties (inline-start,
+ * margin-inline, padding-inline), so only what a logical property cannot
+ * express lives here. The typeface is IBM Plex Sans Arabic on both pages, so
+ * nothing about fonts belongs in this file.
  */
 
-/* The nav brand mark sits before the wordmark in both directions: the icon
-   leads, because it is the thing people recognise. dir="rtl" already flips
-   the flex row, so this only needs the gap to stay symmetrical. */
-.nav-brand img { margin-inline-end: 10px; margin-inline-start: 0; }
-
-/* Numerals stay Western on purpose. Egyptian usage is Western digits, the app
-   renders them that way (see formatQuantity in app/lib/widgets), and the
-   social cards do too. Forcing Arabic-Indic here would make the site the only
-   surface that disagrees with itself. */
-.step .num,
-.waitlist-offer { font-feature-settings: "tnum" 1; }
-
-/* The scroll cue chevron points down in both directions, but the label sits
-   after it in RTL without this. */
-.scroll-cue { flex-direction: column; }
-
-/* Feature icons lead the card in reading order. home.css gives them a bottom
-   margin only, so nothing to flip, but the fifth card's desktop span uses an
-   explicit column order that does need it. */
-@media (min-width: 681px) {
-  .feature-card:last-child { grid-template-columns: auto 1fr; }
+/* The rolling sign runs the other way: in a right-to-left flex row the first
+   set of items starts at the right edge, so the loop shifts right by half. */
+@keyframes roll-rtl { to { transform: translateX(50%); } }
+@media (prefers-reduced-motion: no-preference) {
+  html[dir="rtl"] .track { animation-name: roll-rtl; }
 }
 
-/* Latin runs inside Arabic sentences: the brand name, Molokheya+, and the
-   email placeholder. Marking them LTR stops bidi pulling a trailing "+" or a
-   full stop to the wrong end of the phrase. */
-.ltr,
-.plus-badge,
-.waitlist-form input[type="email"] { direction: ltr; unicode-bidi: isolate; }
+/* Letter-spacing and capitals pull Arabic letters apart and break their joins,
+   so they only ever apply to Latin text. */
+html[dir="rtl"] .hero h1,
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .board-head span,
+html[dir="rtl"] .ticket .top,
+html[dir="rtl"] .idcard .hd span,
+html[dir="rtl"] .tagp small,
+html[dir="rtl"] .fld > label,
+html[dir="rtl"] .fld > legend {
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[dir="rtl"] .tagp small.ltr { letter-spacing: .05em; text-transform: uppercase; }
 
-.waitlist-form input[type="email"] { text-align: right; }
-.waitlist-form input[type="email"]::placeholder { direction: ltr; text-align: right; }
-
-/* The dialog close button is positioned with inset-inline-end in home.css, so
-   it flips on its own. Nothing needed. */
+/* Numbers stay Western and left-to-right inside inputs, aligned to the start. */
+html[dir="rtl"] .fld input[type="number"] { text-align: start; }

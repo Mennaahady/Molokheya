@@ -91,7 +91,7 @@ def stickers(lang, base):
             '<img src="%sassets/anime/%s.jpg" alt="%s" width="720" height="720"%s></div>'
             '<figcaption class="tagp%s">%s%s</figcaption></figure>'
             % (s["r"], i, base, s["id"], esc(s["alt"]), "" if i < 3 else ' loading="lazy"',
-               " plus" if s.get("plus") else "", esc(s["tag"]), small % esc(s["sub"])))
+               " gold" if s.get("plus") else "", esc(s["tag"]), small % esc(s["sub"])))
     return "\n".join(out)
 
 

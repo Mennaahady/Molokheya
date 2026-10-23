@@ -1,0 +1,139 @@
+#!/usr/bin/env node
+/* Browser checks for the landing pages: layout, behaviour and screenshots.
+ *
+ *   NODE_PATH=$(npm root -g) node tools/landing_page/browser_check.js [layout|planner|app]
+ *
+ * Needs Playwright (npm i -g playwright once; Chromium comes with it). Serves landing/ on a local
+ * port, blocks every outside request (fonts, analytics) so runs are fast and repeatable, loads the
+ * English and Arabic pages, and exits non-zero if any check fails. Screenshots go to
+ * tools/landing_page/out/ for a human look; the checks do not depend on how they look.
+ */
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const LANDING = path.resolve(__dirname, '..', '..', 'landing');
+const OUT = path.join(__dirname, 'out');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain' };
+const PAGES = { en: '/', ar: '/ar/' };
+const WIDTHS = [390, 768, 1280];
+
+const results = [];
+function check(name, ok, detail) {
+  results.push({ name, ok: !!ok, detail });
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok || !detail ? '' : '  -> ' + detail}`);
+}
+
+function serve() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      let p = decodeURIComponent(req.url.split('?')[0]);
+      if (p.endsWith('/')) p += 'index.html';
+      const file = path.join(LANDING, p);
+      if (!file.startsWith(LANDING) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
+      fs.createReadStream(file).pipe(res);
+    });
+    server.listen(0, '127.0.0.1', () => resolve(server));
+  });
+}
+
+async function open(browser, base, lang, opts = {}) {
+  const context = await browser.newContext({ viewport: { width: opts.width || 1280, height: opts.height || 900 }, reducedMotion: opts.reducedMotion || 'no-preference', javaScriptEnabled: opts.js !== false });
+  await context.route('**/*', (route) => (route.request().url().startsWith(base) ? route.continue() : route.abort()));
+  const page = await context.newPage();
+  page.errors = [];
+  page.on('pageerror', (e) => page.errors.push(String(e)));
+  await page.goto(base + PAGES[lang], { waitUntil: 'load' });
+  return { context, page };
+}
+
+const style = (page, selector, prop) => page.evaluate(([s, p]) => { const el = document.querySelector(s); return el ? getComputedStyle(el)[p] : null; }, [selector, prop]);
+
+/* ---------------- layout ---------------- */
+async function layout(browser, base) {
+  fs.mkdirSync(OUT, { recursive: true });
+  for (const lang of Object.keys(PAGES)) {
+    for (const width of WIDTHS) {
+      const { context, page } = await open(browser, base, lang, { width });
+      const tag = `${lang} ${width}px`;
+      const m = await page.evaluate(() => {
+        const sign = document.querySelector('.signboard').getBoundingClientRect();
+        const clipped = [...document.querySelectorAll('.tagp')].filter((t) => t.scrollWidth > t.clientWidth + 1).map((t) => t.textContent.trim());
+        return { scrollWidth: document.documentElement.scrollWidth, inner: window.innerWidth, signLeft: sign.left, signRight: sign.right, clipped };
+      });
+      check(`${tag}: no horizontal scroll`, m.scrollWidth <= m.inner, `scrollWidth ${m.scrollWidth} > ${m.inner}`);
+      check(`${tag}: sign inside viewport`, m.signLeft >= 0 && m.signRight <= m.inner, `sign ${m.signLeft}..${m.signRight}`);
+      check(`${tag}: tags not clipped`, m.clipped.length === 0, m.clipped.join(' | '));
+      await page.screenshot({ path: path.join(OUT, `${lang}-${width}.png`), fullPage: true });
+      await context.close();
+    }
+  }
+
+  // One typeface: every element on both pages uses IBM Plex Sans Arabic.
+  for (const lang of Object.keys(PAGES)) {
+    const { context, page } = await open(browser, base, lang);
+    const families = await page.evaluate(() => [...new Set([...document.querySelectorAll('body *')].map((e) => getComputedStyle(e).fontFamily.split(',')[0].replace(/["']/g, '').trim()))]);
+    check(`${lang}: only IBM Plex Sans Arabic`, families.length === 1 && families[0] === 'IBM Plex Sans Arabic', families.join(' | '));
+    await context.close();
+  }
+
+  // Sign sizes: Latin word up to 156px, Arabic word no bigger than 140px.
+  {
+    const en = await open(browser, base, 'en');
+    const big = parseFloat(await style(en.page, '.big', 'fontSize'));
+    check('en: Latin sign word is large (100 to 156px)', big >= 100 && big <= 156, `${big}px`);
+    await en.context.close();
+    const ar = await open(browser, base, 'ar');
+    const bigAr = parseFloat(await style(ar.page, '.big', 'fontSize'));
+    check('ar: Arabic sign word is at most 140px', bigAr >= 60 && bigAr <= 140, `${bigAr}px`);
+    for (const sel of ['.eyebrow', '.hero h1', '.ticket .top', '.board-head span', '.tagp small:not(.ltr)']) {
+      const ls = await style(ar.page, sel, 'letterSpacing');
+      check(`ar: no letter-spacing on ${sel}`, ls === 'normal' || ls === '0px', ls);
+    }
+    check('ar: small Latin sign word keeps its tracking', (await style(ar.page, '.small.latin', 'letterSpacing')) !== 'normal');
+    check('ar: ticker runs the right-to-left animation', (await style(ar.page, '.track', 'animationName')) === 'roll-rtl');
+    await ar.context.close();
+  }
+
+  // Motion: on by default, off under reduced motion; content visible at rest either way.
+  for (const lang of Object.keys(PAGES)) {
+    const rm = await open(browser, base, lang, { reducedMotion: 'reduce' });
+    check(`${lang}: reduced motion stops the ticker`, (await style(rm.page, '.track', 'animationName')) === 'none');
+    check(`${lang}: reduced motion has no sticker animation`, (await style(rm.page, '.sticker', 'animationName')) === 'none');
+    check(`${lang}: stickers visible at rest`, (await style(rm.page, '.sticker', 'opacity')) === '1');
+    await rm.context.close();
+    const on = await open(browser, base, lang);
+    check(`${lang}: sticker animation runs by default`, (await style(on.page, '.sticker', 'animationName')) === 'slap');
+    await on.context.close();
+  }
+
+  // No JavaScript: the first paint already holds the default card and board.
+  for (const lang of Object.keys(PAGES)) {
+    const { context, page } = await open(browser, base, lang, { js: false });
+    const text = await page.evaluate(() => ({ kcal: document.getElementById('kcal').textContent, total: document.getElementById('total').textContent, rows: document.querySelectorAll('#rows .row').length }));
+    check(`${lang}: no-JS shows 1,884 kcal and a 104 EGP board`, text.kcal === '1,884' && text.total === '104' && text.rows === 5, JSON.stringify(text));
+    await context.close();
+  }
+}
+
+const SUITES = { layout };
+
+(async () => {
+  const wanted = process.argv.slice(2);
+  const server = await serve();
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const browser = await chromium.launch();
+  try {
+    for (const [name, fn] of Object.entries(SUITES)) if (!wanted.length || wanted.includes(name)) await fn(browser, base);
+  } finally {
+    await browser.close();
+    server.close();
+  }
+  const failed = results.filter((r) => !r.ok);
+  console.log(`\n${results.length - failed.length}/${results.length} checks passed`);
+  process.exit(failed.length ? 1 : 0);
+})();
+
+module.exports = { SUITES, check, open, style, results };

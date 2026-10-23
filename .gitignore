@@ -58,3 +58,6 @@ social/.env
 # session can sweep into a commit by accident.
 .agents/
 skills-lock.json
+
+# landing page screenshots from tools/landing_page/browser_check.js
+tools/landing_page/out/
