@@ -30,6 +30,7 @@ import texts as landing_texts
 SIZES = {"feed": (1080, 1350), "vertical": (1080, 1920)}
 POSTS_CSS = os.path.join(paths.HERE, "posts.css")
 HOME_CSS = os.path.join(paths.LANDING, "home.css")
+LOGO = os.path.join(paths.LANDING, "assets", "icon.png")      # the app's own icon, the same file the stores use
 ANIME = os.path.join(paths.LANDING, "assets", "anime")
 STORES_JSON = os.path.join(paths.ROOT, "tools", "landing_page", "stores.json")
 TILTS = ["-4deg", "3deg", "-2deg", "3.5deg", "-3deg", "2.5deg"]
@@ -262,8 +263,10 @@ def build_html(post, lang, fmt, dishes, copy=None, slide=0, meals=None, beat=0, 
     stores = load_stores() if stores is None else stores
     ctx = Ctx(post, lang, fmt, dishes, copy, slide, meals or _catalog(), beat)
     inner = KINDS[post.kind](ctx)
-    body = ('<div class="post"><div class="awning" aria-hidden="true"></div><main class="content">%s</main>'
-            '<footer class="foot">%s</footer></div>' % (inner, footer(post, lang, stores)))
+    body = ('<div class="post"><div class="awning" aria-hidden="true"></div>'
+            '<img class="brand-logo" src="%s" alt="" aria-hidden="true">'
+            '<main class="content">%s</main><footer class="foot">%s</footer></div>'
+            % (uri(LOGO), inner, footer(post, lang, stores)))
     return ('<!doctype html>\n<html lang="%s" dir="%s">\n<head>\n<meta charset="utf-8">\n<style>%s</style>\n'
             '<link rel="stylesheet" href="%s">\n<link rel="stylesheet" href="%s">\n</head>\n'
             '<body class="f-%s k-%s">\n%s\n</body>\n</html>\n'

@@ -1,5 +1,6 @@
 import json
 import os
+from pathlib import Path
 import re
 import unittest
 
@@ -89,6 +90,20 @@ class Pages(unittest.TestCase):
         self.assertGreater(seen, 100)
         for url in re.findall(r"file://([^\"')\s]+)", self.build("cd-07")):
             self.assertTrue(os.path.exists(url))
+
+    def test_every_post_carries_the_real_app_logo(self):
+        import re
+        icon = os.path.join(paths.LANDING, "assets", "icon.png")
+        self.assertTrue(os.path.exists(icon))
+        for post in self.campaign.posts:
+            for lang in ("en", "ar"):
+                for fmt in ("feed", "vertical"):
+                    html = self.build(post.id, lang, fmt)
+                    found = re.findall(r'<img class="brand-logo" src="([^"]+)"', html)
+                    self.assertEqual(found, [Path(icon).as_uri()], (post.id, lang, fmt))
+
+    def test_the_logo_is_in_the_video_beats_too(self):
+        self.assertIn('class="brand-logo"', self.build("cd-07", fmt="vertical", beat=1))
 
     def test_only_ibm_plex_sans_arabic(self):
         with open(os.path.join(paths.HERE, "posts.css"), encoding="utf-8") as fh:
