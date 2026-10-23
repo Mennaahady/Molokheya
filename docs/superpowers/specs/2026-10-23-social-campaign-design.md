@@ -1,10 +1,12 @@
 # Social campaign: the countdown and the first month, in the Shopfront look
 
-Status: **draft for Menna's review.** The shape was agreed in chat on 2026-10-23
+Status: **approved, built, not run.** The shape was agreed in chat on 2026-10-23
 (channels, length, call to action, approach, the three design sections), then
-changed on her notes: all posting manual, no times, dishes rotate through all 11.
-Nothing in `social/` has been changed yet, and nothing is scheduled or posted.
-This is the written design the implementation plan will be cut from.
+changed on Menna's notes: all posting manual, no times, dishes rotate through all 11.
+The tooling is in `social/campaign/` (see its README). Nothing is scheduled or posted,
+and the launch date is unset, so every command except `check` refuses until it is given.
+This spec was corrected after the build to match what was built: weeks 2 to 4 run on
+fixed days, no dish is pinned to a post idea, and there are nine post kinds.
 
 ## Goal
 
@@ -49,31 +51,39 @@ countdown, then 16 from launch day through the first month.
    the only dish art. Posts use them in a fixed circle: each post takes the next
    dishes in the circle (a group post takes several), so no dish reappears until
    the other ten have appeared. Over the whole calendar each dish shows up about
-   five times, spread several posts apart. Where a post's idea names dishes
-   (the price trio, "cheapest dinners"), the calendar names them and the rest are
-   slotted around so the rule holds; if an idea cannot satisfy the rule, the idea
-   changes, not the rule.
+   five times, spread several posts apart. No post idea pins a dish: the circle
+   decides, so the rule holds by construction, and a test proves it.
 
 ## The calendar
 
 Day 0 is launch day. Every post has an Arabic and an English version, a 4:5 feed
 size (1080 x 1350) and a 9:16 vertical size (1080 x 1920). A star marks a post
-that also gets a short video.
+that also gets a short video. Every post is one of nine kinds: `sign`, `prices`,
+`board`, `ticket`, `card`, `collage`, `dish`, `recipe` (four slides) and `statement`.
+Dishes are dealt from the circle in calendar order, so none is named here.
 
-| Id | Day | Post | What is on it |
+| Id | Day | Kind | What is on it |
 |---|---|---|---|
-| cd-07 ★ | -7 | A week to go | The gold-framed sign, "Your week of dinner, sorted", the six feature stickers |
-| cd-06 | -6 | What does dinner cost? | Three anime plates with price stickers: koshari 21, ful 8, fattah 52 |
-| cd-05 | -5 | Plan the week | The menu board: seven dinners and the week's total in EGP |
-| cd-04 | -4 | One shopping list | The week as one list, in the ticket style |
-| cd-03 | -3 | Your numbers | The Molokheya card: calories and macros, allergies filtered, marked Molokheya+ |
-| cd-02 | -2 | Real Egyptian recipes | A dish collage, "the food you grew up eating" |
-| cd-01 ★ | -1 | Tomorrow | The sign again, "Tomorrow", last call for the waitlist |
-| launch-00 ★ | 0 | It's here | Store badges and Open app. Vertical versions for Stories |
-| lw-01 to lw-06 | +1 to +6 | One a day, rotating | Cheapest dinners, dish of the day with price, "your week for 104 EGP", how it works, free to start and what Molokheya+ adds, first-week thank-you |
-| w2, w3, w4 | Mon | Recipe carousel | Cover, ingredients, nutrition, cost; the cooking steps stay out, as today |
-| w2, w3, w4 | Wed | Cost per serving | Three dishes at three prices |
-| w2, w3, w4 | Fri | Plan your weekend | A board of dinners with the total |
+| cd-07 ★ | -7 | sign | A week to go: the gold-framed sign, "Your week of dinner, sorted", six feature stickers on six dishes |
+| cd-06 | -6 | prices | "What does dinner cost?": three plates with price stickers |
+| cd-05 | -5 | board | "Your week, on one board": five dinners and the week's total in EGP |
+| cd-04 | -4 | ticket | "One shopping list, made for you": an example list in the ticket style |
+| cd-03 | -3 | card | "Your numbers, worked out": the Molokheya card with calories and macros, marked Molokheya+ |
+| cd-02 | -2 | collage | "The food you grew up eating": four plates |
+| cd-01 ★ | -1 | sign | "Tomorrow.": the sign again, last call for the waitlist |
+| launch-00 ★ | 0 | sign | "It's here.": store badges instead of the waitlist ask |
+| lw-01 | +1 | prices | "Three dinners, three prices" |
+| lw-02 | +2 | dish | One dish with its price |
+| lw-03 | +3 | board | "Your week for N EGP": five dinners and the total |
+| lw-04 | +4 | ticket | "Plan. List. Shop.": how it works, as three steps |
+| lw-05 | +5 | statement | "Free to start. Molokheya+ is optional." |
+| lw-06 | +6 | statement | "Thank you for your first week." |
+| w2-1, w3-1, w4-1 | +8, +15, +22 | recipe | Recipe of the week: cover, ingredients, nutrition, cost; the cooking steps stay out, as today |
+| w2-2, w3-2, w4-2 | +10, +17, +24 | prices | Three dishes at three prices |
+| w2-3, w3-3, w4-3 | +12, +19, +26 | board | A board of dinners with the total |
+
+The weeks-2-to-4 days are offsets from launch rather than weekdays, because the launch
+weekday is not known yet; they keep a gap of one or two days between posts.
 
 Captions: Egyptian dialect for Arabic with English alongside, in the voice of the
 current Arabic site. Instagram and Facebook share a caption and hashtags; TikTok
@@ -83,27 +93,30 @@ gets a shorter one.
 
 All new code lives in `social/campaign/`, separate from the current pipeline.
 
-- `campaign.json`: the launch date and every post (id, phase, day offset,
-  template, dishes, copy keys). The order of the dish circle is fixed here so it
-  can be read and argued with. It holds no posting times. The order of the dish circle is fixed
-  here so it can be read and argued with.
-- `copy.py`: all Arabic and English text, in two tables, with the head, caption
-  and hashtag fields apart from what is drawn. Same split as `promo_copy.py`.
-- `templates/*.html` and `posts.css`: the post layouts. Posts link
+- `campaign.json`: the launch date and every post (id, day offset, kind, how many
+  dishes, video, slides). The order of the dish circle is fixed here so it can be
+  read and argued with. It holds no posting times.
+- `plan.py` and `figures.py`: the calendar and the catalog figures (see below).
+- `posts_copy.py`: all Arabic and English text, in two tables, with the head,
+  support, caption and hashtag fields apart from what is drawn. (Named so it does not
+  shadow Python's `copy`.) Placeholders are filled from the catalog.
+- `rules.py`: the guardrails below, as code.
+- `templates.py` and `posts.css`: the post layouts, one builder per kind. Posts link
   `landing/home.css` for the look and add only what a post needs.
 - `render.py`: finds Chrome or Edge the way `tools/ios_screenshots/capture.py`
   does, renders each post, language and size to PNG under
-  `social/out/campaign/<id>/<lang>/`, and stitches the starred posts into 8 second
+  `social/out/campaign/<id>/<lang>/`, measures that every post fits its canvas, and stitches the starred posts into 8 second
   silent H.264 videos with ffmpeg, as `render_video.py` does. Video transitions
   are slides and crossfades in this version; the landing page's sticker-slap
   animation is not carried into video.
 - `review.py`: a local HTML sheet of every post per channel with its caption and
   the catalog values beside each figure, in the style of `publish.py review`.
-- `handoff.py`: after you approve the review sheet, writes one folder per post and
-  channel (Instagram, TikTok, Facebook) holding the images or video, the caption
-  text and a posting checklist, named by the post's date relative to launch
-  (`day-07`, `day+01`) so you can see what goes out when. It touches no API and
-  no queue.
+- `handoff.py` and `cli.py`: after you approve the review sheet (a digest of every
+  image and video is frozen), writes one folder per post, channel (Instagram, TikTok,
+  Facebook) and language holding the images or video, the caption text and a posting
+  checklist, named by the post's day relative to launch (`day-07`, `day+01`) so you
+  can see what goes out when. It refuses if anything changed since approval. It
+  touches no API and no queue.
 - Dishes, prices, calories and allergen tags come from the landing page's
   generator (`tools/landing_page/build_data.py`), so a post cannot disagree with
   the app or the site. The existing nutrition gate stays on: dishes held back by
