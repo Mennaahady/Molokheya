@@ -25,6 +25,9 @@ EM_DASH = "—"
 DIACRITICS = re.compile("[ً-ٰٟ]")
 CAPTION_LIMIT = 600
 MAX_HEAD_LINES = 3
+# The rotation deals out taameya, ful, om ali and basbousa as well as dinners, so no post may
+# call what it shows "dinner" ("Taameya is not dinner"), nor lunch (الغدا, غدا, which also reads as "tomorrow").
+DINNER = {"en": re.compile(r"\bdinners?\b", re.I), "ar": re.compile(r"عشاء|عشا(?!ن)|غدا")}
 
 
 @functools.lru_cache(maxsize=1)
@@ -86,6 +89,11 @@ def check_copy(campaign, dishes, copy=None):
                     problems.append("%s: %s has glyphs IBM Plex Sans Arabic lacks: %s" % (where, field, " ".join(gaps)))
                 if len(value.split("\n")) > MAX_HEAD_LINES:
                     problems.append("%s: %s runs over %d lines" % (where, field, MAX_HEAD_LINES))
+            for field, value in text.items():
+                if post.kind == "recipe" and field == "caption":
+                    continue                    # the recipe caption builder's own hashtags (#غدا) are not this campaign's copy
+                if DINNER[lang].search(value):
+                    problems.append("%s: %s says dinner, but the dishes include breakfast and dessert; say meal" % (where, field))
             if lang == "en":
                 for field, value in text.items():
                     for m in re.finditer(r"\bfree\b", value, re.I):
@@ -147,6 +155,8 @@ def check_shared(dishes, shared=None):
         gaps = sorted({c for c in text if not c.isspace() and ord(c) not in cmap})
         if gaps:
             problems.append("%s: glyphs IBM Plex Sans Arabic lacks: %s" % (where, " ".join(gaps)))
+        if DINNER[lang].search(text):
+            problems.append("%s: says dinner, but the dishes include breakfast and dessert; say meal" % where)
         if lang == "en":
             for m in re.finditer(r"\bfree\b", text, re.I):
                 if text[m.start():m.start() + 13].lower() != "free to start":

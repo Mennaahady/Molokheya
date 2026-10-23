@@ -78,29 +78,29 @@ TRIO = "{d1} {p1}. {d2} {p2}. {d3} {p3}."
 COPY = {
     # ---- countdown -------------------------------------------------------------
     "cd-07": _post(
-        ("Your week of dinner,\nsorted.", "Molokheya is coming. {days} to go.",
+        ("Your week of meals,\nsorted.", "Molokheya is coming. {days} to go.",
          "A week to go. Real Egyptian recipes, planned day by day, with one shopping list and the cost of every plate. " + W_EN),
         ("أكل أسبوعك كله،\nمتظبط.", "ملوخية قربت. فاضل {days}.",
          "فاضل أسبوع. وصفات مصرية حقيقية، متخططة يوم بيوم، مع قايمة تسوق واحدة وتكلفة كل طبق. " + W_AR)),
     "cd-06": _post(
-        ("What does dinner\ncost?", TRIO,
+        ("What does a meal\ncost?", TRIO,
          "Every plate in Molokheya has a price per serving, in Egyptian pounds, before you shop: {d1} {p1}, {d2} {p2}, {d3} {p3}. " + W_EN),
-        ("الغدا\nبكام؟", TRIO,
+        ("الأكل\nبكام؟", TRIO,
          "كل طبق في ملوخية ليه سعر للفرد بالجنيه قبل ما تروح السوق: {d1} {p1}، {d2} {p2}، {d3} {p3}. " + W_AR)),
     "cd-05": _post(
-        ("Your week,\non one board.", "{count} dinners, one total: {total}.",
-         "Plan the week on one board and see the total in EGP before you shop. This one: {count} dinners for {total}. " + W_EN),
+        ("Your week,\non one board.", "{count} meals, one total: {total}.",
+         "Plan the week on one board and see the total in EGP before you shop. This one: {count} meals for {total}. " + W_EN),
         ("أسبوعك كله،\nعلى سبورة واحدة.", "{count} وجبات، وإجمالي واحد: {total}.",
          "خطط أسبوعك على سبورة واحدة وشوف الإجمالي بالجنيه قبل ما تشتري. دي {count} وجبات بـ {total}. " + W_AR)),
     "cd-04": _post(
         ("One shopping list,\nmade for you.", "Every ingredient from the week, added up.",
-         "Pick your dinners and Molokheya builds one shopping list, scaled to how many you are feeding. " + W_EN),
+         "Pick your meals and Molokheya builds one shopping list, scaled to how many you are feeding. " + W_EN),
         ("قايمة تسوق واحدة،\nبتتكتب لوحدها.", "كل مكونات الأسبوع، متجمعة.",
          "اختار أكلاتك وملوخية بتعملك قايمة تسوق واحدة، والكميات متظبطة على عدد اللي هتأكلهم. " + W_AR)),
     "cd-03": _post(
         ("Your numbers,\nworked out.", "{kcal} kcal a day, from your age, weight and goal. A Molokheya+ feature.",
          "Set your profile once and Molokheya works out your daily calories and macros, then keeps every suggestion inside your allergies and preferences. That part is Molokheya+. An estimate for general information, not medical advice. " + W_EN),
-        ("أرقامك،\nمتحسوبة.", "{kcal} كالوري في اليوم، من سنك ووزنك وهدفك. ميزة في Molokheya+.",
+        ("أرقامك،\nمحسوبة.", "{kcal} كالوري في اليوم، من سنك ووزنك وهدفك. ميزة في Molokheya+.",
          "اعمل ملفك مرة واحدة وملوخية بتحسب سعراتك وماكروزك كل يوم، وبتخلي كل اقتراح جوه حساسيتك وتفضيلاتك. الجزء ده في Molokheya+. تقدير للمعلومات العامة، مش نصيحة طبية. " + W_AR)),
     "cd-02": _post(
         ("The food you\ngrew up eating.", "{d1}, {d2}, {d3} and {d4}.",
@@ -109,17 +109,17 @@ COPY = {
          "وصفات مصرية بيتي حقيقية، بالعربي والإنجليزي، من غير اختصارات. " + W_AR)),
     "cd-01": _post(
         ("Tomorrow.", "Last call for the waitlist: 90 days of Molokheya+ on us.",
-         "Molokheya arrives tomorrow. Real Egyptian dinners, one shopping list and the price of every plate. Last call: " + W_EN),
+         "Molokheya arrives tomorrow. Real Egyptian meals, one shopping list and the price of every plate. Last call: " + W_EN),
         ("بكرة.", "آخر فرصة في قائمة الانتظار: 90 يوم Molokheya+ مجانا.",
          "ملوخية بكرة. أكل مصري حقيقي، وقايمة تسوق واحدة، وسعر كل طبق. آخر فرصة: " + W_AR)),
     # ---- launch week -----------------------------------------------------------
     "launch-00": _post(
         ("It's here.", "Molokheya is on the App Store and Google Play. Free to start.",
-         "Molokheya is here. Plan your week of real Egyptian dinners, with one shopping list and the cost of every plate. " + D_EN),
+         "Molokheya is here. Plan your week of real Egyptian meals, with one shopping list and the cost of every plate. " + D_EN),
         ("وصلت.", "ملوخية على App Store و Google Play. ابدأ مجانا.",
          "ملوخية وصلت. خطط أسبوعك على أكل مصري حقيقي، مع قايمة تسوق واحدة وتكلفة كل طبق. " + D_AR)),
     "lw-01": _post(
-        ("Three dinners,\nthree prices.", TRIO,
+        ("Three meals,\nthree prices.", TRIO,
          "Every plate has a price per serving: {d1} {p1}, {d2} {p2}, {d3} {p3}. " + D_EN),
         ("تلات أكلات،\nتلات أسعار.", TRIO,
          "كل طبق ليه سعر للفرد: {d1} {p1}، {d2} {p2}، {d3} {p3}. " + D_AR)),
@@ -129,13 +129,13 @@ COPY = {
         ("{d1}", "{p1} للفرد، {k1} كالوري.",
          "{d1}: {p1} للفرد و{k1} كالوري، والوصفة كاملة في التطبيق. " + D_AR)),
     "lw-03": _post(
-        ("Your week for\n{total}.", "{count} real Egyptian dinners, planned.",
-         "{count} dinners, one board, {total} for the week. Plan yours in the app. " + D_EN),
+        ("Your week for\n{total}.", "{count} real Egyptian meals, planned.",
+         "{count} meals, one board, {total} for the week. Plan yours in the app. " + D_EN),
         ("أسبوعك بـ\n{total}.", "{count} وجبات مصرية حقيقية، متخططة.",
          "{count} وجبات، سبورة واحدة، و{total} للأسبوع. اعمل أسبوعك في التطبيق. " + D_AR)),
     "lw-04": _post(
-        ("Plan. List. Shop.", "Three steps from \"what's for dinner\" to one list.",
-         "Pick your dinners, get one shopping list, see the cost before you shop. " + D_EN),
+        ("Plan. List. Shop.", "Three steps from \"what to eat\" to one list.",
+         "Pick your meals, get one shopping list, see the cost before you shop. " + D_EN),
         ("خطط. قايمة. اشتري.", "3 خطوات من \"نطبخ إيه\" لقايمة واحدة.",
          "اختار أكلاتك، وخد قايمة تسوق واحدة، وشوف التكلفة قبل ما تشتري. " + D_AR)),
     "lw-05": _post(
@@ -145,7 +145,7 @@ COPY = {
          "كل اللي تحتاجه عشان تخطط أسبوعك تبدأ بيه مجانا. و Molokheya+ هو الاشتراك الاختياري للسعرات والماكروز وفلترة الحساسية وخطة بتتظبط عليك. " + D_AR)),
     "lw-06": _post(
         ("Thank you for\nyour first week.", "Tell us what you cooked.",
-         "A week of real Egyptian dinners. Thank you for planning with us. Tell us what you cooked. " + D_EN),
+         "A week of real Egyptian meals. Thank you for planning with us. Tell us what you cooked. " + D_EN),
         ("شكرا على\nأول أسبوع.", "قولنا طبخت إيه.",
          "أسبوع من الأكل المصري الحقيقي. شكرا إنك خططت معانا. قولنا طبخت إيه. " + D_AR)),
 }
@@ -157,34 +157,34 @@ for _week in (2, 3, 4):
         ("وصفة الأسبوع", "{d1}: المكونات والتغذية وسعر الفرد."), tags=False)
 
 COPY["w2-2"] = _post(
-    ("What's for dinner?\n{p1}, {p2} or {p3}.", "{d1}, {d2} or {d3}.",
-     "What's for dinner? {d1} is {p1}, {d2} is {p2}, {d3} is {p3} a serving. " + D_EN),
+    ("What's on the table?\n{p1}, {p2} or {p3}.", "{d1}, {d2} or {d3}.",
+     "What's on the table? {d1} is {p1}, {d2} is {p2}, {d3} is {p3} a serving. " + D_EN),
     ("نطبخ إيه؟\n{p1} ولا {p2} ولا {p3}.", "{d1} ولا {d2} ولا {d3}.",
      "نطبخ إيه؟ {d1} بـ {p1}، {d2} بـ {p2}، {d3} بـ {p3} للفرد. " + D_AR))
 COPY["w3-2"] = _post(
-    ("Dinner by budget.", TRIO,
-     "Pick dinner by budget: {d1} {p1}, {d2} {p2}, {d3} {p3} a serving. " + D_EN),
-    ("الغدا على قد\nالميزانية.", TRIO,
-     "اختار الغدا على قد ميزانيتك: {d1} {p1}، {d2} {p2}، {d3} {p3} للفرد. " + D_AR))
+    ("Meals by budget.", TRIO,
+     "Pick a meal by budget: {d1} {p1}, {d2} {p2}, {d3} {p3} a serving. " + D_EN),
+    ("الأكل على قد\nالميزانية.", TRIO,
+     "اختار أكلك على قد ميزانيتك: {d1} {p1}، {d2} {p2}، {d3} {p3} للفرد. " + D_AR))
 COPY["w4-2"] = _post(
     ("The price is on\nevery plate.", TRIO,
      "Every plate shows its price per serving. {d1} {p1}, {d2} {p2}, {d3} {p3}. " + D_EN),
     ("السعر مكتوب\nعلى كل طبق.", TRIO,
      "كل طبق سعره مكتوب للفرد. {d1} {p1}، {d2} {p2}، {d3} {p3}. " + D_AR))
 COPY["w2-3"] = _post(
-    ("Plan your weekend.", "{count} dinners, {total} in all.",
-     "Plan the weekend on one board: {count} dinners, {total} in all. " + D_EN),
+    ("Plan your weekend.", "{count} meals, {total} in all.",
+     "Plan the weekend on one board: {count} meals, {total} in all. " + D_EN),
     ("خطط ويك إندك.", "{count} وجبات، إجماليها {total}.",
      "خطط ويك إندك على سبورة واحدة: {count} وجبات، إجماليها {total}. " + D_AR))
 COPY["w3-3"] = _post(
-    ("Next week's\ndinners.", "{count} dinners, {total} in all.",
-     "Next week on one board: {count} dinners, {total} in all. " + D_EN),
-    ("غدا الأسبوع\nالجاي.", "{count} وجبات، إجماليها {total}.",
+    ("Next week's\nmeals.", "{count} meals, {total} in all.",
+     "Next week on one board: {count} meals, {total} in all. " + D_EN),
+    ("أكل الأسبوع\nالجاي.", "{count} وجبات، إجماليها {total}.",
      "الأسبوع الجاي على سبورة واحدة: {count} وجبات، إجماليها {total}. " + D_AR))
 COPY["w4-3"] = _post(
-    ("Dinner for the\nwhole week.", "{count} dinners, {total} in all.",
-     "The whole week on one board: {count} dinners, {total} in all. " + D_EN),
-    ("غدا الأسبوع\nكله.", "{count} وجبات، إجماليها {total}.",
+    ("Meals for the\nwhole week.", "{count} meals, {total} in all.",
+     "The whole week on one board: {count} meals, {total} in all. " + D_EN),
+    ("أكل الأسبوع\nكله.", "{count} وجبات، إجماليها {total}.",
      "الأسبوع كله على سبورة واحدة: {count} وجبات، إجماليها {total}. " + D_AR))
 
 
@@ -213,10 +213,10 @@ SHARED = {
         "ar": [("رز", "1 كجم"), ("عدس بني", "500 جم"), ("بصل", "1 كجم"), ("طماطم", "2 كجم")],
     },
     "steps": {
-        "en": [("Plan", "Pick your dinners", "Drop real Egyptian recipes into your week."),
+        "en": [("Plan", "Pick your meals", "Drop real Egyptian recipes into your week."),
                ("List", "Get one shopping list", "Every ingredient, added up."),
                ("Shop", "Know the cost first", "The price per serving, before you spend.")],
-        "ar": [("خطط", "اختار غداك", "حط وصفات مصرية حقيقية في أسبوعك."),
+        "ar": [("خطط", "اختار أكلك", "حط وصفات مصرية حقيقية في أسبوعك."),
                ("قايمة", "خد قايمة تسوق واحدة", "كل المكونات، متجمعة."),
                ("اشتري", "اعرف التكلفة الأول", "سعر الطبق، قبل ما تصرف.")],
     },

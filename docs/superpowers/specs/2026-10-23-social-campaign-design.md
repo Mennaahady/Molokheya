@@ -64,23 +64,23 @@ Dishes are dealt from the circle in calendar order, so none is named here.
 
 | Id | Day | Kind | What is on it |
 |---|---|---|---|
-| cd-07 ★ | -7 | sign | A week to go: the gold-framed sign, "Your week of dinner, sorted", six feature stickers on six dishes |
-| cd-06 | -6 | prices | "What does dinner cost?": three plates with price stickers |
-| cd-05 | -5 | board | "Your week, on one board": five dinners and the week's total in EGP |
+| cd-07 ★ | -7 | sign | A week to go: the gold-framed sign, "Your week of meals, sorted", six feature stickers on six dishes |
+| cd-06 | -6 | prices | "What does a meal cost?": three plates with price stickers |
+| cd-05 | -5 | board | "Your week, on one board": five meals and the week's total in EGP |
 | cd-04 | -4 | ticket | "One shopping list, made for you": an example list in the ticket style |
 | cd-03 | -3 | card | "Your numbers, worked out": the Molokheya card with calories and macros, marked Molokheya+ |
 | cd-02 | -2 | collage | "The food you grew up eating": four plates |
 | cd-01 ★ | -1 | sign | "Tomorrow.": the sign again, last call for the waitlist |
 | launch-00 ★ | 0 | sign | "It's here.": store badges instead of the waitlist ask |
-| lw-01 | +1 | prices | "Three dinners, three prices" |
+| lw-01 | +1 | prices | "Three meals, three prices" |
 | lw-02 | +2 | dish | One dish with its price |
-| lw-03 | +3 | board | "Your week for N EGP": five dinners and the total |
+| lw-03 | +3 | board | "Your week for N EGP": five meals and the total |
 | lw-04 | +4 | ticket | "Plan. List. Shop.": how it works, as three steps |
 | lw-05 | +5 | statement | "Free to start. Molokheya+ is optional." |
 | lw-06 | +6 | statement | "Thank you for your first week." |
 | w2-1, w3-1, w4-1 | +8, +15, +22 | recipe | Recipe of the week: cover, ingredients, nutrition, cost; the cooking steps stay out, as today |
 | w2-2, w3-2, w4-2 | +10, +17, +24 | prices | Three dishes at three prices |
-| w2-3, w3-3, w4-3 | +12, +19, +26 | board | A board of dinners with the total |
+| w2-3, w3-3, w4-3 | +12, +19, +26 | board | A board of meals with the total |
 
 The weeks-2-to-4 days are offsets from launch rather than weekdays, because the launch
 weekday is not known yet; they keep a gap of one or two days between posts.

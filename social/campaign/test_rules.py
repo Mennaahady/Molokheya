@@ -72,6 +72,12 @@ class SharedStrings(Fixture):
         self.assertTrue(any("footer_countdown" in p and "waitlist" in p for p in problems), problems)
         self.assertTrue(any("footer_countdown" in p and "store" in p for p in problems), problems)
 
+    def test_shared_strings_never_say_dinner(self):
+        shared = copy.deepcopy(posts_copy.SHARED)
+        shared["footer_free"]["en"] = "Dinner, free to start."
+        problems = rules.check_shared(self.dishes, shared=shared)
+        self.assertTrue(any("footer_free" in p and "dinner" in p for p in problems), problems)
+
     def test_sticker_prices_resolve_from_the_catalog(self):
         text = posts_copy.sticker_text("en", 0, self.dishes[self.campaign.circle[0]])
         self.assertIn(figures.price("en", self.dishes[self.campaign.circle[0]].cost), text[0])
@@ -96,6 +102,14 @@ class Rules(Fixture):
     def test_free_only_as_free_to_start(self):
         self.assertFlags(self.problems("cd-04", "en", "support", "It is free."), "cd-04", "en", "free")
         self.assertEqual([p for p in self.problems("cd-04", "en", "support", "Free to start.") if "free" in p.lower()], [])
+
+    def test_no_dish_is_called_dinner_because_the_rotation_includes_taameya_and_basbousa(self):
+        self.assertFlags(self.problems("cd-06", "en", "head", "What does dinner\ncost?"), "cd-06", "en", "dinner")
+        self.assertFlags(self.problems("cd-05", "en", "caption", "Pick your dinners. Join the waitlist."), "cd-05", "en", "dinner")
+        self.assertFlags(self.problems("cd-06", "ar", "head", "عشا النهاردة"), "cd-06", "ar", "dinner")
+        self.assertFlags(self.problems("cd-06", "ar", "head", "الغدا\nبكام؟"), "cd-06", "ar", "dinner")
+        self.assertFlags(self.problems("cd-05", "ar", "head", "غدا الأسبوع كله"), "cd-05", "ar", "dinner")
+        self.assertEqual([p for p in self.problems("cd-06", "en", "head", "What does a meal\ncost?") if "dinner" in p], [])
 
     def test_never_nothing_to_install(self):
         self.assertFlags(self.problems("cd-04", "en", "support", "Nothing to install."), "cd-04", "en", "install")
