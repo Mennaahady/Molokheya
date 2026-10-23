@@ -7,6 +7,7 @@ import '../../data/repositories/plan_repository.dart';
 import '../subscription/subscription_service.dart';
 import 'meal_rating_service.dart';
 import 'personalized_weekly_plan_generator.dart';
+import 'plan_kitchens.dart';
 
 /// Keeps a premium user's auto-managed plan current without any manual
 /// action: whenever this is watched (see [PlannerScreen]) and the saved
@@ -59,11 +60,16 @@ final autoRegeneratePremiumPlanProvider = FutureProvider<void>((ref) async {
       currentPlan.plannedMealIds.isNotEmpty;
   if (isHandBuilt) return;
 
-  final meals = await ref.watch(mealsProvider.future);
+  final pool = buildPlanPool(
+    egyptian: await ref.watch(mealsProvider.future),
+    world: await ref.watch(worldMealsProvider.future),
+    kitchens: ref.watch(planKitchensProvider),
+    ratingWeights: ref.watch(mealRatingWeightsProvider),
+  );
   final plan = generatePersonalizedWeeklyPlan(
-    meals: meals,
+    meals: pool.meals,
     profile: profile,
-    mealRatingWeights: ref.watch(mealRatingWeightsProvider),
+    mealRatingWeights: pool.weights,
   )
       .withGeneratedWeekStart(weekId)
       .withGenerationContext(NutritionPlanGenerationContext.fromProfile(profile));

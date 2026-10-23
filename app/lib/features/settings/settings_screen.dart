@@ -19,6 +19,7 @@ import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/molokheya_logo.dart';
 import '../../widgets/molokheya_plus_icon.dart' show GoldPlusBadge;
 import '../../widgets/textured_scaffold.dart';
+import 'plan_kitchens_section.dart';
 import 'reminders_section.dart';
 
 /// The real version and build number, read from the running package.
@@ -64,6 +65,7 @@ class SettingsScreen extends ConsumerWidget {
           const SizedBox(height: 32),
           const RemindersSection(),
           const SizedBox(height: 32),
+          const PlanKitchensSection(),
           if (user != null) ...[
             Text(
               l10n.settingsSignedInAs(user.email ?? user.uid),

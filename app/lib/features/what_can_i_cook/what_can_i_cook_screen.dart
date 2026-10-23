@@ -18,7 +18,11 @@ import '../../widgets/textured_scaffold.dart';
 /// local to this screen (nothing persisted) since there's no pantry feature
 /// yet, but the matching itself runs against the live meal catalog.
 class WhatCanICookScreen extends ConsumerStatefulWidget {
-  const WhatCanICookScreen({super.key});
+  /// The kitchen to search in: null for the Egyptian catalogue (the default),
+  /// `all`, or a [Cuisine] name. See [mealPoolProvider].
+  final String? kitchen;
+
+  const WhatCanICookScreen({super.key, this.kitchen});
 
   @override
   ConsumerState<WhatCanICookScreen> createState() => _WhatCanICookScreenState();
@@ -32,7 +36,7 @@ class _WhatCanICookScreenState extends ConsumerState<WhatCanICookScreen> {
     final l10n = AppLocalizations.of(context)!;
     final languageCode = Localizations.localeOf(context).languageCode;
     final ingredients = ref.watch(ingredientsProvider).valueOrNull ?? const [];
-    final meals = ref.watch(mealsProvider).valueOrNull ?? const [];
+    final meals = ref.watch(mealPoolProvider(widget.kitchen));
 
     final groupedIngredients = {
       for (final category in IngredientCategory.values)

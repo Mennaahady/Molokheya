@@ -8,6 +8,7 @@ import '../../core/nutrition/meal_rating_service.dart';
 import '../../core/nutrition/nutrition_constants.dart';
 import '../../core/nutrition/personalized_weekly_plan_generator.dart';
 import '../../core/nutrition/progress_service.dart';
+import '../../core/nutrition/plan_kitchens.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/models/enums.dart';
 import '../../data/models/nutrition_profile.dart';
@@ -96,14 +97,19 @@ class _ProgressSectionState extends ConsumerState<ProgressSection> {
         unawaited(BrandedLoadingModal.show(context, title: l10n.needsChangedMessage));
 
         await ref.read(nutritionProfileRepositoryProvider).save(uid, updatedProfile);
-        final meals = await ref.read(mealsProvider.future);
+        final pool = buildPlanPool(
+          egyptian: await ref.read(mealsProvider.future),
+          world: await ref.read(worldMealsProvider.future),
+          kitchens: ref.read(planKitchensProvider),
+          ratingWeights: ref.read(mealRatingWeightsProvider),
+        );
         final currentPlan = ref.read(weeklyPlanProvider).valueOrNull;
         if (currentPlan != null) {
           final regenerated = regenerateFromToday(
             currentPlan: currentPlan,
-            meals: meals,
+            meals: pool.meals,
             profile: updatedProfile,
-            mealRatingWeights: ref.read(mealRatingWeightsProvider),
+            mealRatingWeights: pool.weights,
           );
           await ref.read(planRepositoryProvider).save(uid, regenerated);
         }

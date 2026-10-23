@@ -14,6 +14,7 @@ import '../../data/repositories/nutrition_profile_repository.dart';
 import '../../data/repositories/plan_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/category_labels.dart';
+import '../../widgets/cuisine_labels.dart';
 import '../../widgets/day_labels.dart';
 import '../../widgets/format_nutrition_units.dart';
 import '../../widgets/meals_by_category_list.dart' show mealCategoryOrder;
@@ -67,10 +68,21 @@ Future<void> showAddMealSheet(BuildContext context, WidgetRef ref, String day) {
   );
 }
 
-class _AddMealSheet extends ConsumerWidget {
+class _AddMealSheet extends ConsumerStatefulWidget {
   final String day;
 
   const _AddMealSheet({required this.day});
+
+  @override
+  ConsumerState<_AddMealSheet> createState() => _AddMealSheetState();
+}
+
+class _AddMealSheetState extends ConsumerState<_AddMealSheet> {
+  /// Which kitchen's dishes the category chips offer. Egypt until the person
+  /// picks otherwise, so the sheet opens exactly as it always has.
+  Cuisine _kitchen = Cuisine.egyptian;
+
+  String get day => widget.day;
 
   Future<void> _addMeal(WidgetRef ref, Meal meal) async {
     final uid = ref.read(currentUidProvider);
@@ -139,13 +151,18 @@ class _AddMealSheet extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final languageCode = Localizations.localeOf(context).languageCode;
-    final meals = ref.watch(mealsProvider).valueOrNull ?? const <Meal>[];
+    // Lookups (the chips of what is already added, the day's calories) use
+    // every kitchen, because a day may already hold a dish from any of them.
+    // What the category chips offer is only the chosen kitchen's.
+    final allMeals = ref.watch(allMealsProvider).valueOrNull ?? const <Meal>[];
+    final hasWorldMeals = ref.watch(worldMealsProvider).valueOrNull?.isNotEmpty ?? false;
+    final meals = mealsForCuisine(allMeals, _kitchen);
     final plan = ref.watch(weeklyPlanProvider).valueOrNull ?? WeeklyPlan.empty();
     final addedMealIds = plan.days[day] ?? const <String>[];
-    final mealsById = {for (final m in meals) m.id: m};
+    final mealsById = {for (final m in allMeals) m.id: m};
 
     final isPremium = ref.watch(isPremiumProvider);
     final NutritionProfile? profile = isPremium ? ref.watch(nutritionProfileProvider).valueOrNull : null;
@@ -211,6 +228,15 @@ class _AddMealSheet extends ConsumerWidget {
               ),
             ],
             const SizedBox(height: 20),
+            // Only offered when there is something besides Egypt to pick, so
+            // the sheet is unchanged if the foreign dishes cannot be read.
+            if (hasWorldMeals) ...[
+              KitchenDropdown(
+                value: _kitchen,
+                onChanged: (cuisine) => setState(() => _kitchen = cuisine ?? Cuisine.egyptian),
+              ),
+              const SizedBox(height: 16),
+            ],
             Text(l10n.chooseCategoryPrompt, style: Theme.of(context).textTheme.titleSmall),
             if (remainingCalories != null) ...[
               const SizedBox(height: 4),

@@ -63,7 +63,7 @@ import 'app_localizations_en.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -86,16 +86,16 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
-    Locale('en')
+    Locale('en'),
   ];
 
   /// No description provided for @appTitle.
@@ -3571,6 +3571,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I couldn\'t read that. Try a shorter question.'**
   String get assistantBadRequest;
+
+  /// No description provided for @cuisineEgyptian.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian'**
+  String get cuisineEgyptian;
+
+  /// No description provided for @cuisineItalian.
+  ///
+  /// In en, this message translates to:
+  /// **'Italian'**
+  String get cuisineItalian;
+
+  /// No description provided for @cuisineMexican.
+  ///
+  /// In en, this message translates to:
+  /// **'Mexican'**
+  String get cuisineMexican;
+
+  /// No description provided for @cuisineAsian.
+  ///
+  /// In en, this message translates to:
+  /// **'Asian'**
+  String get cuisineAsian;
+
+  /// No description provided for @cuisineLebanese.
+  ///
+  /// In en, this message translates to:
+  /// **'Lebanese'**
+  String get cuisineLebanese;
+
+  /// No description provided for @kitchenAllOption.
+  ///
+  /// In en, this message translates to:
+  /// **'All kitchens'**
+  String get kitchenAllOption;
+
+  /// No description provided for @kitchenPickerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen'**
+  String get kitchenPickerLabel;
+
+  /// No description provided for @kitchenNoDishes.
+  ///
+  /// In en, this message translates to:
+  /// **'No dishes to show for this kitchen yet.'**
+  String get kitchenNoDishes;
+
+  /// No description provided for @internationalKitchensTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'International Kitchens'**
+  String get internationalKitchensTitle;
+
+  /// No description provided for @internationalKitchensSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Italian, Mexican, Asian and Lebanese dishes, made easy with ingredients from any shop in Egypt.'**
+  String get internationalKitchensSubtitle;
+
+  /// No description provided for @internationalKitchensCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get internationalKitchensCta;
+
+  /// No description provided for @kitchenToolsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in this kitchen'**
+  String get kitchenToolsHeading;
+
+  /// No description provided for @kitchenCupboardCta.
+  ///
+  /// In en, this message translates to:
+  /// **'What can I cook?'**
+  String get kitchenCupboardCta;
+
+  /// No description provided for @kitchenBudgetCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Find by budget'**
+  String get kitchenBudgetCta;
+
+  /// No description provided for @kitchenDishesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'All the dishes'**
+  String get kitchenDishesHeading;
+
+  /// No description provided for @planKitchensTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchens in my weekly plan'**
+  String get planKitchensTitle;
+
+  /// No description provided for @planKitchensSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian dishes are always in your plan. Tick a kitchen to bring its dishes in too, about a third of the week.'**
+  String get planKitchensSubtitle;
+
+  /// No description provided for @planKitchensRegeneratePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week was planned before this change. Plan it again with the new kitchens?'**
+  String get planKitchensRegeneratePrompt;
+
+  /// No description provided for @planKitchensRegenerateCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan again'**
+  String get planKitchensRegenerateCta;
+
+  /// No description provided for @planKitchensKeepCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this week'**
+  String get planKitchensKeepCta;
+
+  /// No description provided for @addSheetKitchenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen'**
+  String get addSheetKitchenLabel;
 }
 
 class _AppLocalizationsDelegate
@@ -3600,8 +3726,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }

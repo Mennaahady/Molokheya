@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1937,4 +1938,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get assistantBadRequest => 'معرفتش أقرا ده. جرب سؤال أقصر.';
+
+  @override
+  String get cuisineEgyptian => 'مصري';
+
+  @override
+  String get cuisineItalian => 'إيطالي';
+
+  @override
+  String get cuisineMexican => 'مكسيكي';
+
+  @override
+  String get cuisineAsian => 'آسيوي';
+
+  @override
+  String get cuisineLebanese => 'لبناني';
+
+  @override
+  String get kitchenAllOption => 'كل المطابخ';
+
+  @override
+  String get kitchenPickerLabel => 'المطبخ';
+
+  @override
+  String get kitchenNoDishes => 'مفيش أكلات للمطبخ ده لسه.';
+
+  @override
+  String get internationalKitchensTitle => 'المطابخ العالمية';
+
+  @override
+  String get internationalKitchensSubtitle =>
+      'أكلات إيطالية ومكسيكية وآسيوية ولبنانية، سهلة وبمكونات موجودة في أي محل في مصر.';
+
+  @override
+  String get internationalKitchensCta => 'استكشف';
+
+  @override
+  String get kitchenToolsHeading => 'دوّر في المطبخ ده';
+
+  @override
+  String get kitchenCupboardCta => 'أطبخ إيه؟';
+
+  @override
+  String get kitchenBudgetCta => 'دوّر بالميزانية';
+
+  @override
+  String get kitchenDishesHeading => 'كل الأكلات';
+
+  @override
+  String get planKitchensTitle => 'المطابخ في خطتي الأسبوعية';
+
+  @override
+  String get planKitchensSubtitle =>
+      'الأكل المصري موجود في خطتك دايمًا. اختار مطبخ عشان أكلاته تدخل كمان، حوالي تلت الأسبوع.';
+
+  @override
+  String get planKitchensRegeneratePrompt =>
+      'خطة الأسبوع اتعملت قبل التغيير ده. تعملها من جديد بالمطابخ الجديدة؟';
+
+  @override
+  String get planKitchensRegenerateCta => 'اعملها من جديد';
+
+  @override
+  String get planKitchensKeepCta => 'سيب الأسبوع زي ما هو';
+
+  @override
+  String get addSheetKitchenLabel => 'المطبخ';
 }
