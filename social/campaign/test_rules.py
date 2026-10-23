@@ -123,6 +123,37 @@ class Stores(Fixture):
         self.assertEqual(rules.check_copy(self.campaign, self.dishes), [])
 
 
+class Teasers(Fixture):
+    """Posts about the 1.1 features: only "coming soon", never a version or a date, never what is not built."""
+
+    def test_the_real_teasers_say_coming_soon_in_both_languages(self):
+        for pid in ("t-world", "t-log"):
+            for lang in ("en", "ar"):
+                words = posts_copy.SOON_WORDS[lang]
+                for field in ("caption",):
+                    text = posts_copy.render_text(self.by_id[pid], lang, field, self.dishes).lower()
+                    self.assertTrue(any(w in text for w in words), (pid, lang, field))
+                self.assertTrue(any(w in posts_copy.SHARED["soon"][lang].lower() for w in words))
+
+    def test_a_teaser_that_forgets_coming_soon_is_flagged(self):
+        self.assertFlags(self.problems("t-log", "en", "caption", "Log what you ate. Download Molokheya."), "t-log", "en", "coming soon")
+
+    def test_a_teaser_with_a_version_or_a_date_is_flagged(self):
+        self.assertFlags(self.problems("t-world", "en", "caption", "Coming soon in 1.1. Download Molokheya."), "t-world", "en", "version")
+        self.assertFlags(self.problems("t-world", "ar", "caption", "قريبا في الاصدار الجديد. حمل ملوخية."), "t-world", "ar", "version")
+
+    def test_nothing_that_is_not_built_is_mentioned_anywhere(self):
+        self.assertFlags(self.problems("cd-06", "en", "caption", "Ask our assistant. Join the waitlist."), "cd-06", "en", "not live")
+        self.assertFlags(self.problems("lw-02", "en", "caption", "Point the camera at your plate. Download"), "lw-02", "en", "not live")
+        self.assertFlags(self.problems("lw-02", "ar", "caption", "اسأل المساعد. حمل ملوخية."), "lw-02", "ar", "not live")
+
+    def test_teaser_chips_are_checked_like_the_rest(self):
+        chips = copy.deepcopy(posts_copy.TEASER_CHIPS)
+        chips["t-world"]["en"][0] = "Italy \u2014 pasta"
+        problems = rules.check_shared(self.dishes, chips=chips)
+        self.assertTrue(any("teaser chips" in p and "em dash" in p for p in problems), problems)
+
+
 class Rules(Fixture):
     def test_every_post_has_both_languages_and_every_field(self):
         self.assertFlags(self.problems("cd-04", "ar", "support", None), "cd-04", "ar", "support")

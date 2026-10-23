@@ -3,7 +3,9 @@
 Status: **approved, built, not run.** The shape was agreed in chat on 2026-10-23
 (channels, length, call to action, approach, the three design sections), then
 changed on Menna's notes: all posting manual, no times, dishes rotate through all 11.
-The tooling is in `social/campaign/` (see its README). Nothing is scheduled or posted,
+The tooling is in `social/campaign/` (see its README). Menna then asked for more of everything on all three
+channels; `docs/superpowers/plans/2026-10-23-social-campaign-more.md` records it: 31 posts, 14 videos, a story size,
+two "coming soon" teasers and a full-bleed hero look. Nothing is scheduled or posted,
 and the launch date is unset, so every command except `check` refuses until it is given.
 This spec was corrected after the build to match what was built: weeks 2 to 4 run on
 fixed days, no dish is pinned to a post idea, and there are nine post kinds.
@@ -58,26 +60,31 @@ countdown, then 16 from launch day through the first month.
 
 Day 0 is launch day. Every post has an Arabic and an English version, a 4:5 feed
 size (1080 x 1350) and a 9:16 vertical size (1080 x 1920). A star marks a post
-that also gets a short video. Every post is one of nine kinds: `sign`, `prices`,
-`board`, `ticket`, `card`, `collage`, `dish`, `recipe` (four slides) and `statement`.
+that also gets a short video (14 of the 31). Every post is one of eleven kinds: `sign`, `prices`,
+`board`, `ticket`, `card`, `collage`, `dish`, `recipe` (four slides), `statement`, `hero` (full-bleed dish) and `teaser`
+("coming soon"). Every post also has a story version, and the starred ones a video.
 Dishes are dealt from the circle in calendar order, so none is named here.
 
 | Id | Day | Kind | What is on it |
 |---|---|---|---|
 | cd-07 ★ | -7 | sign | A week to go: the gold-framed sign, "Your week of meals, sorted", six feature stickers on six dishes |
-| cd-06 | -6 | prices | "What does a meal cost?": three plates with price stickers |
-| cd-05 | -5 | board | "Your week, on one board": five meals and the week's total in EGP |
-| cd-04 | -4 | ticket | "One shopping list, made for you": an example list in the ticket style |
-| cd-03 | -3 | card | "Your numbers, worked out": the Molokheya card with calories and macros, marked Molokheya+ |
-| cd-02 | -2 | collage | "The food you grew up eating": four plates |
+| cd-06 ★ | -6 | prices | "What does a meal cost?": three plates with price stickers |
+| cd-05 ★ | -5 | board | "Your week, on one board": five meals and the week's total in EGP |
+| cd-04 ★ | -4 | ticket | "One shopping list, made for you": an example list in the ticket style |
+| cd-03 ★ | -3 | card | "Your numbers, worked out": the Molokheya card with calories and macros, marked Molokheya+ |
+| cd-02 ★ | -2 | collage | "The food you grew up eating": four plates |
 | cd-01 ★ | -1 | sign | "Tomorrow.": the sign again, last call for the waitlist |
 | launch-00 ★ | 0 | sign | "It's here.": store badges instead of the waitlist ask |
-| lw-01 | +1 | prices | "Three meals, three prices" |
+| lw-01 ★ | +1 | prices | "Three meals, three prices" |
 | lw-02 | +2 | dish | One dish with its price |
-| lw-03 | +3 | board | "Your week for N EGP": five meals and the total |
-| lw-04 | +4 | ticket | "Plan. List. Shop.": how it works, as three steps |
+| lw-03 ★ | +3 | board | "Your week for N EGP": five meals and the total |
+| lw-04 ★ | +4 | ticket | "Plan. List. Shop.": how it works, as three steps |
 | lw-05 | +5 | statement | "Free to start. Molokheya+ is optional." |
 | lw-06 | +6 | statement | "Thank you for your first week." |
+| w2-4, w3-4, w4-4 ★ | +9, +16, +23 | hero | Dish of the week: the plate edge to edge, price on a gold tag |
+| w2-5, w3-5, w4-5 | +13, +20, +27 | collage | Four plates to try |
+| t-world | +14 | teaser | "World Kitchens, coming soon": 40 dishes from Italy, Mexico, Asia and Lebanon (approved wording) |
+| t-log | +21 | teaser | "Log what you ate", Molokheya+ only, coming soon (approved wording) |
 | w2-1, w3-1, w4-1 | +8, +15, +22 | recipe | Recipe of the week: cover, ingredients, nutrition, cost; the cooking steps stay out, as today |
 | w2-2, w3-2, w4-2 | +10, +17, +24 | prices | Three dishes at three prices |
 | w2-3, w3-3, w4-3 | +12, +19, +26 | board | A board of meals with the total |

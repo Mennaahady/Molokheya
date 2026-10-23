@@ -191,6 +191,50 @@ COPY["w4-3"] = _post(
     ("أكل الأسبوع\nكله.", "{count} وجبات، إجماليها {total}.",
      "الأسبوع كله على سبورة واحدة: {count} وجبات، إجماليها {total}. " + D_AR))
 
+# The hero posts (a dish of the week) and the four-plate collages added in weeks 2 to 4.
+_HERO = (("Dish of\nthe week.", "On the table\nthis week.", "One plate,\none price."),
+         ("طبق الأسبوع.", "على السفرة\nالأسبوع ده.", "طبق واحد،\nوسعر واحد."))
+_COLLAGE = (("Four plates\nto try.", "What to cook\nnext.", "Pick a plate."),
+            ("أربع أكلات\nتجربهم.", "نطبخ إيه\nبعد كده؟", "اختار طبقك."))
+for _i, _n in enumerate((2, 3, 4)):
+    COPY["w%d-4" % _n] = _post(
+        (_HERO[0][_i], "{d1}: {p1} a serving, {k1} kcal.",
+         "Dish of the week: {d1}. {p1} a serving and {k1} kcal, with the full recipe in the app. " + D_EN),
+        (_HERO[1][_i], "{d1}: {p1} للفرد، {k1} كالوري.",
+         "طبق الأسبوع: {d1}. {p1} للفرد و{k1} كالوري، والوصفة كاملة في التطبيق. " + D_AR))
+    COPY["w%d-5" % _n] = _post(
+        (_COLLAGE[0][_i], "{d1}, {d2}, {d3} and {d4}.",
+         "Four plates to try this week: {d1}, {d2}, {d3} and {d4}. Each one has its price per serving in the app. " + D_EN),
+        (_COLLAGE[1][_i], "{d1} و{d2} و{d3} و{d4}.",
+         "أربع أكلات تجربها الأسبوع ده: {d1} و{d2} و{d3} و{d4}. وكل واحدة سعرها للفرد في التطبيق. " + D_AR))
+
+# The two 1.1 teasers. Wording is the English and Arabic Menna approved. "Coming soon", never a version or a date.
+SOON_WORDS = {"en": ["coming soon"], "ar": ["قريبا"]}
+VERSION_WORDS = {"en": ["1.1", "version", "update", "release", "next month", "next week"],
+                 "ar": ["الاصدار", "الإصدار", "تحديث", "الشهر الجاي"]}
+# Features that are not built or not live: no post may mention them at all.
+NOT_LIVE_WORDS = {"en": ["assistant", "camera", "photo of your plate"], "ar": ["المساعد", "كاميرا"]}
+COPY["t-world"] = _post(
+    ("World Kitchens,\ncoming soon.",
+     "40 easy dishes from Italy, Mexico, Asia and Lebanon, with ingredients from any shop in Egypt.",
+     "World Kitchens is coming soon. 40 easy dishes from Italy, Mexico, Asia and Lebanon, with ingredients from any shop in Egypt. " + D_EN),
+    ("أكل أجنبي،\nقريبا.",
+     "40 أكلة إيطالية ومكسيكية وآسيوية ولبنانية، سهلة ومكوناتها موجودة في أي محل في مصر.",
+     "أكل أجنبي قريبا. 40 أكلة إيطالية ومكسيكية وآسيوية ولبنانية، سهلة ومكوناتها موجودة في أي محل في مصر. " + D_AR))
+COPY["t-log"] = _post(
+    ("Log what\nyou ate.",
+     "With Molokheya+, log what you ate and see your day's calories against your target.",
+     "Coming soon with Molokheya+: log what you ate and see your day's calories against your target. " + D_EN),
+    ("سجل\nأكلت إيه.",
+     "مع Molokheya+ سجل أكلت إيه وشوف سعراتك النهارده قدام هدفك.",
+     "قريبا. مع ملوخية+ سجّل أكلت إيه وشوف سعراتك النهارده قدّام هدفك. " + D_AR))
+# What a teaser draws besides its words: a big figure (or none) and a row of chips.
+TEASER_STAT = {"t-world": "40", "t-log": ""}
+TEASER_CHIPS = {
+    "t-world": {"en": ["Italy", "Mexico", "Asia", "Lebanon"], "ar": ["إيطاليا", "المكسيك", "آسيا", "لبنان"]},
+    "t-log": {"en": ["Molokheya+"], "ar": ["Molokheya+"]},
+}
+
 
 # Strings drawn on posts that are not part of any one post's copy: footers, the sticker
 # tags, the example shopping list, the three steps, store badge labels. rules.check_shared
@@ -198,6 +242,7 @@ COPY["w4-3"] = _post(
 SHARED = {
     "footer_countdown": {"en": "Join the waitlist. Link in bio.", "ar": "سجل في قائمة الانتظار. اللينك في البايو."},
     "footer_free": {"en": "Free to start.", "ar": "ابدأ مجانا."},
+    "soon": {"en": "Coming soon", "ar": "قريبا"},
     "example": {"en": "example", "ar": "مثال"},
     "recipe_cta": {"en": "The full method is in the app", "ar": "الطريقة كاملة في التطبيق"},
     "badges": {"en": {"app_store": "Download on the App Store", "play": "Get it on Google Play"},

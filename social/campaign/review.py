@@ -56,9 +56,10 @@ def _lang_block(post, lang, dishes, root):
     direction = "rtl" if lang == "ar" else "ltr"
     return ('<div class="lang" data-post="%s" data-lang="%s" dir="%s"><h3>%s</h3>'
             '<p><b>Instagram and Facebook (feed)</b></p><div class="shots">%s%s</div><pre>%s</pre>'
+            '<p><b>Instagram and Facebook Stories</b></p><div class="shots">%s</div>'
             '<p><b>TikTok (vertical)</b></p><div class="shots">%s</div><pre>%s</pre></div>'
             % (post.id, lang, direction, "English" if lang == "en" else "Arabic",
-               _images(post, lang, "feed", root), video, html.escape(body + "\n\n" + tags),
+               _images(post, lang, "feed", root), video, html.escape(body + "\n\n" + tags), _images(post, lang, "story", root),
                _images(post, lang, "vertical", root), html.escape(tiktok)))
 
 

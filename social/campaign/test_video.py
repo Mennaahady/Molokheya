@@ -57,13 +57,15 @@ class Guards(Fixture):
             os.environ["PATH"] = old
 
     def test_only_starred_posts_get_a_video(self):
-        self.assertFalse(self.by_id["cd-06"].video)
+        self.assertFalse(self.by_id["lw-02"].video)
         with tempfile.TemporaryDirectory() as out:
             with self.assertRaises(ValueError):
-                render.build_video(self.by_id["cd-06"], "en", Path(out), self.dishes)
+                render.build_video(self.by_id["lw-02"], "en", Path(out), self.dishes)
 
-    def test_exactly_three_posts_are_starred(self):
-        self.assertEqual([p.id for p in self.campaign.posts if p.video], ["cd-07", "cd-01", "launch-00"])
+    def test_fourteen_posts_are_starred(self):
+        self.assertEqual([p.id for p in self.campaign.posts if p.video],
+                         ["cd-07", "cd-06", "cd-05", "cd-04", "cd-03", "cd-02", "cd-01", "launch-00", "lw-01", "lw-03", "lw-04",
+                          "w2-4", "w3-4", "w4-4"])
 
 
 @unittest.skipUnless(FFMPEG and CHROME, REASON)
@@ -87,6 +89,14 @@ class Video(Fixture):
                 self.assertEqual([s for s in info["streams"] if s["codec_type"] == "audio"], [])
                 self.assertTrue(7.5 <= float(info["format"]["duration"]) <= 8.5, info["format"]["duration"])
                 self.assertEqual([p.name for p in path.parent.iterdir()], ["video.mp4"], "no frames or partial files left behind")
+
+    def test_a_video_for_a_post_that_is_not_the_sign_builds_too(self):
+        with tempfile.TemporaryDirectory() as out:
+            path = render.build_video(self.by_id["cd-06"], "ar", Path(out), self.dishes)
+            info = self.probe(path)
+            video = [s for s in info["streams"] if s["codec_type"] == "video"][0]
+            self.assertEqual((video["width"], video["height"]), (1080, 1920))
+            self.assertTrue(7.5 <= float(info["format"]["duration"]) <= 8.5)
 
     def test_beats_are_vertical_frames(self):
         from PIL import Image

@@ -46,10 +46,10 @@ class Pages(unittest.TestCase):
             self.assertTrue(html.startswith("<!doctype html>"), (post.id, lang, fmt, slide))
             self.assertGreater(len(text_of(html)), 10, (post.id, lang, fmt, slide))
             n += 1
-        self.assertEqual(n, (20 * 1 + 3 * 4) * 2 * 2)
+        self.assertEqual(n, (28 * 1 + 3 * 4) * 2 * 3)
 
     def test_sizes(self):
-        self.assertEqual(templates.SIZES, {"feed": (1080, 1350), "vertical": (1080, 1920)})
+        self.assertEqual(templates.SIZES, {"feed": (1080, 1350), "vertical": (1080, 1920), "story": (1080, 1920)})
 
     def test_direction_and_body_classes(self):
         self.assertIn('<html lang="ar" dir="rtl">', self.build("cd-05", "ar"))
@@ -170,13 +170,49 @@ class Pages(unittest.TestCase):
                     self.assertEqual(text_of(self.build(post.id, lang, "feed", slide)),
                                      text_of(self.build(post.id, lang, "vertical", slide)), (post.id, lang))
 
-    def test_beats_exist_only_for_the_starred_posts(self):
-        starred = self.by_id["cd-07"]
-        frames = {templates.build_html(starred, "en", "vertical", self.dishes, beat=b,
-                                       stores={"play": None, "app_store": None}) for b in (0, 1, 2, 3)}
-        self.assertEqual(len(frames), 4)
+    def test_every_starred_post_has_three_distinct_beats_and_the_others_have_none(self):
+        starred = [p for p in self.campaign.posts if p.video]
+        self.assertEqual(len(starred), 14)
+        for post in starred:
+            for lang in ("en", "ar"):
+                frames = {self.build(post.id, lang, "vertical", beat=b) for b in (0, 1, 2, 3)}
+                self.assertEqual(len(frames), 4, (post.id, lang))
         with self.assertRaises(ValueError):
-            self.build("cd-06", "en", "vertical", beat=1)
+            self.build("lw-02", "en", "vertical", beat=1)
+
+    def test_a_beat_frame_for_a_non_sign_post_shows_the_head_then_the_content_then_the_end_card(self):
+        one, two, three = (text_of(self.build("cd-06", "en", "vertical", beat=b)) for b in (1, 2, 3))
+        self.assertIn("What does", one)
+        self.assertNotIn("EGP", one)
+        self.assertIn("EGP", two)
+        self.assertIn("Molokheya", three)
+        self.assertNotIn("What does", three)
+
+    def test_the_hero_is_a_full_bleed_dish_with_its_price(self):
+        html = self.build("w2-4")
+        self.assertIn('class="hero-img"', html)
+        dish = self.dishes[self.by_id["w2-4"].dishes[0]]
+        self.assertIn(figures.price("en", dish.cost), text_of(html))
+        self.assertIn(dish.id, html)
+
+    def test_the_teasers_say_coming_soon_and_name_no_version(self):
+        for pid, stat in (("t-world", "40"), ("t-log", "")):
+            for lang in ("en", "ar"):
+                text = text_of(self.build(pid, lang))
+                self.assertIn(posts_copy.SHARED["soon"][lang], text)
+                if stat:
+                    self.assertIn(stat, text)
+                for chip in posts_copy.TEASER_CHIPS[pid][lang]:
+                    self.assertIn(chip, text)
+                self.assertNotRegex(text, r"1\.1|version")
+        self.assertIn('class="chip"', self.build("t-world"))
+
+    def test_the_story_size_keeps_the_instagram_safe_zones_clear(self):
+        html = self.build("cd-05", "en", "story")
+        self.assertIn('class="f-story k-board"', html)
+        css = (Path(paths.HERE) / "posts.css").read_text(encoding="utf-8")
+        self.assertIn(".f-story .content", css)
+        self.assertRegex(css, r"\.f-story \.post \{[^}]*padding-bottom: 3\d\dpx")
 
 
 if __name__ == "__main__":

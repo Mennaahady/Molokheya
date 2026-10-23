@@ -162,3 +162,78 @@ html[dir="rtl"] .head { letter-spacing: 0; line-height: 1.18; }
 .k-card.f-feed .stage { gap: 10px; }
 .k-card.f-feed .calc { font-size: 25px; gap: 8px; }
 .k-card.f-feed .kcal { font-size: 56px; }
+
+/* video beat 1 is the headline alone: bigger */
+.b1 .head { font-size: 150px; }
+
+/* hero: the plate edge to edge, price on a gold tag */
+.hero { gap: 28px; }
+.hero-fig { position: relative; margin: 0 -72px; width: calc(100% + 144px); height: 590px; overflow: hidden; border-block: 6px solid var(--ink); }
+.f-vertical .hero-fig { height: 880px; }
+.hero-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-tag { position: absolute; bottom: 26px; inset-inline-start: 72px; background: var(--accent-gold); color: var(--ink); border: 5px solid var(--ink); border-radius: 18px; box-shadow: 8px 8px 0 var(--ink); padding: 8px 30px 6px; font-weight: 700; font-size: 72px; line-height: 1.1; transform: rotate(-2deg); }
+
+/* teaser: the board with a big figure, chips, and a "coming soon" mark */
+.teaser-board { width: 70%; padding-block: 18px 24px; }
+.teaser-board .big.latin { font-size: 170px; }
+.teaser-board.word .big.latin { font-size: 84px; direction: ltr; unicode-bidi: isolate; }
+.mark.soon { background: var(--accent-gold); color: var(--ink); border: 4px solid var(--ink); border-radius: 99px; padding: 8px 36px; font-size: 40px; font-weight: 700; box-shadow: 6px 6px 0 var(--ink); }
+
+/* story: 1080 x 1920 with the Instagram and Facebook interface zones kept clear (top 250, bottom 340) */
+body.f-story { width: 1080px; height: 1920px; }
+.f-story .post { padding-bottom: 340px; box-sizing: border-box; }
+.f-story .brand-logo { top: 250px; }
+.f-story .content { padding-top: 470px; }
+.f-story .stage { gap: 40px; }
+
+/* story: the feed-scale rules above, copied for the story size, then zoomed to fit the safe zones */
+.k-card.f-story .stage {gap: 22px;}
+.k-card.f-story .head {font-size: 86px;}
+.k-card.f-story .kcal {font-size: 76px;}
+.k-card.f-story .result {padding: 20px 30px;}
+.k-card.f-story .macros {gap: 10px;}
+.k-collage.f-story .stage {gap: 24px;}
+.k-collage.f-story .head {font-size: 88px;}
+.k-collage.f-story .collage {width: 90%; gap: 36px 24px;}
+.k-sign.f-story .head {font-size: 68px;}
+.k-sign.f-story .signboard .big.latin, .k-sign.f-story .signboard .big.arabic {font-size: 128px;}
+.k-sign.f-story .support {font-size: 34px;}
+.k-sign.f-story .collage {width: 82%; gap: 30px 22px;}
+.k-card.f-story .head {font-size: 72px;}
+.k-card.f-story .kcal {font-size: 64px;}
+.k-card.f-story .result {padding: 16px 28px;}
+.k-card.f-story .disclaimer {font-size: 22px;}
+.k-collage.f-story .quad {width: 66%; gap: 44px 34px;}
+.k-collage.f-story .head {font-size: 80px;}
+.k-sign.f-story .stage {gap: 18px;}
+.k-sign.f-story .signboard .big.latin, .k-sign.f-story .signboard .big.arabic {font-size: 112px;}
+.k-sign.f-story .collage {width: 74%; gap: 26px 20px;}
+.k-card.f-story .stage {gap: 14px;}
+.k-card.f-story .head {font-size: 64px;}
+.k-card.f-story .mac {font-size: 28px;}
+.k-card.f-story .calc {font-size: 28px;}
+.k-collage.f-story .head {font-size: 72px;}
+.k-sign.f-story .signboard .big.latin, .k-sign.f-story .signboard .big.arabic {font-size: 100px;}
+.k-sign.f-story .collage {width: 70%;}
+.k-card.f-story .result {padding: 12px 26px;}
+.k-card.f-story .head {font-size: 60px;}
+.k-sign.f-story .collage {width: 66%;}
+.k-sign.f-story .signboard .big.latin, .k-sign.f-story .signboard .big.arabic {font-size: 92px;}
+.k-card.f-story .head {font-size: 54px;}
+.k-card.f-story .result {padding: 10px 24px;}
+.k-collage.f-story .quad {width: 60%;}
+.k-collage.f-story .head {font-size: 64px;}
+.k-board.f-story .head {font-size: 84px;}
+.k-card.f-story .head {font-size: 50px;}
+.k-card.f-story .mac {font-size: 26px;}
+.k-sign.f-story .collage {width: 62%;}
+.k-card.f-story .head {font-size: 46px;}
+.k-card.f-story .stage {gap: 10px;}
+.k-card.f-story .calc {font-size: 25px; gap: 8px;}
+.k-card.f-story .kcal {font-size: 56px;}
+.f-story .brand-logo { width: 130px; height: 130px; top: 256px; border-width: 5px; box-shadow: 8px 8px 0 var(--ink); }
+.f-story .content { padding-top: 366px; }
+.f-story .stage { gap: 16px; }
+.f-story .hero-fig { height: 560px; }
+.f-story.k-sign .collage { width: 60%; }
+.f-story.k-collage .quad { width: 56%; }

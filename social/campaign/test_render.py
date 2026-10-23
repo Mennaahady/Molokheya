@@ -112,7 +112,7 @@ class Smoke(Fixture):
         with tempfile.TemporaryDirectory() as out:
             for pid in ("cd-07", "cd-06"):
                 for lang in ("en", "ar"):
-                    for fmt, want in (("feed", (1080, 1350)), ("vertical", (1080, 1920))):
+                    for fmt, want in (("feed", (1080, 1350)), ("vertical", (1080, 1920)), ("story", (1080, 1920))):
                         made = render.render_post(self.by_id[pid], lang, fmt, Path(out), self.dishes)
                         self.assertEqual([p.name for p in made], [fmt + ".png"])
                         self.assertGreater(made[0].stat().st_size, 10000)

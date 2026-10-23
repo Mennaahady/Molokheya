@@ -1,8 +1,11 @@
 # Social campaign tooling
 
-The countdown and the first month after launch, in the Shopfront look: 23 posts, each in
-Arabic and English, in a feed size (1080 x 1350) and a vertical size (1080 x 1920). Three
-starred posts (`cd-07`, `cd-01`, `launch-00`) also get an 8 second silent video.
+The countdown and the first month after launch, in the Shopfront look: 31 posts, each in
+Arabic and English, in a feed size (1080 x 1350), a vertical size (1080 x 1920) and a story size
+(1080 x 1920 with the Instagram and Facebook interface zones kept clear). Fourteen starred posts
+(all seven countdown posts, `launch-00`, `lw-01`, `lw-03`, `lw-04` and the three dish-of-the-week
+heroes) also get an 8 second silent video. Two teaser posts (days +14 and +21) say a 1.1 feature is
+"coming soon", with no version and no date.
 
 **Nothing here posts, schedules or publishes.** It writes files into `social/out/`, which
 git ignores. You post by hand and choose every time. The older Instagram pipeline
@@ -44,8 +47,9 @@ again. That is the point: what you post is what you looked at, words and picture
 ```
 social/out/handoff/<channel>/<day>/<lang>/
     feed.png | feed-1.png ... feed-4.png      Instagram and Facebook (feed size)
+    story.png | story-1.png ...               Instagram and Facebook Stories (add the link sticker)
     vertical.png | vertical-1.png ...         TikTok (vertical, photo mode)
-    video.mp4                                 only the three starred posts
+    video.mp4                                 the 14 starred posts (a Reel, and TikTok posts it as a video)
     caption.txt                               Instagram and Facebook share one, with the tags
     caption-tiktok.txt                        TikTok: at most 150 characters, with the tags
     checklist.txt                             the files to attach, the caption, the bio link

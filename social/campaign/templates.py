@@ -27,7 +27,7 @@ import posts_copy
 import render_cards
 import texts as landing_texts
 
-SIZES = {"feed": (1080, 1350), "vertical": (1080, 1920)}
+SIZES = {"feed": (1080, 1350), "vertical": (1080, 1920), "story": (1080, 1920)}
 POSTS_CSS = os.path.join(paths.HERE, "posts.css")
 HOME_CSS = os.path.join(paths.LANDING, "home.css")
 LOGO = os.path.join(paths.LANDING, "assets", "icon.png")      # the app's own icon, the same file the stores use
@@ -236,8 +236,28 @@ def k_recipe(c):
     return '<section class="stage">%s<h2 class="dishname">%s</h2></section>' % (sign_block(c.lang), esc(posts_copy.SHARED["recipe_cta"][c.lang]))
 
 
+def k_hero(c):
+    """A different look: the plate runs edge to edge, with its price on a gold tag."""
+    dish = c.dishes[0]
+    return ('<section class="stage hero"><figure class="hero-fig"><img class="hero-img" src="%s" alt="">'
+            '<figcaption class="hero-tag">%s</figcaption></figure>%s%s</section>'
+            % (art(dish.id), rich(c.price(dish)), head_block(c), support_block(c)))
+
+
+def k_teaser(c):
+    """A feature that is coming, not here: a board with the figure (or the plus mark), the chips and the words."""
+    stat = posts_copy.TEASER_STAT[c.post.id]
+    big = '<span class="big latin">%s</span>' % esc(stat or "Molokheya+")
+    chips = "".join('<span class="chip">%s</span>' % rich(x) for x in posts_copy.TEASER_CHIPS[c.post.id][c.lang])
+    soon = '<span class="mark soon">%s</span>' % esc(posts_copy.SHARED["soon"][c.lang])
+    board = "signboard teaser-board" + ("" if stat else " word")
+    return ('<section class="stage">%s<div class="%s">%s</div><div class="chips">%s</div>%s%s</section>'
+            % (head_block(c), board, big, chips, support_block(c), soon))
+
+
 KINDS = {"sign": k_sign, "prices": k_prices, "board": k_board, "ticket": k_ticket, "card": k_card,
-         "collage": k_collage, "dish": k_dish, "statement": k_statement, "recipe": k_recipe}
+         "collage": k_collage, "dish": k_dish, "statement": k_statement, "recipe": k_recipe,
+         "hero": k_hero, "teaser": k_teaser}
 assert set(KINDS) == plan.KINDS
 
 
@@ -252,6 +272,16 @@ def footer(post, lang, stores):
     return '<p class="ask">%s</p>' % esc(shared["footer_free"][lang])
 
 
+def _generic_beat(c, inner):
+    """Video frames for every kind but the sign (which has its own): the head alone, then the whole
+    post, then the end card with the sign and the support line."""
+    if c.beat == 1:
+        return '<section class="stage">%s</section>' % head_block(c)
+    if c.beat == 3:
+        return '<section class="stage">%s%s</section>' % (sign_block(c.lang), support_block(c))
+    return inner
+
+
 def build_html(post, lang, fmt, dishes, copy=None, slide=0, meals=None, beat=0, stores=None):
     """One post, language, size and slide as a complete HTML document.
 
@@ -263,11 +293,13 @@ def build_html(post, lang, fmt, dishes, copy=None, slide=0, meals=None, beat=0, 
     stores = load_stores() if stores is None else stores
     ctx = Ctx(post, lang, fmt, dishes, copy, slide, meals or _catalog(), beat)
     inner = KINDS[post.kind](ctx)
+    if beat and post.kind != "sign":
+        inner = _generic_beat(ctx, inner)
     body = ('<div class="post"><div class="awning" aria-hidden="true"></div>'
             '<img class="brand-logo" src="%s" alt="" aria-hidden="true">'
             '<main class="content">%s</main><footer class="foot">%s</footer></div>'
             % (uri(LOGO), inner, footer(post, lang, stores)))
     return ('<!doctype html>\n<html lang="%s" dir="%s">\n<head>\n<meta charset="utf-8">\n<style>%s</style>\n'
             '<link rel="stylesheet" href="%s">\n<link rel="stylesheet" href="%s">\n</head>\n'
-            '<body class="f-%s k-%s">\n%s\n</body>\n</html>\n'
-            % (lang, "rtl" if lang == "ar" else "ltr", font_faces(), uri(HOME_CSS), uri(POSTS_CSS), fmt, post.kind, body))
+            '<body class="f-%s k-%s%s">\n%s\n</body>\n</html>\n'
+            % (lang, "rtl" if lang == "ar" else "ltr", font_faces(), uri(HOME_CSS), uri(POSTS_CSS), fmt, post.kind, (" b%d" % beat) if beat else "", body))

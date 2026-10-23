@@ -19,7 +19,8 @@ import rules
 
 LAUNCH = dt.date(2026, 12, 1)
 CHANNELS = ("instagram", "tiktok", "facebook")
-STARRED = ("cd-07", "cd-01", "launch-00")
+STARRED = ("cd-07", "cd-06", "cd-05", "cd-04", "cd-03", "cd-02", "cd-01", "launch-00", "lw-01", "lw-03", "lw-04",
+           "w2-4", "w3-4", "w4-4")
 
 
 class Fixture(unittest.TestCase):
@@ -261,8 +262,11 @@ class Layout(Fixture):
         want = sorted(handoff.day_folder(p.offset) for p in self.campaign.posts)
         for channel in CHANNELS:
             self.assertEqual(sorted(p.name for p in (self.dest / channel).iterdir() if p.is_dir()), want)
-        self.assertEqual(self.names("instagram", -6, "en"), ["caption.txt", "checklist.txt", "feed.png"])
-        self.assertEqual(self.names("tiktok", -6, "ar"), ["caption-tiktok.txt", "checklist.txt", "vertical.png"])
+        self.assertEqual(self.names("instagram", -6, "en"), ["caption.txt", "checklist.txt", "feed.png", "story.png", "video.mp4"])
+        self.assertEqual(self.names("instagram", -3, "en"), ["caption.txt", "checklist.txt", "feed.png", "story.png", "video.mp4"])
+        self.assertEqual(self.names("instagram", 2, "en"), ["caption.txt", "checklist.txt", "feed.png", "story.png"])
+        self.assertEqual(self.names("tiktok", -6, "ar"), ["caption-tiktok.txt", "checklist.txt", "vertical.png", "video.mp4"])
+        self.assertEqual(self.names("tiktok", 2, "ar"), ["caption-tiktok.txt", "checklist.txt", "vertical.png"])
 
     def test_tiktok_gets_vertical_stills_and_a_video_only_for_starred_posts(self):
         for post in self.campaign.posts:
@@ -277,6 +281,8 @@ class Layout(Fixture):
                     self.assertEqual(len([n for n in names if n.startswith("feed")]), post.slides, (post.id, channel))
                     self.assertEqual("video.mp4" in names, post.id in STARRED, (post.id, channel))
                     self.assertFalse([n for n in names if n.startswith("vertical")])
+                    self.assertEqual(len([n for n in names if n.startswith("story")]), post.slides, (post.id, channel))
+                self.assertFalse([n for n in tiktok if n.startswith("story")])
 
     def test_a_recipe_carousel_keeps_its_slide_order(self):
         names = self.names("instagram", 8, "en")
@@ -355,10 +361,15 @@ class Layout(Fixture):
         self.assertIn("caption.txt", before)
         self.assertIn("waitlist", before.lower())
         self.assertIn("2026-11-24", before)
+        self.assertIn("story.png", before)
+        self.assertIn("link sticker", before.lower())
+        tiktok = (self.dest / "tiktok" / "day-05" / "en" / "checklist.txt").read_text(encoding="utf-8")
+        self.assertNotIn("story", tiktok.lower())
         after = (self.dest / "instagram" / "day+01" / "en" / "checklist.txt").read_text(encoding="utf-8")
         self.assertIn("download", after.lower())
         self.assertNotIn("waitlist", after.lower())
         self.assertIn("stores.json", after)
+        self.assertIn("link sticker", after.lower())
         self.assertNotIn("stores.json", before)
 
     def test_no_clock_times_anywhere(self):
@@ -367,7 +378,7 @@ class Layout(Fixture):
 
 
 class ReviewSheet(Fixture):
-    def test_review_sheet_lists_all_23_posts_and_both_languages(self):
+    def test_review_sheet_lists_all_31_posts_and_both_languages(self):
         path = review.build(self.campaign, self.root, self.dishes)
         self.assertEqual(path, self.root / "review.html")
         html = path.read_text(encoding="utf-8")
@@ -375,7 +386,7 @@ class ReviewSheet(Fixture):
             self.assertIn('data-post="%s"' % post.id, html)
             for lang in ("en", "ar"):
                 self.assertIn('data-post="%s" data-lang="%s"' % (post.id, lang), html)
-        self.assertEqual(html.count("data-lang="), 46)
+        self.assertEqual(html.count("data-lang="), 62)
         self.assertIn(handoff.digest(self.root)[:12], html)
 
     def test_review_sheet_shows_the_catalog_value_beside_each_figure(self):
@@ -433,7 +444,7 @@ class Cli(Fixture):
 
 class Videos(Fixture):
     def test_build_videos_only_covers_starred_posts(self):
-        self.assertEqual(render.build_videos(self.campaign, self.root, self.dishes, only=["cd-06"]), [])
+        self.assertEqual(render.build_videos(self.campaign, self.root, self.dishes, only=["lw-02"]), [])
 
 
 if __name__ == "__main__":

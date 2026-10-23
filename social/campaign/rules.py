@@ -108,6 +108,15 @@ def check_copy(campaign, dishes, copy=None, stores=None):
             if post.kind != "recipe" and len(caption) > CAPTION_LIMIT:
                 problems.append("%s: caption is %d characters, over the %d limit" % (where, len(caption), CAPTION_LIMIT))
             problems.extend(_phase_problems(post, lang, where, everything, caption.lower()))
+            for word in posts_copy.NOT_LIVE_WORDS[lang]:
+                if word in everything:
+                    problems.append("%s: mentions %r, which is not live" % (where, word))
+            if post.kind == "teaser":
+                if not any(w in everything for w in posts_copy.SOON_WORDS[lang]):
+                    problems.append("%s: a teaser must say coming soon" % where)
+                for word in posts_copy.VERSION_WORDS[lang]:
+                    if word in everything:
+                        problems.append("%s: a teaser must not name a version or a date (%r)" % (where, word))
     return problems
 
 
@@ -144,9 +153,11 @@ def _shared_strings(shared):
     return out
 
 
-def check_shared(dishes, shared=None):
+def check_shared(dishes, shared=None, chips=None):
     """The footers, sticker tags, example list and badge labels, held to the same rules."""
-    shared = shared or posts_copy.SHARED
+    shared = dict(shared or posts_copy.SHARED)
+    chips = chips or posts_copy.TEASER_CHIPS
+    shared["teaser chips"] = {lang: [c for per_post in chips.values() for c in per_post[lang]] for lang in LANGS}
     cmap = _font_cmap()
     problems = []
     for name, lang, text in _shared_strings(shared):

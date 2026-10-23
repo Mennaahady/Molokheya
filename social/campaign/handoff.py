@@ -215,10 +215,18 @@ def tiktok_caption(caption, tags, call=None, limit=TIKTOK_LIMIT):
 
 # ------------------------------------------------------------------------ files ---
 
+def channel_files(post, lang, root, channel):
+    """The files a channel's folder holds for this post, in posting order: the stills (feed and story
+    for Instagram and Facebook, vertical for TikTok), then the video of a starred post."""
+    formats = ("vertical",) if channel == "tiktok" else ("feed", "story")
+    files = [path for fmt in formats for path in post_files(post, lang, root, fmt=fmt)]
+    if post.video:
+        files.append(Path(root) / post.id / lang / "video.mp4")
+    return files
+
+
 def attach_names(post, lang, channel):
-    """The files a channel's folder holds for this post, in posting order."""
-    names = [p.name for p in post_files(post, lang, Path("."), fmt="vertical" if channel == "tiktok" else "feed")]
-    return names + ["video.mp4"] if post.video else names
+    return [p.name for p in channel_files(post, lang, Path("."), channel)]
 
 
 def checklist(campaign, post, lang, channel, attach):
@@ -230,12 +238,16 @@ def checklist(campaign, post, lang, channel, attach):
              "Post on: %s, %s. Pick your own time." % (date, when), ""]
     if channel == "tiktok" and post.video:
         lines += ["Post this one as a VIDEO:", "  1. video.mp4",
-                  "The vertical still in this folder is a spare (cover or story). TikTok cannot mix a video and photos:",
+                  "The vertical still in this folder is a spare cover. TikTok cannot mix a video and photos:",
                   "do not mix them in one post."]
     else:
         lines.append("Attach, in this order:")
         for n, name in enumerate(attach, 1):
-            lines.append("  %d. %s   (%s)" % (n, name, kinds[1] if name.endswith(".mp4") else kinds[0]))
+            if name.startswith("story"):
+                what = "Story: add the link sticker, to the %s" % ("waitlist page" if post.phase == "countdown" else "download page")
+            else:
+                what = kinds[1] if name.endswith(".mp4") else kinds[0]
+            lines.append("  %d. %s   (%s)" % (n, name, what))
     caption_file = "caption-tiktok.txt" if channel == "tiktok" else "caption.txt"
     lines += ["", "Caption: open %s, copy all of it, paste." % caption_file, ""]
     if post.phase == "countdown":
@@ -298,10 +310,7 @@ def write(campaign, root, dest, dishes, replace=False):
             for channel in CHANNELS:
                 folder = dest / channel / day_folder(post.offset) / lang
                 folder.mkdir(parents=True, exist_ok=True)
-                files = post_files(post, lang, root, fmt="vertical" if channel == "tiktok" else "feed")
-                if post.video:
-                    files.append(root / post.id / lang / "video.mp4")
-                for path in files:
+                for path in channel_files(post, lang, root, channel):
                     shutil.copy2(path, folder / path.name)
                 folders.append(folder)
     for rel, text in texts.items():

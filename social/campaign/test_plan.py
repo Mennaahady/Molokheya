@@ -4,7 +4,8 @@ import unittest
 
 import plan
 
-STARRED = {"cd-07", "cd-01", "launch-00"}
+STARRED = {"cd-07", "cd-06", "cd-05", "cd-04", "cd-03", "cd-02", "cd-01", "launch-00", "lw-01", "lw-03", "lw-04",
+           "w2-4", "w3-4", "w4-4"}
 
 
 class Calendar(unittest.TestCase):
@@ -19,18 +20,28 @@ class Calendar(unittest.TestCase):
     def test_shape(self):
         self.assertEqual([p.offset for p in self.phase("countdown")], [-7, -6, -5, -4, -3, -2, -1])
         self.assertEqual([p.offset for p in self.phase("launch")], [0, 1, 2, 3, 4, 5, 6])
-        self.assertEqual(len(self.phase("later")), 9)
-        self.assertEqual(len(self.campaign.posts), 23)
-        self.assertEqual(len({p.id for p in self.campaign.posts}), 23)
+        self.assertEqual(len(self.phase("later")), 17)
+        self.assertEqual(len(self.campaign.posts), 31)
+        self.assertEqual(len({p.id for p in self.campaign.posts}), 31)
         self.assertEqual(plan.check_shape(self.campaign), [])
 
     def test_later_posts_fall_on_the_planned_days(self):
         later = {p.id: p.offset for p in self.phase("later")}
-        self.assertEqual(later, {"w2-1": 8, "w2-2": 10, "w2-3": 12, "w3-1": 15, "w3-2": 17, "w3-3": 19,
-                                 "w4-1": 22, "w4-2": 24, "w4-3": 26})
+        self.assertEqual(later, {"w2-1": 8, "w2-4": 9, "w2-2": 10, "w2-3": 12, "w2-5": 13, "t-world": 14,
+                                 "w3-1": 15, "w3-4": 16, "w3-2": 17, "w3-3": 19, "w3-5": 20, "t-log": 21,
+                                 "w4-1": 22, "w4-4": 23, "w4-2": 24, "w4-3": 26, "w4-5": 27})
 
-    def test_dish_appearances_total_54(self):
-        self.assertEqual(sum(p.dish_count for p in self.campaign.posts), 54)
+    def test_the_new_week_posts_use_the_new_looks(self):
+        kinds = {p.id: p.kind for p in self.phase("later")}
+        for n in (2, 3, 4):
+            self.assertEqual(kinds["w%d-4" % n], "hero")
+            self.assertEqual(kinds["w%d-5" % n], "collage")
+        self.assertEqual((kinds["t-world"], kinds["t-log"]), ("teaser", "teaser"))
+        for pid in ("t-world", "t-log"):
+            self.assertEqual(self.by_id[pid].dish_count, 0)
+
+    def test_dish_appearances_total_69(self):
+        self.assertEqual(sum(p.dish_count for p in self.campaign.posts), 69)
         for p in self.campaign.posts:
             self.assertEqual(len(p.dishes), p.dish_count, p.id)
 
@@ -87,9 +98,10 @@ class Calendar(unittest.TestCase):
     def test_starred_posts(self):
         self.assertEqual({p.id for p in self.campaign.posts if p.video}, STARRED)
 
-    def test_kinds_are_the_nine_the_templates_know(self):
+    def test_kinds_are_the_eleven_the_templates_know(self):
         self.assertEqual({p.kind for p in self.campaign.posts} - plan.KINDS, set())
-        self.assertEqual(len(plan.KINDS), 9)
+        self.assertEqual(len(plan.KINDS), 11)
+        self.assertEqual({"hero", "teaser"} - plan.KINDS, set())
 
 
 if __name__ == "__main__":
