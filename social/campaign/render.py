@@ -14,6 +14,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import paths  # noqa: F401
@@ -178,3 +179,59 @@ def layout_problems(html_text, size, chrome, scratch):
     raw = done.stdout.split(marker, 1)[1].split("</pre>", 1)[0]
     import html as htmllib
     return json.loads(htmllib.unescape(raw))
+
+
+# ----------------------------------------------------------------------- video ---
+
+BEATS = (1, 2, 3)
+BEAT_SECONDS = 3.0      # three beats of 3s with two 0.5s transitions: 9 - 1 = 8s
+FADE_SECONDS = 0.5
+FPS = 30
+
+
+def find_ffmpeg():
+    found = shutil.which("ffmpeg")
+    if not found:
+        sys.exit("ffmpeg is required for the videos and was not found on the PATH. "
+                 "Install it (https://ffmpeg.org/download.html) and run again.")
+    return found
+
+
+def render_beat(post, lang, beat, out_path, dishes, chrome=None):
+    """One vertical frame of a starred post's video: beat 1 to 3."""
+    if beat not in BEATS:
+        raise ValueError("beat must be 1, 2 or 3, not %r" % (beat,))
+    html = templates.build_html(post, lang, "vertical", dishes, beat=beat)
+    return render_html(html, Path(out_path), templates.SIZES["vertical"], chrome or find_chrome())
+
+
+def build_video(post, lang, out_root, dishes, chrome=None):
+    """<out_root>/<post id>/<lang>/video.mp4: the three beats joined by slides and a fade.
+    1080 x 1920, 30 fps, 8s, silent, H.264 in yuv420p with the index up front for phones."""
+    if not post.video:
+        raise ValueError("%s is not a starred post; only the posts marked video get one" % post.id)
+    ffmpeg = find_ffmpeg()
+    chrome = chrome or find_chrome()
+    target = Path(out_root) / post.id / lang / "video.mp4"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    part = target.with_name("video.mp4.part")
+    slide = "slideright" if lang == "ar" else "slideleft"     # the next beat arrives from the reading side
+    step = BEAT_SECONDS - FADE_SECONDS
+    with tempfile.TemporaryDirectory() as frames:
+        pngs = [render_beat(post, lang, beat, Path(frames) / ("beat%d.png" % beat), dishes, chrome) for beat in BEATS]
+        cmd = [ffmpeg, "-y", "-v", "error"]
+        for png in pngs:
+            cmd += ["-loop", "1", "-framerate", str(FPS), "-t", str(BEAT_SECONDS), "-i", str(png)]
+        cmd += ["-filter_complex",
+                "[0][1]xfade=transition=%s:duration=%s:offset=%s[a];[a][2]xfade=transition=fade:duration=%s:offset=%s,format=yuv420p[v]"
+                % (slide, FADE_SECONDS, step, FADE_SECONDS, step * 2),
+                "-map", "[v]", "-an", "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+                "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-f", "mp4", str(part)]
+        try:
+            done = subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT * 2)
+            if done.returncode != 0 or not part.exists() or part.stat().st_size == 0:
+                raise RenderError("ffmpeg failed on %s %s: %s" % (post.id, lang, (done.stderr or "").strip()[-300:]))
+            os.replace(part, target)
+        finally:
+            part.unlink(missing_ok=True)
+    return target
