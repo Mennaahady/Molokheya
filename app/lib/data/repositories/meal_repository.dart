@@ -22,7 +22,7 @@ class MealRepository {
     return meals;
   }
 
-  /// The International Kitchens dishes, from their own `world_meals`
+  /// The World Kitchens dishes, from their own `world_meals`
   /// collection. They are optional by design: if the collection cannot be
   /// read (offline, rules not deployed yet, nothing seeded) this returns an
   /// empty list rather than throwing, so the Egyptian app is never affected.
@@ -55,7 +55,7 @@ final mealsProvider = FutureProvider<List<Meal>>(
   (ref) => ref.watch(mealRepositoryProvider).fetchAll(),
 );
 
-/// The International Kitchens dishes, or an empty list when they cannot be
+/// The World Kitchens dishes, or an empty list when they cannot be
 /// read. Never throws.
 ///
 /// Browse, Surprise me, the budget finder and the plan generator keep
@@ -69,7 +69,7 @@ final worldMealsProvider = FutureProvider<List<Meal>>((ref) async {
   }
 });
 
-/// Egyptian plus International Kitchens. Use this wherever a meal is looked
+/// Egyptian plus World Kitchens. Use this wherever a meal is looked
 /// up by id (the planner and its totals, the shopping list, meal detail,
 /// favorites, history), because a saved plan may hold a dish from any
 /// kitchen. Do not use it to build a pool to browse or generate from: that

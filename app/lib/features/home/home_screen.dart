@@ -350,7 +350,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
                 child: BudgetMealFinderCard(onTap: () => context.push('/budget-meal-finder')),
               )),
-              // Hidden unless the International Kitchens collections could
+              // Hidden unless the World Kitchens collections could
               // be read, so Home is exactly what it was if they cannot.
               if (hasWorldMeals)
                 _section('kitchens', 4, Padding(

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1964,14 +1963,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get kitchenNoDishes => 'مفيش أكلات للمطبخ ده لسه.';
 
   @override
-  String get internationalKitchensTitle => 'المطابخ العالمية';
+  String get internationalKitchensTitle => 'أكل أجنبي';
 
   @override
   String get internationalKitchensSubtitle =>
-      'أكلات إيطالية ومكسيكية وآسيوية ولبنانية، سهلة وبمكونات موجودة في أي محل في مصر.';
+      'أكلات إيطالية ومكسيكية وآسيوية ولبنانية، سهلة ومكوناتها موجودة في أي محل في مصر.';
 
   @override
-  String get internationalKitchensCta => 'استكشف';
+  String get internationalKitchensCta => 'شوف الأكلات';
 
   @override
   String get kitchenToolsHeading => 'دوّر في المطبخ ده';
@@ -1986,7 +1985,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get kitchenDishesHeading => 'كل الأكلات';
 
   @override
-  String get planKitchensTitle => 'المطابخ في خطتي الأسبوعية';
+  String get planKitchensTitle => 'الأكل الأجنبي في خطتي الأسبوعية';
 
   @override
   String get planKitchensSubtitle =>

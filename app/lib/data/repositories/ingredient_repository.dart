@@ -28,7 +28,7 @@ class IngredientRepository {
     return ingredients;
   }
 
-  /// The ingredients only the International Kitchens use. Optional: null
+  /// The ingredients only the World Kitchens use. Optional: null
   /// means the collection could not be read, which is never an error.
   Future<List<Ingredient>?> _fetchWorld() async {
     try {

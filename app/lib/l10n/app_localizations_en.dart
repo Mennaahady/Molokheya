@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1988,7 +1987,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kitchenNoDishes => 'No dishes to show for this kitchen yet.';
 
   @override
-  String get internationalKitchensTitle => 'International Kitchens';
+  String get internationalKitchensTitle => 'World Kitchens';
 
   @override
   String get internationalKitchensSubtitle =>

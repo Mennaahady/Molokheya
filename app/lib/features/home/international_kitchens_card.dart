@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 
-/// The way into International Kitchens, sitting under the budget finder on
+/// The way into World Kitchens, sitting under the budget finder on
 /// Home. Home only shows it when the foreign dishes could be read at all.
 class InternationalKitchensCard extends StatelessWidget {
   final VoidCallback onTap;

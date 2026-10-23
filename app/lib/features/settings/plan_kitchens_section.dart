@@ -13,7 +13,7 @@ import '../../data/repositories/plan_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/cuisine_labels.dart';
 
-/// Settings, Molokheya+: which International Kitchens the generated weekly
+/// Settings, Molokheya+: which World Kitchens the generated weekly
 /// plan may draw from. Egypt is always in and is not offered as a choice.
 ///
 /// Hidden for Free accounts, whose planner is built by hand, and hidden when

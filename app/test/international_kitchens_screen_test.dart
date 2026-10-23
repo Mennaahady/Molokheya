@@ -44,7 +44,7 @@ Widget _app(Widget home, {Locale locale = const Locale('en')}) => ProviderScope(
 
 void main() {
   for (final locale in [const Locale('en'), const Locale('ar')]) {
-    group('International Kitchens screen at 375x812 (${locale.languageCode})', () {
+    group('World Kitchens screen at 375x812 (${locale.languageCode})', () {
       testWidgets('opens on Italian and lays out with no overflow', (tester) async {
         tester.view.physicalSize = _phone;
         tester.view.devicePixelRatio = 1.0;

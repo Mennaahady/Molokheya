@@ -4,12 +4,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:molokheya/core/subscription/subscription_service.dart';
 import 'package:molokheya/data/models/enums.dart';
 import 'package:molokheya/data/models/meal.dart';
-import 'package:molokheya/data/models/nutrition_profile.dart';
 import 'package:molokheya/data/models/weekly_plan.dart';
 import 'package:molokheya/data/repositories/meal_repository.dart';
 import 'package:molokheya/data/repositories/nutrition_profile_repository.dart';
 import 'package:molokheya/data/repositories/plan_repository.dart';
-import 'package:molokheya/data/services/auth_service.dart';
 import 'package:molokheya/features/assistant/assistant_client.dart';
 import 'package:molokheya/features/assistant/assistant_providers.dart';
 

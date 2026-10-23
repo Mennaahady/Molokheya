@@ -1,7 +1,7 @@
 enum MealCategory { breakfast, mainDish, side, soupStew, dessert }
 
 /// Which kitchen a dish belongs to. The Egyptian catalogue is [egyptian] by
-/// definition, and the 40 International Kitchens dishes carry one of the
+/// definition, and the 40 World Kitchens dishes carry one of the
 /// other four. A dish that arrives with no cuisine (every record in the
 /// original `meals` collection) is Egyptian, so old data needs no migration.
 enum Cuisine { egyptian, italian, mexican, asian, lebanese }
