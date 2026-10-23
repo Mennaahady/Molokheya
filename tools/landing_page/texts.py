@@ -241,8 +241,8 @@ def fit_line(lang, dinner, avg):
 
 
 BADGES = {
-    "en": {"app_store": "Download on the App Store", "play": "Get it on Google Play"},
-    "ar": {"app_store": 'حمّل من <bdi class="ltr">App Store</bdi>', "play": 'حمّل من <bdi class="ltr">Google Play</bdi>'},
+    "en": {"app_store": "Download on the App Store", "play": "Get it on Google Play", "web": "Open app"},
+    "ar": {"app_store": 'حمّل من <bdi class="ltr">App Store</bdi>', "play": 'حمّل من <bdi class="ltr">Google Play</bdi>', "web": "افتح التطبيق"},
 }
 
 # The six window stickers: dish art id, rotation, one thing the app does, and a small line under it.
@@ -303,22 +303,22 @@ TICKETS = {
 PHONES = {
     "en": [
         {"shot": "plan", "bar": "This week", "img": "fattah", "h": "Fattah", "chip": "52 EGP per serving",
-         "lines": [("Mon", "Fattah"), ("Tue", "Taameya")], "slot": "Plan", "slot_note": "screenshot slot"},
+         "lines": [("Mon", "Fattah"), ("Tue", "Taameya")], "slot": "Plan"},
         {"shot": "list", "bar": "Shopping list", "img": "mahshi_wara2_enab", "h": "Stuffed Grape Leaves",
          "chip": "17 EGP per serving", "lines": [("Grape leaves", "1 jar"), ("Rice", "300 g")],
-         "slot": "List", "slot_note": "screenshot slot"},
+         "slot": "List"},
         {"shot": "recipe", "bar": "Recipe", "img": "kofta_meshwiya", "h": "Grilled Kofta Skewers",
          "chip": "54 EGP per serving", "lines": [("Minced beef", "400 g"), ("Onion", "1")],
-         "slot": "Recipe", "slot_note": "screenshot slot"},
+         "slot": "Recipe"},
     ],
     "ar": [
         {"shot": "plan", "bar": "الأسبوع ده", "img": "fattah", "h": "فتة", "chip": "52 جنيه للطبق",
-         "lines": [("الاثنين", "فتة"), ("الثلاثاء", "طعمية")], "slot": "خطة", "slot_note": "مكان لقطة الشاشة"},
+         "lines": [("الاثنين", "فتة"), ("الثلاثاء", "طعمية")], "slot": "خطة"},
         {"shot": "list", "bar": "قائمة التسوق", "img": "mahshi_wara2_enab", "h": "محشي ورق عنب",
          "chip": "17 جنيه للطبق", "lines": [("ورق عنب", "برطمان"), ("رز", "300 جم")],
-         "slot": "قائمة", "slot_note": "مكان لقطة الشاشة"},
+         "slot": "قائمة"},
         {"shot": "recipe", "bar": "وصفة", "img": "kofta_meshwiya", "h": "كفتة مشوية",
          "chip": "54 جنيه للطبق", "lines": [("لحمة مفرومة", "400 جم"), ("بصل", "1")],
-         "slot": "وصفة", "slot_note": "مكان لقطة الشاشة"},
+         "slot": "وصفة"},
     ],
 }

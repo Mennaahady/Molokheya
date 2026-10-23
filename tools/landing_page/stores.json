@@ -1,4 +1,5 @@
 {
   "play": "https://play.google.com/store/apps/details?id=com.molokheya.app",
-  "app_store": null
+  "app_store": null,
+  "web": "https://molokheyaapp.web.app"
 }

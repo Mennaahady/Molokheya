@@ -13,6 +13,7 @@
     empty: 'The board is empty. Tap a dish.',
     contains: function (key) { return 'Contains ' + T.allergies[key].toLowerCase(); },
     errAge: 'Enter an age from 10 to 120.', errH: 'Enter a height from 100 to 250 cm.', errW: 'Enter a weight from 20 to 300 kg.',
+    errUnder18: "Based on what you've told us, we recommend manual targets and a conversation with a qualified professional instead of an automatic calculation.",
     floor: function (n) { return 'This came out under ' + n + ' kcal, so the app raises it to that safe minimum.'; },
     fit: function (d, a) { return 'Your dinner share is about ' + d + ' kcal (30% of your day). This week averages ' + a + ' kcal per dinner.'; }
   };

@@ -33,7 +33,7 @@
       age: Number($('age').value), heightCm: Number($('height').value), weightKg: Number($('weight').value)
     });
     if (!r.ok) {
-      $('perr').textContent = { age: T.errAge, height: T.errH, weight: T.errW }[r.field];
+      $('perr').textContent = r.reason === 'under18' ? T.errUnder18 : { age: T.errAge, height: T.errH, weight: T.errW }[r.field];
       return;
     }
     $('perr').textContent = '';
@@ -84,7 +84,8 @@
     Array.prototype.forEach.call($('tray').children, function (tile) {
       var id = tile.dataset.id, reason = Calc.blockReason(dish(id), prefs), why = tile.querySelector('.why');
       tile.classList.toggle('blocked', !!reason);
-      tile.disabled = !!reason;
+      // aria-disabled, not disabled: a ruled-out tile stays in the tab order so its reason can be read.
+      tile.setAttribute('aria-disabled', reason ? 'true' : 'false');
       why.hidden = !reason;
       why.textContent = reason ? reasonText(reason) : '';
       tile.setAttribute('aria-pressed', picked.indexOf(id) > -1 ? 'true' : 'false');
@@ -93,6 +94,7 @@
 
   Array.prototype.forEach.call($('tray').children, function (tile) {
     tile.addEventListener('click', function () {
+      if (tile.getAttribute('aria-disabled') === 'true') return;
       var id = tile.dataset.id, i = picked.indexOf(id);
       if (i > -1) picked.splice(i, 1);
       else if (picked.length < Calc.MAX_DINNERS) picked.push(id);

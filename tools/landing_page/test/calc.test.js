@@ -65,9 +65,19 @@ test('limits are checked in order age, height, weight, and the edges are accepte
   }
   assert.equal(calc.calculateTarget({ ...base, age: 99, heightCm: 99, weightKg: 99 }).field, 'height');
   assert.equal(calc.calculateTarget({ ...base, age: 9, heightCm: 99, weightKg: 19 }).field, 'age');
-  for (const edge of [{ age: 10 }, { age: 120 }, { heightCm: 100 }, { heightCm: 250 }, { weightKg: 20 }, { weightKg: 300 }]) {
+  for (const edge of [{ age: 18 }, { age: 120 }, { heightCm: 100 }, { heightCm: 250 }, { weightKg: 20 }, { weightKg: 300 }]) {
     assert.equal(calc.calculateTarget({ ...base, ...edge }).ok, true, JSON.stringify(edge));
   }
+});
+
+test('under 18 is refused for every goal, as the app does, with its own reason', () => {
+  for (const age of [10, 17]) {
+    for (const goal of ['lose', 'keep', 'gain']) {
+      assert.deepEqual(calc.calculateTarget({ ...base, age, goal }), { ok: false, field: 'age', reason: 'under18' }, `age ${age} ${goal}`);
+    }
+  }
+  assert.equal(calc.calculateTarget({ ...base, age: 18 }).ok, true);
+  assert.deepEqual(calc.calculateTarget({ ...base, age: 9 }), { ok: false, field: 'age' }, 'below the form limit is a plain age error');
 });
 
 test('blank, NaN and missing values are rejected for the field they are in', () => {

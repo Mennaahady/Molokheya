@@ -194,6 +194,59 @@ class LaunchGate(unittest.TestCase):
         self.assertNotIn("assets/screens/plan.jpg", html)
 
 
+class AfterReview(unittest.TestCase):
+    """Findings from the final whole-branch review."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.defaults = build_pages.load_defaults()
+
+    def test_no_dev_captions_ship(self):
+        for lang in ("en", "ar"):
+            html = build_pages.build(lang, STORES, self.defaults)
+            self.assertNotIn("screenshot slot", html)
+            self.assertNotIn("مكان لقطة الشاشة", html)
+
+    def test_web_app_link_in_the_nav_when_configured(self):
+        web = "https://molokheyaapp.web.app"
+        for lang in ("en", "ar"):
+            with_web = build_pages.build(lang, dict(STORES, web=web), self.defaults)
+            nav = with_web[with_web.index('<header class="wrap nav"'):with_web.index("</header>")]
+            self.assertIn('href="%s"' % web, nav)
+            self.assertIn('data-cta="nav"', nav)
+            self.assertNotIn(web, build_pages.build(lang, STORES, self.defaults))
+
+    def test_assets_are_versioned_by_content(self):
+        import hashlib
+        for lang, base in (("en", ""), ("ar", "../")):
+            html = build_pages.build(lang, STORES, self.defaults)
+            wanted = ["home.css", "calc.js", "planner.js", "app.js", "assets/planner-data.js", "planner-text-%s.js" % lang]
+            if lang == "ar":
+                wanted.append("rtl.css")
+            for name in wanted:
+                m = re.search(r'(?:href|src)="%s%s\?v=([0-9a-f]{8})"' % (re.escape(base if name != "rtl.css" else ""), re.escape(name)), html)
+                self.assertTrue(m, "%s is not versioned on the %s page" % (name, lang))
+                path = os.path.join(ROOT, "landing", "ar", name) if name == "rtl.css" else os.path.join(ROOT, "landing", name)
+                self.assertEqual(m.group(1), hashlib.md5(open(path, "rb").read()).hexdigest()[:8], name)
+
+    def test_committed_pages_match_the_generator(self):
+        with open(os.path.join(HERE, "stores.json"), encoding="utf-8") as f:
+            stores = json.load(f)
+        for lang, path in (("en", "index.html"), ("ar", os.path.join("ar", "index.html"))):
+            committed = open(os.path.join(ROOT, "landing", path), encoding="utf-8").read()
+            self.assertEqual(committed, build_pages.build(lang, stores, self.defaults),
+                             "landing/%s is stale: run python3 tools/landing_page/build_pages.py" % path)
+
+    def test_firebase_json_never_caches_either_homepage(self):
+        with open(os.path.join(ROOT, "firebase.json"), encoding="utf-8") as f:
+            cfg = json.load(f)
+        landing = [h for h in cfg["hosting"] if h["target"] == "landing"][0]
+        no_cache = {h["source"] for h in landing["headers"]
+                    if any(x["key"] == "Cache-Control" and "no-cache" in x["value"] for x in h["headers"])}
+        for source in ("/", "/ar/", "/index.html", "/ar/index.html"):
+            self.assertIn(source, no_cache, source)
+
+
 class TextTables(unittest.TestCase):
     def test_both_languages_cover_exactly_the_template_keys(self):
         template = open(os.path.join(HERE, "page.html"), encoding="utf-8").read()

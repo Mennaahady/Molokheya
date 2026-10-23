@@ -57,7 +57,7 @@ img { max-width: 100%; }
 .btn {
   font-weight: 700; font-size: 16px; line-height: 1.15;
   padding: 12px 20px;
-  background: var(--primary-green); color: var(--cream);
+  background: var(--primary-green); color: #FFFFFF;
   border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 var(--ink);
   display: inline-flex; flex-direction: column; text-decoration: none; cursor: pointer;
 }
@@ -77,10 +77,11 @@ img { max-width: 100%; }
 }
 .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 22px 0; }
 .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none; }
-.logo i { width: 34px; height: 34px; border-radius: 10px; background: var(--primary-green); border: 3px solid var(--ink); display: grid; place-items: center; color: var(--accent-gold); font-style: normal; font-size: 18px; line-height: 1; }
+.logo i { width: 34px; height: 34px; border-radius: 10px; background: var(--primary-green); border: 3px solid var(--ink); display: grid; place-items: center; color: #FFFFFF; font-style: normal; font-size: 18px; line-height: 1; }
 .nav ul { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; margin: 0; padding: 0; font-weight: 500; font-size: 15px; }
 .nav a { text-decoration: none; }
 .nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.nav .pill.open { background: var(--accent-gold); font-weight: 600; }
 .nav .pill { border: 2px solid var(--ink); border-radius: 99px; padding: 2px 14px; background: var(--cream); display: inline-block; }
 
 /* ---------- hero ---------- */
@@ -142,7 +143,7 @@ img { max-width: 100%; }
 /* ---------- sections ---------- */
 .band { padding-block: 72px; }
 .band.green { background: var(--primary-green); color: #FFFFFF; border-block: 4px solid var(--ink); }
-.band.green .eyebrow { color: var(--accent-gold); }
+.band.green .eyebrow { color: #FFFFFF; }
 .band.green .sec-head h2 { color: var(--cream); }
 .band.apps { background: var(--chip); border-block: 4px solid var(--ink); }
 .sec-head { max-width: 58ch; display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
@@ -153,8 +154,8 @@ img { max-width: 100%; }
 .profile { padding-block: 72px 80px; }
 .pgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
 .idcard { background: var(--cream); border: 3px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--ink); overflow: hidden; transform: rotate(-.8deg); }
-.idcard .hd { background: var(--primary-green); color: var(--cream); display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; font-weight: 700; font-size: 18px; border-bottom: 3px solid var(--ink); }
-.idcard .hd span { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-gold); }
+.idcard .hd { background: var(--primary-green); color: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; font-weight: 700; font-size: 18px; border-bottom: 3px solid var(--ink); }
+.idcard .hd span { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #FFFFFF; }
 .idcard form { padding: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 14px; }
 .fld { display: flex; flex-direction: column; gap: 6px; min-width: 0; border: 0; padding: 0; margin: 0; }
 .fld.wide { grid-column: 1 / -1; }
@@ -228,7 +229,8 @@ img { max-width: 100%; }
 .tile[aria-pressed="true"] { background: var(--accent-gold); transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
 .tile:focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 3px; }
 .tile:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
-.tile.blocked { cursor: not-allowed; box-shadow: none; transform: none; background: #d8d1c0; }
+/* A ruled-out dish stays cream so its red reason keeps its contrast; only the picture greys out. */
+.tile.blocked { cursor: not-allowed; box-shadow: none; transform: none; }
 .tile.blocked img { filter: grayscale(1); opacity: .5; }
 .tile .why { display: block; padding: 0 9px 7px; font-size: 12px; font-weight: 700; color: var(--flag-red); }
 .tile .why[hidden] { display: none; }
@@ -254,7 +256,7 @@ img { max-width: 100%; }
 .phones > div:nth-child(3) .phone { transform: rotate(-1deg); }
 .phone .shot { display: block; width: 100%; height: auto; border-radius: 26px; }
 .screen { background: var(--surface); color: var(--dark); border-radius: 26px; overflow: hidden; aspect-ratio: 9 / 18.2; display: flex; flex-direction: column; }
-.screen .bar { background: var(--primary-green); color: var(--cream); font-weight: 700; font-size: 14px; padding: 16px 14px 10px; }
+.screen .bar { background: var(--primary-green); color: #FFFFFF; font-weight: 700; font-size: 14px; padding: 16px 14px 10px; }
 .screen img { width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: cover; display: block; }
 .screen .in { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
 .screen h4 { margin: 0; font-size: 15px; font-weight: 700; }
@@ -284,7 +286,7 @@ img { max-width: 100%; }
 .foot a:hover { color: var(--accent-gold); }
 .toast {
   position: fixed; inset-inline: 0; bottom: max(28px, env(safe-area-inset-bottom, 0px)); margin-inline: auto; width: max-content; max-width: calc(100% - 32px);
-  background: var(--primary-green); color: var(--cream); font-weight: 600; font-size: 15px; padding: 12px 18px;
+  background: var(--primary-green); color: #FFFFFF; font-weight: 600; font-size: 15px; padding: 12px 18px;
   border: 3px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink);
   opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease; z-index: 500;
 }
@@ -303,6 +305,9 @@ img { max-width: 100%; }
   .row { grid-template-columns: 44px 34px minmax(0, 1fr) auto auto; }
 }
 @media (max-width: 560px) {
+  /* The dish name is the row's content: drop the dotted leader and let long names wrap. */
+  .row .nm i { display: none; }
+  .row .nm span { white-space: normal; overflow: visible; text-overflow: clip; }
   .collage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sticker:nth-child(3n+2) { margin-top: 0; }
   .sticker:nth-child(even) { margin-top: 26px; }

@@ -14,6 +14,7 @@ Run build_data.py and build_images.py first if the catalog or the art changed.
 """
 
 import argparse
+import hashlib
 import html
 import json
 import math
@@ -35,7 +36,8 @@ GENERATED = [
     "hero_badges", "close_badges", "stickers", "ticker",
     "p_kcal", "p_rest", "p_act", "p_adj", "p_final", "p_gp", "p_gc", "p_gf",
     "chips_allergy", "chips_diet", "b_count", "b_rows", "b_avg", "b_total", "b_fit", "tray_tiles",
-    "tickets", "phones",
+    "tickets", "phones", "nav_open_item",
+    "css_href", "data_src", "calc_src", "text_src", "planner_src", "app_src",
 ]
 SCREENS = ("plan", "list", "recipe")   # landing/assets/screens/<name>.jpg, the real phone screenshots
 ALLERGY_ORDER = ["lactose", "milk", "gluten", "wheat", "egg", "peanuts", "tree_nuts", "sesame", "soy", "fish", "shellfish"]
@@ -71,6 +73,18 @@ def load_defaults():
 def load_dishes():
     src = open(os.path.join(LANDING, "assets", "planner-data.js"), encoding="utf-8").read()
     return json.loads(src[src.index("["):src.rindex("]") + 1])
+
+
+def versioned(rel):
+    """rel plus ?v=<hash of the file>: a returning visitor never pairs the new HTML with a cached old stylesheet or script."""
+    with open(os.path.join(LANDING, rel), "rb") as f:
+        return "%s?v=%s" % (os.path.basename(rel), hashlib.md5(f.read()).hexdigest()[:8])
+
+
+def nav_open(lang, stores):
+    if not stores.get("web"):
+        return ""
+    return '<li><a class="pill open" href="%s" data-cta="nav">%s</a></li>' % (esc(stores["web"]), texts.BADGES[lang]["web"])
 
 
 def badges(lang, stores):
@@ -131,8 +145,8 @@ def phones(lang, base, real=False):
             '        <div>\n          <div class="phone"><div class="screen">\n'
             '            <div class="bar">%s</div>\n            <img src="%sassets/anime/%s.jpg" alt="" loading="lazy">\n'
             '            <div class="in"><h4>%s</h4><span class="chip">%s</span>%s</div>\n'
-            '          </div></div>\n          <p class="slot">%s<em>%s</em></p>\n        </div>'
-            % (esc(p["bar"]), base, p["img"], esc(p["h"]), esc(p["chip"]), lines, esc(p["slot"]), esc(p["slot_note"])))
+            '          </div></div>\n          <p class="slot">%s</p>\n        </div>'
+            % (esc(p["bar"]), base, p["img"], esc(p["h"]), esc(p["chip"]), lines, esc(p["slot"])))
     return "\n".join(out)
 
 
@@ -248,7 +262,14 @@ def build(lang, stores, defaults, landing_dir=LANDING):
         "dir_attr": ' dir="rtl"' if lang == "ar" else "",
         "base": page["base"],
         "canonical": page["canonical"],
-        "rtl_css": '\n  <link rel="stylesheet" href="rtl.css">' if lang == "ar" else "",
+        "rtl_css": '\n  <link rel="stylesheet" href="%s">' % versioned(os.path.join("ar", "rtl.css")) if lang == "ar" else "",
+        "css_href": page["base"] + versioned("home.css"),
+        "data_src": page["base"] + "assets/" + versioned(os.path.join("assets", "planner-data.js")),
+        "calc_src": page["base"] + versioned("calc.js"),
+        "text_src": page["base"] + versioned("planner-text-%s.js" % lang),
+        "planner_src": page["base"] + versioned("planner.js"),
+        "app_src": page["base"] + versioned("app.js"),
+        "nav_open_item": nav_open(lang, stores),
         "json_ld": json_ld(lang, stores),
         "nav_lang_href": page["href"],
         "hero_badges": badges(lang, stores),

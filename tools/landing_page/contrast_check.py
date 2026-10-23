@@ -60,5 +60,30 @@ class Contrast(unittest.TestCase):
                         ".band.green must set color: #FFFFFF in landing/home.css")
 
 
+def css_rules():
+    css = open(os.path.join(ROOT, "landing", "home.css"), encoding="utf-8").read()
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    return [(sel.strip(), body) for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css)]
+
+
+class TextOnGreen(unittest.TestCase):
+    """Cream (4.4:1) and gold (2.9:1) both fail on the brand green for small text; white passes."""
+
+    def test_gold_is_under_the_minimum_on_green(self):
+        self.assertLess(ratio(GOLD, PRIMARY), 3.0)
+
+    def test_no_rule_sets_cream_or_gold_text_on_a_solid_green_background(self):
+        bad = [sel for sel, body in css_rules()
+               if re.search(r"background:\s*var\(--primary-green\)\s*;", body)
+               and re.search(r"(^|;|\s)color:\s*var\(--(cream|accent-gold)\)", body)]
+        self.assertEqual(bad, [], "use #FFFFFF for text on the brand green")
+
+    def test_green_band_and_card_header_labels_are_white(self):
+        rules = dict(css_rules())
+        for sel in (".band.green .eyebrow", ".idcard .hd span"):
+            self.assertIn(sel, rules, sel)
+            self.assertTrue(re.search(r"color:\s*#FFFFFF", rules[sel]), "%s must be #FFFFFF" % sel)
+
+
 if __name__ == "__main__":
     unittest.main()

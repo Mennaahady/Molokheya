@@ -37,6 +37,8 @@
   function calculateTarget(profile) {
     var L = CONSTANTS.limits;
     if (!inRange(profile.age, L.age) || !Number.isInteger(profile.age)) return { ok: false, field: 'age' };
+    // The app refuses automatic goal-based calculation under 18 (shouldBlockAutomaticGoalCalculation), so the demo does too.
+    if (profile.age < 18) return { ok: false, field: 'age', reason: 'under18' };
     if (!inRange(profile.heightCm, L.heightCm)) return { ok: false, field: 'height' };
     if (!inRange(profile.weightKg, L.weightKg)) return { ok: false, field: 'weight' };
 

@@ -48,7 +48,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{base}}home.css">{{rtl_css}}
+  <link rel="stylesheet" href="{{css_href}}">{{rtl_css}}
 </head>
 <body>
 
@@ -60,6 +60,7 @@
     <li><a href="#features">{{nav_features}}</a></li>
     <li><a href="#how">{{nav_how}}</a></li>
     <li><a href="#plus" class="ltr">Molokheya+</a></li>
+    {{nav_open_item}}
     <li><a class="pill" href="{{nav_lang_href}}" lang="{{nav_lang_code}}" hreflang="{{nav_lang_code}}">{{nav_lang_label}}</a></li>
   </ul>
 </header>
@@ -248,10 +249,10 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script>window.MOLOKHEYA_COPY = { copied: '{{copied}}' };</script>
-<script src="{{base}}assets/planner-data.js"></script>
-<script src="{{base}}calc.js"></script>
-<script src="{{base}}planner-text-{{lang}}.js"></script>
-<script src="{{base}}planner.js"></script>
-<script type="module" src="{{base}}app.js"></script>
+<script src="{{data_src}}"></script>
+<script src="{{calc_src}}"></script>
+<script src="{{text_src}}"></script>
+<script src="{{planner_src}}"></script>
+<script type="module" src="{{app_src}}"></script>
 </body>
 </html>

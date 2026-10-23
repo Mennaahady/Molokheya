@@ -14,7 +14,9 @@ edit them by hand: change `tools/landing_page/texts.py` (copy),
 1. **Both store listings are live and their links open.** Put the URLs in
    `tools/landing_page/stores.json`. The Play URL is already there
    (`https://play.google.com/store/apps/details?id=com.molokheya.app`);
-   `app_store` is `null` until the App Store listing is live. A dead store link
+   `app_store` is `null` until the App Store listing is live. `web` is the web
+   app (`https://molokheyaapp.web.app`) shown as "Open app" in the nav; remove
+   it to hide the link. A dead store link
    costs more trust than no link, so a badge is only built when its URL is set.
 2. **Real phone screenshots** replace the three mock screens. Add
    `landing/assets/screens/plan.jpg`, `list.jpg` and `recipe.jpg` (portrait,
@@ -49,8 +51,19 @@ both languages before deploying.
 firebase deploy --only hosting:landing
 ```
 
-`index.html` is served with no-cache (see `firebase.json`), so the new page is
-live immediately. Then open `https://molokheya-app.com/` and
+Both homepages are served with no-cache (`/`, `/index.html`, `/ar/` and
+`/ar/index.html` in `firebase.json`), and every stylesheet and script URL in the
+generated pages carries a `?v=` hash of the file, so a returning visitor never
+gets the new HTML with an old cached `home.css` or `app.js`. Rebuild the pages
+after any change to those files (a test fails if the committed pages are stale).
+Check the headers after deploying:
+
+```bash
+curl -sI https://molokheya-app.com/ | grep -i cache-control
+curl -sI https://molokheya-app.com/ar/ | grep -i cache-control
+```
+
+Both should say `no-cache, no-store, must-revalidate`. Then open `https://molokheya-app.com/` and
 `https://molokheya-app.com/ar/`, click both store badges, and change one field
 in the profile card in each language.
 

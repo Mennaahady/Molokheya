@@ -117,6 +117,16 @@ medical advice" line.
   the floor, with the same explanation the app gives.
 - **Preferences:** a conflicting dish is greyed with the reason ("Contains
   lactose", "فيه لاكتوز") and is removed from the board if it was on it.
+- **Under 18:** the app refuses automatic goal-based calculation for anyone
+  under 18, so the demo shows the app's own redirect message ("we recommend
+  manual targets and a conversation with a qualified professional") and keeps
+  the last result. Ages 10 to 17 are inside the form's limits but never get a
+  number.
+- **Blocked dishes stay reachable:** a dish ruled out by a preference is marked
+  `aria-disabled`, not `disabled`, so keyboard and screen-reader visitors can
+  still reach the reason it shows. Clicks on it do nothing.
+- **Open app:** the nav carries an "Open app" link to the web app when
+  `stores.json` has a `web` URL.
 - **Motion:** the sticker slap-on and the rolling sign are transform-only and
   are off under `prefers-reduced-motion`.
 - **Arabic:** letter-spacing and capitals are never applied to Arabic text. The

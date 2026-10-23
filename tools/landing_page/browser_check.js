@@ -66,6 +66,8 @@ async function layout(browser, base) {
       check(`${tag}: no horizontal scroll`, m.scrollWidth <= m.inner, `scrollWidth ${m.scrollWidth} > ${m.inner}`);
       check(`${tag}: sign inside viewport`, m.signLeft >= 0 && m.signRight <= m.inner, `sign ${m.signLeft}..${m.signRight}`);
       check(`${tag}: tags not clipped`, m.clipped.length === 0, m.clipped.join(' | '));
+      const cut = await page.$$eval('#rows .row .nm span:first-child', (els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.trim()));
+      check(`${tag}: no dish name on the board is cut off`, cut.length === 0, cut.join(' | '));
       await page.screenshot({ path: path.join(OUT, `${lang}-${width}.png`), fullPage: true });
       await context.close();
     }
@@ -132,17 +134,30 @@ async function planner(browser, base) {
     const text = (sel) => page.textContent(sel).then((t) => t.trim());
     const count = async (sel) => (await page.$$(sel)).length;
     const tile = (id) => `#tray .tile[data-id="${id}"]`;
+    const blocked = (id) => page.getAttribute(tile(id), 'aria-disabled').then((v) => v === 'true');
 
     check(`${lang}: default card and board after load`, (await text('#kcal')) === '1,884' && (await text('#total')) === '104' && (await count('#tray .tile[aria-pressed="true"]')) === 5);
+
+    // A blocked tile stays reachable by keyboard so its reason can be read, ignores clicks, and keeps readable colours.
+    await page.click('.pchip[data-key="lactose"]');
+    await page.focus(tile('om_ali'));
+    check(`${lang}: a blocked tile can take keyboard focus`, await page.evaluate((s) => document.activeElement === document.querySelector(s), tile('om_ali')));
+    const before = await text('#count');
+    await page.dispatchEvent(tile('om_ali'), 'click');
+    check(`${lang}: clicking a blocked tile changes nothing`, (await text('#count')) === before && (await blocked('om_ali')));
+    const colours = await page.evaluate((s) => { const t = document.querySelector(s); return { bg: getComputedStyle(t).backgroundColor, why: getComputedStyle(t.querySelector('.why')).color }; }, tile('om_ali'));
+    check(`${lang}: the reason sits on the cream tile in red`, colours.bg === 'rgb(255, 248, 238)' && colours.why === 'rgb(206, 17, 38)', JSON.stringify(colours));
+    await page.click('.pchip[data-key="lactose"]');
+    await page.reload();
 
     // Preferences rule dishes out; unticking does not bring them back; days renumber.
     await page.click('.pchip[data-key="lactose"]');
     const why = await text(`${tile('om_ali')} .why`);
-    check(`${lang}: lactose rules out Om Ali with the reason`, (await page.isDisabled(tile('om_ali'))) && why === say.lactose, why);
-    check(`${lang}: lactose also rules out Molokhia with Chicken`, await page.isDisabled(tile('molokhia_chicken')));
+    check(`${lang}: lactose rules out Om Ali with the reason`, (await blocked('om_ali')) && why === say.lactose, why);
+    check(`${lang}: lactose also rules out Molokhia with Chicken`, await blocked('molokhia_chicken'));
     check(`${lang}: board drops to 3 dinners, 46`, (await text('#count')) === say.three && (await text('#total')) === '46', `${await text('#count')} / ${await text('#total')}`);
     await page.click('.pchip[data-key="lactose"]');
-    check(`${lang}: unticking re-enables the tile but not the board`, !(await page.isDisabled(tile('om_ali'))) && (await text('#count')) === say.three);
+    check(`${lang}: unticking re-enables the tile but not the board`, !(await blocked('om_ali')) && (await text('#count')) === say.three);
     const days = await page.$$eval('#rows .row .day', (els) => els.map((e) => e.textContent.trim()));
     check(`${lang}: day labels run in order`, JSON.stringify(days) === JSON.stringify(say.days), days.join(','));
     await page.click(tile('ful_medames'));
@@ -154,11 +169,11 @@ async function planner(browser, base) {
 
     // Diets.
     await page.click('.pchip[data-key="vegan"]');
-    check(`${lang}: vegan rules out Fattah`, await page.isDisabled(tile('fattah')));
+    check(`${lang}: vegan rules out Fattah`, await blocked('fattah'));
     await page.click('.pchip[data-key="vegan"]');
 
     // Invalid profile values keep the last result and never print NaN.
-    for (const bad of ['9', '30.5', '', '121']) {
+    for (const bad of ['9', '17', '30.5', '', '121']) {
       await page.fill('#age', bad);
       const err = await text('#perr');
       const bodyText = await page.evaluate(() => document.body.innerText);
