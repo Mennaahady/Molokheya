@@ -40,7 +40,10 @@ final assistantControllerProvider =
     snapshot: () {
       if (!ref.read(isPremiumProvider)) return null;
       final plan = ref.read(weeklyPlanProvider).valueOrNull;
-      final meals = ref.read(mealsProvider).valueOrNull;
+      // Every kitchen: a plan can hold Italian, Mexican, Asian or Lebanese
+      // dishes, and a dish missing here would reach the assistant as a raw id
+      // with no calories.
+      final meals = ref.read(allMealsProvider).valueOrNull ?? ref.read(mealsProvider).valueOrNull;
       if (plan == null || meals == null) return null;
       final profile = ref.read(nutritionProfileProvider).valueOrNull;
       return buildAssistantSnapshot(
