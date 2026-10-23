@@ -12,7 +12,6 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <meta name="theme-color" content="#1E8449">
 
-  <!-- Social cards: links shared on WhatsApp / Facebook / X render with a preview -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Molokheya">
   <meta property="og:locale" content="en_US">
@@ -32,7 +31,7 @@
   <meta name="twitter:image" content="https://molokheya-app.com/assets/og-card.png">
   <meta name="twitter:image:alt" content="Molokheya: real Egyptian meal planning">
 
-  <!-- Google Analytics (GA4) — same property the app uses -->
+  <!-- Google Analytics (GA4): the same property the app and the other language use. -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KWGSL5C8GG"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -41,68 +40,76 @@
     gtag('config', 'G-KWGSL5C8GG');
   </script>
 
-
-  <!-- Structured data: lets Google understand this is an app, not an article.
-       Deliberately no aggregateRating or review count, because there are none
-       yet and inventing them is a manual-action risk. -->
+  <!-- Structured data. No aggregateRating on purpose: there are no ratings yet. -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://molokheya-app.com/#org",
-        "name": "Molokheya",
-        "alternateName": "ملوخية",
-        "url": "https://molokheya-app.com/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://molokheya-app.com/assets/icon.png",
-          "width": 512,
-          "height": 512
-        }
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://molokheya-app.com/#website",
-        "url": "https://molokheya-app.com/",
-        "name": "Molokheya",
-        "inLanguage": ["en", "ar-EG"],
-        "publisher": { "@id": "https://molokheya-app.com/#org" }
-      },
-      {
-        "@type": "WebApplication",
-        "@id": "https://molokheya-app.com/#app",
-        "name": "Molokheya",
-        "alternateName": "ملوخية",
-        "url": "https://molokheya-app.com/",
-        "applicationCategory": "LifestyleApplication",
-        "applicationSubCategory": "Meal planning",
-        "operatingSystem": "Web, Android, iOS",
-        "browserRequirements": "Requires JavaScript.",
-        "inLanguage": ["en", "ar-EG"],
-        "description": "Plan your week around real Egyptian recipes. Weekly meal plans, automatic shopping lists, nutrition and cost estimates. Free to start and bilingual.",
-        "image": "https://molokheya-app.com/assets/og-card.png",
-        "featureList": [
-          "Curated catalog of real Egyptian home recipes",
-          "Weekly meal plans",
-          "Shopping lists generated from your plan, scaled to your servings",
-          "Personalized calorie and macro targets",
-          "Cost estimates and budget-aware meal search",
-          "Arabic and English"
-        ],
-        "offers": {
-          "@type": "Offer",
-          "name": "Molokheya",
-          "price": "0",
-          "priceCurrency": "EGP",
-          "availability": "https://schema.org/InStock",
-          "description": "Free to start. Molokheya+ is an optional paid upgrade."
-        },
-        "publisher": { "@id": "https://molokheya-app.com/#org" }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://molokheya-app.com/#org",
+      "name": "Molokheya",
+      "alternateName": "ملوخية",
+      "url": "https://molokheya-app.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://molokheya-app.com/assets/icon.png",
+        "width": 512,
+        "height": 512
       }
-    ]
-  }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://molokheya-app.com/#website",
+      "url": "https://molokheya-app.com/",
+      "name": "Molokheya",
+      "inLanguage": [
+        "en",
+        "ar-EG"
+      ],
+      "publisher": {
+        "@id": "https://molokheya-app.com/#org"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://molokheya-app.com/#app",
+      "name": "Molokheya",
+      "alternateName": "ملوخية",
+      "url": "https://molokheya-app.com/",
+      "applicationCategory": "LifestyleApplication",
+      "applicationSubCategory": "Meal planning",
+      "operatingSystem": "Web, Android, iOS",
+      "browserRequirements": "Requires JavaScript.",
+      "inLanguage": [
+        "en",
+        "ar-EG"
+      ],
+      "description": "Plan your week around real Egyptian recipes. Weekly meal plans, automatic shopping lists, nutrition and cost estimates. Free to start and bilingual.",
+      "image": "https://molokheya-app.com/assets/og-card.png",
+      "featureList": [
+        "Curated catalog of real Egyptian home recipes",
+        "Weekly meal plans",
+        "Shopping lists generated from your plan, scaled to your servings",
+        "Personalized calorie and macro targets",
+        "Cost estimates and budget-aware meal search",
+        "Arabic and English"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "name": "Molokheya",
+        "price": "0",
+        "priceCurrency": "EGP",
+        "availability": "https://schema.org/InStock",
+        "description": "Free to start. Molokheya+ is an optional paid upgrade."
+      },
+      "publisher": {
+        "@id": "https://molokheya-app.com/#org"
+      },
+      "installUrl": "https://play.google.com/store/apps/details?id=com.molokheya.app"
+    }
+  ]
+}
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,300 +119,267 @@
 </head>
 <body>
 
-  <nav class="nav" id="nav">
-    <a href="#top" class="nav-brand">
-      <img src="assets/icon.png" alt="Molokheya logo">
-      Molokheya
-    </a>
-    <ul class="nav-links">
-      <li><a href="#features" data-nav="features">Features</a></li>
-      <li><a href="#how-it-works" data-nav="how-it-works">How it works</a></li>
-      <li><a href="#plus" data-nav="plus">Molokheya+</a></li>
-      <li><a href="ar/" lang="ar" hreflang="ar">عربي</a></li>
-      <!-- PRE-LAUNCH: hidden until the app is publicly available. Restore on launch day.
-      <li class="nav-cta-item"><a href="https://molokheyaapp.web.app" class="nav-cta" data-cta="nav">Open app</a></li>
-      -->
-    </ul>
-  </nav>
+<div class="awning" aria-hidden="true"></div>
 
-  <header class="hero" id="top">
-    <div class="hero-texture"></div>
-    <div class="hero-glow"></div>
-    <div class="hero-content">
-      <!-- PRE-LAUNCH: hidden until the app is publicly available. Restore on launch day.
-      <span class="badge">Now live</span>
-      -->
-      <div class="logo-ring">
-        <img src="assets/icon.png" alt="Molokheya logo">
-      </div>
+<header class="wrap nav" id="nav">
+  <a href="#top" class="logo"><i aria-hidden="true">+</i> Molokheya</a>
+  <ul>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#plus" class="ltr">Molokheya+</a></li>
+    <li><a class="pill" href="ar/" lang="ar" hreflang="ar">عربي</a></li>
+  </ul>
+</header>
 
-      <h1>Molokheya</h1>
-      <p class="arabic-name">ملوخية</p>
-
-      <p class="hero-motto">Made in Egypt, for Egyptian kitchens</p>
-
-      <p class="hero-tagline">Plan your week around real Egyptian food, and let the shopping list write itself.</p>
-
-      <div class="hero-cta">
-        <!-- PRE-LAUNCH: hidden until the app is publicly available. Restore on launch day.
-        <a href="https://molokheyaapp.web.app" class="btn btn-primary" data-cta="hero-primary">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          Open Molokheya
-        </a>
-        -->
-        <button type="button" class="btn btn-primary" data-open-waitlist>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          Join the waitlist
-        </button>
-        <a href="#how-it-works" class="btn btn-ghost">See how it works</a>
-      </div>
-
-      <div class="hero-trust">
-        <span><i class="tick"></i>Free to start</span>
-        <span><i class="tick"></i>Apple &amp; Android</span>
-        <span><i class="tick"></i>عربي &amp; English</span>
-      </div>
-
-      <a href="#intro" class="scroll-cue">
-        Take a look
-        <span class="chevron"></span>
-      </a>
+<main>
+  <section class="wrap hero" id="top">
+    <div class="signboard"><span class="big latin">Molokheya</span>
+      <span class="small arabic" lang="ar">ملوخية</span></div>
+    <div>
+      <h1>Your week of dinner, <mark>sorted.</mark></h1>
+      <p class="lede">Real Egyptian recipes, planned day by day, with one shopping list and the cost of every plate. In Arabic and English.</p>
+      <div class="badge-row"><a class="btn alt" href="https://play.google.com/store/apps/details?id=com.molokheya.app" data-cta="play-store">Get it on Google Play</a></div>
+      <p class="free">Free to start. Arabic and English. <span class="ltr">Molokheya+</span> is the optional upgrade.</p>
     </div>
-  </header>
-
-  <section class="intro" id="intro">
-    <p class="reveal">No AI-generated recipes and no shortcuts. Just real, home-style Egyptian cooking, planned around your week.</p>
-    <p class="ar reveal">مفيش وصفات مولّدة بالذكاء الاصطناعي. أكل بيتي حقيقي، متخطط على مقاس أسبوعك.</p>
-    <div class="dish-rotator reveal">
-      <span class="dot"></span>
-      Today's inspiration: <span id="dish-name">Koshari</span>
+    <div class="collage">
+      <figure class="sticker" style="--r:-4deg;--i:0"><div class="pic"><img src="assets/anime/koshari.jpg" alt="Koshari" width="720" height="720"></div><figcaption class="tagp">21 EGP<small>per serving</small></figcaption></figure>
+      <figure class="sticker" style="--r:3deg;--i:1"><div class="pic"><img src="assets/anime/om_ali.jpg" alt="Om Ali" width="720" height="720"></div><figcaption class="tagp">Plan all 7 days<small>meal planner</small></figcaption></figure>
+      <figure class="sticker" style="--r:-2deg;--i:2"><div class="pic"><img src="assets/anime/molokhia_chicken.jpg" alt="Molokhia with chicken" width="720" height="720"></div><figcaption class="tagp">One shopping list<small>made for you</small></figcaption></figure>
+      <figure class="sticker" style="--r:3.5deg;--i:3"><div class="pic"><img src="assets/anime/fattah.jpg" alt="Fattah" width="720" height="720" loading="lazy"></div><figcaption class="tagp">عربي + English<small>right to left too</small></figcaption></figure>
+      <figure class="sticker" style="--r:-3deg;--i:4"><div class="pic"><img src="assets/anime/ful_medames.jpg" alt="Ful medames" width="720" height="720" loading="lazy"></div><figcaption class="tagp">Free to start<small>upgrade is optional</small></figcaption></figure>
+      <figure class="sticker" style="--r:2.5deg;--i:5"><div class="pic"><img src="assets/anime/kofta_meshwiya.jpg" alt="Grilled kofta" width="720" height="720" loading="lazy"></div><figcaption class="tagp plus">+ Calories and macros<small class="ltr">Molokheya+</small></figcaption></figure>
     </div>
   </section>
 
-  <section class="features" id="features">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">What's inside</span>
-        <h2>Everything for your week, in one place</h2>
-        <p class="ar">كل حاجة محتاجها لأسبوعك في مكان واحد</p>
-      </div>
-      <div class="feature-grid">
-        <div class="feature-card reveal">
-          <div class="feature-icon" style="background: rgba(244,197,66,0.15);">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9942a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 4c-3-2-6-2-8-1v14c2-1 5-1 8 1V4Z"/>
-              <path d="M12 4c3-2 6-2 8-1v14c-2-1-5-1-8 1V4Z"/>
-              <path d="M12 4v14"/>
-            </svg>
-          </div>
-          <h3>Real Egyptian recipes</h3>
-          <p>A curated catalog of dishes people actually cook at home, organized by category, not algorithm.</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon" style="background: rgba(47,107,58,0.12);">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--secondary-green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="5" width="18" height="16" rx="2"/>
-              <path d="M3 10h18M8 3v4M16 3v4"/>
-              <path d="M8 14h2M14 14h2M8 17h2"/>
-            </svg>
-          </div>
-          <h3>Weekly meal plans</h3>
-          <p>Build your own week or let Molokheya+ generate one that fits your goals automatically.</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon" style="background: rgba(47,107,58,0.12);">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--secondary-green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 8h16l-1.5 11a2 2 0 0 1-2 1.7H7.5a2 2 0 0 1-2-1.7L4 8Z"/>
-              <path d="M8 8V6a4 4 0 0 1 8 0v2"/>
-            </svg>
-          </div>
-          <h3>Shopping lists</h3>
-          <p>Generated straight from your plan, with quantities scaled to your servings. Nothing to tally by hand.</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon" style="background: rgba(30,132,73,0.12);">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 21s-7.5-4.6-10-9.3C.5 8 2.3 4.5 6 4c2-.3 3.6.6 6 3 2.4-2.4 4-3.3 6-3 3.7.5 5.5 4 4 7.7C19.5 16.4 12 21 12 21Z"/>
-            </svg>
-          </div>
-          <h3>Personalized nutrition</h3>
-          <p>Molokheya+ calculates your calorie and macro targets, and steers your plan around them.</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon" style="background: rgba(30,132,73,0.12);">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/>
-              <circle cx="7.5" cy="7.5" r="1.5" fill="var(--primary-green)" stroke="none"/>
-            </svg>
-          </div>
-          <h3>Cost estimates &amp; budget search</h3>
-          <p>See what each recipe costs to make, and search for meals that fit exactly what you have to spend.</p>
-        </div>
-      </div>
+  <div class="ticker" id="features" aria-label="What Molokheya does">
+    <div class="track">
+      <span>Real Egyptian recipes</span><span>Weekly meal planner</span><span>One shopping list</span><span>Cost per serving in EGP</span><span>Save the dishes you love</span><span>Log what you cooked</span><span>Calories and macros with <bdi class="ltr">Molokheya+</bdi></span><span>Allergy filters</span><span>Swap any meal</span><span>Arabic and English</span>
+      <span class="dup" aria-hidden="true">Real Egyptian recipes</span><span class="dup" aria-hidden="true">Weekly meal planner</span><span class="dup" aria-hidden="true">One shopping list</span><span class="dup" aria-hidden="true">Cost per serving in EGP</span><span class="dup" aria-hidden="true">Save the dishes you love</span><span class="dup" aria-hidden="true">Log what you cooked</span><span class="dup" aria-hidden="true">Calories and macros with <bdi class="ltr">Molokheya+</bdi></span><span class="dup" aria-hidden="true">Allergy filters</span><span class="dup" aria-hidden="true">Swap any meal</span><span class="dup" aria-hidden="true">Arabic and English</span>
     </div>
-  </section>
+  </div>
 
-  <section class="how" id="how-it-works">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Getting started</span>
-        <h2>Three steps to your first plan</h2>
-        <p class="ar">ثلاث خطوات لأول خطة ليك</p>
-      </div>
-      <div class="steps reveal">
-        <div class="step">
-          <div class="num">1</div>
-          <h3>Tell us about you</h3>
-          <p>Age, goals, allergies, and what you just don't like eating.</p>
-        </div>
-        <div class="step">
-          <div class="num">2</div>
-          <h3>Get your weekly plan</h3>
-          <p>Built from real recipes, portioned to fit your calorie and macro targets.</p>
-        </div>
-        <div class="step">
-          <div class="num">3</div>
-          <h3>Shop &amp; cook</h3>
-          <p>One shopping list, no surprises, no guessing what's for dinner.</p>
-        </div>
-      </div>
+  <section class="wrap profile" id="profile">
+    <div class="sec-head">
+      <span class="eyebrow">Your profile</span>
+      <h2>Tell it about you. Get your numbers.</h2>
+      <p>Set your profile once. Molokheya works out your daily calories and macros, then keeps every suggestion inside your allergies and preferences. Try it here, it runs the same formula as the app.</p>
+      <span class="mark ltr">Molokheya+</span>
     </div>
-  </section>
-
-
-  <section class="waitlist" id="waitlist">
-    <div class="waitlist-card reveal">
-      <h2>Be first in the kitchen</h2>
-      <p class="ar">انضم لقائمة الانتظار</p>
-      <p class="waitlist-offer">90 days of Molokheya+, free</p>
-      <p>Leave your email. When Molokheya opens, sign up with it and the 90 days are already on your account.</p>
-      <button type="button" class="btn btn-primary" data-open-waitlist>Join the waitlist</button>
-      <p class="waitlist-note">Free to start. The 90 days apply to Molokheya+, the optional paid upgrade, and are added automatically when you sign up with this address. One email, no newsletter.</p>
-    </div>
-  </section>
-
-  <section class="plus" id="plus">
-    <div class="wrap">
-      <div class="plus-card reveal">
-        <span class="plus-badge">MOLOKHEYA+</span>
-        <h2>For when you want it done for you</h2>
-        <p>An optional upgrade that turns Molokheya from a recipe box into a full nutrition plan, built entirely around you.</p>
-        <ul class="plus-list">
-          <li><span class="check">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </span>Personalized calorie &amp; macro targets</li>
-          <li><span class="check">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </span>Automatically generated weekly plans</li>
-          <li><span class="check">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </span>Allergy &amp; dietary filtering, set once</li>
-          <li><span class="check">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </span>Weekly nutrition dashboard &amp; tracking</li>
-          <li><span class="check">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </span>Budget-aware plans, priced meal by meal</li>
+    <div class="pgrid">
+      <div class="idcard">
+        <div class="hd">Your Molokheya card <span>example</span></div>
+        <form id="pform" novalidate onsubmit="return false">
+          <fieldset class="fld wide">
+            <legend>Sex <small>used only for the calorie formula</small></legend>
+            <div class="seg">
+              <input type="radio" name="sex" id="sexF" value="f" checked><label for="sexF">Female</label>
+              <input type="radio" name="sex" id="sexM" value="m"><label for="sexM">Male</label>
+            </div>
+          </fieldset>
+          <div class="fld"><label for="age">Age</label><input type="number" id="age" inputmode="numeric" value="30" min="10" max="120"></div>
+          <div class="fld"><label for="height">Height (cm)</label><input type="number" id="height" inputmode="decimal" value="165" min="100" max="250"></div>
+          <div class="fld"><label for="weight">Weight (kg)</label><input type="number" id="weight" inputmode="decimal" value="65" min="20" max="300"></div>
+          <div class="fld wide">
+            <label for="activity">How active are you?</label>
+            <select id="activity">
+              <option value="sedentary">Little or no exercise, desk job</option>
+              <option value="light" selected>Light exercise 1 to 3 days a week</option>
+              <option value="moderate">Moderate exercise 3 to 5 days a week</option>
+              <option value="very">Hard exercise 6 to 7 days a week</option>
+              <option value="extreme">Very hard training or a physical job</option>
+            </select>
+          </div>
+          <fieldset class="fld wide">
+            <legend>Your goal</legend>
+            <div class="seg">
+              <input type="radio" name="goal" id="gLose" value="lose"><label for="gLose">Lose gradually</label>
+              <input type="radio" name="goal" id="gKeep" value="keep" checked><label for="gKeep">Maintain</label>
+              <input type="radio" name="goal" id="gGain" value="gain"><label for="gGain">Gain gradually</label>
+            </div>
+          </fieldset>
+          <p class="perr" id="perr" role="alert"></p>
+        </form>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="top">
+          <p>Your daily target, worked out from your card</p>
+          <div class="kcal"><span id="kcal">1,884</span><small>kcal</small></div>
+        </div>
+        <ul class="calc">
+          <li>Resting calories<i></i><b id="rest">1,370 kcal</b></li>
+          <li>With your activity<i></i><b id="act">1,884 kcal</b></li>
+          <li>Goal adjustment<i></i><b id="adj">⁦+0⁩ kcal</b></li>
+          <li>Daily target<i></i><b id="final">1,884 kcal</b></li>
         </ul>
+        <div class="macros">
+          <div class="mac"><span>Protein</span><div class="bar"><i id="bP" style="width:25%;background:var(--accent-gold)"></i></div><b id="gP">118 g</b></div>
+          <div class="mac"><span>Carbs</span><div class="bar"><i id="bC" style="width:45%;background:var(--cream)"></i></div><b id="gC">212 g</b></div>
+          <div class="mac"><span>Fat</span><div class="bar"><i id="bF" style="width:30%;background:var(--primary-green)"></i></div><b id="gF">63 g</b></div>
+        </div>
+        <p class="floor" id="floor" hidden></p>
+        <p class="disclaimer">An estimate for general information, not medical advice. You can always set your own targets in the app.</p>
+      </div>
+    </div>
+    <div class="prefs">
+      <div class="pgroup">
+        <h3>Allergies and intolerances</h3>
+        <p>Dishes that contain them are ruled out in the planner below.</p>
+        <div class="pchips" id="allergies" role="group" aria-label="Allergies and intolerances"><button type="button" class="pchip" data-key="lactose" aria-pressed="false">Lactose</button><button type="button" class="pchip" data-key="milk" aria-pressed="false">Milk</button><button type="button" class="pchip" data-key="gluten" aria-pressed="false">Gluten</button><button type="button" class="pchip" data-key="wheat" aria-pressed="false">Wheat</button><button type="button" class="pchip" data-key="egg" aria-pressed="false">Egg</button><button type="button" class="pchip" data-key="peanuts" aria-pressed="false">Peanuts</button><button type="button" class="pchip" data-key="tree_nuts" aria-pressed="false">Tree nuts</button><button type="button" class="pchip" data-key="sesame" aria-pressed="false">Sesame</button><button type="button" class="pchip" data-key="soy" aria-pressed="false">Soy</button><button type="button" class="pchip" data-key="fish" aria-pressed="false">Fish</button><button type="button" class="pchip" data-key="shellfish" aria-pressed="false">Shellfish</button></div>
+      </div>
+      <div class="pgroup">
+        <h3>How you eat</h3>
+        <p>The app has 13 preferences. Here are four.</p>
+        <div class="pchips" id="diets" role="group" aria-label="How you eat"><button type="button" class="pchip" data-key="vegetarian" aria-pressed="false">Vegetarian</button><button type="button" class="pchip" data-key="vegan" aria-pressed="false">Vegan</button><button type="button" class="pchip" data-key="no_red" aria-pressed="false">No red meat</button><button type="button" class="pchip" data-key="no_poultry" aria-pressed="false">No poultry</button></div>
       </div>
     </div>
   </section>
 
-  <!-- PRE-LAUNCH: hidden until the app is publicly available. Restore on launch day.
-  <section class="install" id="get">
-    <div class="install-card reveal">
-      <h2>Works on the phone you already have</h2>
-      <p>Install Molokheya straight from your browser. It sits on your home screen and opens full screen, like any other app. Takes a few seconds.</p>
-      <div class="platforms">
-        <div class="platform">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--secondary-green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M11 18h2"/>
-          </svg>
-          <div>
-            <h3>iPhone</h3>
-            <p>Open in Safari, tap Share, then <strong>Add to Home Screen</strong>.</p>
+  <section class="band green" id="board">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Try it here</span>
+        <h2>Build a week. Watch the total.</h2>
+        <p>Tap a dish to put it on this week's board. The prices are the real cost per serving from the Molokheya catalog.</p>
+      </div>
+      <div class="planner">
+        <div class="board" aria-live="polite">
+          <div class="board-head"><b>This week's board</b><span id="count">5 dinners</span></div>
+          <ul class="rows" id="rows">
+            <li class="row"><span class="day">Sat</span><img src="assets/anime/koshari-360.jpg" alt="" width="38" height="38"><span class="nm"><span>Koshari</span><i></i></span><span class="kc">717 kcal</span><span class="pr">21</span></li>
+            <li class="row"><span class="day">Sun</span><img src="assets/anime/ful_medames-360.jpg" alt="" width="38" height="38"><span class="nm"><span>Ful Medames</span><i></i></span><span class="kc">398 kcal</span><span class="pr">8</span></li>
+            <li class="row"><span class="day">Mon</span><img src="assets/anime/taameya-360.jpg" alt="" width="38" height="38"><span class="nm"><span>Ta&#x27;meya</span><i></i></span><span class="kc">485 kcal</span><span class="pr">17</span></li>
+            <li class="row"><span class="day">Tue</span><img src="assets/anime/om_ali-360.jpg" alt="" width="38" height="38"><span class="nm"><span>Om Ali</span><i></i></span><span class="kc">388 kcal</span><span class="pr">14</span></li>
+            <li class="row"><span class="day">Wed</span><img src="assets/anime/molokhia_chicken-360.jpg" alt="" width="38" height="38"><span class="nm"><span>Molokhia + Chicken</span><i></i></span><span class="kc">1155 kcal</span><span class="pr">44</span></li>
+          </ul>
+          <div class="sum">
+            <div class="lbl">Total for the week<b id="avg">Average 20.8 EGP per dinner</b></div>
+            <div class="total"><span id="total">104</span><small>EGP</small></div>
           </div>
+          <p class="fit" id="fit">Your dinner share is about 565 kcal (30% of your day). This week averages 629 kcal per dinner.</p>
         </div>
-        <div class="platform">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--secondary-green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M9 6h6"/>
-          </svg>
-          <div>
-            <h3>Android</h3>
-            <p>Open in Chrome, tap the menu, then <strong>Install app</strong>.</p>
-          </div>
-        </div>
-        <div class="platform">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--secondary-green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>
-          </svg>
-          <div>
-            <h3>Computer</h3>
-            <p>Just open the link. Your plan syncs to whatever you sign in on.</p>
+        <div class="tray-wrap">
+          <p>Tap to add or remove. Up to seven dinners.</p>
+          <div class="tray" id="tray" role="group" aria-label="Dishes">
+            <button type="button" class="tile" data-id="bamia_lahma" aria-pressed="false"><img src="assets/anime/bamia_lahma-360.jpg" alt="" width="360" height="360" loading="lazy"><span class="cap"><span>Okra &amp; Beef</span><b>46</b></span><span class="why" hidden></span></button>
+            <button type="button" class="tile" data-id="basbousa" aria-pressed="false"><img src="assets/anime/basbousa-360.jpg" alt="" width="360" height="360" loading="lazy"><span class="cap"><span>Basbousa</span><b>9</b></span><span class="why" hidden></span></button>
+            <button type="button" class="tile" data-id="fattah" aria-pressed="false"><img src="assets/anime/fattah-360.jpg" alt="" width="360" height="360" loading="lazy"><span class="cap"><span>Fattah</span><b>52</b></span><span class="why" hidden></span></button>
+            <button type="button" class="tile" data-id="ful_medames" aria-pressed="true"><img src="assets/anime/ful_medames-360.jpg" alt="" width="360" height="360" loading="lazy"><span class="cap"><span>Ful Medames</span><b>8</b></span><span class="why" hidden></span></button>
+            <button type="button" class="tile" data-id="hawawshi" aria-pressed="false"><img src="assets/anime/hawawshi-360.jpg" alt="" width="360" height="360" loading="lazy"><span class="cap"><span>Hawawshi</span><b>38</b></span><span class="why" hidden></span></button>
+            <button type="button" class="tile" data-id="kofta_meshwiya" aria-pressed="false"><img src="assets/anime/kofta_meshwiya-360.jpg" alt="" width="360" height="360" loading="lazy"><span class="cap"><span>Grilled Kofta</span><b>54</b></span><span class="why" hidden></span></button>
+            <button type="button" class="tile" data-id="koshari" aria-pressed="true"><img src="assets/anime/koshari-360.jpg" alt="" width="360" height="360" loading="lazy"><span class="cap"><span>Koshari</span><b>21</b></span><span class="why" hidden></span></button>
+            <button type="button" class="tile" data-id="mahshi_wara2_enab" aria-pressed="false"><img src="assets/anime/mahshi_wara2_enab-360.jpg" alt="" width="360" height="360" loading="lazy"><span class="cap"><span>Grape Leaves</span><b>17</b></span><span class="why" hidden></span></button>
+            <button type="button" class="tile" data-id="molokhia_chicken" aria-pressed="true"><img src="assets/anime/molokhia_chicken-360.jpg" alt="" width="360" height="360" loading="lazy"><span class="cap"><span>Molokhia + Chicken</span><b>44</b></span><span class="why" hidden></span></button>
+            <button type="button" class="tile" data-id="om_ali" aria-pressed="true"><img src="assets/anime/om_ali-360.jpg" alt="" width="360" height="360" loading="lazy"><span class="cap"><span>Om Ali</span><b>14</b></span><span class="why" hidden></span></button>
+            <button type="button" class="tile" data-id="taameya" aria-pressed="true"><img src="assets/anime/taameya-360.jpg" alt="" width="360" height="360" loading="lazy"><span class="cap"><span>Ta&#x27;meya</span><b>17</b></span><span class="why" hidden></span></button>
           </div>
         </div>
       </div>
-      PLAY STORE BADGE, also parked:
-        PLAY STORE BADGE SLOT — enable the day the Play listing goes live.
-        Uncomment, drop the real listing URL in, and delete this comment.
-        Do not enable early: a dead store link costs more trust than no link.
-
-      <div class="hero-cta" style="margin-top: 30px;">
-        <a href="https://play.google.com/store/apps/details?id=com.molokheya.app"
-           class="btn btn-solid" data-cta="play-store">Get it on Google Play</a>
-      </div>
-      
     </div>
   </section>
 
-  -->
-
-
-  <dialog class="wl-dialog" id="wl-dialog" aria-labelledby="wl-title">
-    <div class="wl-dialog-inner">
-      <button type="button" class="wl-close" id="wl-close" aria-label="Close">&times;</button>
-      <h2 id="wl-title">Be first in the kitchen</h2>
-      <p class="ar">انضم لقائمة الانتظار</p>
-      <p class="waitlist-offer">90 days of Molokheya+, free</p>
-      <p>Leave your email. When Molokheya opens, sign up with it and the 90 days are already on your account.</p>
-      <form class="waitlist-form" id="waitlist-form" novalidate>
-        <input type="email" id="waitlist-email" placeholder="you@example.com"
-               autocomplete="email" aria-label="Email address" required>
-        <button type="submit" class="btn btn-primary" id="waitlist-submit">Join the waitlist</button>
-      </form>
-      <p class="waitlist-msg" id="waitlist-msg" role="status" aria-live="polite"></p>
-      <p class="waitlist-note">Free to start. The 90 days apply to Molokheya+, the optional paid upgrade, and are added automatically when you sign up with this address. One email, no newsletter.</p>
+  <section class="band wrap" id="how">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From "what's for dinner" to one shopping list.</h2>
     </div>
-  </dialog>
-
-  <section class="cta-final">
-    <h2>Your next week of meals is about ten minutes away.</h2>
-    <p class="ar">أكل أسبوعك كله متخطط في عشر دقايق</p>
-    <!-- PRE-LAUNCH: hidden until the app is publicly available. Restore on launch day.
-    <div class="hero-cta">
-      <a href="https://molokheyaapp.web.app" class="btn btn-primary" data-cta="footer-primary">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        Open Molokheya
-      </a>
+    <div class="steps">
+      <article class="ticket">
+        <div class="top"><span>Step 1</span><span>Plan</span></div>
+        <h3>Pick your dinners</h3>
+        <p>Browse real Egyptian recipes and drop them into your week, day by day.</p>
+        <div class="ex"><span>Sat · Koshari <b>21 EGP</b></span><span>Sun · Ful Medames <b>8 EGP</b></span></div>
+      </article>
+      <article class="ticket">
+        <div class="top"><span>Step 2</span><span>List</span></div>
+        <h3>Get one shopping list</h3>
+        <p>Every ingredient from the week, added up and scaled to how many you are feeding.</p>
+        <div class="ex"><span>Rice <b>1 kg</b></span><span>Brown lentils <b>500 g</b></span></div>
+      </article>
+      <article class="ticket">
+        <div class="top"><span>Step 3</span><span>Shop</span></div>
+        <h3>Know the cost first</h3>
+        <p>See the price per serving and the weekly total before any money is spent.</p>
+        <div class="ex"><span>Week total <b>104 EGP</b></span><span>Average per dinner <b>20.8 EGP</b></span></div>
+      </article>
     </div>
-    -->
-    <p class="fine">Free to start. Molokheya+ is an optional paid upgrade.</p>
   </section>
 
-  <footer>
-    <div class="footer-row">
-      <div class="footer-links">
-        <a href="mailto:support@molokheya-app.com" id="support-link">Support</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
+  <section class="band apps" id="app">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The app</span>
+        <h2>On your phone, in Arabic or English.</h2>
+        <p>Three screens from the app.</p>
+      </div>
+      <div class="phones">
+        <div>
+          <div class="phone"><div class="screen">
+            <div class="bar">This week</div>
+            <img src="assets/anime/fattah.jpg" alt="" loading="lazy">
+            <div class="in"><h4>Fattah</h4><span class="chip">52 EGP per serving</span><div class="ln"><span>Mon</span><span>Fattah</span></div><div class="ln"><span>Tue</span><span>Taameya</span></div></div>
+          </div></div>
+          <p class="slot">Plan<em>screenshot slot</em></p>
+        </div>
+        <div>
+          <div class="phone"><div class="screen">
+            <div class="bar">Shopping list</div>
+            <img src="assets/anime/mahshi_wara2_enab.jpg" alt="" loading="lazy">
+            <div class="in"><h4>Stuffed Grape Leaves</h4><span class="chip">17 EGP per serving</span><div class="ln"><span>Grape leaves</span><span>1 jar</span></div><div class="ln"><span>Rice</span><span>300 g</span></div></div>
+          </div></div>
+          <p class="slot">List<em>screenshot slot</em></p>
+        </div>
+        <div>
+          <div class="phone"><div class="screen">
+            <div class="bar">Recipe</div>
+            <img src="assets/anime/kofta_meshwiya.jpg" alt="" loading="lazy">
+            <div class="in"><h4>Grilled Kofta Skewers</h4><span class="chip">54 EGP per serving</span><div class="ln"><span>Minced beef</span><span>400 g</span></div><div class="ln"><span>Onion</span><span>1</span></div></div>
+          </div></div>
+          <p class="slot">Recipe<em>screenshot slot</em></p>
+        </div>
       </div>
     </div>
-    <p class="footer-copy">&copy; 2026 Molokheya</p>
-  </footer>
+  </section>
 
-  <div class="toast" id="toast"></div>
+  <section class="band wrap" id="plus">
+    <div class="plus">
+      <div>
+        <span class="mark ltr">Molokheya+</span>
+        <h2>A nutrition plan built around you.</h2>
+        <p>The optional upgrade. Everything on this page is free to start, and <span class="ltr">Molokheya+</span> adds the personal side.</p>
+      </div>
+      <ul>
+        <li>Calorie and macro targets from your age, weight and goal</li>
+        <li>A weekly plan generated for you that adapts when targets change</li>
+        <li>Allergy and dietary filters, set once</li>
+        <li>Swap any meal you do not want with one tap</li>
+      </ul>
+    </div>
+  </section>
 
-  <script type="module" src="app.js"></script>
+  <section class="wrap close">
+    <h2>Dinner has a price. Now you know it.</h2>
+    <p class="ar" lang="ar" dir="rtl">اعرف تكلفة الغداء قبل ما تنزل السوق</p>
+    <div class="badge-row"><a class="btn alt" href="https://play.google.com/store/apps/details?id=com.molokheya.app" data-cta="play-store">Get it on Google Play</a></div>
+  </section>
+</main>
 
+<footer class="foot"><div class="wrap">
+  <span>Molokheya</span>
+  <nav>
+    <a href="recipes/">Recipes</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="delete-account.html">Delete account</a>
+    <a href="mailto:support@molokheya-app.com" id="support-link">Support</a>
+  </nav>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>window.MOLOKHEYA_COPY = { copied: 'Copied ' };</script>
+<script src="assets/planner-data.js"></script>
+<script src="calc.js"></script>
+<script src="planner-text-en.js"></script>
+<script src="planner.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

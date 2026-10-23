@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="{{lang}}"{{dir_attr}}>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="en" href="https://molokheya-app.com/">
+  <link rel="alternate" hreflang="ar" href="https://molokheya-app.com/ar/">
+  <link rel="alternate" hreflang="x-default" href="https://molokheya-app.com/">
+  <link rel="icon" type="image/png" href="{{base}}assets/favicon.png">
+  <meta name="theme-color" content="#1E8449">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{og_site_name}}">
+  <meta property="og:locale" content="{{og_locale}}">
+  <meta property="og:locale:alternate" content="{{og_locale_alt}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{og_description}}">
+  <meta property="og:image" content="https://molokheya-app.com/assets/og-card.png">
+  <meta property="og:image:secure_url" content="https://molokheya-app.com/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{image_alt}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{tw_title}}">
+  <meta name="twitter:description" content="{{tw_description}}">
+  <meta name="twitter:image" content="https://molokheya-app.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="{{image_alt}}">
+
+  <!-- Google Analytics (GA4): the same property the app and the other language use. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KWGSL5C8GG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KWGSL5C8GG');
+  </script>
+
+  <!-- Structured data. No aggregateRating on purpose: there are no ratings yet. -->
+  <script type="application/ld+json">
+{{json_ld}}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{base}}home.css">{{rtl_css}}
+</head>
+<body>
+
+<div class="awning" aria-hidden="true"></div>
+
+<header class="wrap nav" id="nav">
+  <a href="#top" class="logo"><i aria-hidden="true">+</i> {{logo_text}}</a>
+  <ul>
+    <li><a href="#features">{{nav_features}}</a></li>
+    <li><a href="#how">{{nav_how}}</a></li>
+    <li><a href="#plus" class="ltr">Molokheya+</a></li>
+    <li><a class="pill" href="{{nav_lang_href}}" lang="{{nav_lang_code}}" hreflang="{{nav_lang_code}}">{{nav_lang_label}}</a></li>
+  </ul>
+</header>
+
+<main>
+  <section class="wrap hero" id="top">
+    <div class="signboard">{{sign_html}}</div>
+    <div>
+      <h1>{{h1_html}}</h1>
+      <p class="lede">{{lede}}</p>
+      <div class="badge-row">{{hero_badges}}</div>
+      <p class="free">{{free_line_html}}</p>
+    </div>
+    <div class="collage">
+{{stickers}}
+    </div>
+  </section>
+
+  <div class="ticker" id="features" aria-label="{{ticker_aria}}">
+    <div class="track">
+{{ticker}}
+    </div>
+  </div>
+
+  <section class="wrap profile" id="profile">
+    <div class="sec-head">
+      <span class="eyebrow">{{profile_eyebrow}}</span>
+      <h2>{{profile_h2}}</h2>
+      <p>{{profile_p}}</p>
+      <span class="mark ltr">Molokheya+</span>
+    </div>
+    <div class="pgrid">
+      <div class="idcard">
+        <div class="hd">{{card_title}} <span>{{card_example}}</span></div>
+        <form id="pform" novalidate onsubmit="return false">
+          <fieldset class="fld wide">
+            <legend>{{legend_sex}} <small>{{legend_sex_note}}</small></legend>
+            <div class="seg">
+              <input type="radio" name="sex" id="sexF" value="f" checked><label for="sexF">{{sex_f}}</label>
+              <input type="radio" name="sex" id="sexM" value="m"><label for="sexM">{{sex_m}}</label>
+            </div>
+          </fieldset>
+          <div class="fld"><label for="age">{{lbl_age}}</label><input type="number" id="age" inputmode="numeric" value="30" min="10" max="120"></div>
+          <div class="fld"><label for="height">{{lbl_height}}</label><input type="number" id="height" inputmode="decimal" value="165" min="100" max="250"></div>
+          <div class="fld"><label for="weight">{{lbl_weight}}</label><input type="number" id="weight" inputmode="decimal" value="65" min="20" max="300"></div>
+          <div class="fld wide">
+            <label for="activity">{{lbl_activity}}</label>
+            <select id="activity">
+              <option value="sedentary">{{act_sedentary}}</option>
+              <option value="light" selected>{{act_light}}</option>
+              <option value="moderate">{{act_moderate}}</option>
+              <option value="very">{{act_very}}</option>
+              <option value="extreme">{{act_extreme}}</option>
+            </select>
+          </div>
+          <fieldset class="fld wide">
+            <legend>{{legend_goal}}</legend>
+            <div class="seg">
+              <input type="radio" name="goal" id="gLose" value="lose"><label for="gLose">{{goal_lose}}</label>
+              <input type="radio" name="goal" id="gKeep" value="keep" checked><label for="gKeep">{{goal_keep}}</label>
+              <input type="radio" name="goal" id="gGain" value="gain"><label for="gGain">{{goal_gain}}</label>
+            </div>
+          </fieldset>
+          <p class="perr" id="perr" role="alert"></p>
+        </form>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="top">
+          <p>{{result_intro}}</p>
+          <div class="kcal"><span id="kcal">{{p_kcal}}</span><small>{{unit_kcal}}</small></div>
+        </div>
+        <ul class="calc">
+          <li>{{calc_rest}}<i></i><b id="rest">{{p_rest}}</b></li>
+          <li>{{calc_act}}<i></i><b id="act">{{p_act}}</b></li>
+          <li>{{calc_adj}}<i></i><b id="adj">{{p_adj}}</b></li>
+          <li>{{calc_final}}<i></i><b id="final">{{p_final}}</b></li>
+        </ul>
+        <div class="macros">
+          <div class="mac"><span>{{mac_protein}}</span><div class="bar"><i id="bP" style="width:25%;background:var(--accent-gold)"></i></div><b id="gP">{{p_gp}}</b></div>
+          <div class="mac"><span>{{mac_carbs}}</span><div class="bar"><i id="bC" style="width:45%;background:var(--cream)"></i></div><b id="gC">{{p_gc}}</b></div>
+          <div class="mac"><span>{{mac_fat}}</span><div class="bar"><i id="bF" style="width:30%;background:var(--primary-green)"></i></div><b id="gF">{{p_gf}}</b></div>
+        </div>
+        <p class="floor" id="floor" hidden></p>
+        <p class="disclaimer">{{disclaimer}}</p>
+      </div>
+    </div>
+    <div class="prefs">
+      <div class="pgroup">
+        <h3>{{pref_allergy_h3}}</h3>
+        <p>{{pref_allergy_p}}</p>
+        <div class="pchips" id="allergies" role="group" aria-label="{{pref_allergy_h3}}">{{chips_allergy}}</div>
+      </div>
+      <div class="pgroup">
+        <h3>{{pref_diet_h3}}</h3>
+        <p>{{pref_diet_p}}</p>
+        <div class="pchips" id="diets" role="group" aria-label="{{pref_diet_h3}}">{{chips_diet}}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band green" id="board">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">{{board_eyebrow}}</span>
+        <h2>{{board_h2}}</h2>
+        <p>{{board_p}}</p>
+      </div>
+      <div class="planner">
+        <div class="board" aria-live="polite">
+          <div class="board-head"><b>{{board_title}}</b><span id="count">{{b_count}}</span></div>
+          <ul class="rows" id="rows">
+{{b_rows}}
+          </ul>
+          <div class="sum">
+            <div class="lbl">{{total_label}}<b id="avg">{{b_avg}}</b></div>
+            <div class="total"><span id="total">{{b_total}}</span><small>{{currency}}</small></div>
+          </div>
+          <p class="fit" id="fit">{{b_fit}}</p>
+        </div>
+        <div class="tray-wrap">
+          <p>{{tray_p}}</p>
+          <div class="tray" id="tray" role="group" aria-label="{{tray_aria}}">
+{{tray_tiles}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wrap" id="how">
+    <div class="sec-head">
+      <span class="eyebrow">{{how_eyebrow}}</span>
+      <h2>{{how_h2}}</h2>
+    </div>
+    <div class="steps">
+{{tickets}}
+    </div>
+  </section>
+
+  <section class="band apps" id="app">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">{{app_eyebrow}}</span>
+        <h2>{{app_h2}}</h2>
+        <p>{{app_p}}</p>
+      </div>
+      <div class="phones">
+{{phones}}
+      </div>
+    </div>
+  </section>
+
+  <section class="band wrap" id="plus">
+    <div class="plus">
+      <div>
+        <span class="mark ltr">Molokheya+</span>
+        <h2>{{plus_h2}}</h2>
+        <p>{{plus_p_html}}</p>
+      </div>
+      <ul>
+        <li>{{plus_li1}}</li>
+        <li>{{plus_li2}}</li>
+        <li>{{plus_li3}}</li>
+        <li>{{plus_li4}}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap close">
+    <h2>{{close_h2}}</h2>
+    {{close_tagline_html}}
+    <div class="badge-row">{{close_badges}}</div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>{{logo_text}}</span>
+  <nav>
+    <a href="recipes/">{{foot_recipes}}</a>
+    <a href="privacy.html">{{foot_privacy}}</a>
+    <a href="terms.html">{{foot_terms}}</a>
+    <a href="delete-account.html">{{foot_delete}}</a>
+    <a href="mailto:support@molokheya-app.com" id="support-link">{{foot_support}}</a>
+  </nav>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>window.MOLOKHEYA_COPY = { copied: '{{copied}}' };</script>
+<script src="{{base}}assets/planner-data.js"></script>
+<script src="{{base}}calc.js"></script>
+<script src="{{base}}planner-text-{{lang}}.js"></script>
+<script src="{{base}}planner.js"></script>
+<script type="module" src="{{base}}app.js"></script>
+</body>
+</html>
