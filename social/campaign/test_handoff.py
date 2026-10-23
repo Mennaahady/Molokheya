@@ -39,9 +39,12 @@ class Fixture(unittest.TestCase):
         for rel in handoff.expected_files(self.campaign, self.root):
             rel.parent.mkdir(parents=True, exist_ok=True)
             rel.write_bytes(b"fake " + str(rel).encode())
+        for post in self.campaign.posts:
+            render.record(self.root, post, self.dishes)
 
     def approved(self):
-        handoff.approve(self.campaign, self.root)
+        review.build(self.campaign, self.root, self.dishes)
+        handoff.approve(self.campaign, self.root, self.dishes)
 
     def write(self, **kw):
         return handoff.write(self.campaign, self.root, self.dest, self.dishes, **kw)
@@ -65,27 +68,116 @@ class Digest(Fixture):
 class Approval(Fixture):
     def test_approve_refuses_without_a_launch_date(self):
         with self.assertRaises(plan.LaunchDateMissing):
-            handoff.approve(self.undated, self.root)
+            handoff.approve(self.undated, self.root, self.dishes)
 
     def test_approve_records_the_launch_date_digest_and_posts(self):
-        path = handoff.approve(self.campaign, self.root)
+        review.build(self.campaign, self.root, self.dishes)
+        path = handoff.approve(self.campaign, self.root, self.dishes)
         data = json.loads(path.read_text())
         self.assertEqual(data["launch"], "2026-12-01")
         self.assertEqual(data["digest"], handoff.digest(self.root))
         self.assertEqual(data["posts"], [p.id for p in self.campaign.posts])
+        self.assertEqual(data["content"], handoff.content_digest(self.campaign, self.dishes))
 
     def test_approve_refuses_when_the_rules_fail(self):
+        review.build(self.campaign, self.root, self.dishes)
         with mock.patch.object(rules, "check_all", return_value=["cd-04 en: broken"]):
             with self.assertRaises(handoff.HandoffRefused) as raised:
-                handoff.approve(self.campaign, self.root)
+                handoff.approve(self.campaign, self.root, self.dishes)
         self.assertIn("cd-04 en: broken", str(raised.exception))
         self.assertFalse((self.root / "approved.json").exists())
 
     def test_approve_refuses_when_something_was_not_rendered(self):
         (self.root / "cd-06" / "ar" / "vertical.png").unlink()
+        review.build(self.campaign, self.root, self.dishes)
         with self.assertRaises(handoff.HandoffRefused) as raised:
-            handoff.approve(self.campaign, self.root)
+            handoff.approve(self.campaign, self.root, self.dishes)
         self.assertIn("cd-06", str(raised.exception))
+
+
+class WhatWasReviewed(Fixture):
+    """Approving freezes what the review sheet showed, rendered from the copy as it is now."""
+
+    def refused(self):
+        with self.assertRaises(handoff.HandoffRefused) as raised:
+            handoff.approve(self.campaign, self.root, self.dishes)
+        return str(raised.exception)
+
+    def test_approve_refuses_before_any_review(self):
+        self.assertIn("review", self.refused())
+
+    def test_approve_refuses_when_the_render_changed_after_the_review_sheet(self):
+        review.build(self.campaign, self.root, self.dishes)
+        (self.root / "cd-07" / "en" / "feed.png").write_bytes(b"rendered again after the sheet")
+        self.assertIn("review", self.refused())
+
+    def test_approve_refuses_when_the_copy_changed_after_the_review_sheet(self):
+        review.build(self.campaign, self.root, self.dishes)
+        with mock.patch.dict(posts_copy.COPY["cd-06"]["en"], {"caption": "Edited after review. Join the waitlist."}):
+            self.assertIn("review", self.refused())
+
+    def test_approve_refuses_without_a_render_manifest(self):
+        (self.root / render.MANIFEST).unlink()
+        review.build(self.campaign, self.root, self.dishes)
+        self.assertIn("render", self.refused())
+
+    def test_approve_refuses_a_post_rendered_from_older_copy(self):
+        with mock.patch.dict(posts_copy.COPY["cd-07"]["en"], {"head": "A different\nheadline."}):
+            review.build(self.campaign, self.root, self.dishes)
+            message = self.refused()
+        self.assertIn("cd-07", message)
+        self.assertIn("render", message)
+
+    def test_a_failed_render_of_a_post_forgets_its_manifest_entry(self):
+        post = self.by_id["cd-06"]
+        self.assertIn("cd-06", render.load_manifest(self.root))
+        with mock.patch.object(render, "find_chrome", return_value="chrome"), \
+                mock.patch.object(render, "render_post", side_effect=render.RenderError("boom")):
+            with self.assertRaises(render.RenderError):
+                render.render_all(self.campaign, self.root, self.dishes, only=["cd-06"])
+        self.assertNotIn("cd-06", render.load_manifest(self.root))
+        self.assertIn("cd-05", render.load_manifest(self.root), "other posts keep theirs")
+        self.assertEqual(post.id, "cd-06")
+
+
+class Tamper(Fixture):
+    """Hand-off freezes the words and the calendar too, not only the pictures."""
+
+    def setUp(self):
+        super().setUp()
+        self.approved()
+
+    def refused(self, campaign=None, dishes=None):
+        with self.assertRaises(handoff.HandoffRefused) as raised:
+            handoff.write(campaign or self.campaign, self.root, self.dest, dishes or self.dishes)
+        self.assertFalse(self.dest.exists())
+        return str(raised.exception)
+
+    def test_offsets_swapped_after_approval(self):
+        posts = tuple(dataclasses.replace(p, offset=0, phase="launch") if p.id == "cd-01"
+                      else dataclasses.replace(p, offset=-1, phase="countdown") if p.id == "launch-00" else p
+                      for p in self.campaign.posts)
+        self.assertIn("changed", self.refused(dataclasses.replace(self.campaign, posts=posts)))
+
+    def test_dishes_shifted_after_approval(self):
+        posts = tuple(dataclasses.replace(p, dishes=tuple(reversed(p.dishes))) if p.id == "lw-01" else p for p in self.campaign.posts)
+        self.assertIn("changed", self.refused(dataclasses.replace(self.campaign, posts=posts)))
+
+    def test_a_catalog_price_change_after_approval(self):
+        pricier = {k: dataclasses.replace(v, cost=v.cost + 50) for k, v in self.dishes.items()}
+        self.assertIn("changed", self.refused(dishes=pricier))
+
+    def test_a_caption_edit_after_approval(self):
+        with mock.patch.dict(posts_copy.COPY["cd-06"]["en"], {"caption": "Edited later. Join the waitlist."}):
+            self.assertIn("changed", self.refused())
+
+    def test_the_rules_run_again_at_handoff(self):
+        with mock.patch.object(rules, "check_all", return_value=["cd-05 ar: a rule failed"]):
+            self.assertIn("a rule failed", self.refused())
+
+    def test_an_unedited_approval_still_hands_off(self):
+        handoff.write(self.campaign, self.root, self.dest, self.dishes)
+        self.assertTrue((self.dest / "instagram").exists())
 
 
 class Refusals(Fixture):
@@ -120,6 +212,18 @@ class Refusals(Fixture):
         with self.assertRaises(handoff.HandoffRefused) as raised:
             handoff.write(moved, self.root, self.dest, self.dishes)
         self.assertIn("launch date", str(raised.exception))
+
+    def test_handoff_refuses_a_destination_that_is_a_file(self):
+        self.approved()
+        self.dest.write_text("a file")
+        with self.assertRaises(handoff.HandoffRefused):
+            self.write()
+
+    def test_handoff_refuses_a_destination_inside_the_render_folder(self):
+        self.approved()
+        with self.assertRaises(handoff.HandoffRefused) as raised:
+            handoff.write(self.campaign, self.root, self.root / "handoff", self.dishes)
+        self.assertIn("inside", str(raised.exception))
 
     def test_handoff_will_not_write_into_a_folder_it_did_not_make(self):
         self.approved()
@@ -196,12 +300,48 @@ class Layout(Fixture):
                 self.assertIn("#", text)
                 self.assertNotIn("\n", text)
 
+    def test_tiktok_cut_keeps_the_ask_in_every_post_that_has_one(self):
+        for post in self.campaign.posts:
+            if post.kind == "recipe":
+                continue
+            for lang in ("en", "ar"):
+                text = (self.dest / "tiktok" / handoff.day_folder(post.offset) / lang / "caption-tiktok.txt").read_text(encoding="utf-8")
+                self.assertIn(handoff._call_sentence(post, lang), text, (post.id, lang))
+
+    def test_tiktok_cut_of_a_recipe_post_is_whole_sentences_then_tags(self):
+        for post in self.campaign.posts:
+            if post.kind != "recipe":
+                continue
+            for lang in ("en", "ar"):
+                body, tags = handoff.caption_parts(post, lang, self.dishes)
+                text = (self.dest / "tiktok" / handoff.day_folder(post.offset) / lang / "caption-tiktok.txt").read_text(encoding="utf-8").strip()
+                hook = re.split(r"(?<=[.!?؟])\s+", body.split("\n\n")[0])[0]
+                self.assertTrue(text.startswith(hook), (post.id, lang, text))
+                self.assertLessEqual(len(text), 150)
+
+    def test_tiktok_checklist_for_a_starred_post_is_the_video_alone(self):
+        text = (self.dest / "tiktok" / "day-07" / "en" / "checklist.txt").read_text(encoding="utf-8")
+        self.assertIn("video.mp4", text)
+        self.assertIn("do not mix", text.lower())
+        self.assertNotIn("1. vertical.png", text)
+
     def test_tiktok_caption_keeps_the_ask_when_it_fits(self):
         text = handoff.tiktok_caption("A week to go. Lots of detail that is long enough to crowd the limit out. Join the waitlist. Link in bio.",
                                       "#Molokheya #EgyptianFood", call="Join the waitlist.")
         self.assertIn("Join the waitlist.", text)
         self.assertLessEqual(len(text), 150)
         self.assertTrue(text.endswith("#Molokheya #EgyptianFood"))
+
+    def test_tiktok_caption_survives_empty_text_and_huge_tags(self):
+        self.assertEqual(handoff.tiktok_caption("", "#a"), "#a")
+        long_tags = " ".join("#tag%d" % n for n in range(40))
+        text = handoff.tiktok_caption("Hello there. Nice.", long_tags)
+        self.assertLessEqual(len(text), 150)
+        self.assertTrue(text.startswith("Hello there."))
+
+    def test_tiktok_caption_does_not_repeat_a_sentence(self):
+        text = handoff.tiktok_caption("Free to start. Free to start. Link in bio.", "#a")
+        self.assertEqual(text.count("Free to start."), 1)
 
     def test_tiktok_caption_never_exceeds_the_limit_on_an_awkward_input(self):
         text = handoff.tiktok_caption("x" * 400, "#a #b")
@@ -261,6 +401,20 @@ class Cli(Fixture):
 
     def test_cli_refuses_to_render_without_a_launch_date(self):
         self.assertEqual(cli.main(["--out", str(self.root), "render", "--only", "cd-07"]), 2)
+
+    def test_cli_render_runs_the_rules_first(self):
+        with mock.patch.object(rules, "check_all", return_value=["cd-04 en: broken"]):
+            self.assertEqual(cli.main(["--launch", "2026-12-01", "--out", str(self.root), "render", "--only", "cd-07"]), 2)
+
+    def test_cli_turns_a_bad_destination_into_a_refusal_not_a_traceback(self):
+        args = ["--launch", "2026-12-01", "--out", str(self.root)]
+        self.assertEqual(cli.main(args + ["review"]), 0)
+        self.assertEqual(cli.main(args + ["approve"]), 0)
+        target = Path(self.tmp.name) / "afile"
+        target.write_text("x")
+        self.assertEqual(cli.main(args + ["handoff", "--dest", str(target)]), 2)
+        (self.root / "approved.json").write_text("{}")
+        self.assertEqual(cli.main(args + ["handoff", "--dest", str(self.dest)]), 2)
 
     def test_cli_launch_override_is_checked(self):
         self.assertEqual(cli.main(["--launch", "not-a-date", "check"]), 2)

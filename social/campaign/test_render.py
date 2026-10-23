@@ -76,6 +76,19 @@ class Guards(Fixture):
             with self.assertRaises(render.RenderError):
                 render.render_post(self.by_id["cd-07"], "en", "feed", Path(tmp) / "out", self.dishes, chrome=str(script))
 
+    def test_the_page_url_is_encoded_so_a_hash_in_the_path_cannot_hide_an_error_page(self):
+        seen = {}
+
+        def fake_run(cmd, **kw):
+            seen["cmd"] = cmd
+            raise FileNotFoundError
+
+        from unittest import mock
+        with mock.patch.object(render.subprocess, "run", fake_run):
+            with self.assertRaises(FileNotFoundError):
+                render.shoot(Path("/tmp/a#b %c/x.html"), Path("/tmp/x.png"), (10, 10), "chrome")
+        self.assertEqual(seen["cmd"][-1], "file:///tmp/a%23b%20%25c/x.html")
+
     def test_names_follow_the_slide_count(self):
         self.assertEqual(render.png_names("feed", 1), ["feed.png"])
         self.assertEqual(render.png_names("vertical", 4), ["vertical-1.png", "vertical-2.png", "vertical-3.png", "vertical-4.png"])

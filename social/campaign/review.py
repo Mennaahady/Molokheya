@@ -9,6 +9,7 @@ read; it is never published.
 """
 
 import html
+import json
 from pathlib import Path
 
 import paths  # noqa: F401
@@ -78,4 +79,7 @@ def build(campaign, out_root, dishes):
             % (STYLE, launch.isoformat(), len(campaign.posts), handoff.digest(root)[:12], status, "".join(sections)))
     out = root / "review.html"
     out.write_text(page, encoding="utf-8")
+    (root / handoff.REVIEWED).write_text(
+        json.dumps({"digest": handoff.digest(root), "content": handoff.content_digest(campaign, dishes)}, indent=2) + "\n",
+        encoding="utf-8")
     return out

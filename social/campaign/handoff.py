@@ -32,6 +32,8 @@ CHANNELS = ("instagram", "tiktok", "facebook")
 LANGS = ("en", "ar")
 TIKTOK_LIMIT = 150
 APPROVAL = "approved.json"
+REVIEWED = "reviewed.json"
+TIKTOK_TAG_BUDGET = 60
 MARKER = ".handoff"
 CHANNEL_NAMES = {"instagram": "Instagram", "tiktok": "TikTok", "facebook": "Facebook"}
 LANG_NAMES = {"en": "English", "ar": "Arabic"}
@@ -75,34 +77,80 @@ def file_problems(campaign, root):
             for path in expected_files(campaign, root) if not path.exists() or path.stat().st_size == 0]
 
 
+def content_digest(campaign, dishes):
+    """sha256 over everything a hand-off writes besides the pictures (every caption, TikTok cut and
+    checklist) and over what each post is: its id, day, kind and dishes. A caption edit, a moved
+    post, a shifted dish or a changed catalog price all change it."""
+    posts = [[p.id, p.offset, p.kind, list(p.dishes), p.video, p.slides] for p in campaign.posts]
+    blob = json.dumps({"posts": posts, "texts": text_files(campaign, dishes)}, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def render_problems(campaign, root, dishes):
+    """Posts whose files were not drawn from today's copy, or whose render never finished."""
+    manifest = render.load_manifest(root)
+    if not manifest:
+        return ["no %s in %s: render has not completed here" % (render.MANIFEST, root)]
+    out = []
+    for post in campaign.posts:
+        if post.id not in manifest:
+            out.append("%s: its render did not finish; render again" % post.id)
+        elif manifest[post.id] != render.source_hash(post, dishes):
+            out.append("%s: rendered from different copy than now; render again" % post.id)
+    return out
+
+
+def review_problems(root, dishes, campaign):
+    path = Path(root) / REVIEWED
+    if not path.exists():
+        return ["no review sheet for this render: run review first, and read it"]
+    seen = json.loads(path.read_text(encoding="utf-8"))
+    out = []
+    if seen.get("digest") != digest(root):
+        out.append("the review sheet showed digest %s but the render is now %s: run review again"
+                   % (str(seen.get("digest"))[:12], digest(root)[:12]))
+    if seen.get("content") != content_digest(campaign, dishes):
+        out.append("the captions, calendar or figures changed since the review sheet was written: run review again")
+    return out
+
+
 def approve(campaign, root, dishes=None):
     launch = plan.require_launch(campaign)
     dishes = dishes or figures.load_dishes()
-    problems = rules.check_all(campaign, dishes) + file_problems(campaign, Path(root))
+    root = Path(root)
+    problems = (rules.check_all(campaign, dishes) + file_problems(campaign, root) + render_problems(campaign, root, dishes)
+                + review_problems(root, dishes, campaign))
     if problems:
         raise HandoffRefused("not approved, %d problem(s):\n  %s" % (len(problems), "\n  ".join(problems)))
-    path = Path(root) / APPROVAL
+    path = root / APPROVAL
     path.write_text(json.dumps({"launch": launch.isoformat(), "digest": digest(root),
+                                "content": content_digest(campaign, dishes),
                                 "posts": [p.id for p in campaign.posts]}, indent=2) + "\n", encoding="utf-8")
     return path
 
 
-def check_approval(campaign, root):
+def check_approval(campaign, root, dishes):
     launch = plan.require_launch(campaign)
-    path = Path(root) / APPROVAL
+    root = Path(root)
+    path = root / APPROVAL
     if not path.exists():
         raise HandoffRefused("nothing to hand off: run approve first (no %s in %s)" % (APPROVAL, root))
     approved = json.loads(path.read_text(encoding="utf-8"))
-    if approved["launch"] != launch.isoformat():
+    if approved.get("launch") != launch.isoformat():
         raise HandoffRefused("the launch date changed from %s (approved) to %s: render and approve again"
-                             % (approved["launch"], launch.isoformat()))
-    problems = file_problems(campaign, Path(root))
+                             % (approved.get("launch"), launch.isoformat()))
+    problems = file_problems(campaign, root)
     if problems:
         raise HandoffRefused("cannot hand off:\n  %s" % "\n  ".join(problems))
     now = digest(root)
-    if now != approved["digest"]:
+    if now != approved.get("digest"):
         raise HandoffRefused("the render changed after approval (approved digest %s, now %s): review and approve again"
-                             % (approved["digest"][:12], now[:12]))
+                             % (str(approved.get("digest"))[:12], now[:12]))
+    if content_digest(campaign, dishes) != approved.get("content"):
+        raise HandoffRefused("the captions, calendar or figures changed after approval: review and approve again")
+    problems = render_problems(campaign, root, dishes) + rules.check_all(campaign, dishes)
+    if problems:
+        raise HandoffRefused("cannot hand off, %d problem(s):\n  %s" % (len(problems), "\n  ".join(problems)))
 
 
 # --------------------------------------------------------------------- captions ---
@@ -124,33 +172,54 @@ def full_caption(post, lang, dishes):
 
 
 def _call_sentence(post, lang):
-    calls = posts_copy.WAITLIST_CALL if post.phase == "countdown" else posts_copy.DOWNLOAD_CALL
-    return re.split(r"(?<=[.!?؟])\s+", calls[lang].strip())[0]
+    return re.split(r"(?<=[.!?؟])\s+", posts_copy.call_text(post, lang).strip())[0]
+
+
+def _fit_tags(tags, budget):
+    kept = []
+    for tag in tags.split():
+        if len(" ".join(kept + [tag])) > budget:
+            break
+        kept.append(tag)
+    return " ".join(kept)
 
 
 def tiktok_caption(caption, tags, call=None, limit=TIKTOK_LIMIT):
-    """The first paragraph plus the tags in at most `limit` characters. Whole sentences only: the
-    opening one, then the ask if there is room, then more in their original order."""
-    budget = limit - len(tags) - 1
-    sentences = [s for s in re.split(r"(?<=[.!?؟])\s+", caption.split("\n\n")[0].strip()) if s]
-    order = [0]
-    if call in sentences:
-        order.append(sentences.index(call))
-    order += [i for i in range(len(sentences)) if i not in order]
+    """The first paragraph plus the tags in at most `limit` characters. Whole sentences: the ask first
+    (so it survives the cut), then the opening sentence, then more in their original order. Tags are
+    trimmed to whole hashtags so they cannot crowd the words out. Repeated sentences are dropped."""
+    tags = _fit_tags(tags, TIKTOK_TAG_BUDGET)
+    budget = limit - len(tags) - 1 if tags else limit
+    sentences = []
+    for sentence in re.split(r"(?<=[.!?؟])\s+", caption.split("\n\n")[0].strip()):
+        if sentence and sentence not in sentences:
+            sentences.append(sentence)
+    ask = next((i for i, sentence in enumerate(sentences) if call and call in sentence), None)
+    order = ([ask] if ask is not None else []) + [0] + list(range(1, len(sentences)))
     chosen = []
     for i in order:
-        trial = sorted(chosen + [i])
-        if len(" ".join(sentences[j] for j in trial)) <= budget:
-            chosen = trial
+        if i < len(sentences) and i not in chosen:
+            trial = sorted(chosen + [i])
+            if len(" ".join(sentences[j] for j in trial)) <= budget:
+                chosen = trial
     if chosen:
         text = " ".join(sentences[j] for j in chosen)
+    elif sentences:
+        text = sentences[order[0]][:max(budget, 0)]
+        if len(sentences[order[0]]) > budget and " " in text:
+            text = text.rsplit(" ", 1)[0]
     else:
-        text = (sentences[0] if sentences else "")[:max(budget, 0)]
-        text = text.rsplit(" ", 1)[0] if " " in text and len(sentences[0]) > budget else text
+        text = ""
     return (text + " " + tags).strip()
 
 
 # ------------------------------------------------------------------------ files ---
+
+def attach_names(post, lang, channel):
+    """The files a channel's folder holds for this post, in posting order."""
+    names = [p.name for p in post_files(post, lang, Path("."), fmt="vertical" if channel == "tiktok" else "feed")]
+    return names + ["video.mp4"] if post.video else names
+
 
 def checklist(campaign, post, lang, channel, attach):
     date = plan.post_date(campaign, post).isoformat()
@@ -158,9 +227,15 @@ def checklist(campaign, post, lang, channel, attach):
             else "launch day" if post.offset == 0 else "day %d after launch" % post.offset)
     kinds = {"instagram": ("feed post", "Reel"), "facebook": ("feed post", "Reel"), "tiktok": ("photo post, slides in order", "video")}[channel]
     lines = ["%s, %s, %s (%s)" % (post.id, CHANNEL_NAMES[channel], LANG_NAMES[lang], post.kind),
-             "Post on: %s, %s. Pick your own time." % (date, when), "", "Attach, in this order:"]
-    for n, name in enumerate(attach, 1):
-        lines.append("  %d. %s   (%s)" % (n, name, kinds[1] if name.endswith(".mp4") else kinds[0]))
+             "Post on: %s, %s. Pick your own time." % (date, when), ""]
+    if channel == "tiktok" and post.video:
+        lines += ["Post this one as a VIDEO:", "  1. video.mp4",
+                  "The vertical still in this folder is a spare (cover or story). TikTok cannot mix a video and photos:",
+                  "do not mix them in one post."]
+    else:
+        lines.append("Attach, in this order:")
+        for n, name in enumerate(attach, 1):
+            lines.append("  %d. %s   (%s)" % (n, name, kinds[1] if name.endswith(".mp4") else kinds[0]))
     caption_file = "caption-tiktok.txt" if channel == "tiktok" else "caption.txt"
     lines += ["", "Caption: open %s, copy all of it, paste." % caption_file, ""]
     if post.phase == "countdown":
@@ -173,31 +248,50 @@ def checklist(campaign, post, lang, channel, attach):
     return "\n".join(lines)
 
 
-def _safe_destination(dest, replace):
+def text_files(campaign, dishes):
+    """{relative path: text} for every caption, TikTok cut and checklist a hand-off writes."""
+    out = {}
+    for post in campaign.posts:
+        for lang in LANGS:
+            body, tags = caption_parts(post, lang, dishes)
+            for channel in CHANNELS:
+                folder = "%s/%s/%s" % (channel, day_folder(post.offset), lang)
+                if channel == "tiktok":
+                    out[folder + "/caption-tiktok.txt"] = tiktok_caption(body, tags, call=_call_sentence(post, lang)) + "\n"
+                else:
+                    out[folder + "/caption.txt"] = body + "\n\n" + tags + "\n"
+                out[folder + "/checklist.txt"] = checklist(campaign, post, lang, channel, attach_names(post, lang, channel))
+    return out
+
+
+def _safe_destination(dest, root, replace):
     dest = Path(dest)
-    if not dest.exists():
-        return
-    if not any(dest.iterdir()):
+    if dest.is_symlink() or (dest.exists() and not dest.is_dir()):
+        raise HandoffRefused("%s is a file or a link, not a folder; choose another destination" % dest)
+    resolved, base = dest.resolve(), Path(root).resolve()
+    if resolved == base or base in resolved.parents:
+        raise HandoffRefused("%s is inside the render folder %s; its copies would change the digest. Choose a folder outside it" % (dest, root))
+    if not dest.exists() or not any(dest.iterdir()):
         return
     if not (dest / MARKER).exists():
         raise HandoffRefused("%s exists and was not made by a hand-off; choose another folder or empty it yourself" % dest)
     if not replace:
-        raise HandoffRefused("%s already holds a hand-off; pass replace to swap it" % dest)
+        raise HandoffRefused("%s already holds a hand-off; pass --replace to rebuild it" % dest)
     shutil.rmtree(dest)
 
 
 def write(campaign, root, dest, dishes, replace=False):
     """One folder per channel, day and language under `dest`. Returns the folders written."""
     root = Path(root)
-    check_approval(campaign, root)
-    _safe_destination(dest, replace)
+    check_approval(campaign, root, dishes)
+    _safe_destination(dest, root, replace)
     dest = Path(dest)
+    texts = text_files(campaign, dishes)
     dest.mkdir(parents=True, exist_ok=True)
     (dest / MARKER).write_text("made by social/campaign hand-off; safe to replace\n", encoding="utf-8")
     folders = []
     for post in campaign.posts:
         for lang in LANGS:
-            body, tags = caption_parts(post, lang, dishes)
             for channel in CHANNELS:
                 folder = dest / channel / day_folder(post.offset) / lang
                 folder.mkdir(parents=True, exist_ok=True)
@@ -206,11 +300,7 @@ def write(campaign, root, dest, dishes, replace=False):
                     files.append(root / post.id / lang / "video.mp4")
                 for path in files:
                     shutil.copy2(path, folder / path.name)
-                if channel == "tiktok":
-                    text = tiktok_caption(body, tags, call=_call_sentence(post, lang))
-                    (folder / "caption-tiktok.txt").write_text(text + "\n", encoding="utf-8")
-                else:
-                    (folder / "caption.txt").write_text(body + "\n\n" + tags + "\n", encoding="utf-8")
-                (folder / "checklist.txt").write_text(checklist(campaign, post, lang, channel, [p.name for p in files]), encoding="utf-8")
                 folders.append(folder)
+    for rel, text in texts.items():
+        (dest / rel).write_text(text, encoding="utf-8")
     return folders

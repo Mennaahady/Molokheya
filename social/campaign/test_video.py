@@ -27,7 +27,8 @@ REASON = "needs ffmpeg, ffprobe and Chrome (set CHROME) to build a video"
 class Fixture(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.campaign = plan.load_campaign()
+        import dataclasses, datetime
+        cls.campaign = dataclasses.replace(plan.load_campaign(), launch=datetime.date(2026, 12, 1))
         cls.dishes = figures.load_dishes()
         cls.by_id = {p.id: p for p in cls.campaign.posts}
 
@@ -40,6 +41,18 @@ class Guards(Fixture):
             with self.assertRaises(SystemExit) as raised:
                 render.find_ffmpeg()
             self.assertIn("ffmpeg", str(raised.exception))
+        finally:
+            os.environ["PATH"] = old
+
+    def test_a_render_with_videos_checks_for_ffmpeg_before_it_shoots_anything(self):
+        old = os.environ.get("PATH")
+        os.environ["PATH"] = "/nonexistent"
+        try:
+            with tempfile.TemporaryDirectory() as out:
+                with self.assertRaises(SystemExit) as raised:
+                    render.render_all(self.campaign, Path(out), self.dishes, only=["cd-07"], videos=True)
+                self.assertIn("ffmpeg", str(raised.exception))
+                self.assertEqual(list(Path(out).rglob("*")), [], "nothing was rendered")
         finally:
             os.environ["PATH"] = old
 

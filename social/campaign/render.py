@@ -8,6 +8,7 @@ under a temporary name and renamed only once Chrome has produced a real file, so
 never leaves a half post in the folder you are about to hand off from.
 """
 
+import hashlib
 import importlib.util
 import json
 import os
@@ -76,7 +77,7 @@ def shoot(html, png, size, chrome):
     cmd = [chrome, "--headless=new", "--hide-scrollbars", "--force-device-scale-factor=1", "--no-sandbox",
            "--disable-gpu", "--no-first-run", "--allow-file-access-from-files",
            "--window-size=%d,%d" % (width, height), "--virtual-time-budget=4000",
-           "--screenshot=%s" % png, "file://%s" % html]
+           "--screenshot=%s" % png, html.as_uri()]
     try:
         done = subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT)
     except subprocess.TimeoutExpired:
@@ -123,8 +124,53 @@ def render_post(post, lang, fmt, out_dir, dishes, chrome=None):
     return made
 
 
-def render_all(campaign, out_root, dishes, only=None):
-    """Every post, language and size. `only` is a set or list of post ids; unknown ids are an error."""
+MANIFEST = "manifest.json"
+
+
+def source_hash(post, dishes):
+    """A fingerprint of everything a post's images are drawn from: the HTML of every language, size,
+    slide and video beat. Equal now and at render time means the files on disk were drawn from today's copy."""
+    h = hashlib.sha256()
+    for lang in ("en", "ar"):
+        for fmt in templates.SIZES:
+            for slide in range(post.slides):
+                h.update(templates.build_html(post, lang, fmt, dishes, slide=slide).encode("utf-8") + b"\0")
+        if post.video:
+            for beat in (1, 2, 3):
+                h.update(templates.build_html(post, lang, "vertical", dishes, beat=beat).encode("utf-8") + b"\0")
+    return h.hexdigest()
+
+
+def load_manifest(out_root):
+    path = Path(out_root) / MANIFEST
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def _save_manifest(out_root, manifest):
+    path = Path(out_root) / MANIFEST
+    path.parent.mkdir(parents=True, exist_ok=True)
+    part = path.with_name(MANIFEST + ".part")
+    part.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    os.replace(part, path)
+
+
+def forget(out_root, post_ids):
+    """A post whose render starts is no longer known to be whole until it finishes."""
+    manifest = load_manifest(out_root)
+    if any(i in manifest for i in post_ids):
+        _save_manifest(out_root, {k: v for k, v in manifest.items() if k not in set(post_ids)})
+
+
+def record(out_root, post, dishes):
+    manifest = load_manifest(out_root)
+    manifest[post.id] = source_hash(post, dishes)
+    _save_manifest(out_root, manifest)
+
+
+def render_all(campaign, out_root, dishes, only=None, videos=False):
+    """Every post, language and size; with `videos` also the starred posts' video. `only` is a list of
+    post ids; unknown ids are an error. A post is written into manifest.json only once all of its files
+    are done, so approve can tell a finished render from an interrupted one."""
     plan.require_launch(campaign)
     posts = campaign.posts
     if only:
@@ -133,12 +179,18 @@ def render_all(campaign, out_root, dishes, only=None):
         if unknown:
             raise ValueError("unknown post id: %s" % ", ".join(sorted(unknown)))
         posts = [p for p in posts if p.id in only]
+    if videos and any(p.video for p in posts):
+        find_ffmpeg()                   # before any shot: a run that cannot finish should not start
     chrome = find_chrome()
     made = []
     for post in posts:
+        forget(out_root, [post.id])
         for lang in ("en", "ar"):
             for fmt in templates.SIZES:
                 made.extend(render_post(post, lang, fmt, out_root, dishes, chrome=chrome))
+        if videos and post.video:
+            made.extend(build_video(post, lang, out_root, dishes, chrome=chrome) for lang in ("en", "ar"))
+        record(out_root, post, dishes)
     return made
 
 
@@ -169,7 +221,7 @@ def layout_problems(html_text, size, chrome, scratch):
     try:
         done = subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--allow-file-access-from-files",
                                "--window-size=%d,%d" % (size[0], size[1] + CHROME_UI), "--virtual-time-budget=4000",
-                               "--dump-dom", "file://%s" % page.resolve()],
+                               "--dump-dom", page.resolve().as_uri()],
                               capture_output=True, text=True, timeout=TIMEOUT)
     finally:
         page.unlink(missing_ok=True)

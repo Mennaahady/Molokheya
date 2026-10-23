@@ -29,6 +29,8 @@ carousels use, so they carry no `caption` here.
 """
 
 import functools
+import json
+import os
 
 import paths  # noqa: F401
 
@@ -39,8 +41,8 @@ WAITLIST_CALL = {
     "ar": "سجل في قائمة الانتظار وخد 90 يوم Molokheya+ مجانا. اللينك في البايو.",
 }
 DOWNLOAD_CALL = {
-    "en": "Download Molokheya on the App Store and Google Play. Free to start. Link in bio.",
-    "ar": "حمل ملوخية من App Store و Google Play. ابدأ مجانا. اللينك في البايو.",
+    "en": "Download Molokheya on {stores}. Free to start. Link in bio.",
+    "ar": "حمل ملوخية من {stores}. ابدأ مجانا. اللينك في البايو.",
 }
 TAGS = {
     "en": "#Molokheya #EgyptianFood #HomeCooking #MealPlanning",
@@ -114,9 +116,9 @@ COPY = {
          "ملوخية بكرة. أكل مصري حقيقي، وقايمة تسوق واحدة، وسعر كل طبق. آخر فرصة: " + W_AR)),
     # ---- launch week -----------------------------------------------------------
     "launch-00": _post(
-        ("It's here.", "Molokheya is on the App Store and Google Play. Free to start.",
+        ("It's here.", "Molokheya is on {stores}. Free to start.",
          "Molokheya is here. Plan your week of real Egyptian meals, with one shopping list and the cost of every plate. " + D_EN),
-        ("وصلت.", "ملوخية على App Store و Google Play. ابدأ مجانا.",
+        ("وصلت.", "ملوخية على {stores}. ابدأ مجانا.",
          "ملوخية وصلت. خطط أسبوعك على أكل مصري حقيقي، مع قايمة تسوق واحدة وتكلفة كل طبق. " + D_AR)),
     "lw-01": _post(
         ("Three meals,\nthree prices.", TRIO,
@@ -249,10 +251,34 @@ def days_phrase(lang, post):
     return "يوم واحد" if n == 1 else "يومين" if n == 2 else "%d أيام" % n
 
 
-def context(post, lang, dishes):
+STORES_JSON = os.path.join(paths.ROOT, "tools", "landing_page", "stores.json")
+STORE_NAMES = {"en": {"app_store": "the App Store", "play": "Google Play", "both": "the App Store and Google Play"},
+               "ar": {"app_store": "App Store", "play": "Google Play", "both": "App Store و Google Play"}}
+
+
+def load_stores():
+    with open(STORES_JSON, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def stores_phrase(lang, stores=None):
+    """The stores a download line may name: only those with a URL in stores.json. Empty when none."""
+    stores = load_stores() if stores is None else stores
+    have = [key for key in ("app_store", "play") if stores.get(key)]
+    names = STORE_NAMES[lang]
+    return names["both"] if len(have) == 2 else names[have[0]] if have else ""
+
+
+def call_text(post, lang, stores=None):
+    """The closing ask of a post's caption, with the stores filled in."""
+    calls = WAITLIST_CALL if post.phase == "countdown" else DOWNLOAD_CALL
+    return calls[lang].format(stores=stores_phrase(lang, stores))
+
+
+def context(post, lang, dishes, stores=None):
     shown = [dishes[i] for i in post.dishes]
     ctx = _Strict(count=len(shown), total=figures.price(lang, figures.week_total(shown)),
-                  days=days_phrase(lang, post))
+                  days=days_phrase(lang, post), stores=stores_phrase(lang, stores))
     for i, d in enumerate(shown, 1):
         ctx["d%d" % i] = d.ar if lang == "ar" else d.en
         ctx["p%d" % i] = figures.price(lang, d.cost)
@@ -260,10 +286,10 @@ def context(post, lang, dishes):
     return ctx
 
 
-def render_text(post, lang, field, dishes, copy=None):
+def render_text(post, lang, field, dishes, copy=None, stores=None):
     """One field of a post's copy with every placeholder filled from the catalog."""
     raw = (copy or COPY)[post.id][lang][field]
-    ctx = context(post, lang, dishes)
+    ctx = context(post, lang, dishes, stores=stores)
     if "{kcal}" in raw:
         ctx["kcal"] = "{:,}".format(round(_landing_defaults()["target"]["final"]))
     return raw.format_map(ctx)

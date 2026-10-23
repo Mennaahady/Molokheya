@@ -13,6 +13,7 @@ every command except `check` refuses. Exit codes: 0 done, 1 problems found, 2 re
 import argparse
 import datetime as dt
 import os
+import subprocess
 import sys
 
 import paths
@@ -39,7 +40,8 @@ def parser():
     sub.add_parser("approve", help="freeze the reviewed render")
     h = sub.add_parser("handoff", help="copy the approved render into one folder per channel and day")
     h.add_argument("--dest", default=DEFAULT_DEST)
-    h.add_argument("--replace", action="store_true", help="swap a hand-off this tool made earlier")
+    h.add_argument("--replace", action="store_true",
+                   help="delete and rebuild a hand-off this tool made earlier, including anything you saved in it")
     return p
 
 
@@ -72,8 +74,10 @@ def main(argv=None):
             return 1 if problems else 0
         plan.require_launch(campaign)
         if args.command == "render":
-            made = render.render_all(campaign, args.out, dishes, only=args.only)
-            made += render.build_videos(campaign, args.out, dishes, only=args.only)
+            problems = rules.check_all(campaign, dishes)
+            if problems:
+                raise handoff.HandoffRefused("not rendering, %d rule problem(s):\n  %s" % (len(problems), "\n  ".join(problems)))
+            made = render.render_all(campaign, args.out, dishes, only=args.only, videos=True)
             print("%d files under %s" % (len(made), args.out))
         elif args.command == "review":
             print("wrote", review.build(campaign, args.out, dishes))
@@ -84,7 +88,8 @@ def main(argv=None):
             folders = handoff.write(campaign, args.out, args.dest, dishes, replace=args.replace)
             print("%d folders under %s" % (len(folders), args.dest))
         return 0
-    except (plan.LaunchDateMissing, handoff.HandoffRefused, render.RenderError, ValueError) as error:
+    except (plan.LaunchDateMissing, handoff.HandoffRefused, render.RenderError, ValueError, OSError, KeyError,
+            subprocess.SubprocessError) as error:
         print("REFUSED" if not isinstance(error, render.RenderError) else "FAILED", error, file=sys.stderr)
         return 2
     except SystemExit as error:

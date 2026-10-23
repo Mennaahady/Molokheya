@@ -42,18 +42,23 @@ def _font_cmap():
     return set.intersection(*(set(TTFont(p).getBestCmap()) for p in brand.font_paths()))
 
 
-def _caption(post, lang, dishes, copy):
+def _caption(post, lang, dishes, copy, stores=None):
     """The caption as it will be posted. Recipe posts use the carousel caption builder."""
     if post.kind == "recipe":
         meals, _ = render_cards.load()
         meal = next(m for m in meals if m["id"] == post.dishes[0])
         return captions.build(meal, lang)["caption"]
-    return posts_copy.render_text(post, lang, "caption", dishes, copy=copy)
+    return posts_copy.render_text(post, lang, "caption", dishes, copy=copy, stores=stores)
 
 
-def check_copy(campaign, dishes, copy=None):
+def check_copy(campaign, dishes, copy=None, stores=None):
     copy = copy or posts_copy.COPY
     problems = []
+    stores = posts_copy.load_stores() if stores is None else stores
+    if not any(stores.get(k) for k in ("app_store", "play")):
+        for post in campaign.posts:
+            if post.phase != "countdown":
+                problems.append("%s: no store URL is set in tools/landing_page/stores.json, so a post from launch day cannot ask for a download" % post.id)
     cmap = _font_cmap()
     for post in campaign.posts:
         for lang in LANGS:
@@ -69,10 +74,10 @@ def check_copy(campaign, dishes, copy=None):
             text = {}
             for field in FIELDS:
                 if field == "caption" and post.kind == "recipe":
-                    text[field] = _caption(post, lang, dishes, copy)
+                    text[field] = _caption(post, lang, dishes, copy, stores)
                 elif field in entry:
                     try:
-                        text[field] = posts_copy.render_text(post, lang, field, dishes, copy=copy)
+                        text[field] = posts_copy.render_text(post, lang, field, dishes, copy=copy, stores=stores)
                     except (KeyError, IndexError) as error:
                         problems.append("%s: %s has an unresolved placeholder (%s)" % (where, field, error))
             for field, value in text.items():
@@ -179,7 +184,7 @@ def check_shared(dishes, shared=None):
     return problems
 
 
-def check_all(campaign, dishes, copy=None):
+def check_all(campaign, dishes, copy=None, stores=None):
     return (plan.check_shape(campaign) + plan.check_rotation(campaign)
-            + figures.check_figures(campaign, dishes) + check_copy(campaign, dishes, copy=copy)
+            + figures.check_figures(campaign, dishes) + check_copy(campaign, dishes, copy=copy, stores=stores)
             + check_shared(dishes))

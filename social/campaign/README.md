@@ -30,13 +30,14 @@ Run from the repo root.
 | Command | What it does | What it refuses |
 |---|---|---|
 | `python social/campaign/cli.py check` | Copy, figure, rotation and shape rules. No Chrome, no date needed. Exit 1 if anything is wrong. | n/a |
-| `python social/campaign/cli.py render [--only cd-07 ...]` | Every post, language and size to PNG, then the three videos, under `social/out/campaign/<id>/<lang>/`. | No launch date, no Chrome, no ffmpeg. A failed shot leaves no half file. |
+| `python social/campaign/cli.py render [--only cd-07 ...]` | Runs the rules, then every post, language and size to PNG and the three videos, under `social/out/campaign/<id>/<lang>/`. A post is listed in `manifest.json` only when all its files are done. | No launch date, a rule failing, no Chrome, no ffmpeg (checked before the first shot). A failed shot leaves no half file. |
 | `python social/campaign/cli.py review` | Writes `social/out/campaign/review.html`: every post per channel and language with its caption and the catalog value beside each figure. Open it and read all of it. | No launch date. |
-| `python social/campaign/cli.py approve` | Freezes what you reviewed: the launch date, a digest of every image and video, the post ids, in `approved.json`. | No launch date, any rule failing, any file missing or empty. |
-| `python social/campaign/cli.py handoff [--dest DIR] [--replace]` | Copies the approved render into `social/out/handoff/` (or `--dest`). | Not approved, any file changed since approval (it names the stale digest), a changed launch date, a destination folder it did not make. |
+| `python social/campaign/cli.py approve` | Freezes what you reviewed: the launch date, a digest of every image and video, a digest of every caption, checklist and the calendar, in `approved.json`. | No launch date, any rule failing, any file missing or empty, a post rendered from older copy than now, or no review sheet for exactly this render and these captions. |
+| `python social/campaign/cli.py handoff [--dest DIR] [--replace]` | Copies the approved render into `social/out/handoff/` (or `--dest`). | Not approved; any image, caption, checklist, day, dish or catalog price changed since approval; a changed launch date; a rule failing now; a destination that is a file, inside the render folder, or a folder it did not make. |
 
-Change anything (copy, a template, the date) and you render, review and approve again. That is
-the point: what you post is what you looked at.
+Change anything (copy, a template, the date, a catalog price) and you render, review and approve
+again. That is the point: what you post is what you looked at, words and pictures both.
+`--replace` deletes and rebuilds a hand-off this tool made earlier, including anything you saved in it.
 
 ## What comes out
 
@@ -61,8 +62,9 @@ The call to action changes once:
 
 - `day-07` to `day-01`: every caption asks for the **waitlist**. The bio link on Instagram,
   TikTok and Facebook is the current page's waitlist.
-- `day+00`: the post carries the store badges (only those whose URL is set in
-  `tools/landing_page/stores.json`) and the caption names the App Store and Google Play. Change
+- `day+00`: the post carries the store badges and the caption names the stores, both only for
+  stores whose URL is set in `tools/landing_page/stores.json` (today only Google Play; the App Store
+  appears once its URL is set, and `check` fails if no store is set at all). Change
   the bio link to the **new landing page** on each platform *before* you post it. That is a
   manual step on each platform.
 - `day+01` onward: download only. The waitlist is never mentioned again.

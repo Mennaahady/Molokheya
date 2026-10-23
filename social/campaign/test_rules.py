@@ -83,6 +83,40 @@ class SharedStrings(Fixture):
         self.assertIn(figures.price("en", self.dishes[self.campaign.circle[0]].cost), text[0])
 
 
+class Stores(Fixture):
+    """The copy may only name a store that stores.json has a URL for."""
+    PLAY = {"play": "https://play.example/app", "app_store": None}
+    BOTH = {"play": "https://play.example/app", "app_store": "https://apps.example/app"}
+
+    def text(self, post_id, lang, field, stores):
+        return posts_copy.render_text(self.by_id[post_id], lang, field, self.dishes, stores=stores)
+
+    def test_only_google_play_is_named_while_the_app_store_url_is_not_set(self):
+        for post_id, field in (("launch-00", "caption"), ("launch-00", "support"), ("lw-03", "caption")):
+            for lang in ("en", "ar"):
+                text = self.text(post_id, lang, field, self.PLAY)
+                self.assertIn("Google Play", text)
+                self.assertNotIn("App Store", text, (post_id, lang, field))
+
+    def test_both_stores_are_named_once_both_are_set(self):
+        for lang in ("en", "ar"):
+            text = self.text("launch-00", lang, "caption", self.BOTH)
+            self.assertIn("App Store", text)
+            self.assertIn("Google Play", text)
+
+    def test_only_the_app_store_when_play_is_not_set(self):
+        text = self.text("lw-03", "en", "caption", {"play": None, "app_store": "https://apps.example/app"})
+        self.assertIn("App Store", text)
+        self.assertNotIn("Google Play", text)
+
+    def test_no_store_at_all_fails_the_check(self):
+        problems = rules.check_copy(self.campaign, self.dishes, stores={"play": None, "app_store": None})
+        self.assertTrue(any("stores.json" in p and "launch-00" in p for p in problems), problems[:3])
+
+    def test_the_real_stores_file_passes(self):
+        self.assertEqual(rules.check_copy(self.campaign, self.dishes), [])
+
+
 class Rules(Fixture):
     def test_every_post_has_both_languages_and_every_field(self):
         self.assertFlags(self.problems("cd-04", "ar", "support", None), "cd-04", "ar", "support")
