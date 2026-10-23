@@ -17,9 +17,19 @@ beforeAll(async () => {
 });
 
 function sign(
-  overrides: { aud?: string; iss?: string; exp?: string | number; sub?: string; key?: CryptoKey } = {},
+  overrides: {
+    aud?: string;
+    iss?: string;
+    exp?: string | number;
+    sub?: string;
+    key?: CryptoKey;
+    /** The provider Firebase stamps into every ID token. `null` leaves the claim out. */
+    provider?: string | null;
+  } = {},
 ) {
-  return new SignJWT({})
+  const provider = overrides.provider === undefined ? "password" : overrides.provider;
+  const claims = provider === null ? {} : { firebase: { sign_in_provider: provider } };
+  return new SignJWT(claims)
     .setProtectedHeader({ alg: "RS256", kid: "k1" })
     .setSubject(overrides.sub ?? "uid-123")
     .setAudience(overrides.aud ?? PROJECT)
@@ -61,5 +71,27 @@ describe("verifyFirebaseToken", () => {
 
   it("rejects garbage", async () => {
     await expect(verifyFirebaseToken("not-a-jwt", PROJECT, keySet)).rejects.toThrow();
+  });
+
+  describe("which accounts may use the assistant", () => {
+    it.each(["password", "google.com", "apple.com", "custom"])("accepts a %s account", async (provider) => {
+      await expect(verifyFirebaseToken(await sign({ provider }), PROJECT, keySet)).resolves.toEqual({
+        uid: "uid-123",
+      });
+    });
+
+    it("rejects an anonymous account, even with a valid signature", async () => {
+      await expect(
+        verifyFirebaseToken(await sign({ provider: "anonymous" }), PROJECT, keySet),
+      ).rejects.toThrow("not from a signed-in account");
+    });
+
+    it("rejects a token that names no sign-in provider, so an unexpected kind fails closed", async () => {
+      await expect(verifyFirebaseToken(await sign({ provider: null }), PROJECT, keySet)).rejects.toThrow();
+    });
+
+    it("rejects an empty provider", async () => {
+      await expect(verifyFirebaseToken(await sign({ provider: "" }), PROJECT, keySet)).rejects.toThrow();
+    });
   });
 });

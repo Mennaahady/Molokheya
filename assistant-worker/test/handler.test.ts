@@ -255,6 +255,63 @@ describe("handleRequest", () => {
     expect(await deps.usage.count("u:u1", "2026-10-15")).toBe(8);
   });
 
+  describe("the Plus pool", () => {
+    it("stops Plus requests once the Plus pool is used up, while free ones still pass", async () => {
+      const deps = makeDeps({ isPlus: async () => true });
+      for (let i = 0; i < 400; i++) await deps.usage.reserve("global:plus", "2026-10-15", 400);
+      const plusRes = await handleRequest(post({ message: "hi" }), deps);
+      expect(plusRes.status).toBe(429);
+      expect(await plusRes.json()).toMatchObject({ error: "limit_reached", scope: "global" });
+      expect(deps.calls).toHaveLength(0);
+
+      const freeDeps = makeDeps({ usage: deps.usage });
+      expect((await handleRequest(post({ message: "hi" }), freeDeps)).status).toBe(200);
+    });
+
+    it("hands back the global slot when the Plus pool refuses", async () => {
+      const deps = makeDeps({ isPlus: async () => true });
+      for (let i = 0; i < 400; i++) await deps.usage.reserve("global:plus", "2026-10-15", 400);
+      const before = await deps.usage.count("global", "2026-10-15");
+      await handleRequest(post({ message: "hi" }), deps);
+      expect(await deps.usage.count("global", "2026-10-15")).toBe(before);
+    });
+
+    it("counts a Plus request in both pools and a free one in the global pool only", async () => {
+      const plus = makeDeps({ isPlus: async () => true });
+      await handleRequest(post({ message: "hi" }), plus);
+      expect(await plus.usage.count("global", "2026-10-15")).toBe(1);
+      expect(await plus.usage.count("global:plus", "2026-10-15")).toBe(1);
+
+      const free = makeDeps();
+      await handleRequest(post({ message: "hi" }), free);
+      expect(await free.usage.count("global", "2026-10-15")).toBe(1);
+      expect(await free.usage.count("global:plus", "2026-10-15")).toBe(0);
+    });
+
+    it("hands back both pools when the user's own cap refuses", async () => {
+      const deps = makeDeps({ isPlus: async () => true });
+      for (let i = 0; i < 40; i++) await deps.usage.reserve("u:u1", "2026-10-15", 40);
+      const res = await handleRequest(post({ message: "hi" }), deps);
+      expect(await res.json()).toMatchObject({ error: "limit_reached", scope: "user" });
+      expect(await deps.usage.count("global", "2026-10-15")).toBe(0);
+      expect(await deps.usage.count("global:plus", "2026-10-15")).toBe(0);
+    });
+
+    it("hands back both pools and the user's slot when Claude fails", async () => {
+      const deps = makeDeps({
+        isPlus: async () => true,
+        claude: async () => {
+          throw new Error("boom");
+        },
+      });
+      const res = await handleRequest(post({ message: "hi" }), deps);
+      expect(res.status).toBe(503);
+      expect(await deps.usage.count("global", "2026-10-15")).toBe(0);
+      expect(await deps.usage.count("global:plus", "2026-10-15")).toBe(0);
+      expect(await deps.usage.count("u:u1", "2026-10-15")).toBe(0);
+    });
+  });
+
   it("does not charge the global ceiling for a request the user's own cap refused", async () => {
     const deps = makeDeps();
     for (let i = 0; i < 8; i++) await handleRequest(post({ message: "q" }), deps);

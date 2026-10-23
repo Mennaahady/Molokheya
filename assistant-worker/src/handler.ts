@@ -20,6 +20,8 @@ export interface Deps {
   now(): Date;
 }
 
+const PLUS_POOL = "global:plus";
+
 const FALLBACK: Record<Locale, string> = {
   en: "Sorry, I can't help with that one. Try asking where something is or how to use a feature.",
   ar: "آسف، مقدرش أساعد في ده. جرب تسأل عن مكان حاجة أو إزاي تستخدم ميزة.",
@@ -139,9 +141,23 @@ export async function handleRequest(req: Request, deps: Deps): Promise<Response>
     const used = await deps.usage.count(userScope, day);
     return json(429, { error: "limit_reached", scope: "global", used, limit }, cors);
   }
+  // The Plus route has its own, smaller pool (see LIMITS.plusGlobal).
+  if (plus) {
+    const plusSlot = await deps.usage.reserve(PLUS_POOL, day, LIMITS.plusGlobal);
+    if (!plusSlot.allowed) {
+      await deps.usage.release("global", day);
+      const used = await deps.usage.count(userScope, day);
+      return json(429, { error: "limit_reached", scope: "global", used, limit }, cors);
+    }
+  }
+  const releasePools = () =>
+    Promise.all([
+      deps.usage.release("global", day),
+      ...(plus ? [deps.usage.release(PLUS_POOL, day)] : []),
+    ]);
   const userSlot = await deps.usage.reserve(userScope, day, limit);
   if (!userSlot.allowed) {
-    await deps.usage.release("global", day);
+    await releasePools();
     return json(
       429,
       { error: "limit_reached", scope: "user", used: userSlot.count, limit },
@@ -162,7 +178,7 @@ export async function handleRequest(req: Request, deps: Deps): Promise<Response>
   } catch (err) {
     logFailure("claude", err);
     // A failed call costs the user nothing.
-    await Promise.all([deps.usage.release(userScope, day), deps.usage.release("global", day)]);
+    await Promise.all([deps.usage.release(userScope, day), releasePools()]);
     return json(503, { error: "unavailable" }, cors);
   }
 
