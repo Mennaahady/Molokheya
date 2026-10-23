@@ -35,7 +35,7 @@
 ## Decisions the spec left open (defaults taken; each is a one-file change)
 
 - Calculator is fully open (as mocked). A teaser would only change `landing/planner.js` and the template's profile block.
-- The "No card needed" sticker line is replaced by "upgrade is optional" / "الترقية اختيارية" until the claim is confirmed. Lives in `texts.py`.
+- The "No card needed" sticker line is replaced by "upgrade is optional" / "والاشتراك اختياري" until the claim is confirmed. Lives in `texts.py`.
 - Board total is flat gold, not the Molokheya+ sheen. Body text on the green band is `#FFFFFF`, not cream, to clear 4.5:1.
 - Hard offset shadows and the gold Play button and selected tile stay as mocked; flagged in the spec for Menna's call.
 - Support link (mailto plus copy-to-clipboard toast, from the current page) is kept in the footer.
