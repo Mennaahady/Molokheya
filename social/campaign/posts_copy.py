@@ -188,6 +188,48 @@ COPY["w4-3"] = _post(
      "الأسبوع كله على سبورة واحدة: {count} وجبات، إجماليها {total}. " + D_AR))
 
 
+# Strings drawn on posts that are not part of any one post's copy: footers, the sticker
+# tags, the example shopping list, the three steps, store badge labels. rules.check_shared
+# holds them to the same rules as COPY. No diacritics anywhere, as everything here is drawn.
+SHARED = {
+    "footer_countdown": {"en": "Join the waitlist. Link in bio.", "ar": "سجل في قائمة الانتظار. اللينك في البايو."},
+    "footer_free": {"en": "Free to start.", "ar": "ابدأ مجانا."},
+    "example": {"en": "example", "ar": "مثال"},
+    "recipe_cta": {"en": "The full method is in the app", "ar": "الطريقة كاملة في التطبيق"},
+    "badges": {"en": {"app_store": "Download on the App Store", "play": "Get it on Google Play"},
+               "ar": {"app_store": "حمل من App Store", "play": "حمل من Google Play"}},
+    # The six window stickers on the countdown's opening post. {p1} is the sticker's own dish.
+    "stickers": {
+        "en": [("{p1}", "per serving"), ("Plan all 7 days", "meal planner"), ("One shopping list", "made for you"),
+               ("عربي + English", "right to left too"), ("Free to start", "upgrade is optional"),
+               ("+ Calories and macros", "Molokheya+")],
+        "ar": [("{p1}", "للطبق"), ("خطط الأسبوع كله", "مخطط الوجبات"), ("قايمة تسوق واحدة", "بتتكتب لوحدها"),
+               ("عربي وإنجليزي", "غير اللغة في أي وقت"), ("ابدأ مجانا", "والاشتراك اختياري"),
+               ("+ سعرات وماكروز", "Molokheya+")],
+    },
+    "list_title": {"en": "Shopping list", "ar": "قايمة التسوق"},
+    "list_lines": {
+        "en": [("Rice", "1 kg"), ("Brown lentils", "500 g"), ("Onions", "1 kg"), ("Tomatoes", "2 kg")],
+        "ar": [("رز", "1 كجم"), ("عدس بني", "500 جم"), ("بصل", "1 كجم"), ("طماطم", "2 كجم")],
+    },
+    "steps": {
+        "en": [("Plan", "Pick your dinners", "Drop real Egyptian recipes into your week."),
+               ("List", "Get one shopping list", "Every ingredient, added up."),
+               ("Shop", "Know the cost first", "The price per serving, before you spend.")],
+        "ar": [("خطط", "اختار غداك", "حط وصفات مصرية حقيقية في أسبوعك."),
+               ("قايمة", "خد قايمة تسوق واحدة", "كل المكونات، متجمعة."),
+               ("اشتري", "اعرف التكلفة الأول", "سعر الطبق، قبل ما تصرف.")],
+    },
+}
+# Which `ticket` posts show the shopping list and which show the three steps.
+TICKET_VARIANT = {"cd-04": "list", "lw-04": "steps"}
+
+
+def sticker_text(lang, index, dish):
+    tag, sub = SHARED["stickers"][lang][index]
+    return tag.format(p1=figures.price(lang, dish.cost)), sub
+
+
 class _Strict(dict):
     def __missing__(self, key):
         raise KeyError("unknown placeholder {%s}" % key)

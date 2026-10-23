@@ -120,6 +120,56 @@ def _phase_problems(post, lang, where, everything, caption):
     return problems
 
 
+def _shared_strings(shared):
+    """(name, lang, text) for every string in SHARED, flattened."""
+    out = []
+    for name, by_lang in shared.items():
+        for lang, value in by_lang.items():
+            items = value.values() if isinstance(value, dict) else value if isinstance(value, list) else [value]
+            for item in items:
+                for text in (item if isinstance(item, tuple) else (item,)):
+                    out.append((name, lang, text))
+    return out
+
+
+def check_shared(dishes, shared=None):
+    """The footers, sticker tags, example list and badge labels, held to the same rules."""
+    shared = shared or posts_copy.SHARED
+    cmap = _font_cmap()
+    problems = []
+    for name, lang, text in _shared_strings(shared):
+        where = "shared %s %s" % (name, lang)
+        text = text.replace("{p1}", "21 EGP")
+        if EM_DASH in text:
+            problems.append("%s: has an em dash" % where)
+        if DIACRITICS.search(text):
+            problems.append("%s: has Arabic diacritics" % where)
+        gaps = sorted({c for c in text if not c.isspace() and ord(c) not in cmap})
+        if gaps:
+            problems.append("%s: glyphs IBM Plex Sans Arabic lacks: %s" % (where, " ".join(gaps)))
+        if lang == "en":
+            for m in re.finditer(r"\bfree\b", text, re.I):
+                if text[m.start():m.start() + 13].lower() != "free to start":
+                    problems.append("%s: says \"free\"; the house rule is \"free to start\"" % where)
+        low = text.lower()
+        for claim in posts_copy.INSTALL_CLAIMS[lang]:
+            if claim in low:
+                problems.append("%s: claims there is nothing to install" % where)
+        if name != "badges" and name != "recipe_cta":
+            for word in posts_copy.STORE_WORDS[lang]:
+                if word.lower() in low and name in ("footer_countdown", "footer_free"):
+                    problems.append("%s: store or download word %r" % (where, word))
+        if name == "footer_countdown":
+            if not any(w in low for w in posts_copy.WAITLIST_WORDS[lang]):
+                problems.append("%s: the countdown footer must ask for the waitlist" % where)
+        elif name in ("footer_free", "stickers", "list_lines", "steps", "recipe_cta", "badges"):
+            for word in posts_copy.WAITLIST_WORDS[lang]:
+                if word in low:
+                    problems.append("%s: waitlist word %r on a post that can run from launch day" % (where, word))
+    return problems
+
+
 def check_all(campaign, dishes, copy=None):
     return (plan.check_shape(campaign) + plan.check_rotation(campaign)
-            + figures.check_figures(campaign, dishes) + check_copy(campaign, dishes, copy=copy))
+            + figures.check_figures(campaign, dishes) + check_copy(campaign, dishes, copy=copy)
+            + check_shared(dishes))

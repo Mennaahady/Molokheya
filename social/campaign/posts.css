@@ -1,0 +1,102 @@
+/* Campaign posts: what a post needs on top of landing/home.css.
+ *
+ * home.css supplies the sign, awning, stickers, price tags, board, ticket and result card, so
+ * the posts are the real look and not a copy of it. This file sizes the page, sets the type
+ * for a feed (much larger than a web page) and lays the stages out. One typeface only.
+ */
+
+html, body { margin: 0; padding: 0; }
+body { overflow: hidden; font-family: 'IBM Plex Sans Arabic', sans-serif; }
+body.f-feed { width: 1080px; height: 1350px; }
+body.f-vertical { width: 1080px; height: 1920px; }
+
+.post { height: 100%; display: flex; flex-direction: column; background: var(--surface); }
+.post .awning { flex: none; height: 96px; }
+.content { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 28px 72px 12px; }
+.stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; text-align: center; }
+.f-vertical .stage { gap: 52px; }
+
+.head { font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 700; font-size: 104px; line-height: 1.06; margin: 0; letter-spacing: -.01em; color: var(--dark); text-wrap: balance; }
+html[dir="rtl"] .head { letter-spacing: 0; line-height: 1.18; }
+.f-vertical .head { font-size: 116px; }
+.head .ltr, .head bdi { direction: ltr; unicode-bidi: isolate; }
+.support { font-size: 40px; line-height: 1.3; color: var(--lede); margin: 0; max-width: 28ch; font-weight: 500; }
+.chip { display: inline-block; background: var(--accent-gold); color: var(--ink); border: 3px solid var(--ink); border-radius: 99px; padding: 6px 26px; font-weight: 700; font-size: 34px; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.mark { font-size: 36px; padding: 6px 26px; align-self: center; }
+.dishname { font-size: 84px; font-weight: 700; margin: 0; line-height: 1.1; color: var(--dark); }
+
+/* the footer: the waitlist ask before launch, the store badges from launch day */
+.foot { flex: none; padding: 20px 72px 44px; display: flex; justify-content: center; align-items: center; }
+.ask { margin: 0; background: var(--dark); color: #FFFFFF; font-weight: 700; font-size: 38px; padding: 16px 42px; border-radius: 99px; border: 3px solid var(--ink); }
+.badges { display: flex; gap: 26px; flex-wrap: wrap; justify-content: center; }
+.badge { background: var(--primary-green); color: #FFFFFF; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); font-weight: 700; font-size: 36px; padding: 14px 34px; }
+
+/* the sign, at feed size */
+.signboard { width: 100%; box-sizing: border-box; }
+.signboard .big.latin { font-size: 190px; }
+.signboard .big.arabic { font-size: 190px; }
+.signboard .small.arabic { font-size: 60px; }
+.signboard .small.latin { font-size: 34px; }
+.collage { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 46px 28px; }
+.collage .sticker:nth-child(3n+2) { margin-top: 36px; }
+.tagp { font-size: 26px; border-radius: 14px; padding: 8px 14px 6px; bottom: -22px; }
+.tagp small { font-size: 20px; }
+.sticker .pic { border-width: 5px; border-radius: 26px; box-shadow: 8px 8px 0 var(--ink); }
+
+/* three plates, four plates, one plate */
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; width: 100%; padding: 20px 0 30px; }
+.trio .tagp { font-size: 46px; bottom: -34px; }
+.trio .tagp small { font-size: 24px; }
+.f-vertical .trio { grid-template-columns: 1fr; width: 62%; gap: 70px; }
+.quad { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 44px; width: 86%; padding: 12px 0 34px; }
+.quad .tagp { font-size: 32px; bottom: -26px; }
+.solo { width: 62%; padding: 10px 0 40px; }
+.solo .tagp { font-size: 58px; bottom: -38px; }
+.f-vertical .solo { width: 74%; }
+
+/* the board */
+.board { width: 100%; box-sizing: border-box; padding: 26px 34px 24px; }
+.board-head b { font-size: 40px; }
+.rows { min-height: 0; }
+.row { grid-template-columns: 116px 66px minmax(0, 1fr) auto auto; gap: 18px; padding-block: 11px; }
+.row .day { font-size: 28px; }
+.row img { width: 66px; height: 66px; border-radius: 16px; }
+.row .nm { font-size: 36px; }
+.row .kc { font-size: 26px; }
+.row .pr { font-size: 38px; }
+.sum .lbl { font-size: 32px; }
+.total { font-size: 58px; }
+
+/* ticket and steps */
+.ticket.single { width: 82%; }
+.ticket .top { font-size: 30px; padding: 12px 30px; }
+.ticket .lines { list-style: none; margin: 0; padding: 26px 30px 34px; display: flex; flex-direction: column; gap: 20px; font-size: 42px; font-weight: 600; text-align: start; }
+.ticket .lines li { display: flex; align-items: baseline; gap: 14px; }
+.ticket .lines i { flex: 1; border-bottom: 3px dotted #b9b09b; transform: translateY(-8px); }
+.ticket .lines b { color: var(--green-text); }
+.steps { display: flex; flex-direction: column; gap: 30px; width: 88%; }
+.steps .ticket { transform: none; text-align: start; padding-bottom: 20px; }
+.steps .ticket:nth-child(odd) { transform: rotate(-.8deg); }
+.steps .ticket:nth-child(even) { transform: rotate(.8deg); }
+.ticket h3 { font-size: 46px; padding: 14px 30px 0; margin: 0; }
+.ticket p { font-size: 32px; padding: 6px 30px 0; margin: 0; }
+
+/* the Molokheya card */
+.result { width: 100%; box-sizing: border-box; padding: 28px 34px; text-align: start; }
+.result .top p { font-size: 32px; max-width: 18ch; }
+.kcal { font-size: 92px; }
+.kcal small { font-size: 30px; }
+.calc { font-size: 32px; gap: 14px; }
+.macros { gap: 18px; }
+.mac { grid-template-columns: 210px minmax(0, 1fr) 150px; font-size: 32px; }
+.mac .bar { height: 22px; border-radius: 11px; }
+.mac .bar i { border-radius: 11px; }
+.disclaimer { font-size: 26px; }
+
+/* recipe slides */
+.ing { list-style: none; margin: 0; padding: 0; width: 92%; display: flex; flex-direction: column; gap: 18px; font-size: 40px; font-weight: 600; text-align: start; }
+.ing li { display: flex; align-items: baseline; gap: 14px; }
+.ing i { flex: 1; min-width: 20px; border-bottom: 3px dotted #b9b09b; transform: translateY(-8px); }
+.ing b { color: var(--green-text); white-space: nowrap; }
+.ing.many { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; font-size: 32px; gap: 14px 56px; }

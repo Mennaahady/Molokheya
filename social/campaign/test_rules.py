@@ -52,6 +52,31 @@ class Resolving(Fixture):
             posts_copy.render_text(self.by_id["cd-07"], "en", "head", self.dishes, copy=c)
 
 
+class SharedStrings(Fixture):
+    """Footers, sticker tags and example lists are drawn on posts too, so they obey the same rules."""
+
+    def test_real_shared_strings_pass(self):
+        self.assertEqual(rules.check_shared(self.dishes), [])
+
+    def test_shared_strings_are_checked_like_the_rest(self):
+        shared = copy.deepcopy(posts_copy.SHARED)
+        shared["footer_free"]["en"] = "It is free \u2014 really."
+        problems = rules.check_shared(self.dishes, shared=shared)
+        self.assertTrue(any("footer_free" in p and "em dash" in p for p in problems), problems)
+        self.assertTrue(any("footer_free" in p and "free" in p and "free to start" in p for p in problems), problems)
+
+    def test_the_countdown_footer_must_ask_for_the_waitlist_and_never_for_a_download(self):
+        shared = copy.deepcopy(posts_copy.SHARED)
+        shared["footer_countdown"]["ar"] = "حمل التطبيق دلوقتي."
+        problems = rules.check_shared(self.dishes, shared=shared)
+        self.assertTrue(any("footer_countdown" in p and "waitlist" in p for p in problems), problems)
+        self.assertTrue(any("footer_countdown" in p and "store" in p for p in problems), problems)
+
+    def test_sticker_prices_resolve_from_the_catalog(self):
+        text = posts_copy.sticker_text("en", 0, self.dishes[self.campaign.circle[0]])
+        self.assertIn(figures.price("en", self.dishes[self.campaign.circle[0]].cost), text[0])
+
+
 class Rules(Fixture):
     def test_every_post_has_both_languages_and_every_field(self):
         self.assertFlags(self.problems("cd-04", "ar", "support", None), "cd-04", "ar", "support")
