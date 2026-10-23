@@ -358,6 +358,8 @@ class Layout(Fixture):
         after = (self.dest / "instagram" / "day+01" / "en" / "checklist.txt").read_text(encoding="utf-8")
         self.assertIn("download", after.lower())
         self.assertNotIn("waitlist", after.lower())
+        self.assertIn("stores.json", after)
+        self.assertNotIn("stores.json", before)
 
     def test_no_clock_times_anywhere(self):
         for path in self.dest.rglob("*.txt"):

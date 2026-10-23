@@ -109,9 +109,15 @@ class Stores(Fixture):
         self.assertIn("App Store", text)
         self.assertNotIn("Google Play", text)
 
-    def test_no_store_at_all_fails_the_check(self):
-        problems = rules.check_copy(self.campaign, self.dishes, stores={"play": None, "app_store": None})
-        self.assertTrue(any("stores.json" in p and "launch-00" in p for p in problems), problems[:3])
+    def test_with_no_store_set_the_copy_names_none_and_still_passes(self):
+        none = {"play": None, "app_store": None}
+        for lang in ("en", "ar"):
+            for field in ("caption", "support"):
+                text = self.text("launch-00", lang, field, none)
+                self.assertNotIn("App Store", text)
+                self.assertNotIn("Google Play", text)
+        self.assertIn("Download Molokheya.", self.text("launch-00", "en", "caption", none))
+        self.assertEqual(rules.check_copy(self.campaign, self.dishes, stores=none), [])
 
     def test_the_real_stores_file_passes(self):
         self.assertEqual(rules.check_copy(self.campaign, self.dishes), [])
@@ -155,6 +161,12 @@ class Rules(Fixture):
     def test_launch_on_posts_have_no_waitlist_words(self):
         for lang, word in (("en", "waitlist"), ("ar", "قائمة الانتظار")):
             self.assertFlags(self.problems("lw-03", lang, "caption", "Join the " + word + ". Download"), "lw-03", lang, "waitlist")
+
+    def test_the_90_day_offer_is_for_the_waitlist_only(self):
+        for lang, offer in (("en", "Get 90 days of Molokheya+ on us."), ("ar", "خد 90 يوم Molokheya+ هدية.")):
+            self.assertFlags(self.problems("lw-03", lang, "caption", offer + " Download"), "lw-03", lang, "90")
+        self.assertEqual([p for p in self.problems("cd-05", "en", "caption", "Join the waitlist for 90 days of Molokheya+ on us.")
+                          if "90" in p], [])
 
     def test_countdown_posts_ask_for_the_waitlist(self):
         self.assertFlags(self.problems("cd-05", "en", "caption", "Plan your week."), "cd-05", "en", "waitlist")

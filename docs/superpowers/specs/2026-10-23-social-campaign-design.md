@@ -131,6 +131,8 @@ All new code lives in `social/campaign/`, separate from the current pipeline.
   the file the landing launch gate already uses.
 - No diacritics on drawn Arabic (they collide with the letters), every character
   covered by IBM Plex Sans Arabic, no em dashes, "free" only as "free to start".
+- The 90 days of Molokheya+ is a reward for joining the waitlist only: no post from launch day on mentions it.
+- Captions and footers name only stores whose URL is set in `stores.json`; with none set they say "Download Molokheya" and name no store.
 - Every post has an Arabic and an English version of every line.
 - Dish rotation: in the calendar-order list of every dish appearance, any 11
   consecutive appearances are all different dishes.

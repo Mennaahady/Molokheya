@@ -63,8 +63,10 @@ The call to action changes once:
 - `day-07` to `day-01`: every caption asks for the **waitlist**. The bio link on Instagram,
   TikTok and Facebook is the current page's waitlist.
 - `day+00`: the post carries the store badges and the caption names the stores, both only for
-  stores whose URL is set in `tools/landing_page/stores.json` (today only Google Play; the App Store
-  appears once its URL is set, and `check` fails if no store is set at all). Change
+  stores whose URL is set in `tools/landing_page/stores.json`. Both are unset until the listings are
+  live, so until then the words say "Download Molokheya" and name no store. Set a URL and the captions
+  and badges name it, and you render, review and approve again.
+- The 90 days of Molokheya+ is for the waitlist only: `check` fails any post from launch day on that mentions it. Change
   the bio link to the **new landing page** on each platform *before* you post it. That is a
   manual step on each platform.
 - `day+01` onward: download only. The waitlist is never mentioned again.

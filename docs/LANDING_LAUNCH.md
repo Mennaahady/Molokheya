@@ -12,9 +12,10 @@ edit them by hand: change `tools/landing_page/texts.py` (copy),
 ## Before you deploy
 
 1. **Both store listings are live and their links open.** Put the URLs in
-   `tools/landing_page/stores.json`. The Play URL is already there
-   (`https://play.google.com/store/apps/details?id=com.molokheya.app`);
-   `app_store` is `null` until the App Store listing is live. `web` is the web
+   `tools/landing_page/stores.json`. Both `play` and `app_store` are `null` until
+   each listing is live (Google Play had not approved production access as of
+   2026-10-23). The Play URL to put back when it is live is
+   `https://play.google.com/store/apps/details?id=com.molokheya.app`. `web` is the web
    app (`https://molokheyaapp.web.app`) shown as "Open app" in the nav; remove
    it to hide the link. A dead store link
    costs more trust than no link, so a badge is only built when its URL is set.

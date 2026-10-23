@@ -244,6 +244,9 @@ def checklist(campaign, post, lang, channel, attach):
         lines.append("Bio link: switch it to the new download page BEFORE you post this one.")
     else:
         lines.append("Bio link: the new download page.")
+    if post.phase != "countdown":
+        lines.append("Stores: the captions name only stores whose link is set in tools/landing_page/stores.json. If you")
+        lines.append("set one after approving, render, review and approve again, so the words match the badges.")
     lines.append("")
     return "\n".join(lines)
 

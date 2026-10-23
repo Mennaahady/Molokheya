@@ -55,10 +55,6 @@ def check_copy(campaign, dishes, copy=None, stores=None):
     copy = copy or posts_copy.COPY
     problems = []
     stores = posts_copy.load_stores() if stores is None else stores
-    if not any(stores.get(k) for k in ("app_store", "play")):
-        for post in campaign.posts:
-            if post.phase != "countdown":
-                problems.append("%s: no store URL is set in tools/landing_page/stores.json, so a post from launch day cannot ask for a download" % post.id)
     cmap = _font_cmap()
     for post in campaign.posts:
         for lang in LANGS:
@@ -127,9 +123,12 @@ def _phase_problems(post, lang, where, everything, caption):
         for word in posts_copy.WAITLIST_WORDS[lang]:
             if word in everything:
                 problems.append("%s: waitlist word %r from launch day on" % (where, word))
+        for word in posts_copy.OFFER_WORDS[lang]:
+            if word in everything:
+                problems.append("%s: the 90 day offer (%r) is for the waitlist only, not from launch day on" % (where, word))
         if post.phase == "launch" and post.offset == 0:
-            if not any(w in caption for w in ("app store", "google play")):
-                problems.append("%s: the launch day caption must ask to download and name a store" % where)
+            if not any(w in caption for w in ("app store", "google play", "download", "حمل")):
+                problems.append("%s: the launch day caption must ask to download" % where)
     return problems
 
 
@@ -181,6 +180,9 @@ def check_shared(dishes, shared=None):
             for word in posts_copy.WAITLIST_WORDS[lang]:
                 if word in low:
                     problems.append("%s: waitlist word %r on a post that can run from launch day" % (where, word))
+            for word in posts_copy.OFFER_WORDS[lang]:
+                if word in low:
+                    problems.append("%s: the 90 day offer is waitlist only, and this can run from launch day" % where)
     return problems
 
 

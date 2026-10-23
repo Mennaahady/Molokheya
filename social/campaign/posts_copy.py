@@ -41,8 +41,8 @@ WAITLIST_CALL = {
     "ar": "سجل في قائمة الانتظار وخد 90 يوم Molokheya+ مجانا. اللينك في البايو.",
 }
 DOWNLOAD_CALL = {
-    "en": "Download Molokheya on {stores}. Free to start. Link in bio.",
-    "ar": "حمل ملوخية من {stores}. ابدأ مجانا. اللينك في البايو.",
+    "en": "Download Molokheya{on_stores}. Free to start. Link in bio.",
+    "ar": "حمل ملوخية{on_stores}. ابدأ مجانا. اللينك في البايو.",
 }
 TAGS = {
     "en": "#Molokheya #EgyptianFood #HomeCooking #MealPlanning",
@@ -56,6 +56,8 @@ STORE_WORDS = {
            "متاح دلوقتي", "وصلت", "app store", "google play"],
 }
 WAITLIST_WORDS = {"en": ["waitlist"], "ar": ["قائمة الانتظار"]}
+# The 90 days of Molokheya+ is a reward for joining the waitlist and for nothing else: no post from launch day on may mention it.
+OFFER_WORDS = {"en": ["90 days", "90-day"], "ar": ["90 يوم"]}
 INSTALL_CLAIMS = {
     "en": ["nothing to install", "no install", "no app to install", "nothing to download"],
     "ar": ["مفيش حاجة تنزلها", "من غير ما تنزل", "من غير تحميل"],
@@ -116,9 +118,9 @@ COPY = {
          "ملوخية بكرة. أكل مصري حقيقي، وقايمة تسوق واحدة، وسعر كل طبق. آخر فرصة: " + W_AR)),
     # ---- launch week -----------------------------------------------------------
     "launch-00": _post(
-        ("It's here.", "Molokheya is on {stores}. Free to start.",
+        ("It's here.", "Molokheya is {where}. Free to start.",
          "Molokheya is here. Plan your week of real Egyptian meals, with one shopping list and the cost of every plate. " + D_EN),
-        ("وصلت.", "ملوخية على {stores}. ابدأ مجانا.",
+        ("وصلت.", "ملوخية {where}. ابدأ مجانا.",
          "ملوخية وصلت. خطط أسبوعك على أكل مصري حقيقي، مع قايمة تسوق واحدة وتكلفة كل طبق. " + D_AR)),
     "lw-01": _post(
         ("Three meals,\nthree prices.", TRIO,
@@ -269,16 +271,24 @@ def stores_phrase(lang, stores=None):
     return names["both"] if len(have) == 2 else names[have[0]] if have else ""
 
 
+def store_words(lang, stores=None):
+    """The three fillings copy uses for the stores. With none set, no store is named at all."""
+    names = stores_phrase(lang, stores)
+    if lang == "ar":
+        return {"stores": names, "on_stores": " من " + names if names else "", "where": "على " + names if names else "جاهزة"}
+    return {"stores": names, "on_stores": " on " + names if names else "", "where": "on " + names if names else "here"}
+
+
 def call_text(post, lang, stores=None):
     """The closing ask of a post's caption, with the stores filled in."""
     calls = WAITLIST_CALL if post.phase == "countdown" else DOWNLOAD_CALL
-    return calls[lang].format(stores=stores_phrase(lang, stores))
+    return calls[lang].format(**store_words(lang, stores))
 
 
 def context(post, lang, dishes, stores=None):
     shown = [dishes[i] for i in post.dishes]
     ctx = _Strict(count=len(shown), total=figures.price(lang, figures.week_total(shown)),
-                  days=days_phrase(lang, post), stores=stores_phrase(lang, stores))
+                  days=days_phrase(lang, post), **store_words(lang, stores))
     for i, d in enumerate(shown, 1):
         ctx["d%d" % i] = d.ar if lang == "ar" else d.en
         ctx["p%d" % i] = figures.price(lang, d.cost)
