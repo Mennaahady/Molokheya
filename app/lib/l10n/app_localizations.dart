@@ -3697,6 +3697,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Kitchen'**
   String get addSheetKitchenLabel;
+
+  /// No description provided for @eatenTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Eaten today'**
+  String get eatenTodayTitle;
+
+  /// No description provided for @eatenTodayOfTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'{eaten} of {target}'**
+  String eatenTodayOfTarget(String eaten, String target);
+
+  /// No description provided for @eatenTodayNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged yet today.'**
+  String get eatenTodayNothing;
+
+  /// No description provided for @eatenTodayPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Some dishes have no calorie data yet, so this total is partial.'**
+  String get eatenTodayPartial;
+
+  /// No description provided for @logMealCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Log what I ate'**
+  String get logMealCta;
+
+  /// No description provided for @logMealTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a meal'**
+  String get logMealTitle;
+
+  /// No description provided for @logMealSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a dish…'**
+  String get logMealSearchHint;
+
+  /// No description provided for @logMealPortionHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'How much did you eat?'**
+  String get logMealPortionHeading;
+
+  /// No description provided for @logPortionHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'Half a serving'**
+  String get logPortionHalf;
+
+  /// No description provided for @logPortionOne.
+  ///
+  /// In en, this message translates to:
+  /// **'1 serving'**
+  String get logPortionOne;
+
+  /// No description provided for @logPortionOneAndHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'1½ servings'**
+  String get logPortionOneAndHalf;
+
+  /// No description provided for @logPortionTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'2 servings'**
+  String get logPortionTwo;
+
+  /// No description provided for @logMealCaloriesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories for the Molokheya recipe at this portion'**
+  String get logMealCaloriesLabel;
+
+  /// No description provided for @logMealServingWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'One serving is about {weight}'**
+  String logMealServingWeight(String weight);
+
+  /// No description provided for @logMealNoCalorieData.
+  ///
+  /// In en, this message translates to:
+  /// **'This dish has no calorie data yet.'**
+  String get logMealNoCalorieData;
+
+  /// No description provided for @logMealConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Log it'**
+  String get logMealConfirm;
+
+  /// No description provided for @logMealLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged.'**
+  String get logMealLogged;
+
+  /// No description provided for @logMealPickDishFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a dish to log.'**
+  String get logMealPickDishFirst;
+
+  /// No description provided for @logMealCameraCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph the plate'**
+  String get logMealCameraCta;
+
+  /// No description provided for @logMealRecognizing.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking at your plate…'**
+  String get logMealRecognizing;
+
+  /// No description provided for @logMealLooksLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks like one of these'**
+  String get logMealLooksLike;
+
+  /// No description provided for @logMealRecognizeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t tell what this is. Search for it by name instead.'**
+  String get logMealRecognizeFailed;
 }
 
 class _AppLocalizationsDelegate

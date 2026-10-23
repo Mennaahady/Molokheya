@@ -23,27 +23,40 @@ class CookedMealEntry {
   /// entry id, which is what makes cleanup on delete possible.
   final String? photoPath;
 
+  /// How many servings of the dish the person ate, set only by the "log what
+  /// I ate" flow. A plain "I cooked this" entry has none, and none means not
+  /// counted as eaten: cooking for a family of four is not eating four
+  /// servings, and entries written before this field existed must not be
+  /// reinterpreted as intake.
+  final double? servings;
+
   const CookedMealEntry({
     required this.id,
     required this.mealId,
     required this.cookedAt,
     this.rating,
     this.photoPath,
+    this.servings,
   });
 
   bool get hasPhoto => photoPath != null;
+
+  /// True for an entry that records a portion eaten, which is what the "eaten
+  /// today" total counts.
+  bool get isEaten => servings != null;
 
   /// The object path this entry's photo must live at. The Storage and
   /// Firestore rules both enforce exactly this shape, so it is defined once
   /// here and derived everywhere else rather than assembled by each caller.
   static String photoPathFor(String uid, String entryId) => 'users/$uid/cooked/$entryId.jpg';
 
-  CookedMealEntry copyWith({int? rating, String? photoPath}) => CookedMealEntry(
+  CookedMealEntry copyWith({int? rating, String? photoPath, double? servings}) => CookedMealEntry(
         id: id,
         mealId: mealId,
         cookedAt: cookedAt,
         rating: rating ?? this.rating,
         photoPath: photoPath ?? this.photoPath,
+        servings: servings ?? this.servings,
       );
 
   factory CookedMealEntry.fromJson(String id, Map<String, dynamic> json) => CookedMealEntry(
@@ -52,6 +65,7 @@ class CookedMealEntry {
         cookedAt: DateTime.parse(json['cooked_at'] as String),
         rating: json['rating'] as int?,
         photoPath: json['photo_path'] as String?,
+        servings: (json['servings'] as num?)?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -59,6 +73,7 @@ class CookedMealEntry {
         'cooked_at': cookedAt.toIso8601String(),
         if (rating != null) 'rating': rating,
         if (photoPath != null) 'photo_path': photoPath,
+        if (servings != null) 'servings': servings,
       };
 
   static CookedMealEntry fromFirestore(

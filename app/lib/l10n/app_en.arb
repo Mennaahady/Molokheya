@@ -826,5 +826,34 @@
   "planKitchensRegeneratePrompt": "Your week was planned before this change. Plan it again with the new kitchens?",
   "planKitchensRegenerateCta": "Plan again",
   "planKitchensKeepCta": "Keep this week",
-  "addSheetKitchenLabel": "Kitchen"
+  "addSheetKitchenLabel": "Kitchen",
+
+  "eatenTodayTitle": "Eaten today",
+  "eatenTodayOfTarget": "{eaten} of {target}",
+  "@eatenTodayOfTarget": {
+    "placeholders": { "eaten": { "type": "String" }, "target": { "type": "String" } }
+  },
+  "eatenTodayNothing": "Nothing logged yet today.",
+  "eatenTodayPartial": "Some dishes have no calorie data yet, so this total is partial.",
+  "logMealCta": "Log what I ate",
+  "logMealTitle": "Log a meal",
+  "logMealSearchHint": "Search for a dish…",
+  "logMealPortionHeading": "How much did you eat?",
+  "logPortionHalf": "Half a serving",
+  "logPortionOne": "1 serving",
+  "logPortionOneAndHalf": "1½ servings",
+  "logPortionTwo": "2 servings",
+  "logMealCaloriesLabel": "Calories for the Molokheya recipe at this portion",
+  "logMealServingWeight": "One serving is about {weight}",
+  "@logMealServingWeight": {
+    "placeholders": { "weight": { "type": "String" } }
+  },
+  "logMealNoCalorieData": "This dish has no calorie data yet.",
+  "logMealConfirm": "Log it",
+  "logMealLogged": "Logged.",
+  "logMealPickDishFirst": "Pick a dish to log.",
+  "logMealCameraCta": "Photograph the plate",
+  "logMealRecognizing": "Looking at your plate…",
+  "logMealLooksLike": "Looks like one of these",
+  "logMealRecognizeFailed": "Couldn't tell what this is. Search for it by name instead."
 }

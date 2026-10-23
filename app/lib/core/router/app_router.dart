@@ -8,6 +8,7 @@ import '../../features/home/home_screen.dart';
 import '../../features/legal/privacy_policy_screen.dart';
 import '../../features/legal/terms_of_service_screen.dart';
 import '../../features/meal_detail/meal_detail_screen.dart';
+import '../../features/nutrition_hub/log_meal_screen.dart';
 import '../../features/nutrition_hub/nutrition_hub_screen.dart';
 import '../../features/nutrition_profile/nutrition_profile_screen.dart';
 import '../../features/planner/planner_screen.dart';
@@ -83,6 +84,10 @@ final GoRouter appRouter = GoRouter(
       path: '/kitchens',
       pageBuilder: (context, state) =>
           fadeSlidePage(state, const InternationalKitchensScreen()),
+    ),
+    GoRoute(
+      path: '/log-meal',
+      pageBuilder: (context, state) => fadeSlidePage(state, const LogMealScreen()),
     ),
     GoRoute(
       path: '/nutrition-profile',
