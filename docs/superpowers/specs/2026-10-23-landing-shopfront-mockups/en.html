@@ -1,0 +1,664 @@
+<title>Molokheya Shopfront</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* Layout concept: one neighbourhood shopfront. Awning, gold-framed sign, anime plates stuck on like
+   window stickers with price tags, a menu board that is the planner, then the shop's back room
+   (how it works, the app, Molokheya+). Brand tokens only: three greens, gold, surface, dark.
+   One typeface (IBM Plex Sans Arabic). Single committed light design, matching the live site. */
+:root {
+  --primary-green: #1E8449;
+  --green-text: #1C7A43;
+  --secondary-green: #2F6B3A;
+  --accent-gold: #F4C542;
+  --surface: #FBF6EF;
+  --cream: #FFF8EE;
+  --dark: #122016;
+  --muted: #5C5A4E;
+  --chip: #F3EADA;
+  --ink: #122016;
+  --flag-red: #CE1126;
+  --font: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --gold-sheen: linear-gradient(115deg, #D9A520 0%, #FBE58F 28%, #F4C542 52%, #C9951A 100%);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--surface); color: var(--dark);
+  font-family: var(--font); font-size: 16px; line-height: 1.55; font-variant-numeric: tabular-nums;
+}
+.wrap {
+  max-width: 1120px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+.btn { font-family: var(--font); font-weight: 700; font-size: 16px; line-height: 1.15; padding: 12px 20px; background: var(--primary-green); color: var(--cream); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 var(--ink); display: inline-flex; flex-direction: column; text-decoration: none; cursor: default; }
+.btn.alt { background: var(--accent-gold); color: var(--ink); }
+.btn small { font-size: 11px; font-weight: 500; opacity: .85; margin-top: 2px; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 14px; }
+.eyebrow { font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--green-text); }
+
+/* ---- awning + nav ---- */
+.awning { height: 84px; background: repeating-linear-gradient(90deg, var(--primary-green) 0 56px, var(--cream) 56px 112px);
+  -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - 28px) no-repeat, radial-gradient(circle 28px at 50% 0, #000 98%, #0000) bottom / 56px 28px repeat-x;
+          mask: linear-gradient(#000, #000) top / 100% calc(100% - 28px) no-repeat, radial-gradient(circle 28px at 50% 0, #000 98%, #0000) bottom / 56px 28px repeat-x;
+  filter: drop-shadow(0 6px 0 var(--ink)); }
+.nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 22px 0; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+.logo i { width: 34px; height: 34px; border-radius: 10px; background: var(--primary-green); border: 3px solid var(--ink); display: grid; place-items: center; color: var(--accent-gold); font-style: normal; font-size: 18px; line-height: 1; }
+.nav ul { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; margin: 0; padding: 0; font-weight: 500; font-size: 15px; }
+.nav .pill { border: 2px solid var(--ink); border-radius: 99px; padding: 2px 14px; background: var(--cream); }
+
+/* ---- hero ---- */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding-block: 40px 72px; }
+.signboard { grid-column: 1 / -1; background: var(--dark); border: 6px solid var(--accent-gold); outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 20px; padding: clamp(18px, 3vw, 32px) clamp(16px, 3vw, 32px) clamp(16px, 2.6vw, 26px); text-align: center; transform: rotate(-1.2deg); }
+.signboard .big { display: block; font-weight: 700; line-height: 1.08; color: var(--accent-gold); text-shadow: .035em .035em 0 var(--primary-green); }
+.signboard .big.latin { font-size: clamp(44px, 12vw, 156px); letter-spacing: -.02em; }
+.signboard .big.arabic { font-size: clamp(60px, 14vw, 140px); line-height: 1.1; }
+.signboard .small { display: block; margin-top: 6px; color: var(--cream); font-weight: 600; }
+.signboard .small.arabic { font-size: clamp(26px, 4vw, 48px); }
+.signboard .small.latin { font-size: clamp(16px, 2.2vw, 26px); letter-spacing: .5em; text-transform: uppercase; padding-inline-start: .5em; }
+.hero h1 { font-weight: 700; font-size: clamp(34px, 5vw, 58px); line-height: 1.06; letter-spacing: -.01em; margin: 0 0 14px; }
+.hero h1 mark { background: none; color: var(--green-text); }
+.hero .lede { max-width: 44ch; font-size: 18px; color: #36443A; margin-bottom: 26px; }
+.hero .free { margin-top: 18px; font-size: 14px; color: var(--muted); }
+
+/* The shop window: six plates, each stuck on with one thing the app does. */
+.collage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 18px; padding-bottom: 18px; min-width: 0; }
+.sticker { position: relative; margin: 0; transform: rotate(var(--r, 0deg)); }
+.sticker:nth-child(3n+2) { margin-top: 30px; }
+.sticker .pic { border: 4px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--ink); overflow: hidden; background: var(--cream); }
+.sticker img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.tagp { position: absolute; inset-inline-start: 8px; bottom: -16px; z-index: 2; max-width: calc(100% - 12px); background: var(--accent-gold); color: var(--ink); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); font-weight: 700; font-size: clamp(14px, 1.6vw, 18px); line-height: 1.15; padding: 5px 10px 4px; transform: rotate(-2deg); }
+.tagp.plus { background: var(--gold-sheen); }
+.tagp small { display: block; font-size: .68em; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; opacity: .8; }
+.sticker:hover { transform: rotate(0deg) translateY(-4px); }
+@keyframes slap { from { transform: translateY(-28px) rotate(calc(var(--r) + 10deg)) scale(1.18); } 62% { transform: translateY(2px) rotate(calc(var(--r) - 1.5deg)) scale(.98); } to { transform: rotate(var(--r)) scale(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .sticker { animation: slap .55s cubic-bezier(.2, .8, .3, 1) backwards; animation-delay: calc(var(--i) * 150ms + 250ms); transition: transform .15s ease; }
+}
+@media (max-width: 560px) {
+  .collage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sticker:nth-child(3n+2) { margin-top: 0; }
+  .sticker:nth-child(even) { margin-top: 26px; }
+}
+
+/* Rolling shop sign under the hero: everything else the app does. */
+.ticker { background: var(--dark); color: var(--accent-gold); border-block: 4px solid var(--ink); overflow: hidden; }
+.track { display: flex; width: max-content; animation: roll 42s linear infinite; }
+.track span { padding-block: 15px; font-weight: 700; font-size: 18px; white-space: nowrap; display: flex; align-items: center; }
+.track span::after { content: ""; width: 9px; height: 9px; background: var(--cream); transform: rotate(45deg); border-radius: 2px; margin-inline: 26px; }
+@keyframes roll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; padding-inline: 16px; }
+  .track .dup { display: none; }
+}
+
+/* ---- the board (planner) ---- */
+.band { padding-block: 72px; }
+.band.green { background: var(--primary-green); color: var(--cream); border-block: 4px solid var(--ink); }
+.band.green .eyebrow { color: var(--accent-gold); }
+.sec-head { max-width: 58ch; display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+.sec-head h2 { font-weight: 700; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; }
+.sec-head p { font-size: 17px; opacity: .92; }
+.planner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+.board { background: var(--dark); color: var(--cream); border: 6px solid var(--accent-gold); outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 20px; padding: 22px 22px 20px; }
+.board-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px dashed rgba(255,248,238,.35); padding-bottom: 12px; margin-bottom: 8px; }
+.board-head b { font-size: 20px; font-weight: 700; color: var(--accent-gold); }
+.board-head span { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+.rows { list-style: none; margin: 0; padding: 0; min-height: 322px; }
+.row { display: grid; grid-template-columns: 54px 38px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding-block: 7px; }
+.row .day { font-size: 14px; opacity: .75; }
+.row img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; border: 2px solid var(--cream); }
+.row .nm { display: flex; align-items: baseline; gap: 8px; min-width: 0; font-weight: 600; font-size: 17px; }
+.row .nm span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .nm i { flex: 1; min-width: 14px; border-bottom: 2px dotted rgba(255,248,238,.4); transform: translateY(-4px); }
+.row .pr { font-weight: 700; font-size: 18px; color: var(--accent-gold); }
+.empty { text-align: center; opacity: .75; padding: 120px 0; }
+.sum { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 10px; padding-top: 14px; border-top: 2px dashed rgba(255,248,238,.35); }
+.sum .lbl { font-size: 15px; opacity: .85; }
+.sum .lbl b { display: block; font-size: 13px; font-weight: 500; opacity: .8; }
+.total { background: var(--gold-sheen); color: var(--ink); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 rgba(0,0,0,.5); padding: 6px 16px 4px; font-weight: 700; font-size: 34px; line-height: 1.1; transform: rotate(-2deg); }
+.total small { font-size: 14px; font-weight: 600; margin-inline-start: 6px; }
+
+.tray-wrap p { font-size: 15px; margin-bottom: 14px; opacity: .95; }
+.tray { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px; }
+.tile { appearance: none; padding: 0; background: var(--cream); color: var(--ink); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); overflow: hidden; cursor: pointer; font-family: var(--font); text-align: start; display: flex; flex-direction: column; }
+.tile img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.tile .cap { display: flex; justify-content: space-between; gap: 6px; padding: 6px 9px 7px; font-size: 13px; font-weight: 600; line-height: 1.2; }
+.tile .cap b { font-weight: 700; }
+.tile[aria-pressed="true"] { background: var(--accent-gold); transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.tile:focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 3px; }
+.tile:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+
+/* ---- profile: the Molokheya card ---- */
+.profile { padding-block: 72px 80px; }
+.profile .sec-head .mark { align-self: flex-start; display: inline-block; background: var(--gold-sheen); color: var(--ink); font-weight: 700; font-size: 16px; padding: 2px 12px 1px; border-radius: 99px; }
+.pgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+.idcard { background: var(--cream); border: 3px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--ink); overflow: hidden; transform: rotate(-.8deg); }
+.idcard .hd { background: var(--primary-green); color: var(--cream); display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; font-weight: 700; font-size: 18px; border-bottom: 3px solid var(--ink); }
+.idcard .hd span { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-gold); }
+.idcard form { padding: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 14px; }
+.fld { display: flex; flex-direction: column; gap: 6px; min-width: 0; border: 0; padding: 0; margin: 0; }
+.fld.wide { grid-column: 1 / -1; }
+.fld > label, .fld > legend { font-weight: 600; font-size: 13px; letter-spacing: .04em; padding: 0; }
+.fld input[type="number"], .fld select { font: inherit; font-weight: 600; font-size: 17px; padding: 9px 12px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; color: var(--ink); width: 100%; min-width: 0; }
+.fld input:focus-visible, .fld select:focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 2px; }
+.fld small { font-weight: 500; font-size: 12px; color: var(--muted); }
+.seg { display: flex; gap: 10px; flex-wrap: wrap; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label { border: 3px solid var(--ink); border-radius: 99px; padding: 6px 15px; font-weight: 600; font-size: 15px; background: #fff; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+.seg input:checked + label { background: var(--accent-gold); }
+.seg input:focus-visible + label { outline: 3px solid var(--primary-green); outline-offset: 3px; }
+.perr { grid-column: 1 / -1; margin: 0; color: var(--flag-red); font-weight: 600; font-size: 14px; min-height: 1.4em; }
+
+.result { background: var(--dark); color: var(--cream); border: 6px solid var(--accent-gold); outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 20px; padding: 22px; }
+.result .top { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+.result .top p { font-size: 15px; opacity: .85; max-width: 20ch; line-height: 1.35; }
+.kcal { background: var(--gold-sheen); color: var(--ink); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 rgba(0, 0, 0, .5); padding: 6px 16px 4px; font-weight: 700; font-size: clamp(36px, 5vw, 52px); line-height: 1.05; transform: rotate(-2deg); }
+.kcal small { font-size: 15px; font-weight: 600; margin-inline-start: 6px; }
+.calc { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+.calc li { display: flex; align-items: baseline; gap: 8px; }
+.calc i { flex: 1; min-width: 12px; border-bottom: 2px dotted rgba(255, 248, 238, .4); transform: translateY(-4px); }
+.calc b { color: var(--accent-gold); font-weight: 700; }
+.macros { margin-top: 20px; padding-top: 16px; border-top: 2px dashed rgba(255, 248, 238, .35); display: flex; flex-direction: column; gap: 12px; }
+.mac { display: grid; grid-template-columns: 100px minmax(0, 1fr) 62px; gap: 12px; align-items: center; font-weight: 600; font-size: 15px; }
+.mac .bar { height: 14px; border-radius: 7px; background: rgba(255, 248, 238, .15); overflow: hidden; }
+.mac .bar i { display: block; height: 100%; border-radius: 7px; }
+.mac b { text-align: end; color: var(--accent-gold); }
+.floor { margin-top: 14px; background: var(--accent-gold); color: var(--ink); border-radius: 10px; padding: 6px 12px; font-weight: 600; font-size: 14px; }
+.disclaimer { margin-top: 14px; font-size: 13px; opacity: .75; }
+
+.prefs { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px clamp(24px, 4vw, 48px); }
+.pgroup h3 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.pgroup p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+.pchips { display: flex; flex-wrap: wrap; gap: 10px; }
+.pchip { appearance: none; font-family: var(--font); font-weight: 600; font-size: 15px; padding: 6px 14px; border: 3px solid var(--ink); border-radius: 99px; background: #fff; color: var(--ink); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; }
+.pchip[aria-pressed="true"] { background: var(--accent-gold); transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
+.pchip:focus-visible { outline: 3px solid var(--primary-green); outline-offset: 3px; }
+
+/* board additions: calories per dish, the fit line, dishes your profile rules out */
+.row .kc { font-size: 13px; opacity: .75; white-space: nowrap; }
+.fit { margin-top: 12px; font-size: 14px; opacity: .9; }
+.tile.blocked { cursor: not-allowed; box-shadow: none; transform: none; background: #d8d1c0; }
+.tile.blocked img { filter: grayscale(1); opacity: .5; }
+.tile .why { display: block; padding: 0 9px 7px; font-size: 12px; font-weight: 700; color: var(--flag-red); }
+.tile .why[hidden] { display: none; }
+
+@media (max-width: 800px) {
+  .pgrid, .prefs { grid-template-columns: minmax(0, 1fr); }
+  .idcard { transform: none; }
+  .idcard form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile { padding-block: 52px; }
+}
+
+/* ---- how it works ---- */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.ticket { background: var(--cream); border: 3px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--ink); padding: 0 0 22px; overflow: hidden; display: flex; flex-direction: column; }
+.ticket:nth-child(1) { transform: rotate(-1deg); } .ticket:nth-child(2) { transform: rotate(.8deg); } .ticket:nth-child(3) { transform: rotate(-.6deg); }
+.ticket .top { background: var(--dark); color: var(--accent-gold); font-weight: 700; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; padding: 8px 20px; display: flex; justify-content: space-between; }
+.ticket h3 { font-size: 24px; font-weight: 700; line-height: 1.15; padding: 20px 20px 0; }
+.ticket p { padding: 8px 20px 0; color: #36443A; }
+.ticket .ex { margin: 16px 20px 0; padding-top: 14px; border-top: 2px dashed #b9b09b; font-weight: 600; font-size: 15px; display: flex; flex-direction: column; gap: 6px; }
+.ex span { display: flex; justify-content: space-between; gap: 10px; }
+.ex b { color: var(--green-text); }
+
+/* ---- the app ---- */
+.phones { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px clamp(20px, 4vw, 52px); }
+.phone { width: 232px; flex: none; background: var(--dark); border: 4px solid var(--ink); border-radius: 36px; padding: 10px; box-shadow: 8px 8px 0 var(--ink); }
+.phone:nth-child(2) { transform: translateY(26px) rotate(1.5deg); } .phone:nth-child(1) { transform: rotate(-2deg); } .phone:nth-child(3) { transform: rotate(-1deg); }
+.screen { background: var(--surface); color: var(--dark); border-radius: 26px; overflow: hidden; aspect-ratio: 9 / 18.2; display: flex; flex-direction: column; }
+.screen .bar { background: var(--primary-green); color: var(--cream); font-weight: 700; font-size: 14px; padding: 16px 14px 10px; }
+.screen img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; display: block; }
+.screen .in { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+.screen h4 { margin: 0; font-size: 15px; font-weight: 700; }
+.screen .chip { align-self: flex-start; background: var(--accent-gold); font-weight: 700; padding: 1px 9px; border-radius: 99px; font-size: 12px; }
+.screen .ln { display: flex; justify-content: space-between; gap: 8px; background: #fff; border-radius: 10px; padding: 6px 9px; font-weight: 500; box-shadow: 0 6px 14px -8px rgba(30,132,73,.35); }
+.slot { text-align: center; font-size: 13px; font-weight: 600; margin-top: 14px; color: var(--muted); }
+.slot em { display: block; font-style: normal; font-size: 12px; font-weight: 500; opacity: .85; }
+
+/* ---- Molokheya+ ---- */
+.plus { background: var(--dark); color: var(--cream); border: 6px solid var(--accent-gold); outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 20px; padding: clamp(24px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 48px; align-items: center; }
+.plus .mark { display: inline-block; background: var(--gold-sheen); color: var(--ink); font-weight: 700; font-size: 20px; padding: 3px 14px 2px; border-radius: 99px; margin-bottom: 14px; }
+.plus h2 { font-weight: 700; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; margin-bottom: 12px; }
+.plus p { color: #C9D3C6; max-width: 44ch; }
+.plus ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-weight: 500; }
+.plus li { display: flex; gap: 12px; align-items: baseline; }
+.plus li::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--accent-gold); border-radius: 3px; transform: translateY(1px) rotate(45deg); }
+
+/* ---- close ---- */
+.close { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; padding-block: 80px 56px; }
+.close h2 { font-weight: 700; font-size: clamp(32px, 5vw, 56px); line-height: 1.06; max-width: 16ch; }
+.close .ar { font-weight: 600; font-size: 22px; color: var(--green-text); }
+.foot { border-top: 4px solid var(--ink); background: var(--dark); color: #C9D3C6; padding-block: 28px; font-size: 14px; }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+
+@media (max-width: 800px) {
+  .hero, .planner, .plus { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .ticket:nth-child(n) { transform: none; }
+  .collage { max-width: 640px; margin-inline: auto; width: 100%; }
+  .band { padding-block: 52px; }
+  .row { grid-template-columns: 44px 34px minmax(0, 1fr) auto auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tile, .btn { transition: transform .12s ease, box-shadow .12s ease; }
+}
+.ltr { direction: ltr; unicode-bidi: isolate; }
+@keyframes roll-rtl { to { transform: translateX(50%); } }
+[dir="rtl"] .track { animation-name: roll-rtl; }
+/* Letter-spacing and capitals pull Arabic letters apart, so they only ever apply to Latin text. */
+[dir="rtl"] .hero h1, [dir="rtl"] .eyebrow, [dir="rtl"] .board-head span, [dir="rtl"] .ticket .top,
+[dir="rtl"] .idcard .hd span, [dir="rtl"] .tagp small, [dir="rtl"] .fld > label, [dir="rtl"] .fld > legend { letter-spacing: 0; text-transform: none; }
+[dir="rtl"] .tagp small.ltr { letter-spacing: .05em; text-transform: uppercase; }
+</style>
+
+<div class="awning" aria-hidden="true"></div>
+
+<header class="wrap nav">
+  <div class="logo"><i aria-hidden="true">+</i> Molokheya</div>
+  <ul>
+    <li>Features</li><li>How it works</li><li>Molokheya+</li><li class="pill" lang="ar">عربي</li>
+  </ul>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="wrap hero">
+    <div class="signboard">
+      <span class="big latin">Molokheya</span>
+      <span class="small arabic" lang="ar">ملوخية</span>
+    </div>
+    <div>
+      <h1>Your week of dinner, <mark>sorted.</mark></h1>
+      <p class="lede">Real Egyptian recipes, planned day by day, with one shopping list and the cost of every plate. In Arabic and English.</p>
+      <div class="badge-row">
+        <span class="btn">Download on the App Store <small>badge slot</small></span>
+        <span class="btn alt">Get it on Google Play <small>badge slot</small></span>
+      </div>
+      <p class="free">Free to start. Arabic and English. Molokheya+ is the optional upgrade.</p>
+    </div>
+    <div class="collage">
+      <figure class="sticker" style="--r:-4deg;--i:0"><div class="pic"><img src="anime/koshari.jpg" alt="Koshari"></div><figcaption class="tagp">21 EGP<small>per serving</small></figcaption></figure>
+      <figure class="sticker" style="--r:3deg;--i:1"><div class="pic"><img src="anime/om_ali.jpg" alt="Om Ali"></div><figcaption class="tagp">Plan all 7 days<small>meal planner</small></figcaption></figure>
+      <figure class="sticker" style="--r:-2deg;--i:2"><div class="pic"><img src="anime/molokhia_chicken.jpg" alt="Molokhia with chicken"></div><figcaption class="tagp">One shopping list<small>made for you</small></figcaption></figure>
+      <figure class="sticker" style="--r:3.5deg;--i:3"><div class="pic"><img src="anime/fattah.jpg" alt="Fattah"></div><figcaption class="tagp">عربي + English<small>right to left too</small></figcaption></figure>
+      <figure class="sticker" style="--r:-3deg;--i:4"><div class="pic"><img src="anime/ful_medames.jpg" alt="Ful medames"></div><figcaption class="tagp">Free to start<small>no card needed</small></figcaption></figure>
+      <figure class="sticker" style="--r:2.5deg;--i:5"><div class="pic"><img src="anime/kofta_meshwiya.jpg" alt="Grilled kofta"></div><figcaption class="tagp plus">+ Calories and macros<small>Molokheya+</small></figcaption></figure>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="What Molokheya does">
+    <div class="track">
+      <span>Real Egyptian recipes</span><span>Weekly meal planner</span><span>One shopping list</span><span>Cost per serving in EGP</span><span>Save the dishes you love</span><span>Log what you cooked</span><span>Calories and macros with Molokheya+</span><span>Allergy filters</span><span>Swap any meal</span><span>Arabic and English</span>
+      <span class="dup" aria-hidden="true">Real Egyptian recipes</span><span class="dup" aria-hidden="true">Weekly meal planner</span><span class="dup" aria-hidden="true">One shopping list</span><span class="dup" aria-hidden="true">Cost per serving in EGP</span><span class="dup" aria-hidden="true">Save the dishes you love</span><span class="dup" aria-hidden="true">Log what you cooked</span><span class="dup" aria-hidden="true">Calories and macros with Molokheya+</span><span class="dup" aria-hidden="true">Allergy filters</span><span class="dup" aria-hidden="true">Swap any meal</span><span class="dup" aria-hidden="true">Arabic and English</span>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <section class="wrap profile" id="profile">
+    <div class="sec-head">
+      <span class="eyebrow">Your profile</span>
+      <h2>Tell it about you. Get your numbers.</h2>
+      <p>Set your profile once. Molokheya works out your daily calories and macros, then keeps every suggestion inside your allergies and preferences. Try it here, it runs the same formula as the app.</p>
+      <span class="mark">Molokheya+</span>
+    </div>
+    <div class="pgrid">
+      <div class="idcard">
+        <div class="hd">Your Molokheya card <span>example</span></div>
+        <form id="pform" novalidate onsubmit="return false">
+          <fieldset class="fld wide">
+            <legend>Sex <small>used only for the calorie formula</small></legend>
+            <div class="seg">
+              <input type="radio" name="sex" id="sexF" value="f" checked><label for="sexF">Female</label>
+              <input type="radio" name="sex" id="sexM" value="m"><label for="sexM">Male</label>
+            </div>
+          </fieldset>
+          <div class="fld"><label for="age">Age</label><input type="number" id="age" inputmode="numeric" value="30" min="10" max="120"></div>
+          <div class="fld"><label for="height">Height (cm)</label><input type="number" id="height" inputmode="decimal" value="165" min="100" max="250"></div>
+          <div class="fld"><label for="weight">Weight (kg)</label><input type="number" id="weight" inputmode="decimal" value="65" min="20" max="300"></div>
+          <div class="fld wide">
+            <label for="activity">How active are you?</label>
+            <select id="activity">
+              <option value="sedentary">Little or no exercise, desk job</option>
+              <option value="light" selected>Light exercise 1 to 3 days a week</option>
+              <option value="moderate">Moderate exercise 3 to 5 days a week</option>
+              <option value="very">Hard exercise 6 to 7 days a week</option>
+              <option value="extreme">Very hard training or a physical job</option>
+            </select>
+          </div>
+          <fieldset class="fld wide">
+            <legend>Your goal</legend>
+            <div class="seg">
+              <input type="radio" name="goal" id="gLose" value="lose"><label for="gLose">Lose gradually</label>
+              <input type="radio" name="goal" id="gKeep" value="keep" checked><label for="gKeep">Maintain</label>
+              <input type="radio" name="goal" id="gGain" value="gain"><label for="gGain">Gain gradually</label>
+            </div>
+          </fieldset>
+          <p class="perr" id="perr" role="alert"></p>
+        </form>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="top">
+          <p>Your daily target, worked out from your card</p>
+          <div class="kcal"><span id="kcal">0</span><small>kcal</small></div>
+        </div>
+        <ul class="calc">
+          <li>Resting calories<i></i><b id="rest">0</b></li>
+          <li>With your activity<i></i><b id="act">0</b></li>
+          <li>Goal adjustment<i></i><b id="adj">0</b></li>
+          <li>Daily target<i></i><b id="final">0</b></li>
+        </ul>
+        <div class="macros">
+          <div class="mac"><span>Protein</span><div class="bar"><i id="bP" style="width:25%;background:var(--accent-gold)"></i></div><b id="gP">0 g</b></div>
+          <div class="mac"><span>Carbs</span><div class="bar"><i id="bC" style="width:45%;background:var(--cream)"></i></div><b id="gC">0 g</b></div>
+          <div class="mac"><span>Fat</span><div class="bar"><i id="bF" style="width:30%;background:var(--primary-green)"></i></div><b id="gF">0 g</b></div>
+        </div>
+        <p class="floor" id="floor" hidden></p>
+        <p class="disclaimer">An estimate for general information, not medical advice. You can always set your own targets in the app.</p>
+      </div>
+    </div>
+    <div class="prefs">
+      <div class="pgroup">
+        <h3>Allergies and intolerances</h3>
+        <p>Dishes that contain them are ruled out in the planner below.</p>
+        <div class="pchips" id="allergies" role="group" aria-label="Allergies and intolerances"></div>
+      </div>
+      <div class="pgroup">
+        <h3>How you eat</h3>
+        <p>The app has 13 preferences. Here are four.</p>
+        <div class="pchips" id="diets" role="group" aria-label="Dietary preferences"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE BOARD -->
+  <section class="band green" id="board">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Try it here</span>
+        <h2>Build a week. Watch the total.</h2>
+        <p>Tap a dish to put it on tonight's board. The prices are the real cost per serving from the Molokheya catalog.</p>
+      </div>
+      <div class="planner">
+        <div class="board" aria-live="polite">
+          <div class="board-head"><b>This week's board</b><span id="count">0 dinners</span></div>
+          <ul class="rows" id="rows"></ul>
+          <div class="sum">
+            <div class="lbl">Total for the week<b id="avg"></b></div>
+            <div class="total"><span id="total">0</span><small>EGP</small></div>
+          </div>
+          <p class="fit" id="fit" hidden></p>
+        </div>
+        <div class="tray-wrap">
+          <p>Tap to add or remove. Up to seven dinners.</p>
+          <div class="tray" id="tray" role="group" aria-label="Dishes"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="band wrap" id="how">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From "what's for dinner" to one shopping list.</h2>
+    </div>
+    <div class="steps">
+      <article class="ticket">
+        <div class="top"><span>Step 1</span><span>Plan</span></div>
+        <h3>Pick your dinners</h3>
+        <p>Browse real Egyptian recipes and drop them into your week, day by day.</p>
+        <div class="ex"><span>Sat · Koshari <b>21 EGP</b></span><span>Sun · Ful Medames <b>8 EGP</b></span></div>
+      </article>
+      <article class="ticket">
+        <div class="top"><span>Step 2</span><span>List</span></div>
+        <h3>Get one shopping list</h3>
+        <p>Every ingredient from the week, added up and scaled to how many you are feeding.</p>
+        <div class="ex"><span>Rice <b>1 kg</b></span><span>Brown lentils <b>500 g</b></span></div>
+      </article>
+      <article class="ticket">
+        <div class="top"><span>Step 3</span><span>Shop</span></div>
+        <h3>Know the cost first</h3>
+        <p>See the price per serving and the weekly total before any money is spent.</p>
+        <div class="ex"><span>Week total <b>104 EGP</b></span><span>Average per dinner <b>20.80 EGP</b></span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- THE APP -->
+  <section class="band" style="background: var(--chip); border-block: 4px solid var(--ink);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The app</span>
+        <h2>On your phone, in Arabic or English.</h2>
+        <p>Real screenshots go in these frames on the final page. This is where the scripted walkthrough lives.</p>
+      </div>
+      <div class="phones">
+        <div>
+          <div class="phone"><div class="screen">
+            <div class="bar">This week</div>
+            <img src="anime/fattah.jpg" alt="">
+            <div class="in"><h4>Fattah</h4><span class="chip">52 EGP per serving</span>
+              <div class="ln"><span>Mon</span><span>Fattah</span></div><div class="ln"><span>Tue</span><span>Taameya</span></div></div>
+          </div></div>
+          <p class="slot">Plan<em>screenshot slot</em></p>
+        </div>
+        <div>
+          <div class="phone"><div class="screen">
+            <div class="bar">Shopping list</div>
+            <img src="anime/mahshi_wara2_enab.jpg" alt="">
+            <div class="in"><h4>Stuffed Grape Leaves</h4><span class="chip">17 EGP per serving</span>
+              <div class="ln"><span>Grape leaves</span><span>1 jar</span></div><div class="ln"><span>Rice</span><span>300 g</span></div></div>
+          </div></div>
+          <p class="slot">List<em>screenshot slot</em></p>
+        </div>
+        <div>
+          <div class="phone"><div class="screen">
+            <div class="bar">Recipe</div>
+            <img src="anime/kofta_meshwiya.jpg" alt="">
+            <div class="in"><h4>Grilled Kofta Skewers</h4><span class="chip">54 EGP per serving</span>
+              <div class="ln"><span>Minced beef</span><span>400 g</span></div><div class="ln"><span>Onion</span><span>1</span></div></div>
+          </div></div>
+          <p class="slot">Recipe<em>screenshot slot</em></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLUS -->
+  <section class="band wrap">
+    <div class="plus">
+      <div>
+        <span class="mark">Molokheya+</span>
+        <h2>A nutrition plan built around you.</h2>
+        <p>The optional upgrade. Everything on this page is free to start, and Molokheya+ adds the personal side.</p>
+      </div>
+      <ul>
+        <li>Calorie and macro targets from your age, weight and goal</li>
+        <li>A weekly plan generated for you that adapts when targets change</li>
+        <li>Allergy and dietary filters, set once</li>
+        <li>Swap any meal you do not want with one tap</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="wrap close">
+    <h2>Dinner has a price. Now you know it.</h2>
+    <p class="ar" lang="ar" dir="rtl">اعرف تكلفة الغداء قبل ما تنزل السوق</p>
+    <div class="badge-row" style="justify-content:center">
+      <span class="btn">Download on the App Store <small>badge slot</small></span>
+      <span class="btn alt">Get it on Google Play <small>badge slot</small></span>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>Molokheya</span>
+  <nav><span>Recipes</span><span>Privacy</span><span>Terms</span><span>Delete account</span><span lang="ar">عربي</span></nav>
+</div></footer>
+
+<script>
+(function () {
+  /* Dish figures come from seed/seed_data/meals.json (cost, calories, macros, allergen tags).
+     The calorie formula, activity factors, goal adjustments, safety floors and macro split
+     are copied from app/lib/core/nutrition so this demo gives the app's own answer. */
+  var T = {
+    dishes: { koshari: 'Koshari', ful_medames: 'Ful Medames', taameya: "Ta'meya", om_ali: 'Om Ali', mahshi_wara2_enab: 'Grape Leaves', molokhia_chicken: 'Molokhia + Chicken', hawawshi: 'Hawawshi', bamia_lahma: 'Okra & Beef', fattah: 'Fattah', kofta_meshwiya: 'Grilled Kofta', basbousa: 'Basbousa' },
+    days: ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+    allergies: { lactose: 'Lactose', milk: 'Milk', gluten: 'Gluten', wheat: 'Wheat', egg: 'Egg', peanuts: 'Peanuts', tree_nuts: 'Tree nuts', sesame: 'Sesame', soy: 'Soy', fish: 'Fish', shellfish: 'Shellfish' },
+    diets: { vegetarian: 'Vegetarian', vegan: 'Vegan', no_red: 'No red meat', no_poultry: 'No poultry' },
+    kcal: 'kcal', g: 'g',
+    count: function (n) { return n + (n === 1 ? ' dinner' : ' dinners'); },
+    avg: function (x) { return 'Average ' + x + ' EGP per dinner'; },
+    empty: 'The board is empty. Tap a dish.',
+    contains: function (key) { return 'Contains ' + T.allergies[key].toLowerCase(); },
+    notVegan: 'Not vegan', notVeg: 'Not vegetarian', red: 'Has red meat', poultry: 'Has poultry',
+    errAge: 'Enter an age from 10 to 120.', errH: 'Enter a height from 100 to 250 cm.', errW: 'Enter a weight from 20 to 300 kg.',
+    floor: function (n) { return 'This came out under ' + n + ' kcal, so the app raises it to that safe minimum.'; },
+    fit: function (d, a) { return 'Your dinner share is about ' + d + ' kcal (30% of your day). This week averages ' + a + ' kcal per dinner.'; }
+  };
+  var DISHES = [
+    { id: 'koshari', p: 21, k: 717, t: ['gluten', 'wheat', 'vegan', 'vegetarian'] },
+    { id: 'ful_medames', p: 8, k: 398, t: ['vegan', 'vegetarian'] },
+    { id: 'taameya', p: 17, k: 485, t: ['vegan', 'vegetarian'] },
+    { id: 'om_ali', p: 14, k: 388, t: ['gluten', 'wheat', 'lactose', 'milk', 'tree_nuts', 'vegetarian'] },
+    { id: 'mahshi_wara2_enab', p: 17, k: 476, t: ['vegan', 'vegetarian'] },
+    { id: 'molokhia_chicken', p: 44, k: 1155, t: ['lactose', 'milk', 'poultry'] },
+    { id: 'hawawshi', p: 38, k: 518, t: ['gluten', 'wheat', 'red_meat'] },
+    { id: 'bamia_lahma', p: 46, k: 392, t: ['red_meat'] },
+    { id: 'fattah', p: 52, k: 793, t: ['gluten', 'wheat', 'red_meat'] },
+    { id: 'kofta_meshwiya', p: 54, k: 436, t: ['red_meat'] },
+    { id: 'basbousa', p: 9, k: 480, t: ['gluten', 'wheat', 'lactose', 'milk', 'tree_nuts', 'vegetarian'] }
+  ];
+  var ACTIVITY = { sedentary: 1.2, light: 1.375, moderate: 1.55, very: 1.725, extreme: 1.9 };
+  var GOAL_KCAL = { lose: -400, keep: 0, gain: 300 };
+  var FLOOR = { f: 1200, m: 1500 };
+  var DINNER_SHARE = 0.30;
+  var ALLERGIES = ['lactose', 'milk', 'gluten', 'wheat', 'egg', 'peanuts', 'tree_nuts', 'sesame', 'soy', 'fish', 'shellfish'];
+  var DIETS = ['vegetarian', 'vegan', 'no_red', 'no_poultry'];
+
+  var picked = ['koshari', 'ful_medames', 'taameya', 'om_ali', 'molokhia_chicken'];
+  var allergies = {}, diets = {};
+  var target = null;
+
+  function $(id) { return document.getElementById(id); }
+  function get(id) { return DISHES.filter(function (d) { return d.id === id; })[0]; }
+  function num(n) { return Math.round(n).toLocaleString('en-US'); }
+  /* Isolate a signed number so a leading "+" cannot hop to the wrong end in right-to-left text. */
+  function ltr(s) { return '⁦' + s + '⁩'; }
+
+  /* ---- profile ---- */
+  function readProfile() {
+    var age = parseInt($('age').value, 10), h = parseFloat($('height').value), w = parseFloat($('weight').value);
+    if (!(age >= 10 && age <= 120)) return { err: T.errAge };
+    if (!(h >= 100 && h <= 250)) return { err: T.errH };
+    if (!(w >= 20 && w <= 300)) return { err: T.errW };
+    var sex = document.querySelector('input[name="sex"]:checked').value;
+    var goal = document.querySelector('input[name="goal"]:checked').value;
+    var rmr = 10 * w + 6.25 * h - 5 * age + (sex === 'm' ? 5 : -161);
+    var tdee = rmr * ACTIVITY[$('activity').value];
+    var adj = GOAL_KCAL[goal];
+    var raw = tdee + adj, floor = FLOOR[sex];
+    return { rmr: rmr, tdee: tdee, adj: adj, raw: raw, floor: floor, below: raw < floor, final: Math.max(raw, floor) };
+  }
+
+  function renderProfile() {
+    var r = readProfile();
+    $('perr').textContent = r.err || '';
+    if (r.err) { target = null; renderBoard(); return; }
+    target = r.final;
+    $('kcal').textContent = num(r.final);
+    $('rest').textContent = num(r.rmr) + ' ' + T.kcal;
+    $('act').textContent = num(r.tdee) + ' ' + T.kcal;
+    $('adj').textContent = ltr((r.adj >= 0 ? '+' : '') + r.adj) + ' ' + T.kcal;
+    $('final').textContent = num(r.final) + ' ' + T.kcal;
+    $('gP').textContent = num(r.final * 0.25 / 4) + ' ' + T.g;
+    $('gC').textContent = num(r.final * 0.45 / 4) + ' ' + T.g;
+    $('gF').textContent = num(r.final * 0.30 / 9) + ' ' + T.g;
+    var fl = $('floor');
+    fl.hidden = !r.below;
+    if (r.below) fl.textContent = T.floor(num(r.floor));
+    renderBoard();
+  }
+
+  /* ---- preferences ---- */
+  function blockReason(d) {
+    for (var i = 0; i < ALLERGIES.length; i++) {
+      var a = ALLERGIES[i];
+      if (allergies[a] && d.t.indexOf(a) > -1) return T.contains(a);
+    }
+    if (diets.vegan && d.t.indexOf('vegan') < 0) return T.notVegan;
+    if (diets.vegetarian && d.t.indexOf('vegetarian') < 0) return T.notVeg;
+    if (diets.no_red && d.t.indexOf('red_meat') > -1) return T.red;
+    if (diets.no_poultry && d.t.indexOf('poultry') > -1) return T.poultry;
+    return null;
+  }
+  function chips(host, keys, labels, store) {
+    keys.forEach(function (key) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pchip'; b.textContent = labels[key]; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        store[key] = !store[key];
+        b.setAttribute('aria-pressed', store[key] ? 'true' : 'false');
+        renderBoard();
+      });
+      host.appendChild(b);
+    });
+  }
+
+  /* ---- board ---- */
+  var rows = $('rows'), tray = $('tray');
+  function renderBoard() {
+    picked = picked.filter(function (id) { return !blockReason(get(id)); });
+    var sum = 0, kc = 0;
+    rows.innerHTML = '';
+    if (!picked.length) { var e = document.createElement('li'); e.className = 'empty'; e.textContent = T.empty; rows.appendChild(e); }
+    picked.forEach(function (id, i) {
+      var d = get(id); sum += d.p; kc += d.k;
+      var li = document.createElement('li'); li.className = 'row';
+      li.innerHTML = '<span class="day">' + T.days[i] + '</span><img src="anime/' + id + '.jpg" alt=""><span class="nm"><span>' + T.dishes[id] + '</span><i></i></span><span class="kc">' + d.k + ' ' + T.kcal + '</span><span class="pr">' + d.p + '</span>';
+      rows.appendChild(li);
+    });
+    $('total').textContent = sum;
+    $('count').textContent = T.count(picked.length);
+    $('avg').textContent = picked.length ? T.avg((sum / picked.length).toFixed(1)) : '';
+    var fit = $('fit');
+    if (target && picked.length) {
+      fit.hidden = false;
+      fit.textContent = T.fit(num(target * DINNER_SHARE), num(kc / picked.length));
+    } else fit.hidden = true;
+    Array.prototype.forEach.call(tray.children, function (b) {
+      var d = get(b.dataset.id), why = blockReason(d), w = b.querySelector('.why');
+      b.classList.toggle('blocked', !!why);
+      b.disabled = !!why;
+      w.hidden = !why; w.textContent = why || '';
+      b.setAttribute('aria-pressed', picked.indexOf(d.id) > -1 ? 'true' : 'false');
+    });
+  }
+  DISHES.forEach(function (d) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tile'; b.dataset.id = d.id;
+    b.innerHTML = '<img src="anime/' + d.id + '.jpg" alt=""><span class="cap"><span>' + T.dishes[d.id] + '</span><b>' + d.p + '</b></span><span class="why" hidden></span>';
+    b.addEventListener('click', function () {
+      var i = picked.indexOf(d.id);
+      if (i > -1) picked.splice(i, 1); else if (picked.length < 7) picked.push(d.id);
+      renderBoard();
+    });
+    tray.appendChild(b);
+  });
+
+  chips($('allergies'), ALLERGIES, T.allergies, allergies);
+  chips($('diets'), DIETS, T.diets, diets);
+  $('pform').addEventListener('input', renderProfile);
+  $('pform').addEventListener('change', renderProfile);
+  renderProfile();
+})();
+</script>
