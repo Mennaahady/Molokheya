@@ -1,7 +1,8 @@
 # Social campaign: the countdown and the first month, in the Shopfront look
 
 Status: **draft for Menna's review.** The shape was agreed in chat on 2026-10-23
-(channels, length, call to action, approach, and the three design sections).
+(channels, length, call to action, approach, the three design sections), then
+changed on her notes: all posting manual, no times, dishes rotate through all 11.
 Nothing in `social/` has been changed yet, and nothing is scheduled or posted.
 This is the written design the implementation plan will be cut from.
 
@@ -14,11 +15,11 @@ countdown, then 16 from launch day through the first month.
 
 ## Decisions
 
-1. **Channels:** Instagram, TikTok and Facebook. Instagram goes through the
-   existing approved queue (`social/publish.py`, Meta's Content Publishing API,
-   plan, review, approve, stage, publish). TikTok and Facebook are posted by hand
-   from a ready folder per post, because the repo only knows how to post to
-   Instagram.
+1. **Channels:** Instagram, TikTok and Facebook, all posted by hand for now.
+   Every post on every channel gets the same ready-to-post folder (the images or
+   video, the caption, a short checklist). There is no queue, no scheduling and no
+   posting time: Menna picks when each one goes out. The existing Instagram
+   pipeline (`social/publish.py`, `queue.json`) is not used.
 2. **Three phases.** Countdown (day -7 to -1), launch week (day 0 to +6), then
    weeks 2 to 4 at three posts a week.
 3. **Call to action changes once, on launch day.**
@@ -41,10 +42,17 @@ countdown, then 16 from launch day through the first month.
    dishes are the approved art.
 7. **Everything is date-driven.** One launch-date setting moves every date and
    every "N days to go". With no date set the tool refuses to plan, render or
-   stage anything.
-8. **Nothing posts on its own.** Instagram stops at approval and `--live`.
-   TikTok and Facebook are hand-posted. This spec never posts, schedules or
-   deploys.
+   hand anything off.
+8. **Nothing posts on its own.** All posting is manual. This spec never posts,
+   schedules or deploys.
+9. **Dishes rotate through all 11 before any comes back.** The 11 anime dishes are
+   the only dish art. Posts use them in a fixed circle: each post takes the next
+   dishes in the circle (a group post takes several), so no dish reappears until
+   the other ten have appeared. Over the whole calendar each dish shows up about
+   five times, spread several posts apart. Where a post's idea names dishes
+   (the price trio, "cheapest dinners"), the calendar names them and the rest are
+   slotted around so the rule holds; if an idea cannot satisfy the rule, the idea
+   changes, not the rule.
 
 ## The calendar
 
@@ -75,8 +83,10 @@ gets a shorter one.
 
 All new code lives in `social/campaign/`, separate from the current pipeline.
 
-- `campaign.json`: the launch date, the posting time, and every post (id, phase,
-  day offset, template, dishes, copy keys).
+- `campaign.json`: the launch date and every post (id, phase, day offset,
+  template, dishes, copy keys). The order of the dish circle is fixed here so it
+  can be read and argued with. It holds no posting times. The order of the dish circle is fixed
+  here so it can be read and argued with.
 - `copy.py`: all Arabic and English text, in two tables, with the head, caption
   and hashtag fields apart from what is drawn. Same split as `promo_copy.py`.
 - `templates/*.html` and `posts.css`: the post layouts. Posts link
@@ -89,10 +99,11 @@ All new code lives in `social/campaign/`, separate from the current pipeline.
   animation is not carried into video.
 - `review.py`: a local HTML sheet of every post per channel with its caption and
   the catalog values beside each figure, in the style of `publish.py review`.
-- `handoff.py`: after approval, stages Instagram posts into `queue.json` with
-  times computed from the launch date, and writes one folder per post for TikTok
-  and Facebook holding the images or video, the caption text and a posting
-  checklist.
+- `handoff.py`: after you approve the review sheet, writes one folder per post and
+  channel (Instagram, TikTok, Facebook) holding the images or video, the caption
+  text and a posting checklist, named by the post's date relative to launch
+  (`day-07`, `day+01`) so you can see what goes out when. It touches no API and
+  no queue.
 - Dishes, prices, calories and allergen tags come from the landing page's
   generator (`tools/landing_page/build_data.py`), so a post cannot disagree with
   the app or the site. The existing nutrition gate stays on: dishes held back by
@@ -108,12 +119,14 @@ All new code lives in `social/campaign/`, separate from the current pipeline.
 - No diacritics on drawn Arabic (they collide with the letters), every character
   covered by IBM Plex Sans Arabic, no em dashes, "free" only as "free to start".
 - Every post has an Arabic and an English version of every line.
-- With no launch date set, planning, rendering and staging all refuse.
+- Dish rotation: in the calendar-order list of every dish appearance, any 11
+  consecutive appearances are all different dishes.
+- With no launch date set, planning, rendering and the handoff all refuse.
 
 ## Behaviour details
 
-- **Times:** Instagram posts stage for 20:00 Cairo time by default (an
-  assumption), set once in `campaign.json`.
+- **Times:** none. Menna chooses when each post goes out. Folders are labelled by
+  day relative to launch, not by clock time.
 - **TikTok:** the three starred posts are videos. The other days go up as
   photo-mode posts from the vertical stills.
 - **Failure:** missing Chrome or ffmpeg stops with a message. A render never half
@@ -136,22 +149,19 @@ All new code lives in `social/campaign/`, separate from the current pipeline.
 ## Open questions
 
 1. **Launch date.** Not set. Nothing can be scheduled until it is.
-2. **Anime art covers 11 dishes.** Over a month the dishes will repeat. More art
-   uses Superdesign credits; the posts spread the 11 out until then.
-3. **Posting time** of 20:00 Cairo is a guess. Check what the account's insights
-   say once it has a few weeks of posts.
-4. **Hashtags and captions** need a native read, as the landing page copy did.
-5. **Accounts.** Instagram is `@Molokheya.eg` through the existing API setup. The
-   TikTok and Facebook accounts and who posts to them are not recorded in the
-   repo.
-6. **Facebook posting** is by hand in this version. Automating it needs a Pages
-   API setup that does not exist yet.
+2. **Anime art covers 11 dishes.** Decided: use them, rotating through all 11
+   before any returns (decision 9). More art would mean fewer repeats and uses
+   Superdesign credits; not needed to proceed.
+3. **Hashtags and captions** need a native read, as the landing page copy did.
+4. **Accounts.** Instagram is `@Molokheya.eg`. The TikTok and Facebook accounts
+   and who posts to them are not recorded in the repo.
 
 ## Not in this change
 
-Posting automation for TikTok or Facebook, paid ads, influencer or creator
-outreach, WhatsApp Status as a channel, filmed footage, and animated sticker
-video. Recipe art for the other 84 dishes.
+Posting or scheduling automation of any kind, including the existing Instagram
+API queue. Paid ads, influencer or creator outreach, WhatsApp Status as a
+channel, filmed footage, and animated sticker video. Recipe art for the other 84
+dishes.
 
 ## Depends on
 
