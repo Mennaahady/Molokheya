@@ -107,7 +107,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -251,7 +251,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -385,7 +385,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -519,7 +519,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -673,7 +673,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -837,7 +837,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -991,7 +991,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -1120,7 +1120,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -1239,7 +1239,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -1368,7 +1368,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -1480,15 +1480,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 570.2950000000002,
-      "protein_g": 19.187875000000002,
-      "carbs_g": 91.12100000000001,
-      "fat_g": 14.353874999999999,
-      "sat_fat_g": 5.156125,
-      "fiber_g": 7.966375000000001,
-      "sugar_g": 6.406125,
-      "sodium_mg": 860.75,
-      "serving_size_g": 289.25
+      "calories": 546.8950000000001,
+      "protein_g": 18.572875,
+      "carbs_g": 87.251,
+      "fat_g": 13.753874999999999,
+      "sat_fat_g": 4.946125,
+      "fiber_g": 7.748875,
+      "sugar_g": 6.151125,
+      "sodium_mg": 812.75,
+      "serving_size_g": 281.75
     },
     "tags": {
       "contains_milk": true,
@@ -1512,11 +1512,11 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
-      "egp": 26.289625
+      "egp": 25.352125
     },
     "cost_source": "computed_from_ingredients",
     "cost_status": "calculated",
@@ -1614,15 +1614,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 456.6175,
-      "protein_g": 26.722125,
-      "carbs_g": 41.31099999999999,
-      "fat_g": 20.524625,
-      "sat_fat_g": 6.818625,
-      "fiber_g": 3.715625,
-      "sugar_g": 5.240875,
-      "sodium_mg": 782.0574999999999,
-      "serving_size_g": 253.5
+      "calories": 433.2175,
+      "protein_g": 26.107124999999996,
+      "carbs_g": 37.440999999999995,
+      "fat_g": 19.924625,
+      "sat_fat_g": 6.608625,
+      "fiber_g": 3.4981250000000004,
+      "sugar_g": 4.985875,
+      "sodium_mg": 734.0574999999999,
+      "serving_size_g": 246.0
     },
     "tags": {
       "contains_milk": true,
@@ -1646,11 +1646,11 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
-      "egp": 31.197625
+      "egp": 30.260125
     },
     "cost_source": "computed_from_ingredients",
     "cost_status": "calculated",
@@ -1748,15 +1748,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 390.11999999999995,
-      "protein_g": 18.214499999999994,
-      "carbs_g": 33.657,
-      "fat_g": 20.637500000000003,
-      "sat_fat_g": 5.287000000000001,
-      "fiber_g": 3.9785,
-      "sugar_g": 7.0794999999999995,
-      "sodium_mg": 730.0799999999999,
-      "serving_size_g": 335.75
+      "calories": 374.52,
+      "protein_g": 17.804499999999994,
+      "carbs_g": 31.077,
+      "fat_g": 20.2375,
+      "sat_fat_g": 5.147,
+      "fiber_g": 3.8335000000000004,
+      "sugar_g": 6.9094999999999995,
+      "sodium_mg": 698.0799999999999,
+      "serving_size_g": 330.75
     },
     "tags": {
       "contains_milk": false,
@@ -1780,11 +1780,11 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
-      "egp": 21.198
+      "egp": 20.573
     },
     "cost_source": "computed_from_ingredients",
     "cost_status": "calculated",
@@ -1924,7 +1924,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -2046,15 +2046,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 463.74375,
-      "protein_g": 19.465,
-      "carbs_g": 51.603125,
-      "fat_g": 20.641250000000003,
-      "sat_fat_g": 6.990500000000001,
-      "fiber_g": 6.766125,
-      "sugar_g": 7.9825,
-      "sodium_mg": 854.6775,
-      "serving_size_g": 332.5
+      "calories": 440.34374999999994,
+      "protein_g": 18.85,
+      "carbs_g": 47.733124999999994,
+      "fat_g": 20.04125,
+      "sat_fat_g": 6.780500000000001,
+      "fiber_g": 6.548625,
+      "sugar_g": 7.7275,
+      "sodium_mg": 806.6775,
+      "serving_size_g": 325.0
     },
     "tags": {
       "contains_milk": true,
@@ -2078,11 +2078,11 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
-      "egp": 36.934125
+      "egp": 35.996624999999995
     },
     "cost_source": "computed_from_ingredients",
     "cost_status": "calculated",
@@ -2190,15 +2190,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 434.11875,
-      "protein_g": 25.465624999999996,
-      "carbs_g": 48.513625000000005,
-      "fat_g": 15.923125000000002,
-      "sat_fat_g": 3.922125,
-      "fiber_g": 5.3645,
-      "sugar_g": 8.729625,
-      "sodium_mg": 777.785,
-      "serving_size_g": 344.375
+      "calories": 410.71874999999994,
+      "protein_g": 24.850624999999994,
+      "carbs_g": 44.643625,
+      "fat_g": 15.323125000000001,
+      "sat_fat_g": 3.712125,
+      "fiber_g": 5.147,
+      "sugar_g": 8.474625,
+      "sodium_mg": 729.785,
+      "serving_size_g": 336.875
     },
     "tags": {
       "contains_milk": true,
@@ -2222,11 +2222,11 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
-      "egp": 33.379000000000005
+      "egp": 32.441500000000005
     },
     "cost_source": "computed_from_ingredients",
     "cost_status": "calculated",
@@ -2366,7 +2366,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -2483,15 +2483,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 277.77,
-      "protein_g": 18.705625,
-      "carbs_g": 27.31575,
-      "fat_g": 11.280375000000001,
-      "sat_fat_g": 1.994125,
-      "fiber_g": 4.221875000000001,
-      "sugar_g": 6.713875000000001,
-      "sodium_mg": 681.6925,
-      "serving_size_g": 297.25
+      "calories": 269.97,
+      "protein_g": 18.500625,
+      "carbs_g": 26.025750000000002,
+      "fat_g": 11.080375,
+      "sat_fat_g": 1.924125,
+      "fiber_g": 4.149375000000001,
+      "sugar_g": 6.628875000000001,
+      "sodium_mg": 665.6925,
+      "serving_size_g": 294.75
     },
     "tags": {
       "contains_milk": false,
@@ -2515,11 +2515,11 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
-      "egp": 28.130625
+      "egp": 27.818125
     },
     "cost_source": "computed_from_ingredients",
     "cost_status": "calculated",
@@ -2639,7 +2639,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -2764,7 +2764,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -2903,7 +2903,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -3047,7 +3047,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -3201,7 +3201,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -3350,7 +3350,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -3484,7 +3484,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -3500,7 +3500,7 @@
     "cuisine": "asian",
     "name_ar": "جونجي الفراخ (شوربة الرز)",
     "name_en": "Chicken Congee",
-    "description_ar": "عصيدة رز مريحة بالفراخ والزنجبيل، مناسبة للفطار ولما تكون تعبان.",
+    "description_ar": "عصيدة رز مريحة بالفراخ والزنجبيل، تنفع للفطار ولما تكون تعبان.",
     "description_en": "A comforting rice porridge with chicken and ginger, loved at breakfast and when you feel unwell.",
     "category": "soupStew",
     "prep_time_min": 10,
@@ -3618,7 +3618,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -3773,7 +3773,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -3917,7 +3917,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -3933,7 +3933,7 @@
     "cuisine": "asian",
     "name_ar": "سبرينج رولز بالخضار",
     "name_en": "Vegetable Spring Rolls",
-    "description_ar": "لفائف مقرمشة بالكرنب والجزر والزنجبيل في عجين رفيع.",
+    "description_ar": "لفّات مقرمشة بالكرنب والجزر والزنجبيل في عجين رفيع.",
     "description_en": "Crisp rolls of cabbage, carrot and ginger wrapped in thin pastry.",
     "category": "side",
     "prep_time_min": 30,
@@ -3989,7 +3989,7 @@
         "ingredient_id": "vegetable_oil",
         "quantity": 1.5,
         "unit": "cup",
-        "consumed_fraction": 0.1
+        "consumed_fraction": 0.2
       }
     ],
     "steps": [
@@ -4025,15 +4025,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 312.362,
+      "calories": 384.629,
       "protein_g": 6.611750000000001,
       "carbs_g": 44.637499999999996,
-      "fat_g": 11.95775,
-      "sat_fat_g": 1.632075,
+      "fat_g": 20.13275,
+      "sat_fat_g": 2.68665,
       "fiber_g": 4.109999999999999,
       "sugar_g": 4.5745,
       "sodium_mg": 829.0649999999999,
-      "serving_size_g": 198.175
+      "serving_size_g": 206.35
     },
     "tags": {
       "contains_milk": false,
@@ -4057,7 +4057,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4119,7 +4119,7 @@
         "ingredient_id": "vegetable_oil",
         "quantity": 1.5,
         "unit": "cup",
-        "consumed_fraction": 0.12
+        "consumed_fraction": 0.25
       }
     ],
     "steps": [
@@ -4155,15 +4155,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 361.04314999999997,
+      "calories": 454.99024999999995,
       "protein_g": 7.1185,
       "carbs_g": 57.6232,
-      "fat_g": 12.6804,
-      "sat_fat_g": 2.4159650000000004,
+      "fat_g": 23.3079,
+      "sat_fat_g": 3.7869125,
       "fiber_g": 4.146825000000001,
       "sugar_g": 20.65665,
       "sodium_mg": 138.0175,
-      "serving_size_g": 210.635
+      "serving_size_g": 221.2625
     },
     "tags": {
       "contains_milk": true,
@@ -4187,7 +4187,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4203,7 +4203,7 @@
     "cuisine": "lebanese",
     "name_ar": "تبولة",
     "name_en": "Tabbouleh",
-    "description_ar": "سلطة بقدونس بالطماطم والنعناع وشوية برغل، حادّة بالليمون.",
+    "description_ar": "سلطة بقدونس بالطماطم والنعناع وشوية برغل، منعشة بالليمون.",
     "description_en": "Parsley salad with tomato, mint and a little bulgur, sharp with lemon.",
     "category": "side",
     "prep_time_min": 25,
@@ -4311,7 +4311,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4450,7 +4450,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4569,7 +4569,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4693,7 +4693,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4832,7 +4832,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4981,7 +4981,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4997,7 +4997,7 @@
     "cuisine": "lebanese",
     "name_ar": "مناقيش الزعتر",
     "name_en": "Manakish Zaatar",
-    "description_ar": "عيش طري مدهون بالزعتر والزيت: فطار لبناني أصيل.",
+    "description_ar": "عيش طري مدهون بالزعتر والزيت: فطار لبناني على أصوله.",
     "description_en": "Soft flatbreads brushed with zaatar and oil: the Lebanese breakfast.",
     "category": "breakfast",
     "prep_time_min": 90,
@@ -5115,7 +5115,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -5249,7 +5249,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -5388,7 +5388,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -5522,7 +5522,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-10-21",
+    "nutrition_reviewed_date": "2026-10-23",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {

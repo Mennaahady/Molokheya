@@ -339,7 +339,7 @@
       "kazyon"
     ],
     "grams_per_unit": {
-      "piece": 45
+      "piece": 40
     },
     "nutrition_per_100g": {
       "calories": 312,
@@ -378,7 +378,7 @@
     "price_source": "carrefour_talabat_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
-    "price_note": "Breadway 450 g at 54.95; piece weight 45 g is an estimate."
+    "price_note": "Breadway 450 g at 54.95; piece 40 g, from 8 pieces for 320 g."
   },
   {
     "id": "kidney_beans_canned",

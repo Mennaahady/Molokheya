@@ -128,22 +128,28 @@ Spaghetti with Tuna is the one worth a look if you want the set cheaper:
    and the oil is absorbed. Frittata (49%) and Huevos Rancheros (48%) are egg
    dishes. All are eaten fat or sugar, so I left them. Say if you want any
    cut further.
-2. **Tortilla weight.** The data says 45 g a piece. The price research found
-   Deli Sun at 8 pieces for 320 g, which is 40 g. At 40 g, the six tortilla
-   dishes get 2 to 4% cheaper and lighter. The gate lists this until one is chosen.
-3. **Frying oil: two of the four fractions look low.** Each frying recipe
-   counts a share of the oil bath as eaten. Measured as the oil absorbed
-   against the weight of the food fried, the Egyptian precedents are
-   Balah el Sham 9%, Ta'meya 11% and Zalabya 15%. The four here are:
+2. **Tortilla weight: decided, 40 g a piece.** The price research found Deli Sun
+   at 8 pieces for 320 g, which is 40 g, so the data now says 40 g. The six
+   tortilla dishes are 2 to 5% lighter and about 1 EGP cheaper: Bean and Cheese
+   Burrito 570 to 547 kcal, Chicken Quesadilla 457 to 433, Beef Tacos 464 to 440,
+   Chicken Fajitas 434 to 411, Huevos Rancheros 390 to 375, Chicken Tortilla Soup
+   278 to 270.
+3. **Frying oil: decided, the two low fractions are raised.** Each frying recipe
+   counts a share of the oil bath as eaten. Measured as the oil absorbed against
+   the weight of the food fried, the Egyptian precedents are Balah el Sham 9%,
+   Ta'meya 11% and Zalabya 15%. Spring Rolls were at 4% and Banana Fritters at 5%,
+   both low, so a figure that flatters the dish was replaced with a defensible one:
 
-   | Dish | Fraction now | Absorbed | Check | If raised |
-   |---|---|---|---|---|
-   | Churros | 0.10 | 8% | in line with Balah el Sham, also choux | keep |
-   | Sweet and Sour Chicken | 0.10 | 9% | batter-coated chicken, plausible | keep |
-   | Vegetable Spring Rolls | 0.10 | 4% | low for a fried pastry | 0.20 gives 385 kcal, up from 312 |
-   | Banana Fritters | 0.12 | 5% | low for a batter fritter | 0.25 gives about 455 kcal, up from 361 |
+   | Dish | Fraction | Calories per serving |
+   |---|---|---|
+   | Churros | 0.10, kept | unchanged |
+   | Sweet and Sour Chicken | 0.10, kept | unchanged |
+   | Vegetable Spring Rolls | 0.10 to 0.20 | 312 to 385 |
+   | Banana Fritters | 0.12 to 0.25 | 361 to 455 |
 
-   I have not changed any of them. Your call, ideally after one real batch.
+   Both dishes now sit above the 35% fat line the gate watches (38% and 40%).
+   That is honest: they are fried. It is still an estimate. One real batch,
+   weighing the oil before and after, would settle it.
 4. **Estimated prices.** Fresh mint and zaatar are guesses (about 14 and 45
    EGP per 100 g) and are labelled as estimates in the data. Each moves a
    dish by under 1 EGP.
@@ -152,3 +158,7 @@ Spaghetti with Tuna is the one worth a look if you want the set cheaper:
    Chicken Congee). Please read the Arabic text of every dish, including the
    steps I changed in the healthy pass: tacos, teriyaki bowl, beef stir-fry,
    banana fritters and Lebanese chicken and rice.
+   **Pass done 2026-10-23:** I read all 40 descriptions and fixed the four that
+   drifted to formal Arabic (لفائف, مناسبة, أصيل, حادّة became لفّات, تنفع,
+   على أصوله, منعشة). The rest were already dialect. The steps are left as plain
+   imperative on purpose. A native reader should still check them.
