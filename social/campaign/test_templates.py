@@ -46,7 +46,7 @@ class Pages(unittest.TestCase):
             self.assertTrue(html.startswith("<!doctype html>"), (post.id, lang, fmt, slide))
             self.assertGreater(len(text_of(html)), 10, (post.id, lang, fmt, slide))
             n += 1
-        self.assertEqual(n, (28 * 1 + 3 * 4) * 2 * 3)
+        self.assertEqual(n, (30 * 1 + 3 * 4) * 2 * 3)
 
     def test_sizes(self):
         self.assertEqual(templates.SIZES, {"feed": (1080, 1350), "vertical": (1080, 1920), "story": (1080, 1920)})
@@ -196,7 +196,7 @@ class Pages(unittest.TestCase):
         self.assertIn(dish.id, html)
 
     def test_the_teasers_say_coming_soon_and_name_no_version(self):
-        for pid, stat in (("t-world", "40"), ("t-log", "")):
+        for pid, stat in (("t-world", "40"), ("t-log", ""), ("t-bot", "Ask"), ("t-photo", "")):
             for lang in ("en", "ar"):
                 text = text_of(self.build(pid, lang))
                 self.assertIn(posts_copy.SHARED["soon"][lang], text)

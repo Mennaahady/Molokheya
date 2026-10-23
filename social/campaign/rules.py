@@ -105,9 +105,13 @@ def check_copy(campaign, dishes, copy=None, stores=None):
             if post.kind != "recipe" and len(caption) > CAPTION_LIMIT:
                 problems.append("%s: caption is %d characters, over the %d limit" % (where, len(caption), CAPTION_LIMIT))
             problems.extend(_phase_problems(post, lang, where, everything, caption.lower()))
+            allowed = posts_copy.ALLOWED_NOT_LIVE.get(post.id, set())
             for word in posts_copy.NOT_LIVE_WORDS[lang]:
-                if word in everything:
+                if word in everything and word not in allowed:
                     problems.append("%s: mentions %r, which is not live" % (where, word))
+            for word in posts_copy.NEVER_WORDS[lang]:
+                if word in everything:
+                    problems.append("%s: claims calories are counted from a photo (%r); the camera only finds the dish in our catalog" % (where, word))
             if post.kind == "teaser":
                 if not any(w in everything for w in posts_copy.SOON_WORDS[lang]):
                     problems.append("%s: a teaser must say coming soon" % where)
@@ -154,7 +158,8 @@ def check_shared(dishes, shared=None, chips=None):
     """The footers, sticker tags, example list and badge labels, held to the same rules."""
     shared = dict(shared or posts_copy.SHARED)
     chips = chips or posts_copy.TEASER_CHIPS
-    shared["teaser chips"] = {lang: [c for per_post in chips.values() for c in per_post[lang]] for lang in LANGS}
+    for post_id, per_lang in chips.items():
+        shared["teaser chips %s" % post_id] = {lang: list(per_lang[lang]) for lang in LANGS}
     cmap = _font_cmap()
     problems = []
     for name, lang, text in _shared_strings(shared):
@@ -174,10 +179,14 @@ def check_shared(dishes, shared=None, chips=None):
                 if text[m.start():m.start() + 13].lower() != "free to start":
                     problems.append("%s: says \"free\"; the house rule is \"free to start\"" % where)
         low = text.lower()
+        allowed = posts_copy.ALLOWED_NOT_LIVE.get(name.rsplit(" ", 1)[-1], set()) if name.startswith("teaser chips") else set()
         for word in posts_copy.NOT_LIVE_WORDS[lang]:
-            if word in low:
+            if word in low and word not in allowed:
                 problems.append("%s: mentions %r, which is not live" % (where, word))
-        if name in ("teaser chips", "soon"):
+        for word in posts_copy.NEVER_WORDS[lang]:
+            if word in low:
+                problems.append("%s: claims calories are counted from a photo (%r)" % (where, word))
+        if name.startswith("teaser chips") or name == "soon":
             for word in posts_copy.VERSION_WORDS[lang]:
                 if word in low:
                     problems.append("%s: names a version or a date (%r)" % (where, word))

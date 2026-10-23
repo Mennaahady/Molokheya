@@ -20,15 +20,15 @@ class Calendar(unittest.TestCase):
     def test_shape(self):
         self.assertEqual([p.offset for p in self.phase("countdown")], [-7, -6, -5, -4, -3, -2, -1])
         self.assertEqual([p.offset for p in self.phase("launch")], [0, 1, 2, 3, 4, 5, 6])
-        self.assertEqual(len(self.phase("later")), 17)
-        self.assertEqual(len(self.campaign.posts), 31)
-        self.assertEqual(len({p.id for p in self.campaign.posts}), 31)
+        self.assertEqual(len(self.phase("later")), 19)
+        self.assertEqual(len(self.campaign.posts), 33)
+        self.assertEqual(len({p.id for p in self.campaign.posts}), 33)
         self.assertEqual(plan.check_shape(self.campaign), [])
 
     def test_later_posts_fall_on_the_planned_days(self):
         later = {p.id: p.offset for p in self.phase("later")}
-        self.assertEqual(later, {"w2-1": 8, "w2-4": 9, "w2-2": 10, "w2-3": 12, "w2-5": 13, "t-world": 14,
-                                 "w3-1": 15, "w3-4": 16, "w3-2": 17, "w3-3": 19, "w3-5": 20, "t-log": 21,
+        self.assertEqual(later, {"w2-1": 8, "w2-4": 9, "w2-2": 10, "t-bot": 11, "w2-3": 12, "w2-5": 13, "t-world": 14,
+                                 "w3-1": 15, "w3-4": 16, "w3-2": 17, "t-photo": 18, "w3-3": 19, "w3-5": 20, "t-log": 21,
                                  "w4-1": 22, "w4-4": 23, "w4-2": 24, "w4-3": 26, "w4-5": 27})
 
     def test_the_new_week_posts_use_the_new_looks(self):
@@ -36,8 +36,8 @@ class Calendar(unittest.TestCase):
         for n in (2, 3, 4):
             self.assertEqual(kinds["w%d-4" % n], "hero")
             self.assertEqual(kinds["w%d-5" % n], "collage")
-        self.assertEqual((kinds["t-world"], kinds["t-log"]), ("teaser", "teaser"))
-        for pid in ("t-world", "t-log"):
+        self.assertEqual({kinds[i] for i in ("t-world", "t-log", "t-bot", "t-photo")}, {"teaser"})
+        for pid in ("t-world", "t-log", "t-bot", "t-photo"):
             self.assertEqual(self.by_id[pid].dish_count, 0)
 
     def test_dish_appearances_total_69(self):

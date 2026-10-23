@@ -391,7 +391,7 @@ class Layout(Fixture):
 
 
 class ReviewSheet(Fixture):
-    def test_review_sheet_lists_all_31_posts_and_both_languages(self):
+    def test_review_sheet_lists_all_33_posts_and_both_languages(self):
         path = review.build(self.campaign, self.root, self.dishes)
         self.assertEqual(path, self.root / "review.html")
         html = path.read_text(encoding="utf-8")
@@ -399,7 +399,7 @@ class ReviewSheet(Fixture):
             self.assertIn('data-post="%s"' % post.id, html)
             for lang in ("en", "ar"):
                 self.assertIn('data-post="%s" data-lang="%s"' % (post.id, lang), html)
-        self.assertEqual(html.count("data-lang="), 62)
+        self.assertEqual(html.count("data-lang="), 66)
         self.assertIn(handoff.digest(self.root)[:12], html)
 
     def test_review_sheet_shows_the_catalog_value_beside_each_figure(self):
