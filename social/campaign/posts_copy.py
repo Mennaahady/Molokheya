@@ -232,7 +232,7 @@ COPY["t-log"] = _post(
 TEASER_STAT = {"t-world": "40", "t-log": ""}
 TEASER_CHIPS = {
     "t-world": {"en": ["Italy", "Mexico", "Asia", "Lebanon"], "ar": ["إيطاليا", "المكسيك", "آسيا", "لبنان"]},
-    "t-log": {"en": ["Molokheya+"], "ar": ["Molokheya+"]},
+    "t-log": {"en": [], "ar": []},   # the board already says Molokheya+
 }
 
 
