@@ -5,6 +5,39 @@ looks at their Egyptian meals and counts calories or not?" **Proposed, not appro
 The open decisions at the end are waiting for her.** Ships no earlier than 1.2: 1.0 is
 still waiting for review, and International Kitchens is the 1.1 release.
 
+## Build status, 2026-10-23
+
+The half that costs nothing to build or run is built, on the `dish-photo` branch. The half
+that needs a paid service is not, because there is no subscription to pay for it yet.
+
+**Built and tested** (497 tests pass, `flutter analyze` is clean):
+
+- **Log what I ate** for Molokheya+, from the nutrition hub: find any dish across every
+  kitchen, choose half, one, one and a half or two servings, and see the calories we
+  computed for that portion. It works today, with no camera and no server.
+- **Eaten today** card on the nutrition hub: the day's logged calories against the target.
+  It counts only entries that carry `servings`, so old "I cooked this" entries are never
+  reinterpreted as eating. No Firestore rule change was needed.
+- **The photo flow**, against a fake recognizer in the tests: take a photo, get up to three
+  dishes from our own catalogue (anything outside it is dropped), choose one, choose a
+  portion. The recognizer is an interface (`DishRecognition`).
+
+**Not built, and why:**
+
+- **The recognizer itself** needs a Cloud Function holding a model key, which needs the
+  Firebase pay-as-you-go plan and a funded API account. Neither exists yet.
+- **The consent screen** and the privacy changes (App Privacy answers,
+  `PrivacyInfo.xcprivacy`, privacy policy, review notes), which must move together with the
+  recognizer and not before it.
+- **The accuracy test**, which needs real photos and a few dollars of API credit at most
+  (by my rough estimate the whole 450-photo set is under a dollar on the smallest model;
+  the test is what measures it).
+
+**Why this is safe to ship dark:** `kDishPhotoEnabled` is `false` and the default recognizer
+always reports itself unavailable, so no shipped build can show the camera button or send a
+photo anywhere. Nothing about App Privacy changes while it stays off. Turning it on is a
+deliberate commit, as the comment on the switch says, and not a flag flip.
+
 ## Goal
 
 Let a Molokheya+ member photograph what they are eating and have the app say which dish
@@ -36,7 +69,7 @@ never "calories in your plate".
 | What the AI does | Picks up to three dishes from the catalogue. It never invents a dish and never returns a calorie number |
 | Where the numbers come from | The existing cost and nutrition calculators, as today. Nothing is estimated from the image |
 | Free or Plus | Plus. Calories already follow Plus rules, and Plus is what pays for the cost of each call |
-| Portion | The person chooses: half, one, one and a half, two servings, or "my usual" from their saved portion. No portion guessing from the photo in this version |
+| Portion | The person chooses: half, one, one and a half, or two servings. No portion guessing from the photo in this version. (An earlier draft offered "my usual" from the saved portion, but that setting is the household size the person cooks for, not what one person eats, so it was dropped) |
 | Is the photo kept | **No by default.** It is processed and discarded. Keeping it is the separate cooked-photo feature and does not depend on this one |
 | Where the model runs | In the cloud, behind our own function. The model key is never in the app. On-device is considered below |
 | Model | A current small, fast Claude vision model first, moved up only if the test below says it must. Cost per photo is measured in that test, not assumed here |
@@ -47,10 +80,11 @@ never "calories in your plate".
 - **A backend.** `firebase.json` has no functions today. A callable Cloud Function holds
   the model key and is the only thing that talks to the model. Cloud Functions needs the
   project on the pay-as-you-go plan, which has not been confirmed for `molokheyaapp`.
-- **A place to record what was eaten.** A cooked entry has no portion, and nothing in the
-  app adds up what a person ate: the nutrition screens are built from the planned week.
-  So this feature needs a `servings` field on the entry and a "so far today" tally. See
-  open decision 2.
+- **A place to record what was eaten.** A cooked entry had no portion, and nothing in the
+  app added up what a person ate: the nutrition screens are built from the planned week.
+  So this feature needs a `servings` field on the entry and a "so far today" tally.
+  **Built on 2026-10-23**, see Build status. Open decision 2 is answered as proposed
+  and can still be reversed.
 - **Disclosure.** Sending a photo to a third-party AI changes the App Privacy answers,
   `PrivacyInfo.xcprivacy`, the privacy policy and the in-app consent screen. See below.
 
