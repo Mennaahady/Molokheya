@@ -100,3 +100,47 @@ html[dir="rtl"] .head { letter-spacing: 0; line-height: 1.18; }
 .ing i { flex: 1; min-width: 20px; border-bottom: 3px dotted #b9b09b; transform: translateY(-8px); }
 .ing b { color: var(--green-text); white-space: nowrap; }
 .ing.many { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; font-size: 32px; gap: 14px 56px; }
+
+/* fitting: the busiest kinds give a little type and air back so nothing runs under the footer */
+.k-sign .stage { gap: 24px; }
+.k-sign .head { font-size: 84px; }
+.k-sign .signboard .big.latin, .k-sign .signboard .big.arabic { font-size: 150px; }
+.k-sign .collage { width: 94%; gap: 34px 24px; }
+.k-sign .collage .sticker:nth-child(3n+2) { margin-top: 20px; }
+.k-sign.f-vertical .head { font-size: 104px; }
+.k-sign.f-vertical .signboard .big.latin, .k-sign.f-vertical .signboard .big.arabic { font-size: 170px; }
+.k-card.f-feed .stage { gap: 22px; }
+.k-card.f-feed .head { font-size: 86px; }
+.k-card.f-feed .kcal { font-size: 76px; }
+.k-card.f-feed .result { padding: 20px 30px; }
+.k-card.f-feed .macros { gap: 10px; }
+.k-collage.f-feed .stage { gap: 24px; }
+.k-collage.f-feed .head { font-size: 88px; }
+.k-collage.f-feed .collage { width: 90%; gap: 36px 24px; }
+.f-vertical .trio { grid-template-columns: 1fr 1fr; width: 88%; gap: 66px 40px; }
+.f-vertical .trio > :last-child { grid-column: 1 / -1; width: 50%; justify-self: center; }
+.k-sign.f-feed .head { font-size: 68px; }
+.k-sign.f-feed .signboard .big.latin, .k-sign.f-feed .signboard .big.arabic { font-size: 128px; }
+.k-sign.f-feed .support { font-size: 34px; }
+.k-sign.f-feed .collage { width: 82%; gap: 30px 22px; }
+.k-card.f-feed .head { font-size: 72px; }
+.k-card.f-feed .kcal { font-size: 64px; }
+.k-card.f-feed .result { padding: 16px 28px; }
+.k-card.f-feed .disclaimer { font-size: 22px; }
+.k-collage.f-feed .quad { width: 66%; gap: 44px 34px; }
+.k-collage.f-feed .head { font-size: 80px; }
+.f-vertical .trio { gap: 54px 40px; }
+.k-sign.f-feed .stage { gap: 18px; }
+.k-sign.f-feed .signboard .big.latin, .k-sign.f-feed .signboard .big.arabic { font-size: 112px; }
+.k-sign.f-feed .collage { width: 74%; gap: 26px 20px; }
+.k-card.f-feed .stage { gap: 14px; }
+.k-card.f-feed .head { font-size: 64px; }
+.k-card.f-feed .mac { font-size: 28px; }
+.k-card.f-feed .calc { font-size: 28px; }
+.k-collage.f-feed .head { font-size: 72px; }
+.k-sign.f-feed .signboard .big.latin, .k-sign.f-feed .signboard .big.arabic { font-size: 100px; }
+.k-sign.f-feed .collage { width: 70%; }
+.k-card.f-feed .result { padding: 12px 26px; }
+.k-card.f-feed .head { font-size: 60px; }
+.k-sign .tagp { font-size: 21px; padding: 6px 12px 4px; bottom: -18px; }
+.k-sign .tagp small { font-size: 15px; }
