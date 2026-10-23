@@ -14,10 +14,10 @@ body.f-vertical { width: 1080px; height: 1920px; }
 .post { position: relative; }
 .post .awning { flex: none; height: 96px; }
 /* the app's own mark, hung on the awning like a shop's badge; absolute, so it takes no room from the layout */
-.brand-logo { position: absolute; z-index: 3; top: 22px; inset-inline-end: 60px; width: 100px; height: 100px; border-radius: 24px; border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--surface); }
-.content { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 28px 72px 12px; }
-.stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; text-align: center; }
-.f-vertical .stage { gap: 52px; }
+.brand-logo { position: absolute; z-index: 3; top: 26px; left: 50%; transform: translateX(-50%); width: 140px; height: 140px; border-radius: 32px; border: 5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); background: var(--surface); }
+.content { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 70px 72px 10px; }
+.stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; }
+.f-vertical .stage { gap: 40px; }
 
 .head { font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 700; font-size: 104px; line-height: 1.06; margin: 0; letter-spacing: -.01em; color: var(--dark); text-wrap: balance; }
 html[dir="rtl"] .head { letter-spacing: 0; line-height: 1.18; }
@@ -30,7 +30,7 @@ html[dir="rtl"] .head { letter-spacing: 0; line-height: 1.18; }
 .dishname { font-size: 84px; font-weight: 700; margin: 0; line-height: 1.1; color: var(--dark); }
 
 /* the footer: the waitlist ask before launch, the store badges from launch day */
-.foot { flex: none; padding: 20px 72px 44px; display: flex; justify-content: center; align-items: center; }
+.foot { flex: none; padding: 16px 72px 36px; display: flex; justify-content: center; align-items: center; }
 .ask { margin: 0; background: var(--dark); color: #FFFFFF; font-weight: 700; font-size: 38px; padding: 16px 42px; border-radius: 99px; border: 3px solid var(--ink); }
 .badges { display: flex; gap: 26px; flex-wrap: wrap; justify-content: center; }
 .badge { background: var(--primary-green); color: #FFFFFF; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); font-weight: 700; font-size: 36px; padding: 14px 34px; }
@@ -147,3 +147,13 @@ html[dir="rtl"] .head { letter-spacing: 0; line-height: 1.18; }
 .k-card.f-feed .head { font-size: 60px; }
 .k-sign .tagp { font-size: 21px; padding: 6px 12px 4px; bottom: -18px; }
 .k-sign .tagp small { font-size: 15px; }
+.k-sign.f-feed .collage { width: 66%; }
+.k-sign.f-feed .signboard .big.latin, .k-sign.f-feed .signboard .big.arabic { font-size: 92px; }
+.k-card.f-feed .head { font-size: 54px; }
+.k-card.f-feed .result { padding: 10px 24px; }
+.k-collage.f-feed .quad { width: 60%; }
+.k-collage.f-feed .head { font-size: 64px; }
+.k-board.f-feed .head { font-size: 84px; }
+.k-prices.f-vertical .head { font-size: 96px; }
+.k-card.f-feed .head { font-size: 50px; }
+.k-card.f-feed .mac { font-size: 26px; }
