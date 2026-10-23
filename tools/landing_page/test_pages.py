@@ -2,6 +2,7 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import unittest
 
 import build_pages
@@ -134,6 +135,63 @@ class Pages(unittest.TestCase):
         with self.assertRaises(KeyError):
             build_pages.render("hello {{name}}", {})
         self.assertEqual(build_pages.render("hello {{name}}", {"name": "x"}), "hello x")
+
+
+def landing_dir(tmp, screens=True):
+    """A stand-in landing folder holding the three real phone screenshots, or none."""
+    if screens:
+        os.makedirs(os.path.join(tmp, "assets", "screens"))
+        for name in ("plan", "list", "recipe"):
+            open(os.path.join(tmp, "assets", "screens", name + ".jpg"), "wb").close()
+    return tmp
+
+
+class LaunchGate(unittest.TestCase):
+    BOTH = {"play": PLAY, "app_store": "https://apps.apple.com/app/id1"}
+
+    def test_blocked_without_app_store(self):
+        with tempfile.TemporaryDirectory() as d:
+            problems = build_pages.check_launch(STORES, landing_dir(d))
+        self.assertEqual(len(problems), 1)
+        self.assertIn("app_store", problems[0])
+
+    def test_blocked_without_play(self):
+        with tempfile.TemporaryDirectory() as d:
+            problems = build_pages.check_launch({"play": None, "app_store": "https://apps.apple.com/app/id1"}, landing_dir(d))
+        self.assertEqual(len(problems), 1)
+        self.assertIn("play", problems[0])
+
+    def test_blocked_without_screens(self):
+        with tempfile.TemporaryDirectory() as d:
+            problems = build_pages.check_launch(self.BOTH, landing_dir(d, screens=False))
+        self.assertEqual(len(problems), 3)
+        for name in ("plan.jpg", "list.jpg", "recipe.jpg"):
+            self.assertTrue(any(name in p for p in problems), name)
+
+    def test_passes_when_complete(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(build_pages.check_launch(self.BOTH, landing_dir(d)), [])
+
+    def test_real_screens_replace_the_mock_screens(self):
+        defaults = build_pages.load_defaults()
+        with tempfile.TemporaryDirectory() as d:
+            real = build_pages.build("en", self.BOTH, defaults, landing_dir(d))
+        mock = build_pages.build("en", self.BOTH, defaults, "/nonexistent")
+        for name in ("plan", "list", "recipe"):
+            self.assertIn("assets/screens/%s.jpg" % name, real)
+            self.assertNotIn("assets/screens/%s.jpg" % name, mock)
+        self.assertNotIn('class="screen"', real)
+        self.assertNotIn("screenshot slot", real)
+        self.assertIn('class="screen"', mock)
+        self.assertEqual(real.count('class="phone"'), 3)
+
+    def test_a_partial_set_of_screens_keeps_the_mock(self):
+        with tempfile.TemporaryDirectory() as d:
+            landing_dir(d)
+            os.remove(os.path.join(d, "assets", "screens", "list.jpg"))
+            html = build_pages.build("en", self.BOTH, build_pages.load_defaults(), d)
+        self.assertIn('class="screen"', html)
+        self.assertNotIn("assets/screens/plan.jpg", html)
 
 
 class TextTables(unittest.TestCase):

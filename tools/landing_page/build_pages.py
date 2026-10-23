@@ -13,6 +13,7 @@ loads is exactly what the widget would have drawn.
 Run build_data.py and build_images.py first if the catalog or the art changed.
 """
 
+import argparse
 import html
 import json
 import math
@@ -36,6 +37,7 @@ GENERATED = [
     "chips_allergy", "chips_diet", "b_count", "b_rows", "b_avg", "b_total", "b_fit", "tray_tiles",
     "tickets", "phones",
 ]
+SCREENS = ("plan", "list", "recipe")   # landing/assets/screens/<name>.jpg, the real phone screenshots
 ALLERGY_ORDER = ["lactose", "milk", "gluten", "wheat", "egg", "peanuts", "tree_nuts", "sesame", "soy", "fish", "shellfish"]
 DIET_ORDER = ["vegetarian", "vegan", "no_red", "no_poultry"]
 PAGE = {
@@ -112,9 +114,18 @@ def tickets(lang):
     return "\n".join(out)
 
 
-def phones(lang, base):
+def real_screens(landing_dir):
+    """True only when all three real phone screenshots exist; a partial set keeps the mock screens."""
+    return all(os.path.exists(os.path.join(landing_dir, "assets", "screens", n + ".jpg")) for n in SCREENS)
+
+
+def phones(lang, base, real=False):
     out = []
     for p in texts.PHONES[lang]:
+        if real:
+            out.append('        <div>\n          <div class="phone"><img class="shot" src="%sassets/screens/%s.jpg" alt="%s" loading="lazy"></div>\n'
+                       '          <p class="slot">%s</p>\n        </div>' % (base, p["shot"], esc(p["bar"]), esc(p["slot"])))
+            continue
         lines = "".join('<div class="ln"><span>%s</span><span>%s</span></div>' % (esc(a), esc(b)) for a, b in p["lines"])
         out.append(
             '        <div>\n          <div class="phone"><div class="screen">\n'
@@ -214,7 +225,22 @@ def json_ld(lang, stores):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
 
 
-def build(lang, stores, defaults):
+def check_launch(stores, landing_dir=LANDING):
+    """What still blocks launch day: a store badge without a live listing, or missing real screenshots.
+
+    A dead store link costs more trust than no link, so a badge ships only when its listing is live."""
+    problems = []
+    for key, label in (("app_store", "App Store"), ("play", "Google Play")):
+        if not stores.get(key):
+            problems.append("stores.json: %s has no URL (%s listing not live yet)" % (key, label))
+    for name in SCREENS:
+        path = os.path.join("assets", "screens", name + ".jpg")
+        if not os.path.exists(os.path.join(landing_dir, path)):
+            problems.append("landing/%s is missing (real phone screenshot for the %s frame)" % (path.replace(os.sep, "/"), name))
+    return problems
+
+
+def build(lang, stores, defaults, landing_dir=LANDING):
     page = PAGE[lang]
     values = dict(texts.TEXT[lang])
     values.update({
@@ -232,7 +258,7 @@ def build(lang, stores, defaults):
         "chips_allergy": chips(ALLERGY_ORDER, texts.ALLERGY_LABELS[lang]),
         "chips_diet": chips(DIET_ORDER, texts.DIET_LABELS[lang]),
         "tickets": tickets(lang),
-        "phones": phones(lang, page["base"]),
+        "phones": phones(lang, page["base"], real_screens(landing_dir)),
     })
     values.update(profile(lang, defaults))
     values.update(board(lang, page["base"], load_dishes(), defaults))
@@ -240,14 +266,25 @@ def build(lang, stores, defaults):
     return render(template, values)
 
 
-def main():
-    stores = json.load(open(os.path.join(HERE, "stores.json"), encoding="utf-8"))
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Build the landing pages.")
+    parser.add_argument("--launch", action="store_true",
+                        help="refuse to build until both store URLs and the real screenshots exist")
+    args = parser.parse_args(argv)
+    with open(os.path.join(HERE, "stores.json"), encoding="utf-8") as f:
+        stores = json.load(f)
+    if args.launch:
+        problems = check_launch(stores)
+        if problems:
+            print("Not ready to launch:\n  - " + "\n  - ".join(problems))
+            return 1
     defaults = load_defaults()
     for lang in ("en", "ar"):
         with open(PAGE[lang]["path"], "w", encoding="utf-8", newline="\n") as f:
             f.write(build(lang, stores, defaults))
         print("%s -> %s" % (lang, os.path.relpath(PAGE[lang]["path"], ROOT)))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

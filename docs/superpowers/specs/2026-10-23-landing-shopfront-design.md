@@ -80,13 +80,13 @@ product working, and carry the full marketing story.
   to what logical properties cannot do (marquee direction, no letter-spacing on
   Arabic, LTR isolates).
 - `landing/planner.js`: the profile calculation, preference filtering and board.
-  No framework, no build step. Reads `landing/assets/planner-data.json`.
-- `tools/landing_planner/build_data.py`: writes `planner-data.json` from
+  No framework, no build step. Reads `landing/assets/planner-data.js`.
+- `tools/landing_page/build_data.py`: writes `planner-data.js` from
   `seed/seed_data/meals.json` for the dishes that have anime art: id, English and
   Arabic name, cost per serving (rounded, matching the recipe pages), calories,
   allergen and diet tags. Numbers are generated, never typed, so the page cannot
   drift from the catalog.
-- `tools/landing_planner/build_images.py`: resizes the anime art to 720 px and
+- `tools/landing_page/build_images.py`: resizes the anime art to 720 px and
   360 px JPEGs under `landing/assets/anime/`.
 - `landing/app.js`: waitlist form and dialog code removed at launch. Analytics
   stay, with `data-cta="app-store"` and `data-cta="play-store"` on the badges.
@@ -163,10 +163,11 @@ These are in the mockup and need a decision, not silent carry-over:
 - **Gold as a fill.** The brand rule: gold is an accent for small marks, never a
   panel, except the paid-tier upsell. Feature tags and selected chips are
   pills. The Google Play button and a selected dish tile are larger gold fills.
-- **Gold sheen on the board total.** The sheen is the Molokheya+ mark. The
-  board total is a free feature, so it should be flat gold.
-- **Cream body text on the green band** is about 4.4:1, under 4.5 for small
-  text. Larger or bolder text passes. Needs the contrast pass above.
+- **Gold sheen on the board total.** Resolved in the build: the sheen is the
+  Molokheya+ mark and the board total is a free feature, so it is flat gold.
+- **Cream body text on the green band** was about 4.4:1, under 4.5 for small
+  text. Resolved in the build: small copy on the band is white (4.7:1), cream
+  stays for large headings. `tools/landing_page/contrast_check.py` pins it.
 
 ## Open questions
 

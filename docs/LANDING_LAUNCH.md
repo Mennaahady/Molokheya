@@ -1,0 +1,67 @@
+# Landing page: launch day
+
+The Shopfront page replaces the waitlist homepage once both apps are live.
+Design: `docs/superpowers/specs/2026-10-23-landing-shopfront-design.md`. Plan:
+`docs/superpowers/plans/2026-10-23-landing-shopfront.md`.
+
+Both pages (`landing/index.html`, `landing/ar/index.html`) are generated. Do not
+edit them by hand: change `tools/landing_page/texts.py` (copy),
+`tools/landing_page/page.html` (structure), `landing/home.css` and
+`landing/ar/rtl.css` (style), then rebuild.
+
+## Before you deploy
+
+1. **Both store listings are live and their links open.** Put the URLs in
+   `tools/landing_page/stores.json`. The Play URL is already there
+   (`https://play.google.com/store/apps/details?id=com.molokheya.app`);
+   `app_store` is `null` until the App Store listing is live. A dead store link
+   costs more trust than no link, so a badge is only built when its URL is set.
+2. **Real phone screenshots** replace the three mock screens. Add
+   `landing/assets/screens/plan.jpg`, `list.jpg` and `recipe.jpg` (portrait,
+   about 9:18, around 720 px wide; `tools/ios_screenshots` captures them). The
+   mock screens stay until all three exist.
+3. **If the catalog or the art changed**, regenerate the data first:
+   `python3 tools/landing_page/build_data.py` and
+   `python3 tools/landing_page/build_images.py`. The build stops if a dish with
+   art has no complete cost and nutrition data.
+4. **Native read of the Arabic copy** and a decision on the open questions in the
+   spec (teaser or open calculator, the "upgrade is optional" sticker line,
+   hard shadows, gold fills).
+
+## Build and check
+
+```bash
+python3 tools/landing_page/build_pages.py --launch    # refuses, and says why, until 1 and 2 are done
+python3 -m unittest discover -s tools/landing_page -p "test_*.py"
+node --test "tools/landing_page/test/*.test.js"
+python3 tools/landing_page/contrast_check.py
+NODE_PATH=$(npm root -g) node tools/landing_page/browser_check.js   # needs: npm i -g playwright
+python3 tools/recipe_pages/audit.py
+```
+
+Everything must pass. The browser check also writes screenshots to
+`tools/landing_page/out/` (git-ignored); look at the 390 px and 1280 px ones in
+both languages before deploying.
+
+## Deploy
+
+```bash
+firebase deploy --only hosting:landing
+```
+
+`index.html` is served with no-cache (see `firebase.json`), so the new page is
+live immediately. Then open `https://molokheya-app.com/` and
+`https://molokheya-app.com/ar/`, click both store badges, and change one field
+in the profile card in each language.
+
+## Roll back
+
+Firebase console, Hosting, the `landing` site, release history: roll back to the
+previous release. Nothing else changes with a deploy of this page.
+
+## The waitlist
+
+The page no longer collects it. Do **not** delete the `waitlist` Firestore rule
+or its entries yet: the offer promised 90 days of Molokheya+ added automatically
+when someone signs up with the address they left. Remove them only after every
+grant has been applied.
