@@ -19,16 +19,20 @@ class BrandHeaderBand extends StatelessWidget {
   final Widget child;
   final EdgeInsets padding;
 
+  /// Square bottom corners, for a band with an awning hanging from its edge.
+  final bool flatBottom;
+
   const BrandHeaderBand({
     super.key,
     required this.child,
     this.padding = const EdgeInsets.fromLTRB(20, 18, 20, 24),
+    this.flatBottom = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(26)),
+      borderRadius: BorderRadius.vertical(bottom: Radius.circular(flatBottom ? 0 : 26)),
       child: DecoratedBox(
         decoration: const BoxDecoration(
           // The vertical variant, not the leaning one: this band's whole

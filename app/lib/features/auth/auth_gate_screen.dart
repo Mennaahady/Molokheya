@@ -8,6 +8,7 @@ import '../../data/services/auth_service.dart';
 import '../../data/services/firestore_service.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/molokheya_logo.dart';
+import '../../widgets/shop_front.dart';
 import '../legal/privacy_policy_screen.dart';
 import '../legal/terms_of_service_screen.dart';
 
@@ -302,13 +303,22 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
         child: Stack(
           children: [
             const Positioned.fill(child: MolokheyaTexture()),
+            // Cream tabs hanging from the top of the green screen.
+            const Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: AwningStripe(color: AppTheme.cream, height: 26),
+            ),
             SafeArea(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(24),
                 child: Column(
                   children: [
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 28),
                     const MolokheyaLogo(size: 88),
+                    const SizedBox(height: 16),
+                    ShopSign(text: l10n.appTitle),
                     const SizedBox(height: 24),
                     Card(
                       color: Colors.white,

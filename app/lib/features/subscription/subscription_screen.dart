@@ -16,6 +16,7 @@ import '../../widgets/format_cost.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/molokheya_logo.dart';
 import '../../widgets/molokheya_plus_icon.dart' show GoldPlusBadge;
+import '../../widgets/shop_front.dart';
 import '../../widgets/textured_scaffold.dart';
 
 /// The dedicated Molokheya+ page — hero, benefits, plan picker with live
@@ -99,7 +100,9 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
           ],
         ),
       ),
-      body: ListView(
+      body: Column(children: [
+        const AwningStripe(),
+        Expanded(child: ListView(
         padding: const EdgeInsets.all(20),
         children: [
           _HeroSection(l10n: l10n),
@@ -154,7 +157,8 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
           const SizedBox(height: 24),
           _FaqSection(l10n: l10n),
         ],
-      ),
+      )),
+      ]),
     );
   }
 }

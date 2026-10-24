@@ -91,6 +91,7 @@ class MealCard extends ConsumerWidget {
                                 layout: CostFigureLayout.inline,
                                 alignment: CrossAxisAlignment.start,
                                 caption: l10n.costPerServingShortCaption,
+                                sticker: true,
                               ),
                             ],
                           ],
