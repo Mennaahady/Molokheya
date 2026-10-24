@@ -178,7 +178,7 @@ class _SplashScreen extends StatelessWidget {
               top: 0,
               left: 0,
               right: 0,
-              child: AwningStripe(color: AppTheme.cream, height: 26),
+              child: ShopEntrance(slideY: -26, child: AwningStripe(color: AppTheme.cream, height: 26)),
             ),
             Center(
           child: Column(
@@ -186,7 +186,24 @@ class _SplashScreen extends StatelessWidget {
             children: [
               const MolokheyaLogo(size: 88),
               const SizedBox(height: 16),
-              ShopSign(text: AppLocalizations.of(context)?.appTitle ?? 'Molokheya'),
+              ShopEntrance(
+                slideY: 14,
+                scaleFrom: 0.92,
+                delay: const Duration(milliseconds: 150),
+                child: ShopSign(text: AppLocalizations.of(context)?.appTitle ?? 'Molokheya'),
+              ),
+              if (AppLocalizations.of(context) != null) ...[
+                const SizedBox(height: 12),
+                ShopEntrance(
+                  slideY: 8,
+                  delay: const Duration(milliseconds: 300),
+                  child: Text(
+                    AppLocalizations.of(context)!.heroSubtitle,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 15),
+                  ),
+                ),
+              ],
               const SizedBox(height: 24),
               if (error == null)
                 const CircularProgressIndicator(color: Colors.white)

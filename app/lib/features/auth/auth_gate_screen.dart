@@ -308,7 +308,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
               top: 0,
               left: 0,
               right: 0,
-              child: AwningStripe(color: AppTheme.cream, height: 26),
+              child: ShopEntrance(slideY: -26, child: AwningStripe(color: AppTheme.cream, height: 26)),
             ),
             SafeArea(
               child: SingleChildScrollView(
@@ -318,11 +318,32 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                     const SizedBox(height: 28),
                     const MolokheyaLogo(size: 88),
                     const SizedBox(height: 16),
-                    ShopSign(text: l10n.appTitle),
-                    const SizedBox(height: 24),
-                    Card(
-                      color: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                    ShopEntrance(
+                      slideY: 14,
+                      scaleFrom: 0.92,
+                      delay: const Duration(milliseconds: 150),
+                      child: ShopSign(text: l10n.appTitle),
+                    ),
+                    const SizedBox(height: 12),
+                    ShopEntrance(
+                      slideY: 8,
+                      delay: const Duration(milliseconds: 300),
+                      child: Text(
+                        l10n.heroSubtitle,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 15),
+                      ),
+                    ),
+                    const SizedBox(height: 22),
+                    // A card in the landing page's sticker style: dark outline
+                    // and a hard gold shadow.
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: AppTheme.darkColor, width: 2),
+                        boxShadow: const [BoxShadow(color: AppTheme.accentGold, offset: Offset(4, 4))],
+                      ),
                       child: Padding(
                         padding: const EdgeInsets.all(24),
                         child: Column(
@@ -375,13 +396,20 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                             const SizedBox(height: 20),
                             FilledButton(
                               onPressed: _isSubmitting ? null : _submitEmailForm,
+                              // Gold with dark type, like the landing page's
+                              // "Open app" button (dark on gold clears AA).
+                              style: FilledButton.styleFrom(
+                                backgroundColor: AppTheme.accentGold,
+                                foregroundColor: AppTheme.darkColor,
+                                side: const BorderSide(color: AppTheme.darkColor, width: 2),
+                              ),
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(vertical: 12),
                                 child: _isSubmitting
                                     ? const SizedBox(
                                         width: 20,
                                         height: 20,
-                                        child: CircularProgressIndicator(strokeWidth: 2),
+                                        child: CircularProgressIndicator(strokeWidth: 2, color: AppTheme.darkColor),
                                       )
                                     : Text(_isSignUp ? l10n.authSignUpButton : l10n.authSignInButton),
                               ),

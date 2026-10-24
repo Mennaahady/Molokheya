@@ -75,6 +75,30 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('the entrance animation ends fully visible and in place', (tester) async {
+    await tester.pumpWidget(
+      _app(const ShopEntrance(slideY: 14, scaleFrom: 0.9, delay: Duration(milliseconds: 150), child: Text('sign'))),
+    );
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(tester.widget<Opacity>(find.byType(Opacity)).opacity, lessThan(1));
+
+    await tester.pumpAndSettle();
+    expect(tester.widget<Opacity>(find.byType(Opacity)).opacity, 1);
+    expect(find.text('sign'), findsOneWidget);
+  });
+
+  testWidgets('the entrance is skipped when the phone asks for reduced motion', (tester) async {
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(disableAnimations: true),
+        child: _app(const ShopEntrance(slideY: 14, child: Text('sign'))),
+      ),
+    );
+
+    expect(find.byType(Opacity), findsNothing);
+    expect(find.text('sign'), findsOneWidget);
+  });
+
   testWidgets('an awning with a top band lays out and keeps its height', (tester) async {
     tester.view.physicalSize = const Size(375, 812);
     tester.view.devicePixelRatio = 1.0;

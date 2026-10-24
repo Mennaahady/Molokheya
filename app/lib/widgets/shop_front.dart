@@ -154,3 +154,50 @@ class ShopSign extends StatelessWidget {
     );
   }
 }
+
+/// Slides and fades a brand piece in once, when it first appears (the awning
+/// drops in, the sign settles). Does nothing when the person has asked their
+/// phone for reduced motion.
+class ShopEntrance extends StatelessWidget {
+  final Widget child;
+
+  /// Where the piece starts, in pixels above or below its resting place
+  /// (negative is up).
+  final double slideY;
+
+  /// Starting scale; 1.0 means the piece does not grow.
+  final double scaleFrom;
+
+  /// How long to wait before starting, so the pieces arrive in order.
+  final Duration delay;
+  final Duration duration;
+
+  const ShopEntrance({
+    super.key,
+    required this.child,
+    this.slideY = 0,
+    this.scaleFrom = 1,
+    this.delay = Duration.zero,
+    this.duration = const Duration(milliseconds: 520),
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return child;
+    final total = delay + duration;
+    final start = total.inMilliseconds == 0 ? 0.0 : delay.inMilliseconds / total.inMilliseconds;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: total,
+      curve: Interval(start, 1, curve: Curves.easeOutCubic),
+      child: child,
+      builder: (context, t, child) => Opacity(
+        opacity: t.clamp(0.0, 1.0),
+        child: Transform.translate(
+          offset: Offset(0, (1 - t) * slideY),
+          child: Transform.scale(scale: scaleFrom + (1 - scaleFrom) * t, child: child),
+        ),
+      ),
+    );
+  }
+}
