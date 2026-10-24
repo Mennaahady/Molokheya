@@ -1,3 +1,4 @@
+import dataclasses
 import json
 import os
 import shutil
@@ -57,15 +58,13 @@ class Guards(Fixture):
             os.environ["PATH"] = old
 
     def test_only_starred_posts_get_a_video(self):
-        self.assertFalse(self.by_id["lw-02"].video)
+        silent = dataclasses.replace(self.by_id["lw-02"], video=False)
         with tempfile.TemporaryDirectory() as out:
             with self.assertRaises(ValueError):
-                render.build_video(self.by_id["lw-02"], "en", Path(out), self.dishes)
+                render.build_video(silent, "en", Path(out), self.dishes)
 
-    def test_fourteen_posts_are_starred(self):
-        self.assertEqual([p.id for p in self.campaign.posts if p.video],
-                         ["cd-07", "cd-06", "cd-05", "cd-04", "cd-03", "cd-02", "cd-01", "launch-00", "lw-01", "lw-03", "lw-04",
-                          "w2-4", "w3-4", "w4-4"])
+    def test_every_post_is_a_video(self):
+        self.assertEqual([p.id for p in self.campaign.posts if not p.video], [])
 
 
 @unittest.skipUnless(FFMPEG and CHROME, REASON)

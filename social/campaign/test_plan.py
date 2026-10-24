@@ -4,8 +4,7 @@ import unittest
 
 import plan
 
-STARRED = {"cd-07", "cd-06", "cd-05", "cd-04", "cd-03", "cd-02", "cd-01", "launch-00", "lw-01", "lw-03", "lw-04",
-           "w2-4", "w3-4", "w4-4"}
+STARRED = None      # every post is a video
 
 
 class Calendar(unittest.TestCase):
@@ -101,7 +100,7 @@ class Calendar(unittest.TestCase):
                 self.assertEqual(p.slides, 1, p.id)
 
     def test_starred_posts(self):
-        self.assertEqual({p.id for p in self.campaign.posts if p.video}, STARRED)
+        self.assertTrue(all(p.video for p in self.campaign.posts), "every post is a Reel and a TikTok video")
 
     def test_kinds_are_the_eleven_the_templates_know(self):
         self.assertEqual({p.kind for p in self.campaign.posts} - plan.KINDS, set())

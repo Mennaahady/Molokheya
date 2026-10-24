@@ -2,9 +2,7 @@
 
 The countdown and the first month after launch, in the Shopfront look: 31 posts, each in
 Arabic and English, in a feed size (1080 x 1350), a vertical size (1080 x 1920) and a story size
-(1080 x 1920 with the Instagram and Facebook interface zones kept clear). Fourteen starred posts
-(all seven countdown posts, `launch-00`, `lw-01`, `lw-03`, `lw-04` and the three dish-of-the-week
-heroes) also get an 8 second silent video. Two teaser posts (days +14 and +21) say a 1.1 feature is
+(1080 x 1920 with the Instagram and Facebook interface zones kept clear). Every post is also an 8 second silent video (a Reel and a TikTok video), because the campaign is mostly Reels and TikToks. Two teaser posts (days +14 and +21) say a 1.1 feature is
 "coming soon", with no version and no date.
 
 **Nothing here posts, schedules or publishes.** It writes files into `social/out/`, which
@@ -18,7 +16,7 @@ The design is in `docs/superpowers/specs/2026-10-23-social-campaign-design.md`.
 - Python packages: `pip install -r social/requirements.txt`
 - Chrome or Edge. It is found by itself on Windows, macOS and Linux; if yours is somewhere
   else, set `CHROME` to its path (`CHROME=/path/to/chrome`).
-- `ffmpeg` on the PATH, for the 14 videos only (`ffprobe` too, if you run the tests).
+- `ffmpeg` on the PATH, for the videos (every post has one) (`ffprobe` too, if you run the tests).
 
 ## The launch date
 
@@ -33,7 +31,7 @@ Run from the repo root.
 | Command | What it does | What it refuses |
 |---|---|---|
 | `python social/campaign/cli.py check` | Copy, figure, rotation and shape rules. No Chrome, no date needed. Exit 1 if anything is wrong. | n/a |
-| `python social/campaign/cli.py render [--only cd-07 ...]` | Runs the rules, then every post, language and size (feed, vertical, story) to PNG and the 14 videos, under `social/out/campaign/<id>/<lang>/`. A post is listed in `manifest.json` only when all its files are done. | No launch date, a rule failing, no Chrome, no ffmpeg (checked before the first shot). A failed shot leaves no half file. |
+| `python social/campaign/cli.py render [--only cd-07 ...]` | Runs the rules, then every post, language and size (feed, vertical, story) to PNG and the videos, under `social/out/campaign/<id>/<lang>/`. A post is listed in `manifest.json` only when all its files are done. | No launch date, a rule failing, no Chrome, no ffmpeg (checked before the first shot). A failed shot leaves no half file. |
 | `python social/campaign/cli.py review` | Writes `social/out/campaign/review.html`: every post per channel and language with its caption and the catalog value beside each figure. Open it and read all of it. | No launch date. |
 | `python social/campaign/cli.py approve` | Freezes what you reviewed: the launch date, a digest of every image and video, a digest of every caption, checklist and the calendar, in `approved.json`. | No launch date, any rule failing, any file missing or empty, a post rendered from older copy than now, or no review sheet for exactly this render and these captions. |
 | `python social/campaign/cli.py handoff [--dest DIR] [--replace]` | Copies the approved render into `social/out/handoff/` (or `--dest`). | Not approved; any image, caption, checklist, day, dish or catalog price changed since approval; a changed launch date; a rule failing now; a destination that is a file, inside the render folder, or a folder it did not make. |
@@ -49,7 +47,7 @@ social/out/handoff/<channel>/<day>/<lang>/
     feed.png | feed-1.png ... feed-4.png      Instagram and Facebook (feed size)
     story.png | story-1.png ...               Instagram and Facebook Stories (add the link sticker)
     vertical.png | vertical-1.png ...         TikTok (vertical, photo mode)
-    video.mp4                                 the 14 starred posts (a Reel, and TikTok posts it as a video)
+    video.mp4                                 every post (the Reel, and the TikTok video)
     caption.txt                               Instagram and Facebook share one, with the tags
     caption-tiktok.txt                        TikTok: at most 150 characters, with the tags
     checklist.txt                             the files to attach, the caption, the bio link

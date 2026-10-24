@@ -19,8 +19,7 @@ import rules
 
 LAUNCH = dt.date(2026, 12, 1)
 CHANNELS = ("instagram", "tiktok", "facebook")
-STARRED = ("cd-07", "cd-06", "cd-05", "cd-04", "cd-03", "cd-02", "cd-01", "launch-00", "lw-01", "lw-03", "lw-04",
-           "w2-4", "w3-4", "w4-4")
+STARRED = None      # every post is a video now; kept as a name so the checks below read the same
 
 
 class Fixture(unittest.TestCase):
@@ -270,9 +269,9 @@ class Layout(Fixture):
             self.assertEqual(sorted(p.name for p in (self.dest / channel).iterdir() if p.is_dir()), want)
         self.assertEqual(self.names("instagram", -6, "en"), ["caption.txt", "checklist.txt", "feed.png", "story.png", "video.mp4"])
         self.assertEqual(self.names("instagram", -3, "en"), ["caption.txt", "checklist.txt", "feed.png", "story.png", "video.mp4"])
-        self.assertEqual(self.names("instagram", 2, "en"), ["caption.txt", "checklist.txt", "feed.png", "story.png"])
+        self.assertEqual(self.names("instagram", 2, "en"), ["caption.txt", "checklist.txt", "feed.png", "story.png", "video.mp4"])
         self.assertEqual(self.names("tiktok", -6, "ar"), ["caption-tiktok.txt", "checklist.txt", "vertical.png", "video.mp4"])
-        self.assertEqual(self.names("tiktok", 2, "ar"), ["caption-tiktok.txt", "checklist.txt", "vertical.png"])
+        self.assertEqual(self.names("tiktok", 2, "ar"), ["caption-tiktok.txt", "checklist.txt", "vertical.png", "video.mp4"])
 
     def test_tiktok_gets_vertical_stills_and_a_video_only_for_starred_posts(self):
         for post in self.campaign.posts:
@@ -280,12 +279,12 @@ class Layout(Fixture):
                 tiktok = self.names("tiktok", post.offset, lang)
                 stills = [n for n in tiktok if n.startswith("vertical")]
                 self.assertEqual(len(stills), post.slides, (post.id, tiktok))
-                self.assertEqual("video.mp4" in tiktok, post.id in STARRED, (post.id, tiktok))
+                self.assertIn("video.mp4", tiktok, (post.id, tiktok))
                 self.assertFalse([n for n in tiktok if n.startswith("feed")])
                 for channel in ("instagram", "facebook"):
                     names = self.names(channel, post.offset, lang)
                     self.assertEqual(len([n for n in names if n.startswith("feed")]), post.slides, (post.id, channel))
-                    self.assertEqual("video.mp4" in names, post.id in STARRED, (post.id, channel))
+                    self.assertIn("video.mp4", names, (post.id, channel))
                     self.assertFalse([n for n in names if n.startswith("vertical")])
                     self.assertEqual(len([n for n in names if n.startswith("story")]), post.slides, (post.id, channel))
                 self.assertFalse([n for n in tiktok if n.startswith("story")])
@@ -461,7 +460,8 @@ class Cli(Fixture):
 
 class Videos(Fixture):
     def test_build_videos_only_covers_starred_posts(self):
-        self.assertEqual(render.build_videos(self.campaign, self.root, self.dishes, only=["lw-02"]), [])
+        silent = dataclasses.replace(self.campaign, posts=tuple(dataclasses.replace(p, video=False) for p in self.campaign.posts))
+        self.assertEqual(render.build_videos(silent, self.root, self.dishes), [])
 
 
 if __name__ == "__main__":

@@ -170,7 +170,7 @@ def record(out_root, post, dishes):
 
 
 def render_all(campaign, out_root, dishes, only=None, videos=False):
-    """Every post, language and size; with `videos` also the starred posts' video. `only` is a list of
+    """Every post, language and size; with `videos` also each post's video. `only` is a list of
     post ids; unknown ids are an error. A post is written into manifest.json only once all of its files
     are done, so approve can tell a finished render from an interrupted one."""
     plan.require_launch(campaign)
@@ -255,7 +255,7 @@ def find_ffmpeg():
 
 
 def render_beat(post, lang, beat, out_path, dishes, chrome=None):
-    """One vertical frame of a starred post's video: beat 1 to 3."""
+    """One vertical frame of a post's video: beat 1 to 3."""
     if beat not in BEATS:
         raise ValueError("beat must be 1, 2 or 3, not %r" % (beat,))
     html = templates.build_html(post, lang, "vertical", dishes, beat=beat)
@@ -266,7 +266,7 @@ def build_video(post, lang, out_root, dishes, chrome=None):
     """<out_root>/<post id>/<lang>/video.mp4: the three beats (frames) joined by slides and a fade.
     1080 x 1920, 30 fps, 8s, silent, H.264 in yuv420p with the index up front for phones."""
     if not post.video:
-        raise ValueError("%s is not a starred post; only the posts marked video get one" % post.id)
+        raise ValueError("%s is not marked video in campaign.json, so it has no video" % post.id)
     ffmpeg = find_ffmpeg()
     chrome = chrome or find_chrome()
     target = Path(out_root) / post.id / lang / "video.mp4"
@@ -295,7 +295,7 @@ def build_video(post, lang, out_root, dishes, chrome=None):
 
 
 def build_videos(campaign, out_root, dishes, only=None):
-    """The video for every starred post (both languages), or only those in `only`."""
+    """The video for every post marked video (both languages), or only those in `only`."""
     plan.require_launch(campaign)
     chosen = [p for p in campaign.posts if p.video and (not only or p.id in set(only))]
     return [build_video(post, lang, out_root, dishes) for post in chosen for lang in ("en", "ar")]

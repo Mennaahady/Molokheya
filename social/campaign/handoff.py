@@ -216,7 +216,7 @@ def tiktok_caption(caption, tags, call=None, limit=TIKTOK_LIMIT):
 
 def channel_files(post, lang, root, channel):
     """The files a channel's folder holds for this post, in posting order: the stills (feed and story
-    for Instagram and Facebook, vertical for TikTok), then the video of a starred post."""
+    for Instagram and Facebook, vertical for TikTok), then the post's video."""
     formats = ("vertical",) if channel == "tiktok" else ("feed", "story")
     files = [path for fmt in formats for path in post_files(post, lang, root, fmt=fmt)]
     if post.video:

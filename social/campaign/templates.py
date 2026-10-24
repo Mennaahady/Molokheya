@@ -239,7 +239,7 @@ def k_recipe(c):
 def k_hero(c):
     """A different look: the plate runs edge to edge, with its price on a gold tag."""
     dish = c.dishes[0]
-    return ('<section class="stage hero"><figure class="hero-fig"><img class="hero-img" src="%s" alt="">'
+    return ('<section class="stage hero-post"><figure class="hero-fig"><img class="hero-img" src="%s" alt="">'
             '<figcaption class="hero-tag">%s</figcaption></figure>%s%s</section>'
             % (art(dish.id), rich(c.price(dish)), head_block(c), support_block(c)))
 
@@ -272,6 +272,9 @@ def footer(post, lang, stores):
     return '<p class="ask">%s</p>' % esc(shared["footer_free"][lang])
 
 
+RECIPE_BEAT_SLIDES = {1: 0, 2: 2, 3: 3}     # beat -> carousel slide (the ingredient list is too long for a video frame)
+
+
 def _generic_beat(c, inner):
     """Video frames for every kind but the sign (which has its own): the head alone, then the whole
     post, then the end card with the sign and the support line."""
@@ -287,13 +290,15 @@ def build_html(post, lang, fmt, dishes, copy=None, slide=0, meals=None, beat=0, 
 
     `meals` is (meals, ingredient_index) as render_cards.load() returns it; `stores` is the dict
     tools/landing_page/stores.json holds. Both default to the real files. `beat` is 0 for a normal
-    post; the 14 starred posts have beats 1 to 3 for their video frames."""
+    post; every post has beats 1 to 3 for its video frames (a recipe's beats are its cover, its numbers and its closing card)."""
     if beat and not post.video:
         raise ValueError("%s has no video beats" % post.id)
     stores = load_stores() if stores is None else stores
+    if beat and post.kind == "recipe":
+        slide = RECIPE_BEAT_SLIDES[beat]        # the video shows the cover, the numbers, then the closing card
     ctx = Ctx(post, lang, fmt, dishes, copy, slide, meals or _catalog(), beat)
     inner = KINDS[post.kind](ctx)
-    if beat and post.kind != "sign":
+    if beat and post.kind not in ("sign", "recipe"):
         inner = _generic_beat(ctx, inner)
     body = ('<div class="post"><div class="awning" aria-hidden="true"></div>'
             '<img class="brand-logo" src="%s" alt="" aria-hidden="true">'

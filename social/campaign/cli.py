@@ -34,7 +34,7 @@ def parser():
     p.add_argument("--out", default=paths.OUT, help="where the render goes (default %(default)s)")
     sub = p.add_subparsers(dest="command", required=True)
     sub.add_parser("check", help="the copy, figure and rotation rules")
-    r = sub.add_parser("render", help="images for every post, and the 14 videos")
+    r = sub.add_parser("render", help="images for every post, and the videos")
     r.add_argument("--only", nargs="+", metavar="ID", help="render only these post ids")
     sub.add_parser("review", help="write review.html next to the render")
     sub.add_parser("approve", help="freeze the reviewed render")
