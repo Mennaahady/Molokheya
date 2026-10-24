@@ -13990,7 +13990,9 @@
       {
         "ingredient_id": "duck_whole",
         "quantity": 1,
-        "unit": "piece"
+        "unit": "piece",
+        "consumed_fraction": 0.62,
+        "nutrition_variant": "roasted"
       },
       {
         "ingredient_id": "onion",
@@ -14046,6 +14048,11 @@
         "ingredient_id": "coriander_ground",
         "quantity": 1,
         "unit": "tsp"
+      },
+      {
+        "ingredient_id": "rice",
+        "quantity": 3,
+        "unit": "cup"
       }
     ],
     "steps": [
@@ -14086,15 +14093,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 1085.1378333333334,
-      "protein_g": 29.782399999999996,
-      "carbs_g": 7.836833333333332,
-      "fat_g": 103.18826666666666,
-      "sat_fat_g": 35.91311666666667,
-      "fiber_g": 1.8387833333333334,
-      "sugar_g": 2.5904999999999996,
-      "sodium_mg": 936.2536666666665,
-      "serving_size_g": 325.15000000000003
+      "calories": 728.9628333333334,
+      "protein_g": 25.424899999999997,
+      "carbs_g": 81.83683333333333,
+      "fat_g": 32.24576666666667,
+      "sat_fat_g": 12.243116666666667,
+      "fiber_g": 3.041283333333334,
+      "sugar_g": 2.683,
+      "sodium_mg": 881.0286666666666,
+      "serving_size_g": 322.65000000000003
     },
     "tags": {
       "contains_milk": true,
@@ -14118,11 +14125,11 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-09-23",
+    "nutrition_reviewed_date": "2026-10-24",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
-      "egp": 59.53233333333332
+      "egp": 63.232333333333315
     },
     "cost_source": "computed_from_ingredients",
     "cost_status": "calculated",

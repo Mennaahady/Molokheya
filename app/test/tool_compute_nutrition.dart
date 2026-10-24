@@ -60,6 +60,19 @@
 // uses the whole bird. ferakh_shish_tawook lists 600 g of cut meat,
 // not a bird, so it is untouched.
 //
+// Roast duck (batt_bel_forn)
+//
+// The duck's own figures are right (404 kcal and 39.3 g fat per 100 g is USDA's
+// raw duck, meat and skin), but the recipe simmers the bird for an hour and
+// then roasts it, and most of that fat runs out. So the line counts 62% of the
+// 1.5 kg bird as edible (about 38% meat plus 25% skin with its fat; the rest
+// is bone) with nutrition_variant 'roasted': USDA's roasted meat-and-skin entry
+// (337 kcal, 19.0 g protein, 28.4 g fat per 100 g cooked) scaled to the raw
+// weight by the protein it keeps (11.5 / 19.0 = 0.605 of the weight is left),
+// which gives 204 kcal and 17.2 g fat per 100 g raw. The recipe also said to
+// serve it with rice cooked in the broth but listed no rice; 3 cups
+// (0.5 cup a serving, as in molokhia_chicken) is now in the ingredients.
+//
 // Recipes where a fat is genuinely eaten are deliberately NOT tagged: the
 // ghee in Kahk and Ghorayebah is in the dough, and an oil-dressed salad's
 // oil goes in your mouth. tool_nutrition_data_quality.dart reports every

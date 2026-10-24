@@ -4167,6 +4167,18 @@
       "sugar_g": 0,
       "sodium_mg": 63
     },
+    "nutrition_variants": {
+      "roasted": {
+        "calories": 204,
+        "protein_g": 11.5,
+        "carbs_g": 0,
+        "fat_g": 17.2,
+        "sat_fat_g": 5.9,
+        "fiber_g": 0,
+        "sugar_g": 0,
+        "sodium_mg": 63
+      }
+    },
     "tags": {
       "contains_milk": false,
       "contains_lactose": false,
