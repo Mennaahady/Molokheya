@@ -101,7 +101,7 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
         ),
       ),
       body: Column(children: [
-        const AwningStripe(),
+        const AwningStripe(height: 30, topBand: 14),
         Expanded(child: ListView(
         padding: const EdgeInsets.all(20),
         children: [

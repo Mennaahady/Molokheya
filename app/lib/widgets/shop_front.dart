@@ -22,11 +22,18 @@ class AwningStripe extends StatelessWidget {
   final double tabWidth;
   final Color color;
 
+  /// A solid band along the top edge that the tabs hang from. For an awning
+  /// under a bar with rounded bottom corners (the app bar): the band fills the
+  /// little notch the corners would otherwise leave beside the first and last
+  /// tab. Zero (none) when the awning hangs from a square edge.
+  final double topBand;
+
   const AwningStripe({
     super.key,
     this.height = 24,
     this.tabWidth = 28,
     this.color = AppTheme.primaryGreen,
+    this.topBand = 0,
   });
 
   @override
@@ -35,7 +42,9 @@ class AwningStripe extends StatelessWidget {
       child: SizedBox(
         height: height,
         width: double.infinity,
-        child: CustomPaint(painter: _AwningPainter(height: height, tabWidth: tabWidth, color: color)),
+        child: CustomPaint(
+          painter: _AwningPainter(height: height, tabWidth: tabWidth, color: color, topBand: topBand),
+        ),
       ),
     );
   }
@@ -45,12 +54,14 @@ class _AwningPainter extends CustomPainter {
   final double height;
   final double tabWidth;
   final Color color;
+  final double topBand;
 
-  _AwningPainter({required this.height, required this.tabWidth, required this.color});
+  _AwningPainter({required this.height, required this.tabWidth, required this.color, required this.topBand});
 
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()..color = color;
+    if (topBand > 0) canvas.drawRect(Rect.fromLTWH(0, 0, size.width, topBand), paint);
     // Centre the pattern so a tab sits in the middle and the edges are
     // symmetric on any screen width.
     final pitch = tabWidth * 2;
@@ -74,7 +85,7 @@ class _AwningPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_AwningPainter old) =>
-      old.height != height || old.tabWidth != tabWidth || old.color != color;
+      old.height != height || old.tabWidth != tabWidth || old.color != color || old.topBand != topBand;
 }
 
 /// A small gold price tag, tilted slightly, with the dark outline and hard

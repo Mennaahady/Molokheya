@@ -74,4 +74,16 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('an awning with a top band lays out and keeps its height', (tester) async {
+    tester.view.physicalSize = const Size(375, 812);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(_app(const Column(children: [AwningStripe(height: 30, topBand: 14)])));
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(tester.getSize(find.byType(AwningStripe)).height, 30);
+  });
 }

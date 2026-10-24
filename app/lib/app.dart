@@ -14,6 +14,7 @@ import 'features/auth/auth_gate_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'widgets/molokheya_logo.dart';
+import 'widgets/shop_front.dart';
 
 const _localizationsDelegates = [
   AppLocalizations.delegate,
@@ -172,11 +173,20 @@ class _SplashScreen extends StatelessWidget {
         child: Stack(
           children: [
             const Positioned.fill(child: MolokheyaTexture()),
+            // Cream awning tabs hanging from the top, as on the sign-in screen.
+            const Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: AwningStripe(color: AppTheme.cream, height: 26),
+            ),
             Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               const MolokheyaLogo(size: 88),
+              const SizedBox(height: 16),
+              ShopSign(text: AppLocalizations.of(context)?.appTitle ?? 'Molokheya'),
               const SizedBox(height: 24),
               if (error == null)
                 const CircularProgressIndicator(color: Colors.white)
