@@ -213,16 +213,8 @@ SOON_WORDS = {"en": ["coming soon"], "ar": ["قريبا"]}
 VERSION_WORDS = {"en": ["1.1", "version", "update", "release", "next month", "next week"],
                  "ar": ["الاصدار", "الإصدار", "تحديث", "الشهر الجاي"]}
 # Features that are not built or not live: no post may mention them at all.
-NOT_LIVE_WORDS = {"en": ["assistant", "ask molokheya", "camera", "photo", "picture", "snap"],
-                  "ar": ["المساعد", "اسأل ملوخية", "كاميرا", "صورة", "صور طبق"]}
-# ...except in the one "coming soon" post about that very feature (Menna asked for both teased).
-ALLOWED_NOT_LIVE = {"t-bot": {"assistant", "ask molokheya", "المساعد", "اسأل ملوخية"},
-                    "t-photo": {"camera", "photo", "picture", "snap", "كاميرا", "صورة", "صور طبق"}}
-# No post, teaser or not, may say calories are counted from a picture: the camera finds the dish in our catalog and
-# shows the calories we computed for it, and a camera cannot count the oil in a koshari.
-NEVER_WORDS = {"en": ["calories from a photo", "calories from photos", "from a photo", "from photos", "count calories",
-                      "counts calories", "counting calories", "count the calories"],
-               "ar": ["من صورة", "من الصور", "بنعد السعرات", "بيعد السعرات", "تعد السعرات", "يعد السعرات"]}
+NOT_LIVE_WORDS = {"en": ["assistant", "camera", "photo of your", "a photo", "from a photo", "from photos"],
+                  "ar": ["المساعد", "كاميرا", "من صورة", "من الصور"]}
 COPY["t-world"] = _post(
     ("World Kitchens,\ncoming soon.",
      "40 easy dishes from Italy, Mexico, Asia and Lebanon, with ingredients from any shop in Egypt.",
@@ -237,27 +229,11 @@ COPY["t-log"] = _post(
     ("سجل\nأكلت إيه.",
      "مع Molokheya+ سجل أكلت إيه وشوف سعراتك النهارده قدام هدفك.",
      "قريبا. مع ملوخية+ سجّل أكلت إيه وشوف سعراتك النهارده قدّام هدفك. " + D_AR))
-COPY["t-bot"] = _post(
-    ("Ask Molokheya,\ncoming soon.",
-     "Ask where something is or how to do it, in Arabic or English. With Molokheya+, ask about your own plan and calories.",
-     "Ask Molokheya is coming soon. Ask where something is or how to do it, in Arabic or English. With Molokheya+, ask about your own plan and calories. " + D_EN),
-    ("اسأل ملوخية،\nقريبا.",
-     "اسأل فين الحاجة أو إزاي تعملها، بالعربي أو بالإنجليزي. ومع Molokheya+ اسأل عن خطتك وسعراتك.",
-     "اسأل ملوخية قريبا. اسأل فين الحاجة أو إزاي تعملها، بالعربي أو بالإنجليزي. ومع Molokheya+ اسأل عن خطتك وسعراتك. " + D_AR))
-COPY["t-photo"] = _post(
-    ("Snap your plate,\ncoming soon.",
-     "We find the dish in our own catalog, you confirm the portion, and you see the calories we have for it.",
-     "Coming soon with Molokheya+: photograph your plate. We find the dish in our own catalog, you confirm the portion, and you see the calories we have for it. " + D_EN),
-    ("صور طبقك،\nقريبا.",
-     "بنعرف الطبق من قايمتنا، وإنت تأكد الحصة، وتشوف السعرات اللي عندنا له.",
-     "قريبا مع Molokheya+: صور طبقك. بنعرف الطبق من قايمتنا، وإنت تأكد الحصة، وتشوف السعرات اللي عندنا له. " + D_AR))
 # What a teaser draws besides its words: a big figure (or none) and a row of chips.
-TEASER_STAT = {"t-world": "40", "t-log": "", "t-bot": "Ask", "t-photo": ""}
+TEASER_STAT = {"t-world": "40", "t-log": ""}
 TEASER_CHIPS = {
     "t-world": {"en": ["Italy", "Mexico", "Asia", "Lebanon"], "ar": ["إيطاليا", "المكسيك", "آسيا", "لبنان"]},
     "t-log": {"en": [], "ar": []},   # the board already says Molokheya+
-    "t-bot": {"en": ["Where is it?", "How do I?"], "ar": ["فين؟", "إزاي؟"]},
-    "t-photo": {"en": [], "ar": []},
 }
 
 

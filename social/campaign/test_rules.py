@@ -170,19 +170,6 @@ class Teasers(Fixture):
         self.assertFlags(self.problems("t-world", "en", "caption", "Coming soon in 1.1. Download Molokheya."), "t-world", "en", "version")
         self.assertFlags(self.problems("t-world", "ar", "caption", "قريبا في الاصدار الجديد. حمل ملوخية."), "t-world", "ar", "version")
 
-    def test_the_assistant_and_the_camera_may_be_teased_only_in_their_own_coming_soon_post(self):
-        for pid, lang in (("t-bot", "en"), ("t-bot", "ar"), ("t-photo", "en"), ("t-photo", "ar")):
-            problems = [p for p in rules.check_copy(self.campaign, self.dishes) if pid in p and lang in p]
-            self.assertEqual(problems, [], (pid, lang))
-        self.assertFlags(self.problems("t-log", "en", "caption", "Coming soon. Ask our assistant. Download Molokheya."), "t-log", "en", "not live")
-        self.assertFlags(self.problems("t-bot", "en", "caption", "Coming soon. Point the camera at your plate. Download Molokheya."), "t-bot", "en", "not live")
-        self.assertFlags(self.problems("t-photo", "en", "caption", "Coming soon. Ask our assistant. Download Molokheya."), "t-photo", "en", "not live")
-
-    def test_nothing_ever_claims_calories_are_counted_from_a_photo(self):
-        for pid, lang, claim in (("t-photo", "en", "We count the calories from a photo."), ("t-photo", "en", "Get calories from photos."),
-                                 ("t-photo", "ar", "بنعد السعرات من صورة طبقك."), ("t-bot", "en", "It counts calories for you.")):
-            self.assertFlags(self.problems(pid, lang, "caption", "Coming soon. " + claim + " Download Molokheya."), pid, lang, "from a photo")
-
     def test_nothing_that_is_not_built_is_mentioned_anywhere(self):
         self.assertFlags(self.problems("cd-06", "en", "caption", "Ask our assistant. Join the waitlist."), "cd-06", "en", "not live")
         self.assertFlags(self.problems("lw-02", "en", "caption", "Point the camera at your plate. Download"), "lw-02", "en", "not live")

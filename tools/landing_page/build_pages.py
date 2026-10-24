@@ -283,6 +283,8 @@ def build(lang, stores, defaults, landing_dir=LANDING):
     })
     values.update(profile(lang, defaults))
     values.update(board(lang, page["base"], load_dishes(), defaults))
+    if not real_screens(landing_dir):
+        values["app_p"] = texts.APP_P_MOCK[lang]      # a drawing is never captioned as screens from the app
     template = open(os.path.join(HERE, "page.html"), encoding="utf-8").read()
     return render(template, values)
 

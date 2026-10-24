@@ -1,11 +1,11 @@
 # Social campaign tooling
 
-The countdown and the first month after launch, in the Shopfront look: 33 posts, each in
+The countdown and the first month after launch, in the Shopfront look: 31 posts, each in
 Arabic and English, in a feed size (1080 x 1350), a vertical size (1080 x 1920) and a story size
 (1080 x 1920 with the Instagram and Facebook interface zones kept clear). Fourteen starred posts
 (all seven countdown posts, `launch-00`, `lw-01`, `lw-03`, `lw-04` and the three dish-of-the-week
-heroes) also get an 8 second silent video. Four teaser posts (days +11, +14, +18, +21: Ask Molokheya, World Kitchens, Snap your plate, Log what you ate) say a
-feature is "coming soon", with no version and no date.
+heroes) also get an 8 second silent video. Two teaser posts (days +14 and +21) say a 1.1 feature is
+"coming soon", with no version and no date.
 
 **Nothing here posts, schedules or publishes.** It writes files into `social/out/`, which
 git ignores. You post by hand and choose every time. The older Instagram pipeline
@@ -73,16 +73,14 @@ The call to action changes once:
   landing page** on each platform *before* you post it. That is a manual step on each platform.
 - `day+01` onward: download only. The waitlist is never mentioned again.
 - The 90 days of Molokheya+ is for the waitlist only: `check` fails any post from launch day on that mentions it.
-- The four teaser posts (`t-bot`, `t-world`, `t-photo`, `t-log`) say "coming soon" and nothing else about timing;
-  `check` fails a teaser that names a version or a date. The assistant may be named only in `t-bot` and the camera
-  only in `t-photo`; no post may say calories are counted from a photo (the camera finds the dish in our catalog and
-  shows the calories we computed for it).
+- The two teaser posts (`t-world`, `t-log`) say "coming soon" and nothing else about timing; `check` fails a
+  teaser that names a version or a date, and any post that mentions the assistant or the camera.
 
 ## How it is put together
 
 | File | Job |
 |---|---|
-| `campaign.json` | The launch date, the circle of 11 dishes and the 33 posts |
+| `campaign.json` | The launch date, the circle of 11 dishes and the 31 posts |
 | `plan.py` | Loads the calendar, deals the dishes out by walking the circle, checks shape and rotation |
 | `figures.py` | Prices, calories and the nutrition gate from the catalog, so a post cannot disagree with the app |
 | `posts_copy.py` | All Arabic and English text; placeholders are filled from the catalog |

@@ -299,6 +299,10 @@ TICKETS = {
     ],
 }
 
+# What the phone section says while its frames are drawings, not screenshots. Never "screens from the app".
+APP_P_MOCK = {"en": "An illustration of the planner, the shopping list and a recipe.",
+              "ar": "رسم توضيحي للمخطط وقايمة التسوق ووصفة."}
+
 # Three phone frames. `shot` is the file that replaces the mock screen once real screenshots exist.
 PHONES = {
     "en": [

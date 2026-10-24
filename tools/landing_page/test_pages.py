@@ -185,6 +185,18 @@ class LaunchGate(unittest.TestCase):
         self.assertIn('class="screen"', mock)
         self.assertEqual(real.count('class="phone"'), 3)
 
+    def test_a_drawing_is_never_labelled_as_screens_from_the_app(self):
+        defaults = build_pages.load_defaults()
+        for lang, claim, honest in (("en", "Three screens from the app.", "An illustration"),
+                                    ("ar", "ثلاث شاشات من التطبيق.", "رسم توضيحي")):
+            with tempfile.TemporaryDirectory() as d:
+                real = build_pages.build(lang, self.BOTH, defaults, landing_dir(d))
+            mock = build_pages.build(lang, self.BOTH, defaults, "/nonexistent")
+            self.assertIn(claim, real)
+            self.assertNotIn(claim, mock, lang)
+            self.assertIn(honest, mock, lang)
+            self.assertNotIn(honest, real, lang)
+
     def test_a_partial_set_of_screens_keeps_the_mock(self):
         with tempfile.TemporaryDirectory() as d:
             landing_dir(d)

@@ -20,7 +20,7 @@ import paths
 
 CAMPAIGN_JSON = os.path.join(paths.HERE, "campaign.json")
 KINDS = {"sign", "prices", "board", "ticket", "card", "collage", "dish", "recipe", "statement", "hero", "teaser"}
-EXPECTED = {"countdown": 7, "launch": 7, "later": 19}
+EXPECTED = {"countdown": 7, "launch": 7, "later": 17}
 
 
 class LaunchDateMissing(Exception):

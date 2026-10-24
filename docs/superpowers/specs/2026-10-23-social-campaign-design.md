@@ -4,7 +4,7 @@ Status: **approved, built, not run.** The shape was agreed in chat on 2026-10-23
 (channels, length, call to action, approach, the three design sections), then
 changed on Menna's notes: all posting manual, no times, dishes rotate through all 11.
 The tooling is in `social/campaign/` (see its README). Menna then asked for more of everything on all three
-channels; `docs/superpowers/plans/2026-10-23-social-campaign-more.md` records it: 33 posts, 14 videos, a story size,
+channels; `docs/superpowers/plans/2026-10-23-social-campaign-more.md` records it: 31 posts, 14 videos, a story size,
 two "coming soon" teasers and a full-bleed hero look. Nothing is scheduled or posted,
 and the launch date is unset, so every command except `check` refuses until it is given.
 This spec was corrected after the build to match what was built: weeks 2 to 4 run on
@@ -14,8 +14,8 @@ fixed days, no dish is pinned to a post idea, and there are eleven post kinds.
 
 Run a one-week countdown to launch and a month of posts after it, on Instagram,
 TikTok and Facebook, in the new Shopfront look so the feed matches the new
-landing page exactly. Arabic first, English alongside. 33 posts: 7 for the
-countdown, then 26 from launch day through the first month.
+landing page exactly. Arabic first, English alongside. 31 posts: 7 for the
+countdown, then 24 from launch day through the first month.
 
 ## Decisions
 
@@ -60,7 +60,7 @@ countdown, then 26 from launch day through the first month.
 
 Day 0 is launch day. Every post has an Arabic and an English version, a 4:5 feed
 size (1080 x 1350) and a 9:16 vertical size (1080 x 1920). A star marks a post
-that also gets a short video (14 of the 33). Every post is one of eleven kinds: `sign`, `prices`,
+that also gets a short video (14 of the 31). Every post is one of eleven kinds: `sign`, `prices`,
 `board`, `ticket`, `card`, `collage`, `dish`, `recipe` (four slides), `statement`, `hero` (full-bleed dish) and `teaser`
 ("coming soon"). Every post also has a story version, and the starred ones a video.
 Dishes are dealt from the circle in calendar order, so none is named here.
@@ -83,8 +83,6 @@ Dishes are dealt from the circle in calendar order, so none is named here.
 | lw-06 | +6 | statement | "Thank you for your first week." |
 | w2-4, w3-4, w4-4 ★ | +9, +16, +23 | hero | Dish of the week: the plate edge to edge, price on a gold tag |
 | w2-5, w3-5, w4-5 | +13, +20, +27 | collage | Four plates to try |
-| t-bot | +11 | teaser | "Ask Molokheya, coming soon": where is it, how do I; plan and calories with Molokheya+ (wording drafted, not yet approved) |
-| t-photo | +18 | teaser | "Snap your plate, coming soon": the dish is found in our catalog, you confirm the portion, you see our calories (wording drafted, not yet approved; never calories counted from a photo) |
 | t-world | +14 | teaser | "World Kitchens, coming soon": 40 dishes from Italy, Mexico, Asia and Lebanon (approved wording) |
 | t-log | +21 | teaser | "Log what you ate", Molokheya+ only, coming soon (approved wording) |
 | w2-1, w3-1, w4-1 | +8, +15, +22 | recipe | Recipe of the week: cover, ingredients, nutrition, cost; the cooking steps stay out, as today |
@@ -164,11 +162,11 @@ All new code lives in `social/campaign/`, separate from the current pipeline.
 ## Testing
 
 - Unit tests on the calendar: the launch date drives every date; the phases come
-  to exactly 7 countdown, 7 launch-week and 19 weeks 2 to 4 posts (no two on the same day).
+  to exactly 7 countdown, 7 launch-week and 17 weeks 2 to 4 posts (no two on the same day).
 - Unit tests on the guardrails above, including a fixture that breaks each rule.
 - A smoke test renders every template in both languages and both sizes and checks
   the image dimensions.
-- A contact sheet of all 33 posts for a human look before anything is approved.
+- A contact sheet of all 31 posts for a human look before anything is approved.
 
 ## Open questions
 

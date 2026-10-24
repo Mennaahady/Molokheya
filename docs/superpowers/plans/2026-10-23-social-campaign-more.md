@@ -13,7 +13,7 @@ Spec: `docs/superpowers/specs/2026-10-23-social-campaign-design.md` (corrected a
    Every kind gets video beats (head, content, end card), not only the sign.
 3. **Stories:** a third size `story` (1080 x 1920 with the Instagram safe zones kept clear: top 250, bottom 340) for every post
    and slide. Instagram and Facebook folders get it beside the feed images; the checklist says to add the link sticker.
-4. **Teasers (1.1 and later):** four `teaser` posts (World Kitchens +14, Log what I ate +21, and at Menna's request Ask Molokheya +11 and Snap your plate +18), "coming soon", never a version number or date: World Kitchens (day +14) and
+4. **1.1 teasers:** two `teaser` posts, "coming soon", never a version number or date: World Kitchens (day +14) and
    Log what I ate, Molokheya+ only (day +21). Wording is the English and Arabic Menna approved. The assistant and the
    food camera are never mentioned. Teasers show no dishes (no anime art exists for the 40 world dishes).
 5. **A different look:** `hero`, a full-bleed dish with a big price tag, unlike the sticker layouts.
