@@ -102,6 +102,11 @@ class Pages(unittest.TestCase):
                     found = re.findall(r'<img class="brand-logo" src="([^"]+)"', html)
                     self.assertEqual(found, [Path(icon).as_uri()], (post.id, lang, fmt))
 
+    def test_the_logo_is_a_circle_like_the_apps(self):
+        css = (Path(paths.HERE) / "posts.css").read_text(encoding="utf-8")
+        rule = css.split(".brand-logo {")[1].split("}")[0]
+        self.assertIn("border-radius: 50%", rule)
+
     def test_the_logo_is_in_the_video_beats_too(self):
         self.assertIn('class="brand-logo"', self.build("cd-07", fmt="vertical", beat=1))
 

@@ -298,6 +298,12 @@ class AfterReview(unittest.TestCase):
             self.assertEqual(html.count('class="sign-logo"'), 1, "a big logo hangs on the hero sign")
         self.assertTrue(os.path.exists(os.path.join(ROOT, "landing", "assets", "logo-160.png")))
 
+    def test_the_logo_is_a_circle_like_the_apps(self):
+        css = open(os.path.join(ROOT, "landing", "home.css"), encoding="utf-8").read()
+        for selector in (".logo-mark", ".foot-brand .logo-mark", ".sign-logo"):
+            rule = css.split(selector + " {")[1].split("}")[0]
+            self.assertIn("border-radius: 50%", rule, selector)
+
     def test_committed_get_page_matches_the_generator(self):
         with open(os.path.join(HERE, "stores.json"), encoding="utf-8") as f:
             stores = json.load(f)
