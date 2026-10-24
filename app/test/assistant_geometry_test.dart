@@ -1,4 +1,3 @@
-import 'dart:ui';
 
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -79,10 +78,14 @@ void main() {
     });
 
     test('the default sits on the trailing edge above the bottom bar', () {
-      final f = AssistantGeometry.defaultFractions;
-      expect(f.dx, 1.0);
-      expect(f.dy, greaterThan(0.6));
-      expect(f.dy, lessThan(1.0));
+      final ltr = AssistantGeometry.defaultFractionsFor(TextDirection.ltr);
+      final rtl = AssistantGeometry.defaultFractionsFor(TextDirection.rtl);
+      expect(ltr.dx, 1.0, reason: 'English: right edge');
+      expect(rtl.dx, 0.0, reason: 'Arabic: left edge, away from where the text starts');
+      for (final f in [ltr, rtl]) {
+        expect(f.dy, greaterThan(0.6));
+        expect(f.dy, lessThan(1.0));
+      }
     });
   });
 }

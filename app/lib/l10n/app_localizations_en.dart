@@ -2009,7 +2009,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kitchenDishesHeading => 'All the dishes';
 
   @override
-  String get planKitchensTitle => 'Kitchens in my weekly plan';
+  String get planKitchensTitle => 'World Kitchens in my weekly plan';
 
   @override
   String get planKitchensSubtitle =>

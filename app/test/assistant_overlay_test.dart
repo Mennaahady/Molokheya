@@ -69,6 +69,20 @@ void main() {
     expect(find.text('page'), findsOneWidget);
   });
 
+  for (final (locale, onRight) in [(const Locale('en'), true), (const Locale('ar'), false)]) {
+    testWidgets('the button starts on the ${onRight ? 'right' : 'left'} in ${locale.languageCode}', (tester) async {
+      await tester.pumpWidget(_app(transport: _Transport(), locale: locale));
+      // The locale loads asynchronously; the button has an idle animation, so
+      // pumpAndSettle would never finish.
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      final width = tester.view.physicalSize.width / tester.view.devicePixelRatio;
+      final x = tester.getCenter(find.byType(MolokheyaLogo).first).dx;
+      expect(x > width / 2, onRight, reason: 'button centre at $x of $width');
+    });
+  }
+
   testWidgets('the layer lets taps and scrolls reach the page underneath', (tester) async {
     var taps = 0;
     final controller = ScrollController();

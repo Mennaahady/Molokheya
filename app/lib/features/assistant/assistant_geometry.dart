@@ -10,8 +10,16 @@ class AssistantGeometry {
   static const double size = 56;
   static const double margin = 8;
 
-  /// Right edge, a little above the bottom navigation bar.
-  static const Offset defaultFractions = Offset(1.0, 0.82);
+  /// A little above the bottom navigation bar.
+  static const double defaultVerticalFraction = 0.82;
+
+  /// The trailing edge of the reading direction: right for English, left for
+  /// Arabic. Content starts on the other side, so the button does not sit on
+  /// top of the Arabic labels. Only the first-run default follows the
+  /// language; once the person drags the button, their physical position is
+  /// stored and kept in either language.
+  static Offset defaultFractionsFor(TextDirection direction) =>
+      Offset(direction == TextDirection.rtl ? 0.0 : 1.0, defaultVerticalFraction);
 
   static double _minX(EdgeInsets safe) => margin + safe.left;
   static double _minY(EdgeInsets safe) => margin + safe.top;
