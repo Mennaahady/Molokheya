@@ -163,12 +163,9 @@ html[dir="rtl"] .head { letter-spacing: 0; line-height: 1.18; }
 .k-card.f-feed .calc { font-size: 25px; gap: 8px; }
 .k-card.f-feed .kcal { font-size: 56px; }
 
-/* video beat 1 is the headline alone: bigger */
-.b1 .head { font-size: 150px; }
-
 /* hero: the plate edge to edge, price on a gold tag */
 .hero-post { gap: 28px; }   /* not .hero: that is the landing page's own hero grid, with its own padding */
-.hero-fig { position: relative; margin: 0 -72px; width: calc(100% + 144px); height: 590px; overflow: hidden; border-block: 6px solid var(--ink); }
+.hero-fig { position: relative; margin: 0 calc(-72px / var(--z, 1)); width: calc(100% + 144px / var(--z, 1)); height: 590px; overflow: hidden; border-block: 6px solid var(--ink); }
 .f-vertical .hero-fig { height: 880px; }
 .hero-img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hero-tag { position: absolute; bottom: 26px; inset-inline-start: 72px; background: var(--accent-gold); color: var(--ink); border: 5px solid var(--ink); border-radius: 18px; box-shadow: 8px 8px 0 var(--ink); padding: 8px 30px 6px; font-weight: 700; font-size: 72px; line-height: 1.1; transform: rotate(-2deg); }
@@ -181,7 +178,7 @@ html[dir="rtl"] .head { letter-spacing: 0; line-height: 1.18; }
 
 /* story: 1080 x 1920 with the Instagram and Facebook interface zones kept clear (top 250, bottom 340) */
 body.f-story { width: 1080px; height: 1920px; }
-.f-story .post { padding-bottom: 340px; box-sizing: border-box; }
+.f-story .post { padding-bottom: 340px; box-sizing: border-box; background: linear-gradient(to bottom, var(--surface) calc(100% - 340px), var(--dark) calc(100% - 340px)); }   /* the bottom interface zone is dark, one piece with the footer band */
 .f-story .brand-logo { top: 250px; }
 .f-story .content { padding-top: 470px; }
 .f-story .stage { gap: 40px; }

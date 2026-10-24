@@ -71,8 +71,8 @@ def font_faces():
 class Ctx:
     """What a kind builder needs: the post, language, size, dishes and its resolved text."""
 
-    def __init__(self, post, lang, fmt, dishes, copy, slide, catalog, beat):
-        self.post, self.lang, self.fmt, self.slide, self.beat = post, lang, fmt, slide, beat
+    def __init__(self, post, lang, fmt, dishes, copy, slide, catalog):
+        self.post, self.lang, self.fmt, self.slide = post, lang, fmt, slide
         self.all_dishes, self.copy, self.catalog = dishes, copy, catalog
         self.dishes = [dishes[i] for i in post.dishes]
         self.landing = landing_texts.TEXT[lang]
@@ -122,12 +122,6 @@ def k_sign(c):
     if c.post.id == "cd-07":
         stickers = '<div class="collage">%s</div>' % "".join(
             sticker(c, d, i, *posts_copy.sticker_text(c.lang, i, d), gold=(i == 5)) for i, d in enumerate(c.dishes))
-    if c.beat == 1:
-        return '<section class="stage">%s</section>' % sign_block(c.lang)
-    if c.beat == 2:
-        return '<section class="stage">%s%s</section>' % (sign_block(c.lang), stickers or support_block(c))
-    if c.beat == 3:
-        return '<section class="stage">%s%s</section>' % (head_block(c), support_block(c))
     return '<section class="stage">%s%s%s%s</section>' % (sign_block(c.lang), head_block(c), support_block(c), stickers)
 
 
@@ -272,39 +266,44 @@ def footer(post, lang, stores):
     return '<p class="ask">%s</p>' % esc(shared["footer_free"][lang])
 
 
-RECIPE_BEAT_SLIDES = {1: 0, 2: 2, 3: 3}     # beat -> carousel slide (the ingredient list is too long for a video frame)
+# Story size only: scale the content up to fill the space between the interface zones (never past 1.6x, and
+# shrink if it still does not fit), so a light post is not a few small things in the middle of a tall canvas.
+FILL_SCRIPT = """<script>
+window.addEventListener('load', function () {
+  var st = document.querySelector('.stage'), c = document.querySelector('.content');
+  if (!st || !c) return;
+  var cs = getComputedStyle(c);
+  var avail = c.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  st.style.zoom = 1;
+  var z = Math.min(1.6, avail / st.getBoundingClientRect().height);
+  function spills() {
+    var bad = false;
+    document.querySelectorAll('.signboard').forEach(function (b) { if (b.scrollWidth > b.clientWidth + 1) bad = true; });
+    return bad;
+  }
+  for (var k = 0; k < 24; k++) {
+    st.style.zoom = z;
+    st.style.setProperty('--z', z);        // lets full-bleed parts undo the zoom on their own margins
+    if (st.getBoundingClientRect().height <= avail - 16 && !spills()) break;
+    z *= 0.96;
+  }
+});
+</script>"""
 
 
-def _generic_beat(c, inner):
-    """Video frames for every kind but the sign (which has its own): the head alone, then the whole
-    post, then the end card with the sign and the support line."""
-    if c.beat == 1:
-        return '<section class="stage">%s</section>' % head_block(c)
-    if c.beat == 3:
-        return '<section class="stage">%s%s</section>' % (sign_block(c.lang), support_block(c))
-    return inner
-
-
-def build_html(post, lang, fmt, dishes, copy=None, slide=0, meals=None, beat=0, stores=None):
+def build_html(post, lang, fmt, dishes, copy=None, slide=0, meals=None, stores=None):
     """One post, language, size and slide as a complete HTML document.
 
     `meals` is (meals, ingredient_index) as render_cards.load() returns it; `stores` is the dict
-    tools/landing_page/stores.json holds. Both default to the real files. `beat` is 0 for a normal
-    post; every post has beats 1 to 3 for its video frames (a recipe's beats are its cover, its numbers and its closing card)."""
-    if beat and not post.video:
-        raise ValueError("%s has no video beats" % post.id)
+    tools/landing_page/stores.json holds. Both default to the real files."""
     stores = load_stores() if stores is None else stores
-    if beat and post.kind == "recipe":
-        slide = RECIPE_BEAT_SLIDES[beat]        # the video shows the cover, the numbers, then the closing card
-    ctx = Ctx(post, lang, fmt, dishes, copy, slide, meals or _catalog(), beat)
+    ctx = Ctx(post, lang, fmt, dishes, copy, slide, meals or _catalog())
     inner = KINDS[post.kind](ctx)
-    if beat and post.kind not in ("sign", "recipe"):
-        inner = _generic_beat(ctx, inner)
     body = ('<div class="post"><div class="awning" aria-hidden="true"></div>'
             '<img class="brand-logo" src="%s" alt="" aria-hidden="true">'
-            '<main class="content">%s</main><footer class="foot">%s</footer></div>'
-            % (uri(LOGO), inner, footer(post, lang, stores)))
+            '<main class="content">%s</main><footer class="foot">%s</footer></div>%s'
+            % (uri(LOGO), inner, footer(post, lang, stores), FILL_SCRIPT if fmt == "story" else ""))
     return ('<!doctype html>\n<html lang="%s" dir="%s">\n<head>\n<meta charset="utf-8">\n<style>%s</style>\n'
             '<link rel="stylesheet" href="%s">\n<link rel="stylesheet" href="%s">\n</head>\n'
-            '<body class="f-%s k-%s%s">\n%s\n</body>\n</html>\n'
-            % (lang, "rtl" if lang == "ar" else "ltr", font_faces(), uri(HOME_CSS), uri(POSTS_CSS), fmt, post.kind, (" b%d" % beat) if beat else "", body))
+            '<body class="f-%s k-%s">\n%s\n</body>\n</html>\n'
+            % (lang, "rtl" if lang == "ar" else "ltr", font_faces(), uri(HOME_CSS), uri(POSTS_CSS), fmt, post.kind, body))

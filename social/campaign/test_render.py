@@ -155,16 +155,12 @@ class Fit(Fixture):
             found = self.problems(self.by_id["cd-07"], "en", "feed", scratch, copy=c)
         self.assertTrue(found, "an overflowing post must be reported")
 
-    def test_video_frames_and_the_closing_recipe_slide_fit_too(self):
-        """The wordmark on the end card and the closing slide is drawn outside the sign posts' own size rules."""
+    def test_the_closing_recipe_slide_fits_too(self):
+        """The wordmark on the closing slide is drawn outside the sign posts' own size rules."""
         failures = []
         with tempfile.TemporaryDirectory() as scratch:
             for post in self.campaign.posts:
                 for lang in ("en", "ar"):
-                    for beat in ((1, 2, 3) if post.video else ()):
-                        found = self.problems(post, lang, "vertical", scratch, beat=beat)
-                        if found:
-                            failures.append("%s %s beat %d: %s" % (post.id, lang, beat, "; ".join(found[:2])))
                     if post.kind == "recipe":
                         for fmt in ("feed", "vertical", "story"):
                             found = self.problems(post, lang, fmt, scratch, slide=3)

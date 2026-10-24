@@ -112,9 +112,9 @@ All new code lives in `social/campaign/`, separate from the current pipeline.
 - `render.py`: finds Chrome or Edge the way `tools/ios_screenshots/capture.py`
   does, renders each post, language and size to PNG under
   `social/out/campaign/<id>/<lang>/`, measures that every post fits its canvas, and stitches every post into 8 second
-  silent H.264 videos with ffmpeg, as `render_video.py` does. Video transitions
-  are slides and crossfades in this version; the landing page's sticker-slap
-  animation is not carried into video.
+  silent H.264 videos with ffmpeg, as `render_video.py` does. Videos are motion
+  graphics built by `motion.py`: the story-size post is split into its parts and each part pops, spins or slides in
+  one after another, as the landing page's stickers do, then floats, pulses and pushes in until the loop ends.
 - `review.py`: a local HTML sheet of every post per channel with its caption and
   the catalog values beside each figure, in the style of `publish.py review`.
 - `handoff.py` and `cli.py`: after you approve the review sheet (a digest of every

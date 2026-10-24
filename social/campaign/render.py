@@ -73,13 +73,17 @@ def png_names(fmt, slides):
     return [fmt + ".png"] if slides == 1 else ["%s-%d.png" % (fmt, n) for n in range(1, slides + 1)]
 
 
-def shoot(html, png, size, chrome):
-    """Run Chrome once on one page. Raises RenderError unless a non-empty PNG appears at `png`."""
+def shoot(html, png, size, chrome, fragment="", transparent=False):
+    """Run Chrome once on one page. Raises RenderError unless a non-empty PNG appears at `png`.
+    `fragment` is the part of the URL after '#' (motion.py uses it to pick what to draw); `transparent`
+    leaves the page background clear so a part can be laid over another picture."""
     width, height = size
     cmd = [chrome, "--headless=new", "--hide-scrollbars", "--force-device-scale-factor=1", "--no-sandbox",
            "--disable-gpu", "--no-first-run", "--allow-file-access-from-files",
-           "--window-size=%d,%d" % (width, height), "--virtual-time-budget=4000",
-           "--screenshot=%s" % png, html.as_uri()]
+           "--window-size=%d,%d" % (width, height), "--virtual-time-budget=4000"]
+    if transparent:
+        cmd.append("--default-background-color=00000000")
+    cmd += ["--screenshot=%s" % png, html.as_uri() + ("#" + fragment if fragment else "")]
     try:
         done = subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT)
     except subprocess.TimeoutExpired:
@@ -99,7 +103,7 @@ def crop(png, size):
 
 
 def render_html(html_text, out_path, size, chrome):
-    """Shoot an HTML string to out_path atomically. Used by the stills and by the video beats."""
+    """Shoot an HTML string to out_path atomically."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     page = out_path.with_name(out_path.name + ".html")
     part = out_path.with_name(out_path.name + ".part.png")
@@ -127,19 +131,20 @@ def render_post(post, lang, fmt, out_dir, dishes, chrome=None):
 
 
 MANIFEST = "manifest.json"
+SOURCES = [os.path.join(paths.HERE, "posts.css"), os.path.join(paths.LANDING, "home.css"), os.path.join(paths.HERE, "motion.py")]
 
 
 def source_hash(post, dishes):
     """A fingerprint of everything a post's images are drawn from: the HTML of every language, size,
-    slide and video beat. Equal now and at render time means the files on disk were drawn from today's copy."""
+    slide. Equal now and at render time means the files on disk were drawn from today's copy."""
     h = hashlib.sha256()
     for lang in ("en", "ar"):
         for fmt in templates.SIZES:
             for slide in range(post.slides):
                 h.update(templates.build_html(post, lang, fmt, dishes, slide=slide).encode("utf-8") + b"\0")
-        if post.video:
-            for beat in (1, 2, 3):
-                h.update(templates.build_html(post, lang, "vertical", dishes, beat=beat).encode("utf-8") + b"\0")
+    for source in SOURCES:          # the stylesheets and the animation code shape the files as much as the words do
+        with open(source, "rb") as f:
+            h.update(f.read() + b"\0")
     return h.hexdigest()
 
 
@@ -240,12 +245,6 @@ def layout_problems(html_text, size, chrome, scratch):
 
 # ----------------------------------------------------------------------- video ---
 
-BEATS = (1, 2, 3)
-BEAT_SECONDS = 3.0      # three beats of 3s with two 0.5s transitions: 9 - 1 = 8s
-FADE_SECONDS = 0.5
-FPS = 30
-
-
 def find_ffmpeg():
     found = shutil.which("ffmpeg")
     if not found:
@@ -254,44 +253,17 @@ def find_ffmpeg():
     return found
 
 
-def render_beat(post, lang, beat, out_path, dishes, chrome=None):
-    """One vertical frame of a post's video: beat 1 to 3."""
-    if beat not in BEATS:
-        raise ValueError("beat must be 1, 2 or 3, not %r" % (beat,))
-    html = templates.build_html(post, lang, "vertical", dishes, beat=beat)
-    return render_html(html, Path(out_path), templates.SIZES["vertical"], chrome or find_chrome())
-
-
 def build_video(post, lang, out_root, dishes, chrome=None):
-    """<out_root>/<post id>/<lang>/video.mp4: the three beats (frames) joined by slides and a fade.
-    1080 x 1920, 30 fps, 8s, silent, H.264 in yuv420p with the index up front for phones."""
+    """<out_root>/<post id>/<lang>/video.mp4: the story-size post animated by motion.py. 1080 x 1920, 30 fps,
+    8 seconds, silent, H.264 in yuv420p with the index up front for phones."""
+    import motion
     if not post.video:
         raise ValueError("%s is not marked video in campaign.json, so it has no video" % post.id)
     ffmpeg = find_ffmpeg()
     chrome = chrome or find_chrome()
     target = Path(out_root) / post.id / lang / "video.mp4"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    part = target.with_name("video.mp4.part")
-    slide = "slideright" if lang == "ar" else "slideleft"     # the next beat arrives from the reading side
-    step = BEAT_SECONDS - FADE_SECONDS
-    with tempfile.TemporaryDirectory() as frames:
-        pngs = [render_beat(post, lang, beat, Path(frames) / ("beat%d.png" % beat), dishes, chrome) for beat in BEATS]
-        cmd = [ffmpeg, "-y", "-v", "error"]
-        for png in pngs:
-            cmd += ["-loop", "1", "-framerate", str(FPS), "-t", str(BEAT_SECONDS), "-i", str(png)]
-        cmd += ["-filter_complex",
-                "[0][1]xfade=transition=%s:duration=%s:offset=%s[a];[a][2]xfade=transition=fade:duration=%s:offset=%s,format=yuv420p[v]"
-                % (slide, FADE_SECONDS, step, FADE_SECONDS, step * 2),
-                "-map", "[v]", "-an", "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "18",
-                "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-f", "mp4", str(part)]
-        try:
-            done = subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT * 2)
-            if done.returncode != 0 or not part.exists() or part.stat().st_size == 0:
-                raise RenderError("ffmpeg failed on %s %s: %s" % (post.id, lang, (done.stderr or "").strip()[-300:]))
-            os.replace(part, target)
-        finally:
-            part.unlink(missing_ok=True)
-    return target
+    with tempfile.TemporaryDirectory() as scratch:
+        return motion.build(post, lang, target, dishes, chrome, ffmpeg, templates.build_html, templates.SIZES["story"], scratch)
 
 
 def build_videos(campaign, out_root, dishes, only=None):

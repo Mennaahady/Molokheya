@@ -107,9 +107,6 @@ class Pages(unittest.TestCase):
         rule = css.split(".brand-logo {")[1].split("}")[0]
         self.assertIn("border-radius: 50%", rule)
 
-    def test_the_logo_is_in_the_video_beats_too(self):
-        self.assertIn('class="brand-logo"', self.build("cd-07", fmt="vertical", beat=1))
-
     def test_only_ibm_plex_sans_arabic(self):
         with open(os.path.join(paths.HERE, "posts.css"), encoding="utf-8") as fh:
             css = fh.read()
@@ -175,30 +172,11 @@ class Pages(unittest.TestCase):
                     self.assertEqual(text_of(self.build(post.id, lang, "feed", slide)),
                                      text_of(self.build(post.id, lang, "vertical", slide)), (post.id, lang))
 
-    def test_every_post_has_three_distinct_beats_and_a_silent_one_has_none(self):
-        starred = [p for p in self.campaign.posts if p.video]
-        self.assertEqual(len(starred), 31)
-        for post in starred:
-            for lang in ("en", "ar"):
-                frames = {self.build(post.id, lang, "vertical", beat=b) for b in (0, 1, 2, 3)}
-                self.assertEqual(len(frames), 4, (post.id, lang))
-        silent = __import__("dataclasses").replace(self.by_id["lw-02"], video=False)
-        with self.assertRaises(ValueError):
-            templates.build_html(silent, "en", "vertical", self.dishes, beat=1)
-
-    def test_a_recipe_video_shows_the_cover_then_the_numbers_then_the_closing_card(self):
-        one, two, three = (text_of(self.build("w2-1", "en", "vertical", beat=b)) for b in (1, 2, 3))
-        self.assertIn("Recipe of the week", one)
-        self.assertIn("per serving", two.lower())
-        self.assertIn("The full method is in the app", three)
-
-    def test_a_beat_frame_for_a_non_sign_post_shows_the_head_then_the_content_then_the_end_card(self):
-        one, two, three = (text_of(self.build("cd-06", "en", "vertical", beat=b)) for b in (1, 2, 3))
-        self.assertIn("What does", one)
-        self.assertNotIn("EGP", one)
-        self.assertIn("EGP", two)
-        self.assertIn("Molokheya", three)
-        self.assertNotIn("What does", three)
+    def test_the_story_size_scales_its_content_to_fill_the_safe_area(self):
+        story = self.build("cd-06", "en", "story")
+        self.assertIn("style.zoom", story)
+        self.assertNotIn("style.zoom", self.build("cd-06", "en", "feed"))
+        self.assertNotIn("style.zoom", self.build("cd-06", "en", "vertical"))
 
     def test_the_hero_is_a_full_bleed_dish_with_its_price(self):
         html = self.build("w2-4")

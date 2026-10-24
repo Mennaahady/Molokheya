@@ -84,7 +84,8 @@ The call to action changes once:
 | `posts_copy.py` | All Arabic and English text; placeholders are filled from the catalog |
 | `rules.py` | The checks `check` runs and `approve` insists on |
 | `templates.py`, `posts.css` | The post layouts, on the landing page's own `landing/home.css` |
-| `render.py` | Chrome shots, the layout-fit measurement and the videos |
+| `render.py` | Chrome shots, the layout-fit measurement, the manifest and the video entry point |
+| `motion.py` | The Reels and TikToks: splits a story-size post into its parts (sign, headline, each sticker and price tag, board rows, footer, logo) and animates them with Pillow (pops, spins, slides, floating stickers, till-style price pulses, a slow push-in), piped to ffmpeg |
 | `review.py`, `handoff.py`, `cli.py` | The review sheet, approval and hand-off, and the command line |
 
 Tests: `python3 -m unittest discover -s social/campaign -p "test_*.py"` (about two minutes;
