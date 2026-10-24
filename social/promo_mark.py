@@ -9,9 +9,9 @@ icon and wrong everywhere else.
 centred, so the shape comes entirely from whatever mask is applied. Masking it to
 a circle costs nothing and is what the logo actually is.
 
-This lives here rather than as an edit to brand.py because that file belongs to
-the recipe-card work. The same correction is owed there: every recipe carousel
-and the contact sheets still draw a squircle.
+brand.rounded_icon now masks to a circle too (it was corrected on 2026-10-24), so
+the recipe carousels, the contact sheets, the videos and the Play Store graphic
+all draw the round mark. This module is kept because the promo cards import it.
 """
 
 import functools

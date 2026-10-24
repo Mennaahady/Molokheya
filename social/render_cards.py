@@ -429,7 +429,7 @@ def cta(meal, t, lang):
     size = 196
     icon = rounded_icon(ICON, size)
     ix, iy = (W - size) // 2, 316
-    shadow(img, [ix + 6, iy + 16, ix + size - 6, iy + size + 14], radius=46, blur=18, opacity=110)
+    shadow(img, [ix + 6, iy + 16, ix + size - 6, iy + size + 14], radius=size // 2, blur=18, opacity=110)
     img.paste(icon, (ix, iy), icon)
     d = ImageDraw.Draw(img)
 

@@ -177,13 +177,15 @@ def gradient(size, top=PRIMARY, bottom=GREEN_DEEP, diagonal=0.45):
 
 
 @functools.lru_cache(maxsize=16)
-def rounded_icon(path, size, radius_ratio=0.24):
-    """App icon with the brand's rounded-square mask. Cached: it is loaded per slide."""
+def rounded_icon(path, size):
+    """The app icon masked to a circle: the brand mark is round, as it is in the app. Cached: it is loaded per slide.
+
+    (The name is from when this was the rounded-square app-icon shape; it is kept so the callers do not change.)
+    The mask is drawn at 4x and downsampled, because a circle drawn directly has stepped edges on a flat background."""
     icon = Image.open(path).convert("RGBA").resize((size, size), Image.LANCZOS)
-    mask = Image.new("L", (size, size), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, size - 1, size - 1],
-                                           int(size * radius_ratio), fill=255)
-    icon.putalpha(mask)
+    mask = Image.new("L", (size * 4, size * 4), 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, size * 4 - 1, size * 4 - 1], fill=255)
+    icon.putalpha(mask.resize((size, size), Image.LANCZOS))
     return icon
 
 
