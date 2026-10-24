@@ -1572,7 +1572,8 @@
       {
         "ingredient_id": "white_fish",
         "quantity": 4,
-        "unit": "piece"
+        "unit": "piece",
+        "consumed_fraction": 0.45
       },
       {
         "ingredient_id": "rice",
@@ -1663,15 +1664,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 811.485,
-      "protein_g": 78.32749999999999,
+      "calories": 626.6850000000001,
+      "protein_g": 39.635,
       "carbs_g": 84.51,
-      "fat_g": 17.439,
-      "sat_fat_g": 3.6550000000000002,
+      "fat_g": 14.1665,
+      "sat_fat_g": 2.5,
       "fiber_g": 3.3360000000000003,
       "sugar_g": 3.961499999999999,
-      "sodium_mg": 773.11,
-      "serving_size_g": 555.5
+      "sodium_mg": 673.01,
+      "serving_size_g": 363.0
     },
     "tags": {
       "contains_milk": false,
@@ -1695,7 +1696,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-09-23",
+    "nutrition_reviewed_date": "2026-10-24",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4159,7 +4160,8 @@
       {
         "ingredient_id": "pigeon",
         "quantity": 4,
-        "unit": "piece"
+        "unit": "piece",
+        "consumed_fraction": 0.55
       },
       {
         "ingredient_id": "freekeh",
@@ -4250,15 +4252,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 1006.04625,
-      "protein_g": 58.457,
+      "calories": 677.99625,
+      "protein_g": 34.832,
       "carbs_g": 32.785374999999995,
-      "fat_g": 70.72662500000001,
-      "sat_fat_g": 22.222749999999998,
+      "fat_g": 45.751625000000004,
+      "sat_fat_g": 14.66275,
       "fiber_g": 6.15,
       "sugar_g": 1.5915000000000004,
-      "sodium_mg": 738.5025,
-      "serving_size_g": 386.375
+      "sodium_mg": 669.6525,
+      "serving_size_g": 251.375
     },
     "tags": {
       "contains_milk": true,
@@ -4282,7 +4284,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-09-23",
+    "nutrition_reviewed_date": "2026-10-24",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4445,7 +4447,8 @@
       {
         "ingredient_id": "white_fish",
         "quantity": 4,
-        "unit": "piece"
+        "unit": "piece",
+        "consumed_fraction": 0.45
       },
       {
         "ingredient_id": "lemon",
@@ -4521,15 +4524,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 443.57500000000005,
-      "protein_g": 70.95,
+      "calories": 258.775,
+      "protein_g": 32.2575,
       "carbs_g": 3.911,
-      "fat_g": 16.6635,
-      "sat_fat_g": 3.465,
+      "fat_g": 13.391,
+      "sat_fat_g": 2.31,
       "fiber_g": 0.9275,
       "sugar_g": 0.7665,
-      "sodium_mg": 765.3,
-      "serving_size_g": 394.5
+      "sodium_mg": 665.2,
+      "serving_size_g": 202.0
     },
     "tags": {
       "contains_milk": false,
@@ -4553,7 +4556,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-09-23",
+    "nutrition_reviewed_date": "2026-10-24",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -5551,7 +5554,8 @@
       {
         "ingredient_id": "rabbit_meat",
         "quantity": 1,
-        "unit": "piece"
+        "unit": "piece",
+        "consumed_fraction": 0.65
       },
       {
         "ingredient_id": "onion",
@@ -5637,15 +5641,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 661.7679999999999,
-      "protein_g": 64.97884999999998,
+      "calories": 480.118,
+      "protein_g": 42.92884999999999,
       "carbs_g": 11.292750000000002,
-      "fat_g": 34.8029,
-      "sat_fat_g": 8.5678,
+      "fat_g": 26.402900000000002,
+      "sat_fat_g": 6.0478,
       "fiber_g": 2.4593,
       "sugar_g": 5.714500000000001,
-      "sodium_mg": 713.5155,
-      "serving_size_g": 470.35
+      "sodium_mg": 671.5155,
+      "serving_size_g": 365.35
     },
     "tags": {
       "contains_milk": false,
@@ -5669,7 +5673,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-09-23",
+    "nutrition_reviewed_date": "2026-10-24",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -9652,7 +9656,8 @@
       {
         "ingredient_id": "white_fish",
         "quantity": 4,
-        "unit": "piece"
+        "unit": "piece",
+        "consumed_fraction": 0.45
       },
       {
         "ingredient_id": "potato",
@@ -9753,15 +9758,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 510.16,
-      "protein_g": 74.078,
+      "calories": 325.35999999999996,
+      "protein_g": 35.38550000000001,
       "carbs_g": 25.662499999999998,
-      "fat_g": 13.5825,
-      "sat_fat_g": 3.0635,
+      "fat_g": 10.31,
+      "sat_fat_g": 1.9085000000000003,
       "fiber_g": 4.889500000000001,
       "sugar_g": 5.729,
-      "sodium_mg": 798.52,
-      "serving_size_g": 618.0
+      "sodium_mg": 698.42,
+      "serving_size_g": 425.5
     },
     "tags": {
       "contains_milk": false,
@@ -9785,7 +9790,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-09-23",
+    "nutrition_reviewed_date": "2026-10-24",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -11837,7 +11842,8 @@
       {
         "ingredient_id": "pigeon",
         "quantity": 2,
-        "unit": "piece"
+        "unit": "piece",
+        "consumed_fraction": 0.55
       },
       {
         "ingredient_id": "onion",
@@ -11923,15 +11929,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 495.678,
-      "protein_g": 28.386474999999997,
+      "calories": 331.65299999999996,
+      "protein_g": 16.573975,
       "carbs_g": 22.134125,
-      "fat_g": 31.48415,
-      "sat_fat_g": 8.904549999999999,
+      "fat_g": 18.99665,
+      "sat_fat_g": 5.124549999999999,
       "fiber_g": 0.946675,
       "sugar_g": 1.2006250000000003,
-      "sodium_mg": 660.59925,
-      "serving_size_g": 208.35
+      "sodium_mg": 626.17425,
+      "serving_size_g": 140.85
     },
     "tags": {
       "contains_milk": false,
@@ -11955,7 +11961,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-09-23",
+    "nutrition_reviewed_date": "2026-10-24",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {

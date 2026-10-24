@@ -73,6 +73,20 @@
 // serve it with rice cooked in the broth but listed no rice; 3 cups
 // (0.5 cup a serving, as in molokhia_chicken) is now in the ingredients.
 //
+// Whole fish, pigeon and rabbit
+//
+// Same bone problem as the chicken. These are bought whole, and their per-100g
+// figures are for the flesh, so the recipe lines carry the edible share:
+//
+//   white_fish    0.45  a gutted fish with its head on gives about 40-50% edible
+//                       flesh (FAO fillet yields run 36-41%): sayadeya,
+//                       samak_meshwi, samak_bil_forn_khodar
+//   pigeon        0.55  hamam_mahshi, shorbet_hamam
+//   rabbit_meat   0.65  arnab_bel_tomatem
+//
+// All three shares are estimates (2026-10-24), not weighed values; the fish is
+// the best supported. Cost still uses the whole animal.
+//
 // Recipes where a fat is genuinely eaten are deliberately NOT tagged: the
 // ghee in Kahk and Ghorayebah is in the dough, and an oil-dressed salad's
 // oil goes in your mouth. tool_nutrition_data_quality.dart reports every
