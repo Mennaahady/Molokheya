@@ -187,7 +187,7 @@ class QrCode(unittest.TestCase):
             self.assertNotIn(build_pages.qr_svg(build_pages.GET_URL), html)
 
     def test_the_code_appears_when_a_store_is_set_with_a_label_in_each_language(self):
-        for lang, label in (("en", "Scan to get the app on your phone"), ("ar", "امسح الكود وحمل التطبيق على موبايلك")):
+        for lang, label in (("en", "Scan to get the app on your phone"), ("ar", "اعمل سكان للكود وحمل ملوخية")):
             html = build_pages.build(lang, self.PLAY_ONLY, self.defaults)
             self.assertEqual(html.count('class="qr"'), 1, lang)
             self.assertIn(label, html)
