@@ -170,6 +170,73 @@ class LaunchGate(unittest.TestCase):
                 self.assertNotIn(gone, html, (lang, gone))
 
 
+class QrCode(unittest.TestCase):
+    """The QR code on the home page and the /get page it points to."""
+
+    PLAY_ONLY = {"play": PLAY, "app_store": None, "web": "https://molokheyaapp.web.app"}
+    NONE = {"play": None, "app_store": None, "web": "https://molokheyaapp.web.app"}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.defaults = build_pages.load_defaults()
+
+    def test_no_code_until_a_store_listing_is_live(self):
+        for lang in ("en", "ar"):
+            html = build_pages.build(lang, self.NONE, self.defaults)
+            self.assertNotIn('class="qr"', html)
+            self.assertNotIn(build_pages.qr_svg(build_pages.GET_URL), html)
+
+    def test_the_code_appears_when_a_store_is_set_with_a_label_in_each_language(self):
+        for lang, label in (("en", "Scan to get the app on your phone"), ("ar", "امسح الكود وحمل التطبيق على موبايلك")):
+            html = build_pages.build(lang, self.PLAY_ONLY, self.defaults)
+            self.assertEqual(html.count('class="qr"'), 1, lang)
+            self.assertIn(label, html)
+            qr = html.split('class="qr"')[1].split("</div>\n")[0]
+            self.assertIn("<svg", qr)
+
+    def test_the_embedded_code_is_the_one_for_the_get_page(self):
+        html = build_pages.build("en", self.PLAY_ONLY, self.defaults)
+        self.assertIn(build_pages.qr_svg(build_pages.GET_URL), html)
+        self.assertEqual(build_pages.GET_URL, "https://molokheya-app.com/get/")
+
+    def test_the_code_decodes_to_the_get_url(self):
+        try:
+            import cv2
+            import numpy
+        except ImportError:
+            self.skipTest("OpenCV is not installed, so the code is not decoded here")
+        import io
+        import segno
+        buffer = io.BytesIO()
+        segno.make(build_pages.GET_URL, error="m").save(buffer, kind="png", scale=10, border=4, dark="#122016", light="#FFFFFF")
+        image = cv2.imdecode(numpy.frombuffer(buffer.getvalue(), numpy.uint8), cv2.IMREAD_COLOR)
+        text, _, _ = cv2.QRCodeDetector().detectAndDecode(image)
+        self.assertEqual(text, build_pages.GET_URL)
+
+    def test_the_code_is_dark_on_white_with_a_quiet_zone(self):
+        svg = build_pages.qr_svg(build_pages.GET_URL)
+        self.assertIn("#122016", svg)
+        self.assertTrue("#FFFFFF" in svg.upper() or "#FFF\"" in svg.upper(), "the background is white")
+
+    def test_the_get_page_carries_only_the_links_that_are_set(self):
+        page = build_pages.build_get(self.PLAY_ONLY)
+        self.assertIn(PLAY, page)
+        self.assertNotIn("apps.apple.com", page)
+        self.assertIn('"appStore": null', page)
+        self.assertIn("https://molokheya-app.com/", page)
+        self.assertIn('name="robots" content="noindex"', page)
+        none = build_pages.build_get(self.NONE)
+        self.assertNotIn("play.google.com", none)
+        self.assertIn('"play": null', none)
+
+    def test_the_get_page_has_a_link_for_when_scripts_are_off(self):
+        self.assertIn("<noscript>", build_pages.build_get(self.NONE))
+
+    def test_the_get_page_loads_the_router_that_is_tested_in_node(self):
+        self.assertIn("get.js", build_pages.build_get(self.NONE))
+        self.assertIn("MolokheyaGet.pick(", build_pages.build_get(self.NONE))
+
+
 class AfterReview(unittest.TestCase):
     """Findings from the final whole-branch review."""
 
@@ -219,8 +286,15 @@ class AfterReview(unittest.TestCase):
         landing = [h for h in cfg["hosting"] if h["target"] == "landing"][0]
         no_cache = {h["source"] for h in landing["headers"]
                     if any(x["key"] == "Cache-Control" and "no-cache" in x["value"] for x in h["headers"])}
-        for source in ("/", "/ar/", "/index.html", "/ar/index.html"):
+        for source in ("/", "/ar/", "/index.html", "/ar/index.html", "/get/", "/get/index.html"):
             self.assertIn(source, no_cache, source)
+
+    def test_committed_get_page_matches_the_generator(self):
+        with open(os.path.join(HERE, "stores.json"), encoding="utf-8") as f:
+            stores = json.load(f)
+        committed = open(os.path.join(ROOT, "landing", "get", "index.html"), encoding="utf-8").read()
+        self.assertEqual(committed, build_pages.build_get(stores),
+                         "landing/get/index.html is stale: run python3 tools/landing_page/build_pages.py")
 
 
 class TextTables(unittest.TestCase):

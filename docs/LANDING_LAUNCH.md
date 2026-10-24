@@ -19,11 +19,17 @@ edit them by hand: change `tools/landing_page/texts.py` (copy),
    app (`https://molokheyaapp.web.app`) shown as "Open app" in the nav; remove
    it to hide the link. A dead store link
    costs more trust than no link, so a badge is only built when its URL is set.
-2. **If the catalog or the art changed**, regenerate the data first:
+2. **The QR code and `/get/`.** Once a store link is set the home page shows a QR code on computers (never on
+   phones). It holds one fixed address, `https://molokheya-app.com/get/`, which sends an iPhone or iPad to the
+   App Store, an Android phone to Google Play, and everyone else (or a phone whose store link is not set) to the
+   home page. So the code never changes when a link does. Until a link is set the code is hidden. `landing/get/`
+   is built with the pages (`pip install -r tools/landing_page/requirements.txt` once, for the QR library) and
+   is served with no cache, like the home pages, so a link change takes effect at once.
+3. **If the catalog or the art changed**, regenerate the data first:
    `python3 tools/landing_page/build_data.py` and
    `python3 tools/landing_page/build_images.py`. The build stops if a dish with
    art has no complete cost and nutrition data.
-3. **Native read of the Arabic copy** and a decision on the open questions in the
+4. **Native read of the Arabic copy** and a decision on the open questions in the
    spec (teaser or open calculator, the "upgrade is optional" sticker line,
    hard shadows, gold fills).
 

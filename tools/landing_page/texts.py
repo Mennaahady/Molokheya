@@ -292,3 +292,9 @@ TICKETS = {
          "ex": [("إجمالي الأسبوع", "104 جنيه"), ("متوسط الوجبة", "20.8 جنيه")]},
     ],
 }
+
+# The label under the QR code. Used by build_pages (not a placeholder in page.html), so it lives outside TEXT.
+QR_LABEL = {"en": "Scan to get the app on your phone", "ar": "امسح الكود وحمل التطبيق على موبايلك"}
+# What /get/ says for the moment before it sends a phone on.
+GET_TEXT = {"en": "Opening Molokheya\u2026", "ar": "بنفتح ملوخية\u2026"}
+GET_LINK = {"en": "Continue to molokheya-app.com", "ar": "كمل على molokheya-app.com"}

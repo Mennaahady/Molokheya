@@ -28,12 +28,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 LANDING = os.path.join(ROOT, "landing")
 SITE = "https://molokheya-app.com"
+GET_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "landing", "get", "index.html")
+GET_URL = SITE + "/get/"      # what the QR code holds: one fixed address, so the printed code never changes
 LRI, PDI = "⁦", "⁩"   # isolate a signed number so a leading "+" cannot hop in right-to-left text
 
 # Placeholders in page.html that are built here rather than looked up in texts.TEXT.
 GENERATED = [
     "lang", "dir_attr", "base", "canonical", "rtl_css", "json_ld", "nav_lang_href",
-    "hero_badges", "close_badges", "stickers", "ticker",
+    "hero_badges", "hero_qr", "close_badges", "stickers", "ticker",
     "p_kcal", "p_rest", "p_act", "p_adj", "p_final", "p_gp", "p_gc", "p_gf",
     "chips_allergy", "chips_diet", "b_count", "b_rows", "b_avg", "b_total", "b_fit", "tray_tiles",
     "tickets", "nav_open_item",
@@ -125,6 +127,32 @@ def tickets(lang):
             '        <h3>%s</h3>\n        <p>%s</p>\n        <div class="ex">%s</div>\n      </article>'
             % (esc(t["a"]), esc(t["b"]), esc(t["h"]), esc(t["p"]), ex))
     return "\n".join(out)
+
+
+def qr_svg(url):
+    """The QR code for `url` as inline SVG: brand dark on white with the four-module quiet zone readers need."""
+    import segno
+    return segno.make(url, error="m").svg_inline(scale=5, border=4, dark="#122016", light="#FFFFFF",
+                                                 title="QR code", omitsize=True, svgclass="qr-svg")
+
+
+def hero_qr(lang, stores):
+    """The code and its label, shown only once a store listing is live: a scan before that would land nowhere useful."""
+    if not (stores.get("play") or stores.get("app_store")):
+        return ""
+    return '      <div class="qr">%s<p>%s</p></div>' % (qr_svg(GET_URL), esc(texts.QR_LABEL[lang]))
+
+
+def build_get(stores):
+    """landing/get/index.html: sends a phone to its store, anyone else (or a phone without a link yet) to the home page."""
+    urls = {"play": stores.get("play"), "appStore": stores.get("app_store"), "home": SITE + "/"}
+    template = open(os.path.join(HERE, "get.html"), encoding="utf-8").read()
+    return render(template, {
+        "urls_json": json.dumps(urls, indent=2, ensure_ascii=False).replace("</", "<\\/"),
+        "home": SITE + "/",
+        "get_text_en": esc(texts.GET_TEXT["en"]), "get_text_ar": esc(texts.GET_TEXT["ar"]),
+        "get_link_en": esc(texts.GET_LINK["en"]), "get_link_ar": esc(texts.GET_LINK["ar"]),
+    })
 
 
 def chips(keys, labels):
@@ -246,6 +274,7 @@ def build(lang, stores, defaults):
         "json_ld": json_ld(lang, stores),
         "nav_lang_href": page["href"],
         "hero_badges": badges(lang, stores),
+        "hero_qr": hero_qr(lang, stores),
         "close_badges": badges(lang, stores),
         "stickers": stickers(lang, page["base"]),
         "ticker": ticker(lang),
@@ -276,6 +305,10 @@ def main(argv=None):
         with open(PAGE[lang]["path"], "w", encoding="utf-8", newline="\n") as f:
             f.write(build(lang, stores, defaults))
         print("%s -> %s" % (lang, os.path.relpath(PAGE[lang]["path"], ROOT)))
+    os.makedirs(os.path.dirname(GET_PATH), exist_ok=True)
+    with open(GET_PATH, "w", encoding="utf-8", newline="\n") as f:
+        f.write(build_get(stores))
+    print("get -> %s" % os.path.relpath(GET_PATH, ROOT))
     return 0
 
 
