@@ -232,9 +232,12 @@ async function app(browser, base) {
     check(`${lang}: no request to the Firebase SDK`, !requested.some((u) => /firebasejs|gstatic\.com\/firebase/.test(u)), requested.filter((u) => /firebase/.test(u)).join(' '));
     check(`${lang}: no script or console errors`, errors.length === 0, errors.join(' | '));
 
-    await page.click('[data-cta="play-store"]');
+    // Whichever tracked link the page has: a store badge once a listing is live, the "Open app" link before that.
+    const placement = await page.evaluate(() => { const el = document.querySelector('[data-cta]'); return el ? el.getAttribute('data-cta') : null; });
+    check(`${lang}: the page has a tracked app link`, placement !== null, 'no [data-cta] element');
+    await page.click('[data-cta]');
     const events = await page.evaluate(() => Array.from(window.dataLayer || []).map((e) => Array.from(e)));
-    check(`${lang}: Play badge click is tracked as open_app_click`, events.some((e) => e[0] === 'event' && e[1] === 'open_app_click' && e[2] && e[2].placement === 'play-store'), JSON.stringify(events.slice(-2)));
+    check(`${lang}: app link click is tracked as open_app_click`, events.some((e) => e[0] === 'event' && e[1] === 'open_app_click' && e[2] && e[2].placement === placement), JSON.stringify(events.slice(-2)));
 
     await page.click('#support-link');
     await page.waitForFunction(() => document.getElementById('toast').textContent !== '', null, { timeout: 3000 }).catch(() => {});

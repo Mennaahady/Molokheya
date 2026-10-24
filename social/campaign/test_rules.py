@@ -233,6 +233,20 @@ class Rules(Fixture):
         for lang, word in (("en", "waitlist"), ("ar", "قائمة الانتظار")):
             self.assertFlags(self.problems("lw-03", lang, "caption", "Join the " + word + ". Download"), "lw-03", lang, "waitlist")
 
+    def test_the_arabic_offer_says_on_us_not_free(self):
+        seen = 0
+        for post in self.campaign.posts:
+            for field in ("support", "caption"):
+                if field not in posts_copy.COPY[post.id]["ar"]:
+                    continue
+                text = posts_copy.render_text(post, "ar", field, self.dishes)
+                if "90 يوم" in text:
+                    seen += 1
+                    sentence = next(s for s in text.replace("\n", " ").split(". ") if "90 يوم" in s)
+                    self.assertIn("على حسابنا", sentence, (post.id, field))
+                    self.assertNotIn("مجانا", sentence, (post.id, field))
+        self.assertGreaterEqual(seen, 8)
+
     def test_the_90_day_offer_is_for_the_waitlist_only(self):
         for lang, offer in (("en", "Get 90 days of Molokheya+ on us."), ("ar", "خد 90 يوم Molokheya+ هدية.")):
             self.assertFlags(self.problems("lw-03", lang, "caption", offer + " Download"), "lw-03", lang, "90")

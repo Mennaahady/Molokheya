@@ -84,9 +84,6 @@ TEXT = {
         # how, app
         "how_eyebrow": "How it works",
         "how_h2": 'From "what\'s for dinner" to one shopping list.',
-        "app_eyebrow": "The app",
-        "app_h2": "On your phone, in Arabic or English.",
-        "app_p": "Three screens from the app.",
         # plus
         "plus_h2": "A nutrition plan built around you.",
         "plus_p_html": 'The optional upgrade. Everything on this page is free to start, and <span class="ltr">Molokheya+</span> adds the personal side.',
@@ -170,9 +167,6 @@ TEXT = {
         "tray_aria": "الأكلات",
         "how_eyebrow": "إزاي تبدأ",
         "how_h2": 'من "نطبخ إيه؟" لقائمة تسوق واحدة.',
-        "app_eyebrow": "التطبيق",
-        "app_h2": "على موبايلك، بالعربي أو بالإنجليزي.",
-        "app_p": "ثلاث شاشات من التطبيق.",
         "plus_h2": "خطة تغذية على مقاسك.",
         "plus_p_html": 'الاشتراك الاختياري. كل اللي في الصفحة دي مجاني للبدء، و<span class="ltr">Molokheya+</span> بيضيف الجانب الشخصي.',
         "plus_li1": "سعرات وماكروز من سنك ووزنك وهدفك",
@@ -296,33 +290,5 @@ TICKETS = {
         {"a": "الخطوة 3", "b": "اشتري", "h": "اعرف التكلفة الأول",
          "p": "شوف سعر الطبق وإجمالي الأسبوع قبل ما تصرف جنيه.",
          "ex": [("إجمالي الأسبوع", "104 جنيه"), ("متوسط الوجبة", "20.8 جنيه")]},
-    ],
-}
-
-# What the phone section says while its frames are drawings, not screenshots. Never "screens from the app".
-APP_P_MOCK = {"en": "An illustration of the planner, the shopping list and a recipe.",
-              "ar": "رسم توضيحي للمخطط وقايمة التسوق ووصفة."}
-
-# Three phone frames. `shot` is the file that replaces the mock screen once real screenshots exist.
-PHONES = {
-    "en": [
-        {"shot": "plan", "bar": "This week", "img": "fattah", "h": "Fattah", "chip": "52 EGP per serving",
-         "lines": [("Mon", "Fattah"), ("Tue", "Taameya")], "slot": "Plan"},
-        {"shot": "list", "bar": "Shopping list", "img": "mahshi_wara2_enab", "h": "Stuffed Grape Leaves",
-         "chip": "17 EGP per serving", "lines": [("Grape leaves", "1 jar"), ("Rice", "300 g")],
-         "slot": "List"},
-        {"shot": "recipe", "bar": "Recipe", "img": "kofta_meshwiya", "h": "Grilled Kofta Skewers",
-         "chip": "54 EGP per serving", "lines": [("Minced beef", "400 g"), ("Onion", "1")],
-         "slot": "Recipe"},
-    ],
-    "ar": [
-        {"shot": "plan", "bar": "الأسبوع ده", "img": "fattah", "h": "فتة", "chip": "52 جنيه للطبق",
-         "lines": [("الاثنين", "فتة"), ("الثلاثاء", "طعمية")], "slot": "خطة"},
-        {"shot": "list", "bar": "قائمة التسوق", "img": "mahshi_wara2_enab", "h": "محشي ورق عنب",
-         "chip": "17 جنيه للطبق", "lines": [("ورق عنب", "برطمان"), ("رز", "300 جم")],
-         "slot": "قائمة"},
-        {"shot": "recipe", "bar": "وصفة", "img": "kofta_meshwiya", "h": "كفتة مشوية",
-         "chip": "54 جنيه للطبق", "lines": [("لحمة مفرومة", "400 جم"), ("بصل", "1")],
-         "slot": "وصفة"},
     ],
 }

@@ -38,7 +38,7 @@ import figures
 
 WAITLIST_CALL = {
     "en": "Join the waitlist for 90 days of Molokheya+ on us. Link in bio.",
-    "ar": "سجل في قائمة الانتظار وخد 90 يوم Molokheya+ مجانا. اللينك في البايو.",
+    "ar": "سجل في قائمة الانتظار وخد 90 يوم Molokheya+ على حسابنا. اللينك في البايو.",
 }
 DOWNLOAD_CALL = {
     "en": "Download Molokheya{on_stores}. Free to start. Link in bio.",
@@ -114,7 +114,7 @@ COPY = {
     "cd-01": _post(
         ("Tomorrow.", "Last call for the waitlist: 90 days of Molokheya+ on us.",
          "Molokheya arrives tomorrow. Real Egyptian meals, one shopping list and the price of every plate. Last call: " + W_EN),
-        ("بكرة.", "آخر فرصة في قائمة الانتظار: 90 يوم Molokheya+ مجانا.",
+        ("بكرة.", "آخر فرصة في قائمة الانتظار: 90 يوم Molokheya+ على حسابنا.",
          "ملوخية بكرة. أكل مصري حقيقي، وقايمة تسوق واحدة، وسعر كل طبق. آخر فرصة: " + W_AR)),
     # ---- launch week -----------------------------------------------------------
     "launch-00": _post(

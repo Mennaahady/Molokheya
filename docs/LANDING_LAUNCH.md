@@ -19,15 +19,11 @@ edit them by hand: change `tools/landing_page/texts.py` (copy),
    app (`https://molokheyaapp.web.app`) shown as "Open app" in the nav; remove
    it to hide the link. A dead store link
    costs more trust than no link, so a badge is only built when its URL is set.
-2. **Real phone screenshots** replace the three mock screens. Add
-   `landing/assets/screens/plan.jpg`, `list.jpg` and `recipe.jpg` (portrait,
-   about 9:18, around 720 px wide; `tools/ios_screenshots` captures them). The
-   mock screens stay until all three exist.
-3. **If the catalog or the art changed**, regenerate the data first:
+2. **If the catalog or the art changed**, regenerate the data first:
    `python3 tools/landing_page/build_data.py` and
    `python3 tools/landing_page/build_images.py`. The build stops if a dish with
    art has no complete cost and nutrition data.
-4. **Native read of the Arabic copy** and a decision on the open questions in the
+3. **Native read of the Arabic copy** and a decision on the open questions in the
    spec (teaser or open calculator, the "upgrade is optional" sticker line,
    hard shadows, gold fills).
 

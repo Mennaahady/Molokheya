@@ -36,10 +36,9 @@ GENERATED = [
     "hero_badges", "close_badges", "stickers", "ticker",
     "p_kcal", "p_rest", "p_act", "p_adj", "p_final", "p_gp", "p_gc", "p_gf",
     "chips_allergy", "chips_diet", "b_count", "b_rows", "b_avg", "b_total", "b_fit", "tray_tiles",
-    "tickets", "phones", "nav_open_item",
+    "tickets", "nav_open_item",
     "css_href", "data_src", "calc_src", "text_src", "planner_src", "app_src",
 ]
-SCREENS = ("plan", "list", "recipe")   # landing/assets/screens/<name>.jpg, the real phone screenshots
 ALLERGY_ORDER = ["lactose", "milk", "gluten", "wheat", "egg", "peanuts", "tree_nuts", "sesame", "soy", "fish", "shellfish"]
 DIET_ORDER = ["vegetarian", "vegan", "no_red", "no_poultry"]
 PAGE = {
@@ -125,28 +124,6 @@ def tickets(lang):
             '      <article class="ticket">\n        <div class="top"><span>%s</span><span>%s</span></div>\n'
             '        <h3>%s</h3>\n        <p>%s</p>\n        <div class="ex">%s</div>\n      </article>'
             % (esc(t["a"]), esc(t["b"]), esc(t["h"]), esc(t["p"]), ex))
-    return "\n".join(out)
-
-
-def real_screens(landing_dir):
-    """True only when all three real phone screenshots exist; a partial set keeps the mock screens."""
-    return all(os.path.exists(os.path.join(landing_dir, "assets", "screens", n + ".jpg")) for n in SCREENS)
-
-
-def phones(lang, base, real=False):
-    out = []
-    for p in texts.PHONES[lang]:
-        if real:
-            out.append('        <div>\n          <div class="phone"><img class="shot" src="%sassets/screens/%s.jpg" alt="%s" loading="lazy"></div>\n'
-                       '          <p class="slot">%s</p>\n        </div>' % (base, p["shot"], esc(p["bar"]), esc(p["slot"])))
-            continue
-        lines = "".join('<div class="ln"><span>%s</span><span>%s</span></div>' % (esc(a), esc(b)) for a, b in p["lines"])
-        out.append(
-            '        <div>\n          <div class="phone"><div class="screen">\n'
-            '            <div class="bar">%s</div>\n            <img src="%sassets/anime/%s.jpg" alt="" loading="lazy">\n'
-            '            <div class="in"><h4>%s</h4><span class="chip">%s</span>%s</div>\n'
-            '          </div></div>\n          <p class="slot">%s</p>\n        </div>'
-            % (esc(p["bar"]), base, p["img"], esc(p["h"]), esc(p["chip"]), lines, esc(p["slot"])))
     return "\n".join(out)
 
 
@@ -239,22 +216,18 @@ def json_ld(lang, stores):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
 
 
-def check_launch(stores, landing_dir=LANDING):
-    """What still blocks launch day: a store badge without a live listing, or missing real screenshots.
+def check_launch(stores):
+    """What still blocks launch day: a store badge without a live listing.
 
     A dead store link costs more trust than no link, so a badge ships only when its listing is live."""
     problems = []
     for key, label in (("app_store", "App Store"), ("play", "Google Play")):
         if not stores.get(key):
             problems.append("stores.json: %s has no URL (%s listing not live yet)" % (key, label))
-    for name in SCREENS:
-        path = os.path.join("assets", "screens", name + ".jpg")
-        if not os.path.exists(os.path.join(landing_dir, path)):
-            problems.append("landing/%s is missing (real phone screenshot for the %s frame)" % (path.replace(os.sep, "/"), name))
     return problems
 
 
-def build(lang, stores, defaults, landing_dir=LANDING):
+def build(lang, stores, defaults):
     page = PAGE[lang]
     values = dict(texts.TEXT[lang])
     values.update({
@@ -279,12 +252,9 @@ def build(lang, stores, defaults, landing_dir=LANDING):
         "chips_allergy": chips(ALLERGY_ORDER, texts.ALLERGY_LABELS[lang]),
         "chips_diet": chips(DIET_ORDER, texts.DIET_LABELS[lang]),
         "tickets": tickets(lang),
-        "phones": phones(lang, page["base"], real_screens(landing_dir)),
     })
     values.update(profile(lang, defaults))
     values.update(board(lang, page["base"], load_dishes(), defaults))
-    if not real_screens(landing_dir):
-        values["app_p"] = texts.APP_P_MOCK[lang]      # a drawing is never captioned as screens from the app
     template = open(os.path.join(HERE, "page.html"), encoding="utf-8").read()
     return render(template, values)
 
@@ -292,7 +262,7 @@ def build(lang, stores, defaults, landing_dir=LANDING):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Build the landing pages.")
     parser.add_argument("--launch", action="store_true",
-                        help="refuse to build until both store URLs and the real screenshots exist")
+                        help="refuse to build until both store listings are live (their URLs are in stores.json)")
     args = parser.parse_args(argv)
     with open(os.path.join(HERE, "stores.json"), encoding="utf-8") as f:
         stores = json.load(f)
