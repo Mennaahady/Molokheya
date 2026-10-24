@@ -163,6 +163,11 @@ class Ingredient {
   final Map<String, double> gramsPerUnit;
 
   final IngredientNutritionPer100g? nutritionPer100g;
+
+  /// Other per-100g figures for the same ingredient, picked by a recipe line's
+  /// [MealIngredientRef.nutritionVariant] (e.g. `skinless` for a whole chicken
+  /// whose base figures include the skin). Empty for nearly every ingredient.
+  final Map<String, IngredientNutritionPer100g> nutritionVariants;
   final IngredientTags tags;
 
   /// Free-text provenance (e.g. "standard_reference_estimate",
@@ -190,6 +195,7 @@ class Ingredient {
     required this.commonStoreTypeIds,
     this.gramsPerUnit = const {},
     this.nutritionPer100g,
+    this.nutritionVariants = const {},
     this.tags = const IngredientTags(),
     this.nutritionSource,
     this.nutritionStatus = NutritionReviewStatus.draft,
@@ -219,6 +225,12 @@ class Ingredient {
                 Map<String, dynamic>.from(json['nutrition_per_100g'] as Map),
               )
             : null,
+        nutritionVariants: (json['nutrition_variants'] as Map<String, dynamic>? ?? const {}).map(
+          (name, values) => MapEntry(
+            name,
+            IngredientNutritionPer100g.fromJson(Map<String, dynamic>.from(values as Map)),
+          ),
+        ),
         tags: IngredientTags.fromJson(
           json['tags'] != null ? Map<String, dynamic>.from(json['tags'] as Map) : null,
         ),
@@ -248,6 +260,8 @@ class Ingredient {
         'common_store_type_ids': commonStoreTypeIds,
         'grams_per_unit': gramsPerUnit,
         if (nutritionPer100g != null) 'nutrition_per_100g': nutritionPer100g!.toJson(),
+        if (nutritionVariants.isNotEmpty)
+          'nutrition_variants': nutritionVariants.map((name, values) => MapEntry(name, values.toJson())),
         'tags': tags.toJson(),
         'nutrition_source': nutritionSource,
         'nutrition_status': nutritionStatus.name,

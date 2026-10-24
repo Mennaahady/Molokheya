@@ -637,7 +637,9 @@
       {
         "ingredient_id": "chicken_whole",
         "quantity": 1,
-        "unit": "piece"
+        "unit": "piece",
+        "consumed_fraction": 0.5,
+        "nutrition_variant": "skinless"
       },
       {
         "ingredient_id": "garlic",
@@ -688,8 +690,8 @@
       },
       {
         "order": 3,
-        "text_ar": "أخرج الفراخ من المرقة، اتركها تبرد قليلاً ثم قطّعها أو نتّفها، واحتفظ بالمرقة مصفاة.",
-        "text_en": "Remove the chicken from the broth, let it cool slightly, then shred or cut it, and keep the strained broth."
+        "text_ar": "أخرج الفراخ من المرقة، اتركها تبرد قليلاً، انزع الجلد ثم قطّعها أو نتّفها، واحتفظ بالمرقة مصفاة.",
+        "text_en": "Remove the chicken from the broth, let it cool slightly, take off the skin, then shred or cut it, and keep the strained broth."
       },
       {
         "order": 4,
@@ -728,15 +730,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 1154.52925,
-      "protein_g": 73.1646,
+      "calories": 649.15425,
+      "protein_g": 47.489599999999996,
       "carbs_g": 83.896375,
-      "fat_g": 57.420525000000005,
-      "sat_fat_g": 18.649050000000003,
+      "fat_g": 13.383025,
+      "sat_fat_g": 5.97405,
       "fiber_g": 4.4318,
       "sugar_g": 0.7625000000000001,
-      "sodium_mg": 839.8755,
-      "serving_size_g": 557.475
+      "sodium_mg": 737.5005,
+      "serving_size_g": 394.975
     },
     "tags": {
       "contains_milk": true,
@@ -760,7 +762,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-09-23",
+    "nutrition_reviewed_date": "2026-10-24",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -4862,7 +4864,8 @@
       {
         "ingredient_id": "chicken_whole",
         "quantity": 1,
-        "unit": "piece"
+        "unit": "piece",
+        "consumed_fraction": 0.68
       },
       {
         "ingredient_id": "lemon",
@@ -4943,15 +4946,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 808.9324999999999,
-      "protein_g": 61.160000000000004,
+      "calories": 585.3325000000001,
+      "protein_g": 41.81600000000001,
       "carbs_g": 4.4342500000000005,
-      "fat_g": 59.881249999999994,
-      "sat_fat_g": 15.34575,
+      "fat_g": 44.17725,
+      "sat_fat_g": 10.873750000000003,
       "fiber_g": 1.15275,
       "sugar_g": 0.7739999999999999,
-      "sodium_mg": 811.1025,
-      "serving_size_g": 370.75
+      "sodium_mg": 738.3025,
+      "serving_size_g": 266.75
     },
     "tags": {
       "contains_milk": false,
@@ -4975,7 +4978,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-09-23",
+    "nutrition_reviewed_date": "2026-10-24",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -5000,7 +5003,8 @@
       {
         "ingredient_id": "chicken_whole",
         "quantity": 1,
-        "unit": "piece"
+        "unit": "piece",
+        "consumed_fraction": 0.68
       },
       {
         "ingredient_id": "potato",
@@ -5081,15 +5085,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 934.1375,
-      "protein_g": 64.3385,
+      "calories": 710.5375000000001,
+      "protein_g": 44.99450000000001,
       "carbs_g": 32.56075,
-      "fat_g": 59.918749999999996,
-      "sat_fat_g": 15.34075,
+      "fat_g": 44.21475,
+      "sat_fat_g": 10.868750000000002,
       "fiber_g": 4.27725,
       "sugar_g": 1.7715000000000003,
-      "sodium_mg": 820.8375,
-      "serving_size_g": 525.75
+      "sodium_mg": 748.0375,
+      "serving_size_g": 421.75
     },
     "tags": {
       "contains_milk": false,
@@ -5113,7 +5117,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-09-23",
+    "nutrition_reviewed_date": "2026-10-24",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -5966,7 +5970,9 @@
       {
         "ingredient_id": "chicken_whole",
         "quantity": 1,
-        "unit": "piece"
+        "unit": "piece",
+        "consumed_fraction": 0.5,
+        "nutrition_variant": "skinless"
       },
       {
         "ingredient_id": "onion",
@@ -6012,8 +6018,8 @@
       },
       {
         "order": 4,
-        "text_ar": "أخرج الفراخ من المرقة واتركها تبرد قليلاً، ثم انزع اللحم عن العظم وقطّعه أو مزّقه.",
-        "text_en": "Remove the chicken from the broth and let it cool slightly, then take the meat off the bone and shred or cut it."
+        "text_ar": "أخرج الفراخ من المرقة واتركها تبرد قليلاً، ثم انزع الجلد وانزع اللحم عن العظم وقطّعه أو مزّقه.",
+        "text_en": "Remove the chicken from the broth and let it cool slightly, then take off the skin, take the meat off the bone and shred or cut it."
       },
       {
         "order": 5,
@@ -6042,15 +6048,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 1051.71,
-      "protein_g": 71.868,
+      "calories": 546.335,
+      "protein_g": 46.193,
       "carbs_g": 62.818124999999995,
-      "fat_g": 58.260125,
-      "sat_fat_g": 18.659125,
+      "fat_g": 14.222625,
+      "sat_fat_g": 5.984125000000001,
       "fiber_g": 11.954374999999999,
       "sugar_g": 2.0187500000000003,
-      "sodium_mg": 814.35,
-      "serving_size_g": 447.0
+      "sodium_mg": 711.975,
+      "serving_size_g": 284.5
     },
     "tags": {
       "contains_milk": true,
@@ -6074,7 +6080,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-09-23",
+    "nutrition_reviewed_date": "2026-10-24",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -6543,7 +6549,9 @@
       {
         "ingredient_id": "chicken_whole",
         "quantity": 1,
-        "unit": "piece"
+        "unit": "piece",
+        "consumed_fraction": 0.5,
+        "nutrition_variant": "skinless"
       },
       {
         "ingredient_id": "onion",
@@ -6584,8 +6592,8 @@
       },
       {
         "order": 3,
-        "text_ar": "أخرج الفراخ وصفِّ المرقة من العظم والخضار، واحتفظ بالمرقة الصافية.",
-        "text_en": "Remove the chicken and strain the broth from the bones and vegetables, keeping the clear broth."
+        "text_ar": "أخرج الفراخ وانزع جلدها، ثم صفِّ المرقة من العظم والخضار، واحتفظ بالمرقة الصافية.",
+        "text_en": "Remove the chicken and take off the skin, then strain the broth from the bones and vegetables, keeping the clear broth."
       },
       {
         "order": 4,
@@ -6619,15 +6627,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 887.3225000000001,
-      "protein_g": 65.81675,
+      "calories": 381.9475,
+      "protein_g": 40.14175,
       "carbs_g": 32.358000000000004,
-      "fat_g": 53.212,
-      "sat_fat_g": 14.546,
+      "fat_g": 9.174500000000002,
+      "sat_fat_g": 1.871,
       "fiber_g": 2.221,
       "sugar_g": 2.8872500000000008,
-      "sodium_mg": 822.8425000000001,
-      "serving_size_g": 410.75
+      "sodium_mg": 720.4675000000001,
+      "serving_size_g": 248.25
     },
     "tags": {
       "contains_milk": false,
@@ -6651,7 +6659,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-09-23",
+    "nutrition_reviewed_date": "2026-10-24",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -11556,7 +11564,9 @@
       {
         "ingredient_id": "chicken_whole",
         "quantity": 1,
-        "unit": "piece"
+        "unit": "piece",
+        "consumed_fraction": 0.5,
+        "nutrition_variant": "skinless"
       },
       {
         "ingredient_id": "onion",
@@ -11602,8 +11612,8 @@
       },
       {
         "order": 4,
-        "text_ar": "أخرج الفراخ من المرقة، اتركها تبرد قليلاً ثم نتّفها.",
-        "text_en": "Remove the chicken from the broth, let it cool slightly, then shred it."
+        "text_ar": "أخرج الفراخ من المرقة، اتركها تبرد قليلاً، انزع جلدها ثم نتّفها.",
+        "text_en": "Remove the chicken from the broth, let it cool slightly, take off the skin, then shred it."
       },
       {
         "order": 5,
@@ -11632,15 +11642,15 @@
       }
     ],
     "nutrition_per_serving": {
-      "calories": 885.8450000000001,
-      "protein_g": 66.44175,
+      "calories": 380.46999999999997,
+      "protein_g": 40.76675,
       "carbs_g": 33.94275,
-      "fat_g": 53.712250000000004,
-      "sat_fat_g": 14.597999999999999,
+      "fat_g": 9.674750000000001,
+      "sat_fat_g": 1.923,
       "fiber_g": 6.4895,
       "sugar_g": 2.2967500000000003,
-      "sodium_mg": 822.6625,
-      "serving_size_g": 415.5
+      "sodium_mg": 720.2875,
+      "serving_size_g": 253.0
     },
     "tags": {
       "contains_milk": false,
@@ -11664,7 +11674,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-09-23",
+    "nutrition_reviewed_date": "2026-10-24",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {
@@ -15037,7 +15047,9 @@
       {
         "ingredient_id": "chicken_whole",
         "quantity": 1,
-        "unit": "piece"
+        "unit": "piece",
+        "consumed_fraction": 0.5,
+        "nutrition_variant": "skinless"
       },
       {
         "ingredient_id": "carrot",
@@ -15123,20 +15135,20 @@
       },
       {
         "order": 6,
-        "text_ar": "ارفع الفرخة وقطّع لحمها وأعده إلى الشوربة، ثم أضِف البقدونس المفروم وعصير الليمون وقدّمها ساخنة.",
-        "text_en": "Lift out the chicken, shred the meat and return it to the soup, then add the chopped parsley and lemon juice and serve hot."
+        "text_ar": "ارفع الفرخة وانزع جلدها وقطّع لحمها وأعده إلى الشوربة، ثم أضِف البقدونس المفروم وعصير الليمون وقدّمها ساخنة.",
+        "text_en": "Lift out the chicken, take off the skin, shred the meat and return it to the soup, then add the chopped parsley and lemon juice and serve hot."
       }
     ],
     "nutrition_per_serving": {
-      "calories": 540.9920000000001,
-      "protein_g": 42.37556666666667,
+      "calories": 204.0753333333333,
+      "protein_g": 25.2589,
       "carbs_g": 17.523000000000003,
-      "fat_g": 32.943349999999995,
-      "sat_fat_g": 9.3277,
+      "fat_g": 3.5850166666666676,
+      "sat_fat_g": 0.8777000000000003,
       "fiber_g": 3.1887000000000003,
       "sugar_g": 3.2420833333333334,
-      "sodium_mg": 947.9403333333333,
-      "serving_size_g": 347.31666666666666
+      "sodium_mg": 879.6903333333333,
+      "serving_size_g": 238.98333333333335
     },
     "tags": {
       "contains_milk": false,
@@ -15160,7 +15172,7 @@
     },
     "nutrition_source": "computed_from_ingredients",
     "nutrition_status": "calculated",
-    "nutrition_reviewed_date": "2026-09-23",
+    "nutrition_reviewed_date": "2026-10-24",
     "nutrition_data_complete": true,
     "nutrition_missing_ingredient_ids": [],
     "cost_per_serving": {

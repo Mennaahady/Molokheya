@@ -55,7 +55,11 @@ RecipeNutritionResult calculateRecipeNutrition({
     final grams = purchasedGrams * ref.consumedFraction;
 
     final factor = grams / 100;
-    final n = ingredient.nutritionPer100g!;
+    // A recipe line may ask for a variant (a whole chicken with the skin off);
+    // an unknown variant name falls back to the base figures rather than
+    // hiding the dish's calories.
+    final n = (ref.nutritionVariant == null ? null : ingredient.nutritionVariants[ref.nutritionVariant]) ??
+        ingredient.nutritionPer100g!;
     calories += n.calories * factor;
     protein += n.proteinGrams * factor;
     carbs += n.carbsGrams * factor;

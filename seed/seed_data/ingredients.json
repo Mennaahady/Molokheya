@@ -1067,6 +1067,18 @@
       "sugar_g": 0,
       "sodium_mg": 70
     },
+    "nutrition_variants": {
+      "skinless": {
+        "calories": 119,
+        "protein_g": 21.4,
+        "carbs_g": 0,
+        "fat_g": 3.1,
+        "sat_fat_g": 0.8,
+        "fiber_g": 0,
+        "sugar_g": 0,
+        "sodium_mg": 77
+      }
+    },
     "tags": {
       "contains_milk": false,
       "contains_lactose": false,

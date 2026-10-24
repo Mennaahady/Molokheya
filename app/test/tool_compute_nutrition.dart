@@ -37,6 +37,29 @@
 //                        garlic) are fried in it, not the rice/pasta/lentils
 //                        — ~26 g absorbed by the crisp onion topping.
 //
+// Whole chicken: bones are not eaten either
+//
+// `chicken_whole` is bought by the 1,300 g bird, but its 215 kcal per 100 g is
+// for meat and skin. Counting the whole bird put Molokhia with Chicken at
+// 1155 kcal a serving, so seven recipes now count only what is eaten:
+//
+//   ferakh_mashwiya, ferakh_bel_furn   chicken_whole x 0.68 (bones are about a
+//                       third of the bird; skin is eaten when grilled or roasted)
+//   the five boiled dishes (molokhia_chicken, freekeh_bel_ferakh,
+//   shorbet_lisan_asfour, shorbet_freekeh_bel_ferakh, shorbet_ferakh)
+//                       chicken_whole x 0.5 with nutrition_variant 'skinless'.
+//                       The skin comes off the boiled bird (the steps now say
+//                       so) and the broth fat is left behind, so the recipe
+//                       counts raw skinless meat (119 kcal per 100 g, the
+//                       ingredient's `nutrition_variants.skinless`) for about
+//                       half the bird's weight. It is still the same
+//                       ingredient id, so pantry matching, exclusions and the
+//                       shopping list are unchanged.
+//
+// Both shares are estimates (2026-10-24), not weighed values. Cost still
+// uses the whole bird. ferakh_shish_tawook lists 600 g of cut meat,
+// not a bird, so it is untouched.
+//
 // Recipes where a fat is genuinely eaten are deliberately NOT tagged: the
 // ghee in Kahk and Ghorayebah is in the dough, and an oil-dressed salad's
 // oil goes in your mouth. tool_nutrition_data_quality.dart reports every

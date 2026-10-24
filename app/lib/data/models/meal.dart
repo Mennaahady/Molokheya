@@ -52,11 +52,21 @@ class MealIngredientRef {
   /// writing a smaller [quantity].
   final double consumedFraction;
 
+  /// Which of the ingredient's [Ingredient.nutritionVariants] to count, for a
+  /// recipe that eats a different part of the ingredient than its base figures
+  /// describe: a whole chicken's base figures are meat and skin, but a boiled
+  /// recipe takes the skin off, so it asks for `skinless`. Null (almost
+  /// always) uses the ingredient's own per-100g figures. Nutrition only: the
+  /// ingredient id, so pantry matching, exclusions and the shopping list, is
+  /// unchanged.
+  final String? nutritionVariant;
+
   const MealIngredientRef({
     required this.ingredientId,
     required this.quantity,
     required this.unit,
     this.consumedFraction = 1.0,
+    this.nutritionVariant,
   });
 
   factory MealIngredientRef.fromJson(Map<String, dynamic> json) => MealIngredientRef(
@@ -64,6 +74,7 @@ class MealIngredientRef {
         quantity: json['quantity'] as num,
         unit: json['unit'] as String,
         consumedFraction: (json['consumed_fraction'] as num?)?.toDouble() ?? 1.0,
+        nutritionVariant: json['nutrition_variant'] as String?,
       );
 
   Map<String, dynamic> toJson() => {
@@ -71,6 +82,7 @@ class MealIngredientRef {
         'quantity': quantity,
         'unit': unit,
         if (consumedFraction != 1.0) 'consumed_fraction': consumedFraction,
+        if (nutritionVariant != null) 'nutrition_variant': nutritionVariant,
       };
 }
 

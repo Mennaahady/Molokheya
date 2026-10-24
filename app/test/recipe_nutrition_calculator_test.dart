@@ -190,4 +190,96 @@ void main() {
       expect(MealIngredientRef.fromJson(eaten.toJson()).consumedFraction, 1.0);
     });
   });
+
+  group('nutritionVariant (a whole chicken with the skin taken off)', () {
+    const meatAndSkin = IngredientNutritionPer100g(
+      calories: 215,
+      proteinGrams: 18.6,
+      carbsGrams: 0,
+      fatGrams: 15.1,
+      satFatGrams: 4.3,
+      fiberGrams: 0,
+      sugarGrams: 0,
+      sodiumMg: 70,
+    );
+    const skinless = IngredientNutritionPer100g(
+      calories: 119,
+      proteinGrams: 21.4,
+      carbsGrams: 0,
+      fatGrams: 3.1,
+      satFatGrams: 0.8,
+      fiberGrams: 0,
+      sugarGrams: 0,
+      sodiumMg: 77,
+    );
+    const chicken = Ingredient(
+      id: 'chicken',
+      nameAr: 'chicken',
+      nameEn: 'chicken',
+      category: IngredientCategory.meatPoultry,
+      defaultUnit: 'piece',
+      unitType: UnitType.count,
+      commonStoreTypeIds: [],
+      gramsPerUnit: {'piece': 1000},
+      nutritionPer100g: meatAndSkin,
+      nutritionVariants: {'skinless': skinless},
+    );
+
+    Meal chickenMeal(String? variant) => _meal(
+          [
+            MealIngredientRef(
+              ingredientId: 'chicken',
+              quantity: 1,
+              unit: 'piece',
+              consumedFraction: 0.5,
+              nutritionVariant: variant,
+            ),
+          ],
+          servingsDefault: 1,
+        );
+
+    test('uses the variant figures when the recipe line asks for them', () {
+      final perServing =
+          calculateRecipeNutrition(meal: chickenMeal('skinless'), ingredientsById: {'chicken': chicken}).perServing!;
+
+      // 500 g eaten at 119 kcal and 21.4 g protein per 100 g, not the skin-on 215 and 18.6.
+      expect(perServing.calories, closeTo(595, 0.01));
+      expect(perServing.proteinGrams, closeTo(107, 0.01));
+      expect(perServing.fatGrams, closeTo(15.5, 0.01));
+    });
+
+    test('uses the base figures when the recipe line does not ask', () {
+      final perServing =
+          calculateRecipeNutrition(meal: chickenMeal(null), ingredientsById: {'chicken': chicken}).perServing!;
+
+      expect(perServing.calories, closeTo(1075, 0.01));
+    });
+
+    test('an unknown variant name falls back to the base figures instead of hiding the dish', () {
+      final result = calculateRecipeNutrition(meal: chickenMeal('nope'), ingredientsById: {'chicken': chicken});
+
+      expect(result.isComplete, isTrue);
+      expect(result.perServing!.calories, closeTo(1075, 0.01));
+    });
+
+    test('survives a JSON round trip and is omitted when unused', () {
+      const boiled = MealIngredientRef(
+        ingredientId: 'chicken',
+        quantity: 1,
+        unit: 'piece',
+        nutritionVariant: 'skinless',
+      );
+      expect(boiled.toJson()['nutrition_variant'], 'skinless');
+      expect(MealIngredientRef.fromJson(boiled.toJson()).nutritionVariant, 'skinless');
+
+      const plain = MealIngredientRef(ingredientId: 'chicken', quantity: 1, unit: 'piece');
+      expect(plain.toJson().containsKey('nutrition_variant'), isFalse);
+      expect(MealIngredientRef.fromJson(plain.toJson()).nutritionVariant, isNull);
+
+      final back = Ingredient.fromJson('chicken', chicken.toJson());
+      expect(back.nutritionVariants['skinless']!.calories, 119);
+      expect(Ingredient.fromJson('rice', _ingredient('rice').toJson()..['nutrition_per_100g'] = null).nutritionVariants,
+          isEmpty);
+    });
+  });
 }
