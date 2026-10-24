@@ -39,7 +39,7 @@ GENERATED = [
     "p_kcal", "p_rest", "p_act", "p_adj", "p_final", "p_gp", "p_gc", "p_gf",
     "chips_allergy", "chips_diet", "b_count", "b_rows", "b_avg", "b_total", "b_fit", "tray_tiles",
     "tickets", "nav_open_item",
-    "css_href", "data_src", "calc_src", "text_src", "planner_src", "app_src",
+    "css_href", "data_src", "calc_src", "text_src", "planner_src", "app_src", "logo_src",
 ]
 ALLERGY_ORDER = ["lactose", "milk", "gluten", "wheat", "egg", "peanuts", "tree_nuts", "sesame", "soy", "fish", "shellfish"]
 DIET_ORDER = ["vegetarian", "vegan", "no_red", "no_poultry"]
@@ -265,6 +265,7 @@ def build(lang, stores, defaults):
         "canonical": page["canonical"],
         "rtl_css": '\n  <link rel="stylesheet" href="%s">' % versioned(os.path.join("ar", "rtl.css")) if lang == "ar" else "",
         "css_href": page["base"] + versioned("home.css"),
+        "logo_src": page["base"] + "assets/" + versioned(os.path.join("assets", "logo-160.png")),
         "data_src": page["base"] + "assets/" + versioned(os.path.join("assets", "planner-data.js")),
         "calc_src": page["base"] + versioned("calc.js"),
         "text_src": page["base"] + versioned("planner-text-%s.js" % lang),

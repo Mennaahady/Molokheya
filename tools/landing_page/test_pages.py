@@ -289,6 +289,15 @@ class AfterReview(unittest.TestCase):
         for source in ("/", "/ar/", "/index.html", "/ar/index.html", "/get/", "/get/index.html"):
             self.assertIn(source, no_cache, source)
 
+    def test_the_real_logo_is_in_the_nav_and_the_footer_not_a_plus_placeholder(self):
+        for lang in ("en", "ar"):
+            html = build_pages.build(lang, STORES, self.defaults)
+            self.assertEqual(html.count('class="logo-mark"'), 2, lang)
+            self.assertRegex(html, r'<a href="#top" class="logo"><img class="logo-mark" src="(\.\./)?assets/logo-160\.png\?v=[0-9a-f]{8}"')
+            self.assertNotIn('<i aria-hidden="true">+</i>', html)
+            self.assertEqual(html.count('class="sign-logo"'), 1, "a big logo hangs on the hero sign")
+        self.assertTrue(os.path.exists(os.path.join(ROOT, "landing", "assets", "logo-160.png")))
+
     def test_committed_get_page_matches_the_generator(self):
         with open(os.path.join(HERE, "stores.json"), encoding="utf-8") as f:
             stores = json.load(f)

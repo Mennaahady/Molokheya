@@ -36,7 +36,19 @@ def resize_all(src_dir, dst_dir, widths=(720, 360)):
     return written
 
 
+ICON = os.path.join(ROOT, "landing", "assets", "icon.png")
+LOGO = os.path.join(ROOT, "landing", "assets", "logo-160.png")
+
+
+def make_logo(src=ICON, dst=LOGO, size=160):
+    """The app's own icon, small enough for the nav and the footer (the full icon is 220 KB)."""
+    with Image.open(src) as im:
+        im.convert("RGBA").resize((size, size), Image.LANCZOS).save(dst, "PNG", optimize=True)
+    return dst
+
+
 def main():
+    make_logo()
     written = resize_all(SRC, DST)
     print("%d images -> %s" % (len(written), os.path.relpath(DST, ROOT)))
 

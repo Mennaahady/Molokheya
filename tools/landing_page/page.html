@@ -55,7 +55,7 @@
 <div class="awning" aria-hidden="true"></div>
 
 <header class="wrap nav" id="nav">
-  <a href="#top" class="logo"><i aria-hidden="true">+</i> {{logo_text}}</a>
+  <a href="#top" class="logo"><img class="logo-mark" src="{{logo_src}}" width="56" height="56" alt=""> <span>{{logo_text}}</span></a>
   <ul>
     <li><a href="#features">{{nav_features}}</a></li>
     <li><a href="#how">{{nav_how}}</a></li>
@@ -67,7 +67,7 @@
 
 <main>
   <section class="wrap hero" id="top">
-    <div class="signboard">{{sign_html}}</div>
+    <div class="signboard"><img class="sign-logo" src="{{logo_src}}" width="120" height="120" alt="">{{sign_html}}</div>
     <div>
       <h1>{{h1_html}}</h1>
       <p class="lede">{{lede}}</p>
@@ -225,7 +225,7 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-  <span>{{logo_text}}</span>
+  <span class="foot-brand"><img class="logo-mark" src="{{logo_src}}" width="72" height="72" alt=""> {{logo_text}}</span>
   <nav>
     <a href="recipes/">{{foot_recipes}}</a>
     <a href="privacy.html">{{foot_privacy}}</a>
