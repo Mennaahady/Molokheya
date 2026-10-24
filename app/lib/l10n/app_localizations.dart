@@ -3665,7 +3665,7 @@ abstract class AppLocalizations {
   /// No description provided for @planKitchensTitle.
   ///
   /// In en, this message translates to:
-  /// **'Kitchens in my weekly plan'**
+  /// **'World Kitchens in my weekly plan'**
   String get planKitchensTitle;
 
   /// No description provided for @planKitchensSubtitle.

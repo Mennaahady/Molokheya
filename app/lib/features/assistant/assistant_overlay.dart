@@ -46,7 +46,9 @@ class _AssistantLayer extends ConsumerStatefulWidget {
 }
 
 class _AssistantLayerState extends ConsumerState<_AssistantLayer> {
-  Offset _fractions = AssistantGeometry.defaultFractions;
+  /// Where the person last left the button; null until they move it, so the
+  /// default can follow the language.
+  Offset? _stored;
   bool _open = false;
 
   @override
@@ -61,7 +63,7 @@ class _AssistantLayerState extends ConsumerState<_AssistantLayer> {
       final x = prefs.getDouble(_prefsKeyX);
       final y = prefs.getDouble(_prefsKeyY);
       if (x != null && y != null && mounted) {
-        setState(() => _fractions = Offset(x.clamp(0.0, 1.0), y.clamp(0.0, 1.0)));
+        setState(() => _stored = Offset(x.clamp(0.0, 1.0), y.clamp(0.0, 1.0)));
       }
     } catch (_) {
       // A missing preference only means the default position.
@@ -69,7 +71,7 @@ class _AssistantLayerState extends ConsumerState<_AssistantLayer> {
   }
 
   Future<void> _save(Offset fractions) async {
-    setState(() => _fractions = fractions);
+    setState(() => _stored = fractions);
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setDouble(_prefsKeyX, fractions.dx);
@@ -84,6 +86,8 @@ class _AssistantLayerState extends ConsumerState<_AssistantLayer> {
     final l10n = AppLocalizations.of(context)!;
     final media = MediaQuery.of(context);
     final safe = media.padding;
+    final fractions =
+        _stored ?? AssistantGeometry.defaultFractionsFor(Directionality.of(context));
 
     return Material(
       type: MaterialType.transparency,
@@ -112,7 +116,7 @@ class _AssistantLayerState extends ConsumerState<_AssistantLayer> {
             FloatingAssistantButton(
               screen: media.size,
               safe: safe,
-              fractions: _fractions,
+              fractions: fractions,
               onFractionsChanged: _save,
               onTap: () => setState(() => _open = true),
               label: l10n.assistantButtonLabel,
