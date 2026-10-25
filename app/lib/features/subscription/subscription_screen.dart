@@ -201,11 +201,7 @@ class _HeroSection extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Container(
-            padding: const EdgeInsets.all(4),
-            decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-            child: const MolokheyaLogo(size: 56),
-          ),
+          const MolokheyaLogo(size: 64, shadowed: true, shadowColor: AppTheme.accentGold),
           const SizedBox(height: 16),
           Row(
             mainAxisSize: MainAxisSize.min,

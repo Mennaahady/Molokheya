@@ -109,7 +109,7 @@ class _EmptyProfileState extends StatelessWidget {
                 shape: BoxShape.circle,
                 color: AppTheme.accentGold.withValues(alpha: 0.15),
               ),
-              child: const MolokheyaLogo(size: 72),
+              child: const MolokheyaLogo(size: 72, shadowed: true),
             ),
             const SizedBox(height: 24),
             Text(

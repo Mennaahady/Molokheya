@@ -28,7 +28,7 @@ class OnboardingScreen extends ConsumerWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const MolokheyaLogo(size: 120, rounded: true),
+                    const MolokheyaLogo(size: 120, shadowed: true, shadowColor: AppTheme.accentGold),
                     const SizedBox(height: 20),
                     const Text(
                       'Molokheya',

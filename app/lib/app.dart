@@ -184,7 +184,7 @@ class _SplashScreen extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const MolokheyaLogo(size: 88),
+              const MolokheyaLogo(size: 88, shadowed: true, shadowColor: AppTheme.accentGold),
               const SizedBox(height: 16),
               ShopEntrance(
                 slideY: 14,
