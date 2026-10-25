@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import 'format_cost.dart';
+import 'shop_front.dart';
 
 /// The app's cost-per-serving treatment, in one place so every surface
 /// that shows money shows it the same way.
@@ -41,6 +42,12 @@ class CostFigure extends StatelessWidget {
   /// Ignored under [CostFigureLayout.inline].
   final CrossAxisAlignment alignment;
 
+  /// Sets the amount on a [PriceSticker] instead of plain green type. For the
+  /// recipe cards, where the price is the product's main selling point. Only
+  /// meant for the inline layout of a card; the planner and the weekly total
+  /// keep the plain figure.
+  final bool sticker;
+
   const CostFigure({
     super.key,
     required this.egp,
@@ -48,6 +55,7 @@ class CostFigure extends StatelessWidget {
     this.size = CostFigureSize.compact,
     this.layout = CostFigureLayout.stacked,
     this.alignment = CrossAxisAlignment.end,
+    this.sticker = false,
   });
 
   @override
@@ -59,7 +67,7 @@ class CostFigure extends StatelessWidget {
       CostFigureSize.compact => textTheme.titleMedium,
     };
 
-    final amount = Text(
+    final amountText = Text(
       // Non-breaking space between amount and currency.
       formatCostEgp(l10n, egp).replaceAll(' ', ' '),
       style: amountStyle?.copyWith(
@@ -74,6 +82,11 @@ class CostFigure extends StatelessWidget {
         fontFeatures: const [FontFeature.tabularFigures()],
       ),
     );
+
+    // Dark type on the gold sticker: green text on gold would not clear AA.
+    final amount = sticker
+        ? PriceSticker(child: Text(amountText.data!, style: amountText.style?.copyWith(color: AppTheme.darkColor)))
+        : amountText;
 
     if (caption == null) return amount;
 

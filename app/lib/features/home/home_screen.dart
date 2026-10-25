@@ -17,6 +17,7 @@ import '../../data/repositories/plan_repository.dart';
 import '../../data/repositories/shopping_list_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/brand_header_band.dart';
+import '../../widgets/shop_front.dart';
 import '../../widgets/fade_slide_in.dart';
 import '../../widgets/format_cost.dart';
 import '../../widgets/gradient_app_bar.dart';
@@ -234,6 +235,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               // explicit light fill here: the themed one is a translucent
               // tint meant for cream, and it disappears against green.
               _section('hero', 0, BrandHeaderBand(
+                        flatBottom: true,
                         child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -267,6 +269,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ],
                 ),
               )),
+              // The awning hangs from the green band, like a shop front. Its
+              // own section index keeps it fading in with the band.
+              const AwningStripe(),
               if (searchQuery.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
