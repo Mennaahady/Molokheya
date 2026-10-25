@@ -316,7 +316,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                 child: Column(
                   children: [
                     const SizedBox(height: 28),
-                    const MolokheyaLogo(size: 88),
+                    const MolokheyaLogo(size: 88, shadowed: true, shadowColor: AppTheme.accentGold),
                     const SizedBox(height: 16),
                     ShopEntrance(
                       slideY: 14,

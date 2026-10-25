@@ -23,11 +23,50 @@ class MolokheyaLogo extends StatelessWidget {
   /// where a squircle reads as a stray rounded rectangle.
   final bool rounded;
 
-  const MolokheyaLogo({super.key, this.size = 96, this.rounded = false});
+  /// The shop-front badge the landing page uses: the circle with a dark ring
+  /// and a hard, unblurred shadow down and to the right. For the brand moments
+  /// only (splash, sign-in, onboarding, the empty hub, the paywall), alongside
+  /// [AwningStripe] and [PriceSticker]. Small chrome such as the app bar, a row
+  /// icon or a list bullet keeps the plain circle, where a 3px ring and a hard
+  /// shadow would turn to mud. Takes precedence over [rounded].
+  final bool shadowed;
+
+  /// The hard shadow's colour when [shadowed]. Dark ink on the cream screens.
+  /// On the green gradient screens (splash, sign-in, onboarding, the paywall
+  /// header) ink disappears into the dark end of the gradient, so those pass
+  /// [AppTheme.accentGold], the same shadow the sign-in card already uses.
+  final Color shadowColor;
+
+  const MolokheyaLogo({
+    super.key,
+    this.size = 96,
+    this.rounded = false,
+    this.shadowed = false,
+    this.shadowColor = AppTheme.darkColor,
+  });
 
   @override
   Widget build(BuildContext context) {
     final image = Image.asset('assets/icon/icon.png', fit: BoxFit.cover);
+
+    if (shadowed) {
+      // Same proportions as the landing page's .logo-mark (a 3px ring and a 4px
+      // shadow at 56px), kept in step as the mark grows. The shadow paints
+      // outside the box, so it takes no room from the layout.
+      final ring = (size * 0.054).clamp(2.0, 6.0).toDouble();
+      final lift = size * 0.071;
+      return Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: AppTheme.surfaceLight,
+          border: Border.all(color: AppTheme.darkColor, width: ring),
+          boxShadow: [BoxShadow(color: shadowColor, offset: Offset(lift, lift))],
+        ),
+        child: ClipOval(child: image),
+      );
+    }
 
     if (!rounded) {
       return SizedBox(
