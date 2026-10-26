@@ -9,6 +9,7 @@ import '../data/models/nutrition_profile.dart';
 import '../data/models/suitability_result.dart';
 import '../l10n/app_localizations.dart';
 import 'nutrition_labels.dart';
+import 'shop_front.dart';
 
 /// Expandable "Why this meal fits you" panel — every line here comes
 /// straight out of [evaluateRecipeSuitability]'s rule-generated reasons,
@@ -88,7 +89,7 @@ class RecipeSuitabilitySection extends StatelessWidget {
         : result.violations;
     if (reasons.isEmpty) return const SizedBox.shrink();
 
-    return Card(
+    return ShopCard(
       child: ExpansionTile(
         title: Text(
           result.isAllowed ? l10n.whyThisFitsYouTitle : l10n.doesNotFitProfileTitle,

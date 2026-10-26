@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/shop_front.dart';
 
 /// The way into World Kitchens, sitting under the budget finder on
 /// Home. Home only shows it when the foreign dishes could be read at all.
@@ -15,7 +16,7 @@ class InternationalKitchensCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Card(
+    return ShopCard(
       clipBehavior: Clip.antiAlias,
       child: Padding(
         padding: const EdgeInsets.all(16),

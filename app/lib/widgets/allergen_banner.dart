@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_theme.dart';
 import '../data/models/ingredient.dart';
 import '../l10n/app_localizations.dart';
+import 'shop_front.dart';
 
 /// Lists which allergen tags this recipe's ingredients actually carry —
 /// derived, factual, and deliberately non-absolute in its wording (spec:
@@ -35,7 +36,7 @@ class AllergenBanner extends StatelessWidget {
     final labels = _presentAllergenLabels(l10n);
     if (labels.isEmpty) return const SizedBox.shrink();
 
-    return Card(
+    return ShopCard(
       color: AppTheme.flagRed.withValues(alpha: 0.06),
       child: Padding(
         padding: const EdgeInsets.all(14),

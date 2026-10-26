@@ -5,6 +5,7 @@ import '../data/models/meal.dart';
 import '../l10n/app_localizations.dart';
 import 'format_nutrition_units.dart';
 import 'format_quantity.dart';
+import 'shop_front.dart';
 
 /// The recipe screen's nutrition-facts table — plain arithmetic display of
 /// [Meal.nutritionPerServing] scaled to the currently selected serving
@@ -22,7 +23,7 @@ class RecipeNutritionSection extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final base = meal.nutritionPerServing;
 
-    return Card(
+    return ShopCard(
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(

@@ -49,7 +49,7 @@ void main() {
     expect(find.byType(AwningStripe), findsOneWidget);
   });
 
-  testWidgets('the sticker card has the ink outline and the hard gold shadow', (tester) async {
+  testWidgets('the sticker card has the ink outline and the landing page hard ink shadow', (tester) async {
     await tester.pumpWidget(_app(const Scaffold(body: Center(child: StickerCard(child: Text('Total'))))));
     final box = tester.widget<DecoratedBox>(find.descendant(
       of: find.byType(StickerCard),
@@ -58,7 +58,30 @@ void main() {
     final decoration = box.decoration as BoxDecoration;
     expect((decoration.border! as Border).top.color, AppTheme.darkColor);
     final shadow = decoration.boxShadow!.single;
-    expect(shadow.color, AppTheme.accentGold);
+    expect(shadow.color, AppTheme.darkColor);
     expect(shadow.blurRadius, 0);
+  });
+
+  testWidgets('the everyday card has an outline, a small hard ink shadow and keeps its taps', (tester) async {
+    var taps = 0;
+    await tester.pumpWidget(_app(Scaffold(
+      body: Center(
+        child: ShopCard(
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(onTap: () => taps++, child: const SizedBox(width: 120, height: 60, child: Text('Row'))),
+        ),
+      ),
+    )));
+    final box = tester.widget<DecoratedBox>(find.descendant(
+      of: find.byType(ShopCard),
+      matching: find.byType(DecoratedBox),
+    ));
+    final decoration = box.decoration as BoxDecoration;
+    expect((decoration.border! as Border).top.color, AppTheme.darkColor);
+    final shadow = decoration.boxShadow!.single;
+    expect(shadow.color, AppTheme.darkColor);
+    expect(shadow.blurRadius, 0);
+    await tester.tap(find.text('Row'));
+    expect(taps, 1);
   });
 }

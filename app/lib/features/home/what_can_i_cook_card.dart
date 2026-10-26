@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/shop_front.dart';
 
 /// A prominent entry point into ingredient-based recipe matching. Kept as
 /// its own small widget (rather than inline in HomeScreen) since it has a
@@ -17,7 +18,7 @@ class WhatCanICookCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Card(
+    return ShopCard(
       clipBehavior: Clip.antiAlias,
       child: Padding(
         padding: const EdgeInsets.all(16),

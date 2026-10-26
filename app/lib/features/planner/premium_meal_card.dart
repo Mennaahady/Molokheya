@@ -10,6 +10,7 @@ import '../../widgets/cost_figure.dart';
 import '../../widgets/fade_slide_in.dart';
 import '../../widgets/format_quantity.dart';
 import '../../widgets/format_unit.dart';
+import '../../widgets/shop_front.dart';
 
 /// The Plus/premium planner row — a collapsed summary (name, time,
 /// servings) that expands in place to the same ingredients + steps detail
@@ -57,7 +58,7 @@ class _PremiumMealCardState extends State<PremiumMealCard> {
     final cost = meal.costPerServing?.scaledBy(meal.servingsDefault);
 
     return FadeSlideIn(
-      child: Card(
+      child: ShopCard(
         margin: const EdgeInsets.only(bottom: 10),
         clipBehavior: Clip.antiAlias,
         child: Column(

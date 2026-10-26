@@ -14,6 +14,7 @@ import '../../widgets/cooked_photo.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/star_rating.dart';
 import '../../widgets/textured_scaffold.dart';
+import '../../widgets/shop_front.dart';
 
 /// Both tiers, identical — every "I cooked this" entry (see
 /// [CookedMealEntry]), most recent first (already the repository's watch
@@ -123,7 +124,7 @@ class _HistoryRow extends ConsumerWidget {
     final categoryColor = colorForMealCategory(meal.category);
     final photoPath = entry.photoPath;
 
-    return Card(
+    return ShopCard(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => context.push('/meal/${meal.id}'),

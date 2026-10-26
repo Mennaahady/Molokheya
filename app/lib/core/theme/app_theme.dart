@@ -226,17 +226,21 @@ class AppTheme {
         // Explicit, rather than falling through to colorScheme.surface,
         // which is what made a card indistinguishable from its page.
         color: Colors.white,
-        elevation: 1.5,
-        shadowColor: primaryGreen.withValues(alpha: 0.18),
+        elevation: 0,
         surfaceTintColor: Colors.transparent,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(cardRadius),
+          side: const BorderSide(color: darkColor, width: 2),
+        ),
       ),
-      chipTheme: ChipThemeData(
-        backgroundColor: colorScheme.secondaryContainer,
-        labelStyle: TextStyle(fontFamily: 'IBM Plex Sans Arabic', color: colorScheme.onSecondaryContainer),
-        shape: const StadiumBorder(),
-        side: BorderSide.none,
+      chipTheme: const ChipThemeData(
+        backgroundColor: Colors.white,
+        selectedColor: accentGold,
+        checkmarkColor: darkColor,
+        labelStyle: TextStyle(fontFamily: 'IBM Plex Sans Arabic', color: darkColor, fontWeight: FontWeight.w600),
+        shape: StadiumBorder(),
+        side: BorderSide(color: darkColor, width: 2),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: colorScheme.secondary,
@@ -245,18 +249,18 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
+        fillColor: Colors.white,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(inputRadius),
-          borderSide: BorderSide.none,
+          borderSide: const BorderSide(color: darkColor, width: 2.5),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(inputRadius),
-          borderSide: BorderSide.none,
+          borderSide: const BorderSide(color: darkColor, width: 2.5),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(inputRadius),
-          borderSide: BorderSide(color: colorScheme.primary, width: 2),
+          borderSide: const BorderSide(color: accentGold, width: 3.5),
         ),
       ),
       // Buttons had no theme at all, so all 19 screens fell back to
@@ -265,32 +269,34 @@ class AppTheme {
       // 48px minimum height for thumbs.
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: primaryGreen,
-          foregroundColor: Colors.white,
+          backgroundColor: accentGold,
+          foregroundColor: darkColor,
           minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 24),
+          side: const BorderSide(color: darkColor, width: 2.5),
           shape: const StadiumBorder(),
           textStyle: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', fontSize: 15, fontWeight: FontWeight.w700),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: primaryGreen,
-          foregroundColor: Colors.white,
-          elevation: 1.5,
-          shadowColor: primaryGreen.withValues(alpha: 0.3),
+          backgroundColor: accentGold,
+          foregroundColor: darkColor,
+          elevation: 0,
           minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 24),
+          side: const BorderSide(color: darkColor, width: 2.5),
           shape: const StadiumBorder(),
           textStyle: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', fontSize: 15, fontWeight: FontWeight.w700),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: primaryGreen,
+          foregroundColor: darkColor,
+          backgroundColor: Colors.white,
           minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 24),
-          side: BorderSide(color: primaryGreen.withValues(alpha: 0.45), width: 1.5),
+          side: const BorderSide(color: darkColor, width: 2.5),
           shape: const StadiumBorder(),
           textStyle: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', fontSize: 15, fontWeight: FontWeight.w700),
         ),
@@ -301,6 +307,22 @@ class AppTheme {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           shape: const StadiumBorder(),
           textStyle: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', fontSize: 14, fontWeight: FontWeight.w700),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(cardRadius),
+          side: const BorderSide(color: darkColor, width: 3),
+        ),
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(cardRadius)),
+          side: BorderSide(color: darkColor, width: 3),
         ),
       ),
       dividerTheme: DividerThemeData(
@@ -314,7 +336,8 @@ class AppTheme {
       // as a fill, at a size small enough to stay an accent.
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: primaryGreen,
-        indicatorColor: accentGold.withValues(alpha: 0.9),
+        indicatorColor: accentGold,
+        indicatorShape: const StadiumBorder(side: BorderSide(color: darkColor, width: 2)),
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         height: 68,

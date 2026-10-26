@@ -8,6 +8,7 @@ import '../../l10n/app_localizations.dart';
 import '../../widgets/category_labels.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/textured_scaffold.dart';
+import '../../widgets/shop_front.dart';
 
 final _searchQueryProvider = StateProvider<String>((ref) => '');
 
@@ -63,7 +64,7 @@ class IngredientSearchScreen extends ConsumerWidget {
                           final ingredient = results[index];
                           final storeTypes =
                               ref.watch(storeTypesByIdsProvider(ingredient.commonStoreTypeIds));
-                          return Card(
+                          return ShopCard(
                             margin: const EdgeInsets.only(bottom: 12),
                             child: Padding(
                               padding: const EdgeInsets.all(16),

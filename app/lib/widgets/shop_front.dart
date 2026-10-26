@@ -211,8 +211,9 @@ class StickerCard extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
 
-  /// Gold on a cream screen reads as a warm accent. On a white card inside a
-  /// green band, pass [AppTheme.darkColor] for a plain ink shadow.
+  /// Ink, like every card on the landing page. On the green gradient screens
+  /// ink vanishes into the dark end of the gradient, so those pass
+  /// [AppTheme.accentGold], the shadow the sign-in card already uses.
   final Color shadowColor;
 
   /// Space outside the card, like [Card.margin]. Zero by default.
@@ -225,7 +226,7 @@ class StickerCard extends StatelessWidget {
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(16),
-    this.shadowColor = AppTheme.accentGold,
+    this.shadowColor = AppTheme.darkColor,
     this.margin = EdgeInsets.zero,
     this.color = Colors.white,
   });
@@ -236,12 +237,55 @@ class StickerCard extends StatelessWidget {
       padding: margin,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: color,
+          color: Color.alphaBlend(color, Colors.white),
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: AppTheme.darkColor, width: 2),
-          boxShadow: [BoxShadow(color: shadowColor, offset: const Offset(4, 4))],
+          border: Border.all(color: AppTheme.darkColor, width: 3),
+          boxShadow: [BoxShadow(color: shadowColor, offset: const Offset(5, 5))],
         ),
         child: Padding(padding: padding, child: child),
+      ),
+    );
+  }
+}
+
+/// The app's everyday card in the landing page's style: white, a dark outline
+/// and a small hard ink shadow, the way the dishes sit on the planner board
+/// there. Replaces [Card] everywhere (same margin, colour and clip
+/// parameters), so a list of recipes and a single total share one language.
+/// [StickerCard] is the heavier version for the one key block on a screen.
+class ShopCard extends StatelessWidget {
+  final Widget? child;
+  final Color color;
+  final EdgeInsetsGeometry margin;
+  final Clip clipBehavior;
+
+  const ShopCard({
+    super.key,
+    this.child,
+    this.color = Colors.white,
+    this.margin = EdgeInsets.zero,
+    this.clipBehavior = Clip.none,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    const radius = BorderRadius.all(Radius.circular(AppTheme.cardRadius));
+    return Padding(
+      padding: margin,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          // Opaque on purpose: a tint with alpha (the allergen banner's) would
+          // let the hard shadow behind the card show through as a dark block.
+          color: Color.alphaBlend(color, Colors.white),
+          borderRadius: radius,
+          border: Border.all(color: AppTheme.darkColor, width: 2),
+          boxShadow: const [BoxShadow(color: AppTheme.darkColor, offset: Offset(3, 3))],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(AppTheme.cardRadius - 2),
+          clipBehavior: clipBehavior == Clip.none ? Clip.hardEdge : clipBehavior,
+          child: Material(type: MaterialType.transparency, child: child),
+        ),
       ),
     );
   }

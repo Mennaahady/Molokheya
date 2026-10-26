@@ -13,6 +13,7 @@ import 'cost_figure.dart';
 import 'fade_slide_in.dart';
 import 'mark_cooked_dialog.dart';
 import 'meta_line.dart';
+import 'shop_front.dart';
 
 /// A [ConsumerWidget] (not [StatelessWidget]) specifically so the heart
 /// toggle works everywhere this card is already used — every call site
@@ -35,7 +36,7 @@ class MealCard extends ConsumerWidget {
     final isCooked = cookedEntries.any((e) => e.mealId == meal.id);
 
     return FadeSlideIn(
-      child: Card(
+      child: ShopCard(
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,

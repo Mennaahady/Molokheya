@@ -256,7 +256,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
                   itemBuilder: (context, index) {
                     final day = weekDayOrder[index];
                     final dayMealIds = plan.days[day] ?? const <String>[];
-                    return Card(
+                    return ShopCard(
                       margin: const EdgeInsets.only(bottom: 12),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,

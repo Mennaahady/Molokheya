@@ -247,7 +247,7 @@ class _BenefitsSection extends StatelessWidget {
       l10n.benefitFutureFeatures,
     ];
 
-    return Card(
+    return ShopCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -537,7 +537,7 @@ class _ComparisonSection extends StatelessWidget {
       l10n.compareFutureFeatures,
     ];
 
-    return Card(
+    return ShopCard(
       clipBehavior: Clip.antiAlias,
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
@@ -604,7 +604,7 @@ class _FaqSection extends StatelessWidget {
       (l10n.faqQ4, l10n.faqA4),
     ];
 
-    return Card(
+    return ShopCard(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Column(

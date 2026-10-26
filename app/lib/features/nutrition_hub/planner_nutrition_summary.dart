@@ -9,6 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../../widgets/day_labels.dart';
 import '../../widgets/format_nutrition_units.dart';
 import 'planned_meal_card.dart';
+import '../../widgets/shop_front.dart';
 
 /// The dashboard's "weekly plan" section: browse any of the 7 days (day
 /// chips), see that day's planned-vs-target nutrition totals, and the
@@ -50,7 +51,7 @@ class _PlannerNutritionSummaryState extends State<PlannerNutritionSummary> {
       mealsById: widget.mealsById,
     );
 
-    return Card(
+    return ShopCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

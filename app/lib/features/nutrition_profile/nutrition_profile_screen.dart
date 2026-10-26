@@ -28,6 +28,7 @@ import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/nutrition_labels.dart';
 import '../../widgets/premium_guard.dart';
 import '../../widgets/textured_scaffold.dart';
+import '../../widgets/shop_front.dart';
 
 /// Create/edit form for [NutritionProfile]. A single screen handles both
 /// states (no profile yet vs editing an existing one) — the form just
@@ -758,7 +759,7 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
   }
 
   Widget _disclaimerCard(AppLocalizations l10n) {
-    return Card(
+    return ShopCard(
       color: AppTheme.accentGold.withValues(alpha: 0.12),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -775,7 +776,7 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
   }
 
   Widget _sectionCard(String title, List<Widget> children) {
-    return Card(
+    return ShopCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -819,7 +820,7 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
     required List<Widget> children,
     bool initiallyExpanded = false,
   }) {
-    return Card(
+    return ShopCard(
       clipBehavior: Clip.antiAlias,
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),

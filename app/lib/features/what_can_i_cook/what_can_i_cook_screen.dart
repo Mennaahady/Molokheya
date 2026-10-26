@@ -11,6 +11,7 @@ import '../../l10n/app_localizations.dart';
 import '../../widgets/category_labels.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/textured_scaffold.dart';
+import '../../widgets/shop_front.dart';
 
 /// Real (if simple) ingredient-based recipe matching: pick what you have,
 /// see catalog meals that are fully or almost covered. This is the entry
@@ -156,7 +157,7 @@ class _MealMatchTile extends StatelessWidget {
     final categoryColor = colorForMealCategory(match.meal.category);
     final isReady = match.missingCount == 0;
 
-    return Card(
+    return ShopCard(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,

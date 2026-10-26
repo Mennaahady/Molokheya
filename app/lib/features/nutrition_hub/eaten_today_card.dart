@@ -9,6 +9,7 @@ import '../../data/repositories/cooked_meal_repository.dart';
 import '../../data/repositories/meal_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/format_nutrition_units.dart';
+import '../../widgets/shop_front.dart';
 
 /// "Eaten today" on the nutrition hub: the calories of the portions the
 /// person has logged, against their daily target, and the way in to log
@@ -36,7 +37,7 @@ class EatenTodayCard extends ConsumerWidget {
     final target = profile.targets.calories;
     final nothingYet = totals.mealCount == 0 && !totals.hasIncompleteData;
 
-    return Card(
+    return ShopCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

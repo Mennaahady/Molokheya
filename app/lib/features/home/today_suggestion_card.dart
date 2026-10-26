@@ -5,6 +5,7 @@ import '../../data/models/meal.dart';
 import '../../data/models/today_suggestion.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/day_labels.dart';
+import '../../widgets/shop_front.dart';
 
 /// Renders a single [TodaySuggestion] — icon, title, subtitle, and a CTA
 /// button. Purely presentational: the caller resolves [relatedMeal] from
@@ -103,7 +104,7 @@ class TodaySuggestionCard extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final subtitle = _subtitle(l10n, languageCode);
 
-    return Card(
+    return ShopCard(
       clipBehavior: Clip.antiAlias,
       child: Padding(
         padding: const EdgeInsets.all(16),
