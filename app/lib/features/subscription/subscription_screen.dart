@@ -92,7 +92,10 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
     return TexturedScaffold(
       appBar: GradientAppBar(
         // This screen hangs its own, taller awning from a solid band below.
+        // The bar's bottom is square so no cream wedge shows between the bar
+        // and that band (rounded corners left one on either side).
         awning: false,
+        flushBottom: true,
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
