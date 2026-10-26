@@ -75,10 +75,17 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     final bar = _bar(context);
     if (!_hasAwning) return bar;
+    // The inner AppBar pads itself by the status bar or notch, so its box
+    // must be that much taller than the toolbar. With a bare kToolbarHeight
+    // an iPhone's 47pt inset left about 9pt of toolbar: the logo was cut off
+    // and the back button was out of sight (reported on an iPhone,
+    // 2026-10-26). The Scaffold already reserves preferredSize plus this
+    // inset, so nothing below moves.
+    final topInset = MediaQuery.paddingOf(context).top;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SizedBox(height: kToolbarHeight, child: bar),
+        SizedBox(height: kToolbarHeight + topInset, child: bar),
         const AwningStripe(height: awningHeight),
       ],
     );

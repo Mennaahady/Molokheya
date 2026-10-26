@@ -5,6 +5,7 @@ import 'package:molokheya/core/theme/app_theme.dart';
 import 'package:molokheya/l10n/app_localizations.dart';
 import 'package:molokheya/widgets/brand_header_band.dart';
 import 'package:molokheya/widgets/gradient_app_bar.dart';
+import 'package:molokheya/widgets/molokheya_logo.dart';
 import 'package:molokheya/widgets/shop_front.dart';
 import 'package:molokheya/widgets/textured_scaffold.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -29,6 +30,34 @@ void main() {
     expect(find.byType(AwningStripe), findsOneWidget);
     final bar = tester.getSize(find.byType(GradientAppBar));
     expect(bar.height, kToolbarHeight + GradientAppBar.awningHeight);
+  });
+
+  testWidgets('under a notch the whole toolbar stays visible above the awning', (tester) async {
+    const inset = 47.0; // an iPhone's status bar and notch
+    await tester.pumpWidget(ProviderScope(
+      child: MaterialApp(
+        theme: AppTheme.light(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(padding: const EdgeInsets.only(top: inset)),
+          child: child!,
+        ),
+        home: const TexturedScaffold(
+          appBar: GradientAppBar(title: Text('Favorites')),
+          body: SizedBox(),
+        ),
+      ),
+    ));
+    final toolbar = tester.getRect(find.byType(AppBar));
+    final awning = tester.getRect(find.byType(AwningStripe));
+    // The toolbar proper (below the inset) is the full 56 and ends where the
+    // awning starts, so the logo, title and actions are not squeezed or cut.
+    expect(toolbar.height, kToolbarHeight + inset);
+    expect(awning.top, toolbar.bottom);
+    final logo = tester.getCenter(find.byType(MolokheyaLogo).first);
+    expect(logo.dy, greaterThan(inset));
+    expect(logo.dy, lessThan(toolbar.bottom));
   });
 
   testWidgets('a band screen gets the awning from the scaffold, not the bar', (tester) async {
