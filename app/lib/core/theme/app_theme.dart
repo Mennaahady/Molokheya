@@ -309,6 +309,27 @@ class AppTheme {
           textStyle: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', fontSize: 14, fontWeight: FontWeight.w700),
         ),
       ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          side: const WidgetStatePropertyAll(BorderSide(color: darkColor, width: 2.5)),
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected) ? accentGold : Colors.white,
+          ),
+          foregroundColor: const WidgetStatePropertyAll(darkColor),
+          iconColor: const WidgetStatePropertyAll(darkColor),
+          textStyle: const WidgetStatePropertyAll(
+            TextStyle(fontFamily: 'IBM Plex Sans Arabic', fontSize: 14, fontWeight: FontWeight.w700),
+          ),
+        ),
+      ),
+      switchTheme: SwitchThemeData(
+        trackOutlineColor: const WidgetStatePropertyAll(darkColor),
+        trackOutlineWidth: const WidgetStatePropertyAll(2),
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected) ? accentGold : Colors.white,
+        ),
+        thumbColor: const WidgetStatePropertyAll(darkColor),
+      ),
       dialogTheme: DialogThemeData(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,

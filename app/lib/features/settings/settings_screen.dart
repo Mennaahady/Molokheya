@@ -280,14 +280,14 @@ class _CurrentPlanCard extends ConsumerWidget {
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () => ref.read(subscriptionServiceProvider).restorePurchases(),
-                      child: Text(l10n.restorePurchasesCta),
+                      child: FittedBox(fit: BoxFit.scaleDown, child: Text(l10n.restorePurchasesCta)),
                     ),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () => _openManageSubscription(context),
-                      child: Text(l10n.manageSubscriptionCta),
+                      child: FittedBox(fit: BoxFit.scaleDown, child: Text(l10n.manageSubscriptionCta)),
                     ),
                   ),
                 ],
