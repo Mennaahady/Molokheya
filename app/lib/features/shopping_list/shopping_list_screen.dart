@@ -16,6 +16,7 @@ import '../../widgets/format_unit.dart';
 import '../../widgets/brand_header_band.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/textured_scaffold.dart';
+import '../../widgets/shop_front.dart';
 
 /// Which way the list is laid out: per meal (the stored shape) or with the
 /// same ingredient summed across meals. In-memory only; it is a way of
@@ -265,8 +266,9 @@ class _ShoppingListCostSummary extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
+    return StickerCard(
+      margin: const EdgeInsets.only(bottom: 12, right: 4),
+      padding: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(

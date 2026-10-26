@@ -201,3 +201,48 @@ class ShopEntrance extends StatelessWidget {
     );
   }
 }
+
+/// A card in the shop-front sticker style: white, a dark outline and a hard
+/// gold shadow down and to the right, the card the sign-in screen sits on. For
+/// the one key block on a screen (a total, a summary, the account), never for
+/// every row of a list, where the outline and shadow would turn a page of
+/// recipes into noise.
+class StickerCard extends StatelessWidget {
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+
+  /// Gold on a cream screen reads as a warm accent. On a white card inside a
+  /// green band, pass [AppTheme.darkColor] for a plain ink shadow.
+  final Color shadowColor;
+
+  /// Space outside the card, like [Card.margin]. Zero by default.
+  final EdgeInsetsGeometry margin;
+
+  /// The fill. White unless a card needs a tint (the Plus plan card).
+  final Color color;
+
+  const StickerCard({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(16),
+    this.shadowColor = AppTheme.accentGold,
+    this.margin = EdgeInsets.zero,
+    this.color = Colors.white,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: margin,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppTheme.darkColor, width: 2),
+          boxShadow: [BoxShadow(color: shadowColor, offset: const Offset(4, 4))],
+        ),
+        child: Padding(padding: padding, child: child),
+      ),
+    );
+  }
+}

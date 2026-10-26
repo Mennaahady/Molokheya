@@ -603,6 +603,7 @@ class _RevealSheetState extends State<_RevealSheet> with SingleTickerProviderSta
                   child: CostFigure(
                     egp: meal.costPerServing!.egp,
                     layout: CostFigureLayout.inline,
+                    sticker: true,
                     caption: l10n.costPerServingShortCaption,
                   ),
                 ),

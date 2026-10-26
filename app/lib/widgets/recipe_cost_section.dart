@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/models/meal.dart';
 import '../l10n/app_localizations.dart';
 import 'cost_figure.dart';
+import 'shop_front.dart';
 
 /// The recipe screen's cost card. Plain arithmetic display of
 /// [Meal.costPerServing] scaled to the currently selected serving count.
@@ -28,7 +29,8 @@ class RecipeCostSection extends StatelessWidget {
     final base = meal.costPerServing;
     final hasCost = base != null && meal.costDataComplete;
 
-    return Card(
+    return StickerCard(
+      padding: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(

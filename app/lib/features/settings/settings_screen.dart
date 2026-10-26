@@ -21,6 +21,7 @@ import '../../widgets/molokheya_plus_icon.dart' show GoldPlusBadge;
 import '../../widgets/textured_scaffold.dart';
 import 'plan_kitchens_section.dart';
 import 'reminders_section.dart';
+import '../../widgets/shop_front.dart';
 
 /// The real version and build number, read from the running package.
 ///
@@ -218,8 +219,9 @@ class _CurrentPlanCard extends ConsumerWidget {
     final entitlement = ref.watch(entitlementProvider);
     final isPremium = ref.watch(isPremiumProvider);
 
-    return Card(
-      color: isPremium ? AppTheme.primaryGreen.withValues(alpha: 0.08) : null,
+    return StickerCard(
+      color: isPremium ? const Color(0xFFE9F3EC) : Colors.white,
+      padding: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

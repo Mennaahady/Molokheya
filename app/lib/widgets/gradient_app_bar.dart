@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../core/theme/app_theme.dart';
 import 'language_toggle_button.dart';
 import 'molokheya_logo.dart';
+import 'shop_front.dart';
 
 /// A diagonal-gradient, rounded-bottom app bar — used across the app
 /// instead of a flat Material default. AppTheme's appBarTheme.backgroundColor
@@ -45,21 +46,47 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
   /// content scroll underneath and collide with the title.
   final bool transparentBackground;
 
+  /// Hangs a row of awning tabs from the bottom of the bar, like the shop
+  /// front on Home and the sign-in screen. On by default for every plain
+  /// bar. A screen that sits on a [BrandHeaderBand] turns it off here
+  /// ([transparentBackground]) because [TexturedScaffold] hangs the awning
+  /// from the band's bottom edge instead, where it belongs. The bar's bottom
+  /// is square when the awning is on: tabs hang from a square edge.
+  final bool awning;
+
   const GradientAppBar({
     super.key,
     required this.title,
     this.actions,
     this.flushBottom = false,
     this.transparentBackground = false,
+    this.awning = true,
   });
 
+  bool get _hasAwning => awning && !transparentBackground;
+
+  static const double awningHeight = 24;
+
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize =>
+      Size.fromHeight(kToolbarHeight + (_hasAwning ? awningHeight : 0));
 
   @override
   Widget build(BuildContext context) {
+    final bar = _bar(context);
+    if (!_hasAwning) return bar;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(height: kToolbarHeight, child: bar),
+        const AwningStripe(height: awningHeight),
+      ],
+    );
+  }
+
+  Widget _bar(BuildContext context) {
     return ClipRRect(
-      borderRadius: flushBottom
+      borderRadius: (flushBottom || _hasAwning)
           ? BorderRadius.zero
           : const BorderRadius.vertical(bottom: Radius.circular(28)),
       child: Container(

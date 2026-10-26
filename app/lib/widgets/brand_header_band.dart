@@ -20,13 +20,14 @@ class BrandHeaderBand extends StatelessWidget {
   final EdgeInsets padding;
 
   /// Square bottom corners, for a band with an awning hanging from its edge.
+  /// The default, because [TexturedScaffold] hangs an awning from every band.
   final bool flatBottom;
 
   const BrandHeaderBand({
     super.key,
     required this.child,
     this.padding = const EdgeInsets.fromLTRB(20, 18, 20, 24),
-    this.flatBottom = false,
+    this.flatBottom = true,
   });
 
   @override

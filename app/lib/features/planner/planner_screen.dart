@@ -27,6 +27,7 @@ import '../../widgets/meal_hover_preview.dart';
 import '../../widgets/textured_scaffold.dart';
 import 'add_meal_sheet.dart';
 import 'premium_meal_card.dart';
+import '../../widgets/shop_front.dart';
 
 /// A planned day can reference a meal id that's since vanished from the
 /// catalog (rare, but the rest of this screen already guards for it with
@@ -393,7 +394,8 @@ class _WeekCostCard extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final nonePriced = result.pricedMealCount == 0;
 
-    return Card(
+    return StickerCard(
+      padding: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(
