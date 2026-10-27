@@ -1,0 +1,7 @@
+{
+  "name": "molokheya-price-scrape",
+  "private": true,
+  "description": "Saves shop pages to disk for tools/price_check/refresh.py. Run on your own computer.",
+  "scripts": { "scrape": "node scrape.js" },
+  "dependencies": { "playwright": "^1.49.0" }
+}

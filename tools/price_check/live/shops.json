@@ -1,0 +1,18 @@
+[
+  {"store": "Carrefour", "file": "carrefour-fruits-vegetables.html",
+   "url": "https://www.carrefouregypt.com/mafegy/en/c/FEGY1660000"},
+  {"store": "Carrefour", "file": "carrefour-fresh-food.html",
+   "url": "https://www.carrefouregypt.com/mafegy/en/c/FEGY1600000"},
+  {"store": "Carrefour", "file": "carrefour-food-cupboard.html",
+   "url": "https://www.carrefouregypt.com/mafegy/en/food-cupboard/n/c/clp_FEGY1700000"},
+  {"store": "InstaShop (Yehia Fruits)", "file": "instashop-yehia-fruits.html",
+   "url": "https://instashop.com/en-eg/client/yehia-fruits-zahraa-maadi"},
+  {"store": "InstaShop (Qased Kareem Butchery)", "file": "instashop-qased-kareem.html",
+   "url": "https://instashop.com/en-eg/client/qased-kareem-butchery-maadi"},
+  {"store": "Spinneys", "file": "spinneys-fruits-vegetables.html",
+   "url": "https://spinneys-egypt.com/en/fruits-vegetables"},
+  {"store": "Spinneys", "file": "spinneys-meat-poultry.html",
+   "url": "https://spinneys-egypt.com/en/meat-poultry"},
+  {"store": "Spinneys", "file": "spinneys-grocery.html",
+   "url": "https://spinneys-egypt.com/en/spinneys-grocery"}
+]

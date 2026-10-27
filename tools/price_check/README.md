@@ -30,17 +30,33 @@ and high per 100 g for each ingredient next to the app's price, and says
 "needs more shops" below three shops. Nothing is written to the seed file; the
 app does not show ranges yet.
 
-### Loading a whole InstaShop page
+### Loading whole shop pages
 
-InstaShop (Cloudflare) and Carrefour block scripts and headless browsers, so
-nothing here fetches them. Save the shop page in a browser (scroll to the
-bottom first so every section is loaded, then Ctrl+S, "Webpage, HTML only"),
-then:
+Carrefour Egypt, InstaShop (Cloudflare) and Spinneys Egypt are read from saved
+pages, not fetched from here: they block scripts and cloud machines. Two ways
+to get a page onto disk, both end in `tools/price_check/pages/`:
 
-    python3 tools/price_check/parse_instashop.py shop.html "InstaShop (Shop name)"          # dry run
-    python3 tools/price_check/parse_instashop.py shop.html "InstaShop (Shop name)" --apply  # append rows
+- **By hand**: open the shop page, scroll to the bottom (click "Load More" on
+  Spinneys), Ctrl+S, "Webpage, HTML only". Name the file as in `live/shops.json`.
+- **Script, on your own PC** (visible browser, slow and polite; if a human
+  check appears, solve it in the window):
 
-It lists the rows it matched and every product it skipped (out of stock, no
-matching ingredient, or a pack with no weight such as "1 pack"). Matching is
-by the keyword rules at the top of the script; add a rule to catch more.
-Herbs sold as "1 pack" are counted as one bunch (`grams_per_unit.bunch`).
+      cd tools/price_check/live
+      npm install && npx playwright install chromium   # once
+      node scrape.js            # every page in shops.json
+      node scrape.js spinneys   # only shops whose name/url contains "spinneys"
+
+  To add a shop page, add a line to `live/shops.json`.
+
+Then, from the repo root:
+
+    python3 tools/price_check/refresh.py            # dry run: rows found per page
+    python3 tools/price_check/refresh.py --apply    # append to observations.csv and print the ranges
+
+`refresh.py` skips pages that are missing and rows already in the CSV. One page
+can be run on its own with `parse_page.py page.html "Store name" [--apply]`; it
+lists the rows it matched and every product it skipped (out of stock, no
+matching ingredient, ready-made or organic variant, or a pack with no weight).
+Matching is by the keyword rules at the top of `parse_page.py`; add a rule to
+catch more. Herbs sold as "1 pack" count as one bunch (`grams_per_unit.bunch`).
+The saved HTML files are not committed (`pages/` is git-ignored).

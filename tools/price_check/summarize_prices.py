@@ -49,11 +49,18 @@ def main():
                   for u in set(COUNT_UNITS.values())}
     per100, stores = defaultdict(list), defaultdict(set)
     with OBSERVATIONS.open(encoding="utf-8-sig", newline="") as f:
-        for row in csv.DictReader(f):
-            if row["ingredient_id"] not in app:
-                raise SystemExit(f"unknown ingredient_id {row['ingredient_id']!r}")
-            per100[row["ingredient_id"]].append(float(row["price_egp"]) / grams(row, unit_grams) * 100)
-            stores[row["ingredient_id"]].add(row["store"].strip())
+        rows = list(csv.DictReader(f))
+    # a product seen on several dates counts once, at its latest price
+    latest = {}
+    for row in rows:
+        key = (row["store"].strip(), row["product"].strip())
+        if key not in latest or row["date_checked"] >= latest[key]["date_checked"]:
+            latest[key] = row
+    for row in latest.values():
+        if row["ingredient_id"] not in app:
+            raise SystemExit(f"unknown ingredient_id {row['ingredient_id']!r}")
+        per100[row["ingredient_id"]].append(float(row["price_egp"]) / grams(row, unit_grams) * 100)
+        stores[row["ingredient_id"]].add(row["store"].strip())
 
     print(f"{'ingredient':<16} {'n':>3} {'stores':>6} {'low':>7} {'median':>7} {'high':>7} {'app':>7}  EGP per 100 g")
     for ing_id in sorted(per100):
