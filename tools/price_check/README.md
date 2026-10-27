@@ -47,8 +47,9 @@ scripts and cloud machines. Two ways to get a page onto disk, both end in
       node scrape.js            # every page in shops.local.json
       node scrape.js "shop a"   # only shops whose label/file/url contains "shop a"
 
-  Each entry has a neutral `store` label, the page `layout` (`links`, `cards` or
-  `tiles`, see `parse_page.py`), a `file`, the `url`, and optionally `scrub`:
+  Each entry has a neutral `store` label, the page `layout` (`links`, `cards`,
+  `tiles`, `amazon` or `noon`, see `parse_page.py`; leave it out and it is
+  detected from the saved page), a `file`, the `url`, and optionally `scrub`:
   the shop's own brand words to drop from product titles. `shops.local.json`,
   `pages/*.html` and `node_modules` are git-ignored, so shop names, URLs and
   page copies never reach the repository.
@@ -63,7 +64,10 @@ can be run on its own with `parse_page.py page.html "Store label" [--apply]`; it
 lists the rows it matched and every product it skipped (out of stock, no
 matching ingredient, ready-made or organic variant, or a pack with no weight).
 Matching is by the keyword rules at the top of `parse_page.py`; add a rule to
-catch more. Herbs sold as "1 pack" count as one bunch (`grams_per_unit.bunch`).
+catch more. The two marketplace layouts (`amazon`, `noon`) record the current
+price, not the struck-through "List" price, and read the weight from the title
+(a "6 Pack" multiplies a single pack); a listing with no price counts as out of
+stock. Herbs sold as "1 pack" count as one bunch (`grams_per_unit.bunch`).
 
 ## Weekly refresh
 

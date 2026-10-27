@@ -39,7 +39,7 @@ RULES = [
     (("tilapia",), "white_fish", ()),
     (("rabbit",), "rabbit_meat", ()),
     (("tomato",), "tomato", ("paste", "sauce", "cherry")),
-    (("potato",), "potato", ("sweet", "chips", "seasoning", "wedges", "fries", "mashed", "snack")),
+    (("potato",), "potato", ("sweet", "chips", "seasoning", "wedges", "fries", "mashed", "snack", "spices")),
     (("onion",), "onion", ("spring", "green")),
     (("garlic",), "garlic", ("minced", "paste", "powder", "granules", "sauce", "pickle")),
     (("carrot",), "carrot", ()),
@@ -73,17 +73,18 @@ RULES = [
     (("vermicelli",), "vermicelli", ("rice", "glass", "soup")),
     (("flour",), "flour", ("corn", "rice", "chickpea", "almond", "coconut", "self", "oat", "gluten", "pancake")),
     (("sugar",), "sugar", ("icing", "brown", "free", "vanilla", "cane", "cookie", "biscuit", "syrup", "candy", "cereal", "coffee", "powder", "cube", "sweet", "spread", "peanut", "no added", "sachet")),
-    (("salt",), "salt", ("unsalted", "himalayan", "scrub", "bath", "garlic", "celery", "sea", "pepper", "vinegar", "biscuit", "crackers", "peanut", "nuts", "chips")),
-    (("vinegar",), "vinegar", ("sauce", "chips")),
-    (("honey",), "honey", ("cereal", "mustard", "bar", "biscuit", "cake", "flakes", "wheat", "sauce")),
+    (("salt",), "salt", ("unsalted", "himalayan", "scrub", "bath", "garlic", "celery", "sea", "pepper", "vinegar", "biscuit", "crackers", "peanut", "nuts", "chips", "dishwasher", "corn", "flavor")),
+    (("vinegar",), "vinegar", ("sauce", "chips", "apple", "cider")),
+    (("honey",), "honey", ("cereal", "mustard", "bar", "biscuit", "cake", "flakes", "wheat", "sauce", "stroopwafel", "ginseng", "black")),
     (("baking", "powder"), "baking_powder", ()),
     (("yeast",), "yeast", ("extract", "nutritional")),
     (("tomato", "paste"), "tomato_paste", ()),
     (("sunflower", "oil"), "vegetable_oil", ()),
     (("corn", "oil"), "vegetable_oil", ()),
     (("vegetable", "oil"), "vegetable_oil", ()),
-    (("ghee",), "ghee_samna", ()),
+    (("ghee",), "ghee_samna", ("vegetable",)),
     (("tahini",), "tahini", ("halawa", "halva", "sauce")),
+    (("full", "fat", "milk"), "milk", ("powder", "flavou", "condensed", "evaporated", "coconut", "chocolate", "strawberry", "banana", "cream cheese")),
     (("full", "cream", "milk"), "milk", ("powder", "flavou", "condensed", "evaporated", "coconut", "chocolate", "strawberry", "banana", "cream cheese")),
     (("eggs",), "eggs", ("quail", "chocolate", "egg noodle")),
     (("butter",), "butter", ("peanut", "cocoa", "almond", "shea", "body", "nut", "biscuit", "cookie", "popcorn", "milk", "chicken")),
@@ -113,7 +114,7 @@ def pack(text, anywhere=False):
     m = re.search(rf"\b(\d+)\s*x\s*(\d+(?:\.\d+)?)\s*({UNIT_RE})\b", low)
     if m:
         return float(m.group(2)) * int(m.group(1)), UNITS[m.group(3)]
-    found = list(re.finditer(rf"(?<![\d.-])(\d+(?:\.\d+)?)\s*({UNIT_RE})\b", low)) if anywhere else \
+    found = list(re.finditer(rf"(?<![\d.])(?<!\d-)(\d+(?:\.\d+)?)\s*({UNIT_RE})\b", low)) if anywhere else \
         [m for m in [re.match(rf"\s*(\d+(?:\.\d+)?)\s*({UNIT_RE})\b", low)] if m]
     return (float(found[-1].group(1)), UNITS[found[-1].group(2)]) if found else None
 
@@ -196,12 +197,64 @@ def cards_products(page):
         }
 
 
+def amazon_products(page):
+    """Marketplace search results (div[data-asin] cards): the h2 title, then the current price. Amazon's
+    "List:" price is often inflated, so the current price is used. A "6 Pack" or "Pack of 6" multiplies a single
+    pack in the title. A card with no price (unavailable) is marked out of stock."""
+    seen = set()
+    for card in re.split(r'(?=<div role="listitem" data-asin=)', page)[1:]:
+        asin = re.search(r'data-asin="(\w+)"', card)
+        head = re.search(r"<h2[^>]*>(.*?)</h2>", card, re.S)
+        if not (asin and head) or asin.group(1) in seen:
+            continue
+        seen.add(asin.group(1))
+        title = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", head.group(1)))).strip()
+        now = re.search(r'<span class="a-price"[^>]*><span class="a-offscreen">EGP\xa0([\d.,]+)<', card)
+        times = re.search(r"(\d+)\s*-?\s*pack\b|pack of (\d+)", title.lower())
+        count = int(times.group(1) or times.group(2)) if times else 1
+        size = pack(title, anywhere=True)
+        yield {
+            "id": asin.group(1),
+            "title": title,
+            "size": f"{size[0] * count:g} {size[1]}" if size and count > 1 and size[1] != "piece" else "",
+            "price": float(now.group(1).replace(",", "")) if now else None,
+            "sale": None,
+            "out_of_stock": now is None,
+        }
+
+
+def noon_products(page):
+    """Marketplace grid (div[data-qa=plp-product-box]): the title attribute, then the selling price. The struck-through
+    old price is ignored; the pack is read from the title."""
+    seen = set()
+    for card in page.split('data-qa="plp-product-box"')[1:]:
+        href = re.search(r'href="(/egypt-en/[^"?]+)', card)
+        name = re.search(r'data-qa="plp-product-box-name"[^>]*title="([^"]*)"', card)
+        now = re.search(r'_amount_\w+">([\d.,]+)<', card)
+        if not (href and name) or href.group(1) in seen:
+            continue
+        seen.add(href.group(1))
+        yield {
+            "id": href.group(1),
+            "title": html.unescape(re.sub(r"\s+", " ", name.group(1))).strip(),
+            "size": "",
+            "price": float(now.group(1).replace(",", "")) if now else None,
+            "sale": None,
+            "out_of_stock": now is None,
+        }
+
+
 def products(page, site):
-    return {"links": links_products, "cards": cards_products}.get(site, tiles_products)(page)
+    return {"links": links_products, "cards": cards_products, "amazon": amazon_products,
+            "noon": noon_products}.get(site, tiles_products)(page)
 
 
 def detect_site(page):
-    """Which of the three page layouts this is: "cards", "links" or "tiles"."""
+    """Which page layout this is: "amazon", "noon", "cards", "links" or "tiles"."""
+    if 'data-component-type="s-search-result"' in page:
+        return "amazon"
+    if 'data-qa="plp-product-box"' in page:
+        return "noon"
     if "productCard_name" in page:
         return "cards"
     if 'class="product-title' in page or "<app-product" in page:
