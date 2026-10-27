@@ -8,7 +8,8 @@ written to the seed file: the app does not show ranges yet.
 
     python3 tools/price_check/summarize_prices.py
 
-Enter the regular price, not a promotion (put the promotion in `note`). The
+Enter the regular price, not a promotion (put the promotion in `note`). A pack
+counted in pieces (eggs) uses the ingredient's grams_per_unit piece weight. The
 "stores" column is how many different shops the range rests on: with fewer
 than three it is a first look, not a range to publish.
 """
@@ -28,23 +29,27 @@ DENSITY = {"vegetable_oil": 0.92, "milk": 1.03, "vinegar": 1.01, "honey": 1.42, 
 MIN_STORES = 3
 
 
-def grams(row):
+def grams(row, piece_grams):
     amount, unit = float(row["pack_amount"]), row["pack_unit"].strip().lower()
     if unit in TO_GRAMS:
         return amount * TO_GRAMS[unit]
+    if unit in ("piece", "pieces") and row["ingredient_id"] in piece_grams:
+        return amount * piece_grams[row["ingredient_id"]]
     if unit in ("ml", "l") and row["ingredient_id"] in DENSITY:
         return amount * (1000.0 if unit == "l" else 1.0) * DENSITY[row["ingredient_id"]]
     raise ValueError(f"{row['ingredient_id']}: cannot turn {row['pack_amount']} {unit} into grams")
 
 
 def main():
-    app = {i["id"]: i["price_egp_per_100g"] for i in json.loads(INGREDIENTS.read_text(encoding="utf-8"))}
+    ingredients = json.loads(INGREDIENTS.read_text(encoding="utf-8"))
+    app = {i["id"]: i["price_egp_per_100g"] for i in ingredients}
+    piece_grams = {i["id"]: i["grams_per_unit"]["piece"] for i in ingredients if "piece" in i.get("grams_per_unit", {})}
     per100, stores = defaultdict(list), defaultdict(set)
     with OBSERVATIONS.open(encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
             if row["ingredient_id"] not in app:
                 raise SystemExit(f"unknown ingredient_id {row['ingredient_id']!r}")
-            per100[row["ingredient_id"]].append(float(row["price_egp"]) / grams(row) * 100)
+            per100[row["ingredient_id"]].append(float(row["price_egp"]) / grams(row, piece_grams) * 100)
             stores[row["ingredient_id"]].add(row["store"].strip())
 
     print(f"{'ingredient':<16} {'n':>3} {'stores':>6} {'low':>7} {'median':>7} {'high':>7} {'app':>7}  EGP per 100 g")
