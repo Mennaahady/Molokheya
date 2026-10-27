@@ -1,0 +1,56 @@
+# Monthly: pull the latest WFP Egypt retail prices and, if any staple moved,
+# open a pull request for a person to review. Nothing is merged or published
+# automatically; Firestore is only updated by running seed/seed_firestore.js
+# after the pull request is merged.
+#
+# Needs: Settings > Actions > General > "Allow GitHub Actions to create and
+# approve pull requests". Scheduled workflows only run from the default branch.
+name: WFP staple prices
+
+on:
+  schedule:
+    - cron: "17 6 3 * *"   # 06:17 UTC on the 3rd; WFP refreshes about every 30 days
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  wfp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync WFP prices
+        run: python3 tools/price_check/sync_wfp.py --apply | tee "$RUNNER_TEMP/wfp.txt"
+
+      - name: Open a pull request if prices changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "No price changed."
+            exit 0
+          fi
+          python3 -c "import json; json.load(open('seed/seed_data/ingredients.json', encoding='utf-8'))"
+          branch="wfp-prices-$(date -u +%Y-%m)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add seed/seed_data/ingredients.json
+          git commit -m "Update staple prices from the WFP Egypt series"
+          git push --force-with-lease origin "$branch"
+          {
+            echo "Monthly refresh of the staples covered by the WFP Egypt retail price series."
+            echo
+            echo "Ingredients with a shop-shelf price are left alone, and so are those in WFP_SKIP (see sync_wfp.py)."
+            echo "Review the moves below, then merge and run \`node seed/seed_firestore.js\` to publish."
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/wfp.txt"
+            echo '```'
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --base "${{ github.event.repository.default_branch }}" --head "$branch" \
+            --title "Staple prices from WFP, $(date -u +%Y-%m)" --body-file "$RUNNER_TEMP/body.md" \
+            || gh pr edit "$branch" --body-file "$RUNNER_TEMP/body.md"

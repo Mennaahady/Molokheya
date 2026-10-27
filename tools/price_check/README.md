@@ -90,3 +90,28 @@ About five minutes, on your own PC, once a week:
 
 Nothing in steps 1-4 touches Firestore, and nothing changes a price without
 step 4.
+
+## Keeping prices current
+
+Three sources, each covering a different part of the list.
+
+1. **Staples, monthly, automatic.** `.github/workflows/wfp-prices.yml` runs
+   `sync_wfp.py` on the 3rd of each month and opens a pull request if a staple
+   moved. Review it, merge it, then `node seed/seed_firestore.js`. It leaves
+   alone any price that came from shop shelves, and the ingredients listed in
+   `WFP_SKIP`. Scheduled workflows run only from the default branch, and the
+   repository setting "Allow GitHub Actions to create and approve pull requests"
+   must be on. Run it by hand from the Actions tab (workflow_dispatch).
+2. **Shelf prices, weekly, on your PC.** `weekly.ps1` saves the shop pages,
+   adds the prices and writes `reports\proposal-<date>.txt`; it changes nothing
+   in the app. It needs Node and Python installed, and a visible browser, so
+   register it to run only while you are logged in (the schtasks line is in the
+   script's header). A shop redesign breaks that shop's parser: its rows drop to
+   zero in the `refresh.py` output.
+3. **Prices reported in the app.** Reports go to the `price_reports`
+   collection (create-only, see `firestore.rules`). `node seed/export_price_reports.js`
+   downloads them and `ingest_reports.py` turns them into one "Community" source:
+   outliers dropped, one vote per person, at least three people, and it counts
+   as a single shop, so reports add to the shop data but cannot replace it.
+   The app side (a "report a price" form writing these documents) is not built yet.
+

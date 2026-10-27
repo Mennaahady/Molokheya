@@ -10,6 +10,11 @@ WFP_MAP below keeps its current price.
     python3 tools/price_check/sync_wfp.py --apply    # writes the seed file
     python3 tools/price_check/sync_wfp.py --apply --skip sugar rice   # leave these alone
 
+A price already taken from shop shelves (price_source "shelf_median_...") is
+left alone: WFP is a market average and runs 20-30% below supermarket prices,
+so it only fills ingredients the shelf data does not cover. WFP_SKIP lists
+ingredients where WFP is known to disagree with the shops.
+
 Rows become price_status "calculated" (derived from a source, not read off a
 shelf by a person) with price_source "wfp_egypt_<YYYY-MM>". A row is skipped
 when the newest WFP entry is older than MAX_AGE_DAYS, and a move of more than
@@ -30,6 +35,9 @@ PACKAGE = "https://data.humdata.org/api/3/action/package_show?id=wfp-food-prices
 MARKETS = ("Cairo (national average)", "National Average")
 MAX_AGE_DAYS = 400
 BIG_MOVE = 0.40
+
+# WFP is known to sit well below what shops charge for these (checked 2026-10)
+WFP_SKIP = {"green_beans"}
 
 # app ingredient id -> WFP commodity. Only close matches; oil, chicken and
 # spinach are left out because the WFP commodity is a different product.
@@ -92,8 +100,11 @@ def main():
 
     changed = 0
     for ing_id, commodity in WFP_MAP.items():
-        if ing_id in args.skip:
+        if ing_id in args.skip or ing_id in WFP_SKIP:
             print(f"{ing_id:<18} skipped")
+            continue
+        if by_id[ing_id].get("price_source", "").startswith("shelf_median"):
+            print(f"{ing_id:<18} has a shelf price, kept")
             continue
         ing, row = by_id[ing_id], latest(rows, commodity)
         if row is None:
@@ -104,6 +115,9 @@ def main():
             print(f"{ing_id:<18} newest WFP entry is {row['date']} ({age} days), kept")
             continue
         old, new = ing["price_egp_per_100g"], round(per_100g(row, ing), 2)
+        if old == new and ing.get("price_source") == f"wfp_egypt_{row['date'][:7]}":
+            print(f"{ing_id:<18} unchanged ({new:.2f}, {row['date'][:7]})")
+            continue
         move = (new - old) / old
         flag = "  BIG MOVE" if abs(move) > BIG_MOVE else ""
         print(f"{ing_id:<18} {old:>6.2f} -> {new:>6.2f} per 100 g ({move:+.0%})  "

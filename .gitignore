@@ -58,3 +58,6 @@ social/.env
 # session can sweep into a commit by accident.
 .agents/
 skills-lock.json
+
+# prices reported by app users: holds device ids
+tools/price_check/price_reports.json

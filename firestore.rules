@@ -60,6 +60,16 @@ service cloud.firestore {
       allow write: if request.auth != null && isValidPromoCodeRedemption();
     }
 
+    // Shelf prices reported by people using the app. Create-only: nobody can
+    // read, edit or delete a report from a client, so one person cannot see
+    // or rewrite another's. tools/price_check/ingest_reports.py reads them
+    // with the admin SDK, trims outliers and needs several different people
+    // before a report affects a price, so a single account cannot move one.
+    match /price_reports/{reportId} {
+      allow read, update, delete: if false;
+      allow create: if request.auth != null && isValidPriceReport();
+    }
+
     // Per-device (anonymous auth) user data.
     match /users/{uid} {
       allow read, write: if false; // no fields live directly on this doc
@@ -178,6 +188,19 @@ service cloud.firestore {
 
     function isOwner(uid) {
       return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isValidPriceReport() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['uid', 'ingredient_id', 'store_type', 'pack_amount', 'pack_unit', 'price_egp', 'reported_at'])
+        && d.keys().hasAll(['uid', 'ingredient_id', 'store_type', 'pack_amount', 'pack_unit', 'price_egp', 'reported_at'])
+        && d.uid == request.auth.uid
+        && d.ingredient_id is string && d.ingredient_id.size() > 0 && d.ingredient_id.size() < 60
+        && d.store_type in ['hypermarket', 'supermarket', 'greengrocer', 'butcher', 'market', 'online']
+        && d.pack_amount is number && d.pack_amount > 0 && d.pack_amount <= 100000
+        && d.pack_unit in ['g', 'kg', 'ml', 'l', 'piece', 'bunch']
+        && d.price_egp is number && d.price_egp > 0 && d.price_egp < 100000
+        && d.reported_at is string && d.reported_at.size() < 40;
     }
 
     function isValidPortionPreferences() {
