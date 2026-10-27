@@ -243,12 +243,7 @@
   },
   "shoppingListCostIncomplete": "Some items don't have a price yet, so this total is a partial estimate.",
 
-  "searchIngredientTitle": "Find an ingredient",
   "searchIngredientHint": "Search for an ingredient…",
-  "usuallyAvailableAt": "Usually available at",
-  "noIngredientResults": "No ingredients found.",
-  "searchStartPrompt": "Start typing to find an ingredient and where to buy it.",
-  "openInMaps": "Open in Maps",
 
   "settingsTitle": "Settings",
   "languageSectionTitle": "Language",
@@ -270,12 +265,6 @@
   "delete": "Delete",
   "doneButton": "Done",
 
-  "storeCategorySupermarket": "Supermarket",
-  "storeCategorySouk": "Local Souk / Greengrocer",
-  "storeCategoryButcher": "Butcher",
-  "storeCategorySpiceShop": "Spice Shop",
-  "storeCategoryBakery": "Bakery",
-  "storeCategoryFishmonger": "Fishmonger",
 
   "sectionProduce": "Produce",
   "sectionMeatPoultry": "Meat & Poultry",

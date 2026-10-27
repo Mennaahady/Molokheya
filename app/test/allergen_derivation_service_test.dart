@@ -10,7 +10,6 @@ Ingredient _ingredient(String id, IngredientTags tags) => Ingredient(
       category: IngredientCategory.produce,
       defaultUnit: 'g',
       unitType: UnitType.weight,
-      commonStoreTypeIds: const [],
       tags: tags,
     );
 

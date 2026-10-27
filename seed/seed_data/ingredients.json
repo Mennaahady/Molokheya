@@ -6,12 +6,6 @@
     "category": "produce",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys",
-      "carrefour",
-      "metro_market"
-    ],
     "grams_per_unit": {
       "piece": 110
     },
@@ -60,11 +54,6 @@
     "category": "produce",
     "default_unit": "clove",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {
       "clove": 3
     },
@@ -113,12 +102,6 @@
     "category": "produce",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys",
-      "carrefour",
-      "metro_market"
-    ],
     "grams_per_unit": {
       "piece": 123
     },
@@ -167,11 +150,6 @@
     "category": "produce",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {
       "piece": 120
     },
@@ -220,12 +198,6 @@
     "category": "produce",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys",
-      "carrefour",
-      "metro_market"
-    ],
     "grams_per_unit": {
       "piece": 170
     },
@@ -274,11 +246,6 @@
     "category": "produce",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {
       "piece": 61
     },
@@ -327,10 +294,6 @@
     "category": "produce",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 34,
@@ -377,11 +340,6 @@
     "category": "produce",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 33,
@@ -428,11 +386,6 @@
     "category": "produce",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {
       "piece": 250
     },
@@ -481,11 +434,6 @@
     "category": "produce",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {
       "piece": 200
     },
@@ -534,10 +482,6 @@
     "category": "produce",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 31,
@@ -584,10 +528,6 @@
     "category": "produce",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys"
-    ],
     "grams_per_unit": {
       "piece": 900
     },
@@ -636,10 +576,6 @@
     "category": "produce",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 93,
@@ -686,9 +622,6 @@
     "category": "produce",
     "default_unit": "bunch",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "souk_khodary"
-    ],
     "grams_per_unit": {
       "bunch": 35
     },
@@ -737,9 +670,6 @@
     "category": "produce",
     "default_unit": "bunch",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "souk_khodary"
-    ],
     "grams_per_unit": {
       "bunch": 30
     },
@@ -788,9 +718,6 @@
     "category": "produce",
     "default_unit": "bunch",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "souk_khodary"
-    ],
     "grams_per_unit": {
       "bunch": 30
     },
@@ -839,11 +766,6 @@
     "category": "produce",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {
       "piece": 58
     },
@@ -892,10 +814,6 @@
     "category": "produce",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys"
-    ],
     "grams_per_unit": {
       "piece": 300
     },
@@ -944,10 +862,6 @@
     "category": "produce",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys"
-    ],
     "grams_per_unit": {
       "piece": 350
     },
@@ -996,10 +910,6 @@
     "category": "produce",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys"
-    ],
     "grams_per_unit": {
       "piece": 122
     },
@@ -1048,12 +958,6 @@
     "category": "meatPoultry",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "butcher_gazzar",
-      "spinneys",
-      "carrefour",
-      "metro_market"
-    ],
     "grams_per_unit": {
       "piece": 1300
     },
@@ -1114,11 +1018,6 @@
     "category": "meatPoultry",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "butcher_gazzar",
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 250,
@@ -1165,11 +1064,6 @@
     "category": "meatPoultry",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "butcher_gazzar",
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 254,
@@ -1216,9 +1110,6 @@
     "category": "meatPoultry",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "butcher_gazzar"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 135,
@@ -1265,11 +1156,6 @@
     "category": "meatPoultry",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "butcher_gazzar",
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 250,
@@ -1316,10 +1202,6 @@
     "category": "meatPoultry",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "butcher_gazzar",
-      "souk_khodary"
-    ],
     "grams_per_unit": {
       "piece": 1200
     },
@@ -1368,10 +1250,6 @@
     "category": "meatPoultry",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "butcher_gazzar",
-      "souk_khodary"
-    ],
     "grams_per_unit": {
       "piece": 300
     },
@@ -1420,11 +1298,6 @@
     "category": "meatPoultry",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "butcher_gazzar",
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 350,
@@ -1471,11 +1344,6 @@
     "category": "fish",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "fishmonger",
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {
       "piece": 350
     },
@@ -1524,11 +1392,6 @@
     "category": "fish",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "fishmonger",
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 85,
@@ -1575,12 +1438,6 @@
     "category": "dairy",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "metro_market",
-      "kazyon"
-    ],
     "grams_per_unit": {
       "tbsp": 14,
       "cup": 227
@@ -1630,12 +1487,6 @@
     "category": "dairy",
     "default_unit": "cup",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "metro_market",
-      "kazyon"
-    ],
     "grams_per_unit": {
       "cup": 244
     },
@@ -1684,13 +1535,6 @@
     "category": "dairy",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "metro_market",
-      "kazyon",
-      "souk_khodary"
-    ],
     "grams_per_unit": {
       "piece": 50
     },
@@ -1739,11 +1583,6 @@
     "category": "dairy",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "metro_market"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 264,
@@ -1790,12 +1629,6 @@
     "category": "breadGrain",
     "default_unit": "cup",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "metro_market",
-      "kazyon"
-    ],
     "grams_per_unit": {
       "cup": 185
     },
@@ -1844,12 +1677,6 @@
     "category": "breadGrain",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "metro_market",
-      "kazyon"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 371,
@@ -1896,11 +1723,6 @@
     "category": "breadGrain",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "metro_market"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 375,
@@ -1947,10 +1769,6 @@
     "category": "breadGrain",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "bakery_forn",
-      "souk_khodary"
-    ],
     "grams_per_unit": {
       "piece": 90
     },
@@ -1999,11 +1817,6 @@
     "category": "breadGrain",
     "default_unit": "cup",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "spice_shop_attar"
-    ],
     "grams_per_unit": {
       "cup": 170
     },
@@ -2052,10 +1865,6 @@
     "category": "breadGrain",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 371,
@@ -2102,11 +1911,6 @@
     "category": "breadGrain",
     "default_unit": "cup",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "spice_shop_attar"
-    ],
     "grams_per_unit": {
       "cup": 170
     },
@@ -2155,11 +1959,6 @@
     "category": "legume",
     "default_unit": "cup",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "metro_market"
-    ],
     "grams_per_unit": {
       "cup": 192
     },
@@ -2208,10 +2007,6 @@
     "category": "legume",
     "default_unit": "cup",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys"
-    ],
     "grams_per_unit": {
       "cup": 184
     },
@@ -2260,11 +2055,6 @@
     "category": "legume",
     "default_unit": "can",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "metro_market"
-    ],
     "grams_per_unit": {
       "can": 240
     },
@@ -2313,10 +2103,6 @@
     "category": "legume",
     "default_unit": "cup",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {
       "cup": 190
     },
@@ -2365,11 +2151,6 @@
     "category": "legume",
     "default_unit": "cup",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "souk_khodary"
-    ],
     "grams_per_unit": {
       "cup": 171
     },
@@ -2418,11 +2199,6 @@
     "category": "breadGrain",
     "default_unit": "cup",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "spice_shop_attar"
-    ],
     "grams_per_unit": {
       "cup": 193
     },
@@ -2471,12 +2247,6 @@
     "category": "pantry",
     "default_unit": "tbsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "metro_market",
-      "kazyon"
-    ],
     "grams_per_unit": {
       "tbsp": 16
     },
@@ -2525,12 +2295,6 @@
     "category": "pantry",
     "default_unit": "cup",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "metro_market",
-      "kazyon"
-    ],
     "grams_per_unit": {
       "tbsp": 14,
       "cup": 218
@@ -2580,10 +2344,6 @@
     "category": "pantry",
     "default_unit": "tbsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {
       "tbsp": 14,
       "cup": 218
@@ -2633,11 +2393,6 @@
     "category": "pantry",
     "default_unit": "cup",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "metro_market"
-    ],
     "grams_per_unit": {
       "tbsp": 8,
       "cup": 125
@@ -2687,12 +2442,6 @@
     "category": "pantry",
     "default_unit": "cup",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "metro_market",
-      "kazyon"
-    ],
     "grams_per_unit": {
       "cup": 200,
       "tbsp": 12.5,
@@ -2743,10 +2492,6 @@
     "category": "pantry",
     "default_unit": "tbsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {
       "tbsp": 15,
       "cup": 240
@@ -2796,11 +2541,6 @@
     "category": "pantry",
     "default_unit": "tbsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "spice_shop_attar"
-    ],
     "grams_per_unit": {
       "tbsp": 15
     },
@@ -2849,11 +2589,6 @@
     "category": "pantry",
     "default_unit": "cup",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "spice_shop_attar"
-    ],
     "grams_per_unit": {
       "cup": 167
     },
@@ -2902,10 +2637,6 @@
     "category": "pantry",
     "default_unit": "tbsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "spice_shop_attar"
-    ],
     "grams_per_unit": {
       "tbsp": 5
     },
@@ -2954,10 +2685,6 @@
     "category": "pantry",
     "default_unit": "tbsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spice_shop_attar",
-      "spinneys"
-    ],
     "grams_per_unit": {
       "tbsp": 15
     },
@@ -3006,10 +2733,6 @@
     "category": "pantry",
     "default_unit": "tbsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spice_shop_attar",
-      "spinneys"
-    ],
     "grams_per_unit": {
       "tbsp": 10
     },
@@ -3058,10 +2781,6 @@
     "category": "pantry",
     "default_unit": "tbsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spice_shop_attar",
-      "spinneys"
-    ],
     "grams_per_unit": {
       "tbsp": 9
     },
@@ -3110,10 +2829,6 @@
     "category": "pantry",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "spinneys",
-      "bakery_forn"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 290,
@@ -3160,10 +2875,6 @@
     "category": "pantry",
     "default_unit": "tbsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spice_shop_attar",
-      "spinneys"
-    ],
     "grams_per_unit": {
       "tbsp": 8
     },
@@ -3212,10 +2923,6 @@
     "category": "pantry",
     "default_unit": "tbsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spice_shop_attar",
-      "spinneys"
-    ],
     "grams_per_unit": {
       "tbsp": 9
     },
@@ -3264,11 +2971,6 @@
     "category": "pantry",
     "default_unit": "tsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "bakery_forn"
-    ],
     "grams_per_unit": {
       "tsp": 3
     },
@@ -3317,10 +3019,6 @@
     "category": "pantry",
     "default_unit": "tbsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spice_shop_attar",
-      "spinneys"
-    ],
     "grams_per_unit": {
       "cup": 280,
       "tbsp": 17.5
@@ -3370,10 +3068,6 @@
     "category": "pantry",
     "default_unit": "tbsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {
       "tbsp": 8
     },
@@ -3422,11 +3116,6 @@
     "category": "pantry",
     "default_unit": "tbsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "spice_shop_attar"
-    ],
     "grams_per_unit": {
       "tbsp": 21
     },
@@ -3475,11 +3164,6 @@
     "category": "pantry",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "souk_khodary"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 115,
@@ -3526,11 +3210,6 @@
     "category": "spice",
     "default_unit": "tsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spice_shop_attar",
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {
       "tsp": 6,
       "tbsp": 18
@@ -3580,10 +3259,6 @@
     "category": "spice",
     "default_unit": "tsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spice_shop_attar",
-      "spinneys"
-    ],
     "grams_per_unit": {
       "tsp": 2
     },
@@ -3632,10 +3307,6 @@
     "category": "spice",
     "default_unit": "tsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spice_shop_attar",
-      "spinneys"
-    ],
     "grams_per_unit": {
       "tsp": 2
     },
@@ -3684,9 +3355,6 @@
     "category": "spice",
     "default_unit": "tsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spice_shop_attar"
-    ],
     "grams_per_unit": {
       "tsp": 2,
       "tbsp": 6
@@ -3736,9 +3404,6 @@
     "category": "spice",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "spice_shop_attar"
-    ],
     "grams_per_unit": {
       "piece": 0.5
     },
@@ -3787,9 +3452,6 @@
     "category": "spice",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "spice_shop_attar"
-    ],
     "grams_per_unit": {
       "piece": 0.2
     },
@@ -3838,9 +3500,6 @@
     "category": "spice",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "spice_shop_attar"
-    ],
     "grams_per_unit": {
       "piece": 2.5
     },
@@ -3889,10 +3548,6 @@
     "category": "spice",
     "default_unit": "tsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spice_shop_attar",
-      "spinneys"
-    ],
     "grams_per_unit": {
       "tsp": 2
     },
@@ -3941,11 +3596,6 @@
     "category": "produce",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {
       "bunch": 300
     },
@@ -3994,12 +3644,6 @@
     "category": "produce",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys",
-      "carrefour",
-      "kazyon"
-    ],
     "grams_per_unit": {
       "cup": 145
     },
@@ -4048,10 +3692,6 @@
     "category": "produce",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "souk_khodary",
-      "spinneys"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 112,
@@ -4098,9 +3738,6 @@
     "category": "produce",
     "default_unit": "bunch",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "souk_khodary"
-    ],
     "grams_per_unit": {
       "bunch": 200
     },
@@ -4149,11 +3786,6 @@
     "category": "meatPoultry",
     "default_unit": "piece",
     "unit_type": "count",
-    "common_store_type_ids": [
-      "butcher_gazzar",
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {
       "piece": 1500
     },
@@ -4214,11 +3846,6 @@
     "category": "fish",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "fishmonger",
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 92,
@@ -4265,12 +3892,6 @@
     "category": "meatPoultry",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "butcher_gazzar",
-      "spinneys",
-      "carrefour",
-      "kazyon"
-    ],
     "grams_per_unit": {
       "piece": 200
     },
@@ -4319,12 +3940,6 @@
     "category": "dairy",
     "default_unit": "cup",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "metro_market",
-      "kazyon"
-    ],
     "grams_per_unit": {
       "cup": 245,
       "tbsp": 15
@@ -4374,12 +3989,6 @@
     "category": "breadGrain",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "metro_market",
-      "bakery_forn"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 299,
@@ -4426,11 +4035,6 @@
     "category": "pantry",
     "default_unit": "tbsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spice_shop_attar",
-      "spinneys",
-      "carrefour"
-    ],
     "grams_per_unit": {
       "tbsp": 8
     },
@@ -4479,10 +4083,6 @@
     "category": "spice",
     "default_unit": "tsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spice_shop_attar",
-      "spinneys"
-    ],
     "grams_per_unit": {
       "tsp": 1,
       "tbsp": 3
@@ -4532,11 +4132,6 @@
     "category": "dairy",
     "default_unit": "g",
     "unit_type": "weight",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "metro_market"
-    ],
     "grams_per_unit": {},
     "nutrition_per_100g": {
       "calories": 390,
@@ -4583,12 +4178,6 @@
     "category": "pantry",
     "default_unit": "tsp",
     "unit_type": "volume",
-    "common_store_type_ids": [
-      "spinneys",
-      "carrefour",
-      "metro_market",
-      "kazyon"
-    ],
     "grams_per_unit": {
       "tsp": 4
     },

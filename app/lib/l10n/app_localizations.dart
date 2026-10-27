@@ -1112,41 +1112,11 @@ abstract class AppLocalizations {
   /// **'Some items don\'t have a price yet, so this total is a partial estimate.'**
   String get shoppingListCostIncomplete;
 
-  /// No description provided for @searchIngredientTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Find an ingredient'**
-  String get searchIngredientTitle;
-
   /// No description provided for @searchIngredientHint.
   ///
   /// In en, this message translates to:
   /// **'Search for an ingredient…'**
   String get searchIngredientHint;
-
-  /// No description provided for @usuallyAvailableAt.
-  ///
-  /// In en, this message translates to:
-  /// **'Usually available at'**
-  String get usuallyAvailableAt;
-
-  /// No description provided for @noIngredientResults.
-  ///
-  /// In en, this message translates to:
-  /// **'No ingredients found.'**
-  String get noIngredientResults;
-
-  /// No description provided for @searchStartPrompt.
-  ///
-  /// In en, this message translates to:
-  /// **'Start typing to find an ingredient and where to buy it.'**
-  String get searchStartPrompt;
-
-  /// No description provided for @openInMaps.
-  ///
-  /// In en, this message translates to:
-  /// **'Open in Maps'**
-  String get openInMaps;
 
   /// No description provided for @settingsTitle.
   ///
@@ -1249,42 +1219,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get doneButton;
-
-  /// No description provided for @storeCategorySupermarket.
-  ///
-  /// In en, this message translates to:
-  /// **'Supermarket'**
-  String get storeCategorySupermarket;
-
-  /// No description provided for @storeCategorySouk.
-  ///
-  /// In en, this message translates to:
-  /// **'Local Souk / Greengrocer'**
-  String get storeCategorySouk;
-
-  /// No description provided for @storeCategoryButcher.
-  ///
-  /// In en, this message translates to:
-  /// **'Butcher'**
-  String get storeCategoryButcher;
-
-  /// No description provided for @storeCategorySpiceShop.
-  ///
-  /// In en, this message translates to:
-  /// **'Spice Shop'**
-  String get storeCategorySpiceShop;
-
-  /// No description provided for @storeCategoryBakery.
-  ///
-  /// In en, this message translates to:
-  /// **'Bakery'**
-  String get storeCategoryBakery;
-
-  /// No description provided for @storeCategoryFishmonger.
-  ///
-  /// In en, this message translates to:
-  /// **'Fishmonger'**
-  String get storeCategoryFishmonger;
 
   /// No description provided for @sectionProduce.
   ///

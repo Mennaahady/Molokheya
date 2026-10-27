@@ -576,23 +576,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'بعض العناصر لسه مالهاش سعر، فالإجمالي ده تقريبي مش نهائي.';
 
   @override
-  String get searchIngredientTitle => 'ابحث عن مكون';
-
-  @override
   String get searchIngredientHint => 'اكتب اسم المكون…';
-
-  @override
-  String get usuallyAvailableAt => 'بيتلاقى عادة في';
-
-  @override
-  String get noIngredientResults => 'مفيش نتائج.';
-
-  @override
-  String get searchStartPrompt =>
-      'ابدأ الكتابة عشان تدور على مكون وتعرف تلاقيه فين.';
-
-  @override
-  String get openInMaps => 'فتح في الخرائط';
 
   @override
   String get settingsTitle => 'الإعدادات';
@@ -647,24 +631,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get doneButton => 'تم';
-
-  @override
-  String get storeCategorySupermarket => 'سوبر ماركت';
-
-  @override
-  String get storeCategorySouk => 'سوق / محل خضار';
-
-  @override
-  String get storeCategoryButcher => 'جزار';
-
-  @override
-  String get storeCategorySpiceShop => 'محل عطارة وبهارات';
-
-  @override
-  String get storeCategoryBakery => 'مخبز';
-
-  @override
-  String get storeCategoryFishmonger => 'سمّاك';
 
   @override
   String get sectionProduce => 'خضروات وفاكهة';

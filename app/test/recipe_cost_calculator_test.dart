@@ -16,7 +16,6 @@ Ingredient _ingredient(
       category: IngredientCategory.produce,
       defaultUnit: 'g',
       unitType: UnitType.weight,
-      commonStoreTypeIds: const [],
       gramsPerUnit: gramsPerUnit,
       priceEgpPer100g: priceEgpPer100g,
     );

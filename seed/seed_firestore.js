@@ -48,11 +48,9 @@ async function seedCollection(collectionName, docs) {
 async function main() {
   const meals = loadJson('meals.json');
   const ingredients = loadJson('ingredients.json');
-  const storeTypes = loadJson('store_types.json');
 
   await seedCollection('meals', meals);
   await seedCollection('ingredients', ingredients);
-  await seedCollection('store_types', storeTypes);
 
   console.log('Done.');
 }

@@ -8,10 +8,9 @@ import '../models/nutrition_profile.dart';
 import '../models/progress_entry.dart';
 import '../models/promo_code.dart';
 import '../models/shopping_list_item.dart';
-import '../models/store_type.dart';
 import '../models/weekly_plan.dart';
 
-/// Typed access to Firestore collections. `meals`/`ingredients`/`storeTypes`
+/// Typed access to Firestore collections. `meals`/`ingredients`
 /// are public read-only catalog data; the per-user docs live under
 /// `users/{uid}` and are read/write only for that uid (see firestore.rules).
 class FirestoreService {
@@ -40,12 +39,6 @@ class FirestoreService {
       _db.collection('ingredients').withConverter<Ingredient>(
             fromFirestore: Ingredient.fromFirestore,
             toFirestore: Ingredient.toFirestore,
-          );
-
-  CollectionReference<StoreType> get storeTypes =>
-      _db.collection('store_types').withConverter<StoreType>(
-            fromFirestore: StoreType.fromFirestore,
-            toFirestore: StoreType.toFirestore,
           );
 
   DocumentReference<WeeklyPlan> weeklyPlanDoc(String uid) => _db
@@ -95,7 +88,7 @@ class FirestoreService {
       );
 
   /// Managed via Firebase console (or a future admin tool), same as meals/
-  /// ingredients/store_types — nullable converter since looking up a code
+  /// ingredients — nullable converter since looking up a code
   /// that doesn't exist is a normal "invalid code" outcome, not an error.
   DocumentReference<PromoCode?> promoCodeDoc(String code) =>
       _db.collection('promoCodes').doc(code).withConverter<PromoCode?>(

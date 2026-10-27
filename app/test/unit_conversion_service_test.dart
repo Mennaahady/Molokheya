@@ -10,7 +10,6 @@ Ingredient _ingredient({Map<String, double> gramsPerUnit = const {}}) => Ingredi
       category: IngredientCategory.produce,
       defaultUnit: 'g',
       unitType: UnitType.weight,
-      commonStoreTypeIds: const [],
       gramsPerUnit: gramsPerUnit,
     );
 

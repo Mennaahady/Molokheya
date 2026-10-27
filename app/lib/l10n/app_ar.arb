@@ -192,12 +192,7 @@
   "shoppingListTotalCaption": "للمكونات اللي في القائمة دي، بالكميات المحددة لكل أكلة",
   "shoppingListCostIncomplete": "بعض العناصر لسه مالهاش سعر، فالإجمالي ده تقريبي مش نهائي.",
 
-  "searchIngredientTitle": "ابحث عن مكون",
   "searchIngredientHint": "اكتب اسم المكون…",
-  "usuallyAvailableAt": "بيتلاقى عادة في",
-  "noIngredientResults": "مفيش نتائج.",
-  "searchStartPrompt": "ابدأ الكتابة عشان تدور على مكون وتعرف تلاقيه فين.",
-  "openInMaps": "فتح في الخرائط",
 
   "settingsTitle": "الإعدادات",
   "languageSectionTitle": "اللغة",
@@ -219,12 +214,6 @@
   "delete": "حذف",
   "doneButton": "تم",
 
-  "storeCategorySupermarket": "سوبر ماركت",
-  "storeCategorySouk": "سوق / محل خضار",
-  "storeCategoryButcher": "جزار",
-  "storeCategorySpiceShop": "محل عطارة وبهارات",
-  "storeCategoryBakery": "مخبز",
-  "storeCategoryFishmonger": "سمّاك",
 
   "sectionProduce": "خضروات وفاكهة",
   "sectionMeatPoultry": "لحوم ودواجن",

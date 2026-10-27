@@ -152,7 +152,6 @@ class Ingredient {
   final IngredientCategory category;
   final String defaultUnit;
   final UnitType unitType;
-  final List<String> commonStoreTypeIds;
 
   /// Grams for ONE of the given unit, specific to this ingredient (e.g.
   /// `{'cup': 195}` for rice vs `{'cup': 218}` for oil) — never a universal
@@ -192,7 +191,6 @@ class Ingredient {
     required this.category,
     required this.defaultUnit,
     required this.unitType,
-    required this.commonStoreTypeIds,
     this.gramsPerUnit = const {},
     this.nutritionPer100g,
     this.nutritionVariants = const {},
@@ -215,9 +213,6 @@ class Ingredient {
         category: ingredientCategoryFromId(json['category'] as String),
         defaultUnit: json['default_unit'] as String,
         unitType: unitTypeFromId(json['unit_type'] as String),
-        commonStoreTypeIds: (json['common_store_type_ids'] as List<dynamic>? ?? const [])
-            .map((e) => e as String)
-            .toList(),
         gramsPerUnit: (json['grams_per_unit'] as Map<String, dynamic>? ?? const {})
             .map((unit, grams) => MapEntry(unit, (grams as num).toDouble())),
         nutritionPer100g: json['nutrition_per_100g'] != null
@@ -257,7 +252,6 @@ class Ingredient {
         'category': category.name,
         'default_unit': defaultUnit,
         'unit_type': unitType.name,
-        'common_store_type_ids': commonStoreTypeIds,
         'grams_per_unit': gramsPerUnit,
         if (nutritionPer100g != null) 'nutrition_per_100g': nutritionPer100g!.toJson(),
         if (nutritionVariants.isNotEmpty)

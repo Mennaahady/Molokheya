@@ -40,8 +40,6 @@ final GoRouter appRouter = GoRouter(
           pageBuilder: (context, state) =>
               fadeSlidePage(state, const ShoppingListScreen()),
         ),
-        // '/search' (ingredient search / IngredientSearchScreen) temporarily
-        // removed — see scaffold_with_nav_bar.dart for how to restore it.
         GoRoute(
           path: '/nutrition',
           pageBuilder: (context, state) =>

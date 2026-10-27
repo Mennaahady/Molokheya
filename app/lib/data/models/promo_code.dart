@@ -3,7 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 /// A redeemable promo/discount code, managed via Firebase console (or a
 /// future admin tool) — the same "Firestore is the source of truth,
 /// updatable without an app release" pattern already used for meals/
-/// ingredients/store_types. Redeeming a valid code grants (or extends)
+/// ingredients. Redeeming a valid code grants (or extends)
 /// premium access directly; it does not touch what Google Play/App Store
 /// actually charges for a real purchase — see PromoCodeRepository for why.
 class PromoCode {

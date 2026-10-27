@@ -7,10 +7,6 @@ import '../theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/molokheya_plus_icon.dart';
 
-// Ingredient search ('/search', tabFind) is temporarily disabled — the
-// route is removed from app_router.dart too. Re-add '/search' here (in its
-// original position, before '/subscription') and restore the
-// NavigationDestination below to bring it back.
 const List<String> _basePaths = ['/home', '/planner', '/shopping-list', '/subscription'];
 const String _nutritionPath = '/nutrition';
 

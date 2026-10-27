@@ -22,8 +22,6 @@ enum IngredientCategory {
   breadGrain,
 }
 
-enum StoreCategory { supermarket, souk, butcher, spiceShop, bakery, fishmonger }
-
 enum UnitType { count, weight, volume }
 
 /// PAL (physical activity level) multiplier tiers used to scale resting
@@ -99,11 +97,6 @@ IngredientCategory ingredientCategoryFromId(String id) =>
     IngredientCategory.values.firstWhere(
       (c) => c.name == id,
       orElse: () => IngredientCategory.pantry,
-    );
-
-StoreCategory storeCategoryFromId(String id) => StoreCategory.values.firstWhere(
-      (c) => c.name == id,
-      orElse: () => StoreCategory.supermarket,
     );
 
 UnitType unitTypeFromId(String id) => UnitType.values.firstWhere(

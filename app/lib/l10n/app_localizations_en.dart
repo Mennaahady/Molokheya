@@ -583,23 +583,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Some items don\'t have a price yet, so this total is a partial estimate.';
 
   @override
-  String get searchIngredientTitle => 'Find an ingredient';
-
-  @override
   String get searchIngredientHint => 'Search for an ingredient…';
-
-  @override
-  String get usuallyAvailableAt => 'Usually available at';
-
-  @override
-  String get noIngredientResults => 'No ingredients found.';
-
-  @override
-  String get searchStartPrompt =>
-      'Start typing to find an ingredient and where to buy it.';
-
-  @override
-  String get openInMaps => 'Open in Maps';
 
   @override
   String get settingsTitle => 'Settings';
@@ -654,24 +638,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get doneButton => 'Done';
-
-  @override
-  String get storeCategorySupermarket => 'Supermarket';
-
-  @override
-  String get storeCategorySouk => 'Local Souk / Greengrocer';
-
-  @override
-  String get storeCategoryButcher => 'Butcher';
-
-  @override
-  String get storeCategorySpiceShop => 'Spice Shop';
-
-  @override
-  String get storeCategoryBakery => 'Bakery';
-
-  @override
-  String get storeCategoryFishmonger => 'Fishmonger';
 
   @override
   String get sectionProduce => 'Produce';

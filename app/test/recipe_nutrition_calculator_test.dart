@@ -16,7 +16,6 @@ Ingredient _ingredient(
       category: IngredientCategory.produce,
       defaultUnit: 'g',
       unitType: UnitType.weight,
-      commonStoreTypeIds: const [],
       gramsPerUnit: gramsPerUnit,
       nutritionPer100g: nutritionPer100g,
     );
@@ -219,7 +218,6 @@ void main() {
       category: IngredientCategory.meatPoultry,
       defaultUnit: 'piece',
       unitType: UnitType.count,
-      commonStoreTypeIds: [],
       gramsPerUnit: {'piece': 1000},
       nutritionPer100g: meatAndSkin,
       nutritionVariants: {'skinless': skinless},

@@ -92,37 +92,3 @@ String labelForIngredientCategory(AppLocalizations l10n, IngredientCategory cate
       return l10n.sectionBreadGrain;
   }
 }
-
-IconData iconForStoreCategory(StoreCategory category) {
-  switch (category) {
-    case StoreCategory.supermarket:
-      return Icons.local_grocery_store;
-    case StoreCategory.souk:
-      return Icons.storefront;
-    case StoreCategory.butcher:
-      return Icons.kebab_dining;
-    case StoreCategory.spiceShop:
-      return Icons.spa;
-    case StoreCategory.bakery:
-      return Icons.bakery_dining;
-    case StoreCategory.fishmonger:
-      return Icons.set_meal;
-  }
-}
-
-String labelForStoreCategory(AppLocalizations l10n, StoreCategory category) {
-  switch (category) {
-    case StoreCategory.supermarket:
-      return l10n.storeCategorySupermarket;
-    case StoreCategory.souk:
-      return l10n.storeCategorySouk;
-    case StoreCategory.butcher:
-      return l10n.storeCategoryButcher;
-    case StoreCategory.spiceShop:
-      return l10n.storeCategorySpiceShop;
-    case StoreCategory.bakery:
-      return l10n.storeCategoryBakery;
-    case StoreCategory.fishmonger:
-      return l10n.storeCategoryFishmonger;
-  }
-}

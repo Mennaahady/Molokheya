@@ -29,7 +29,6 @@ Ingredient _ingredient(String id, {String nameEn = ''}) => Ingredient(
       category: IngredientCategory.produce,
       defaultUnit: 'piece',
       unitType: UnitType.count,
-      commonStoreTypeIds: const [],
     );
 
 void main() {
