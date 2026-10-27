@@ -29,3 +29,18 @@ souk. `python3 tools/price_check/summarize_prices.py` prints the low, median
 and high per 100 g for each ingredient next to the app's price, and says
 "needs more shops" below three shops. Nothing is written to the seed file; the
 app does not show ranges yet.
+
+### Loading a whole InstaShop page
+
+InstaShop (Cloudflare) and Carrefour block scripts and headless browsers, so
+nothing here fetches them. Save the shop page in a browser (scroll to the
+bottom first so every section is loaded, then Ctrl+S, "Webpage, HTML only"),
+then:
+
+    python3 tools/price_check/parse_instashop.py shop.html "InstaShop (Shop name)"          # dry run
+    python3 tools/price_check/parse_instashop.py shop.html "InstaShop (Shop name)" --apply  # append rows
+
+It lists the rows it matched and every product it skipped (out of stock, no
+matching ingredient, or a pack with no weight such as "1 pack"). Matching is
+by the keyword rules at the top of the script; add a rule to catch more.
+Herbs sold as "1 pack" are counted as one bunch (`grams_per_unit.bunch`).

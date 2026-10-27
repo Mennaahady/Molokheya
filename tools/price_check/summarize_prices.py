@@ -9,7 +9,7 @@ written to the seed file: the app does not show ranges yet.
     python3 tools/price_check/summarize_prices.py
 
 Enter the regular price, not a promotion (put the promotion in `note`). A pack
-counted in pieces (eggs) uses the ingredient's grams_per_unit piece weight. The
+counted in pieces (eggs) or bunches (herbs) uses the ingredient's grams_per_unit weight. The
 "stores" column is how many different shops the range rests on: with fewer
 than three it is a first look, not a range to publish.
 """
@@ -26,15 +26,17 @@ OBSERVATIONS = Path(__file__).resolve().parent / "observations.csv"
 TO_GRAMS = {"g": 1.0, "kg": 1000.0}
 # grams per ml, for the ingredients that are bought by volume
 DENSITY = {"vegetable_oil": 0.92, "milk": 1.03, "vinegar": 1.01, "honey": 1.42, "rose_water": 1.0}
+# pack units counted in whole items, weighed with the ingredient's grams_per_unit
+COUNT_UNITS = {"piece": "piece", "pieces": "piece", "bunch": "bunch"}
 MIN_STORES = 3
 
 
-def grams(row, piece_grams):
+def grams(row, unit_grams):
     amount, unit = float(row["pack_amount"]), row["pack_unit"].strip().lower()
     if unit in TO_GRAMS:
         return amount * TO_GRAMS[unit]
-    if unit in ("piece", "pieces") and row["ingredient_id"] in piece_grams:
-        return amount * piece_grams[row["ingredient_id"]]
+    if unit in COUNT_UNITS and row["ingredient_id"] in unit_grams.get(COUNT_UNITS[unit], {}):
+        return amount * unit_grams[COUNT_UNITS[unit]][row["ingredient_id"]]
     if unit in ("ml", "l") and row["ingredient_id"] in DENSITY:
         return amount * (1000.0 if unit == "l" else 1.0) * DENSITY[row["ingredient_id"]]
     raise ValueError(f"{row['ingredient_id']}: cannot turn {row['pack_amount']} {unit} into grams")
@@ -43,13 +45,14 @@ def grams(row, piece_grams):
 def main():
     ingredients = json.loads(INGREDIENTS.read_text(encoding="utf-8"))
     app = {i["id"]: i["price_egp_per_100g"] for i in ingredients}
-    piece_grams = {i["id"]: i["grams_per_unit"]["piece"] for i in ingredients if "piece" in i.get("grams_per_unit", {})}
+    unit_grams = {u: {i["id"]: i["grams_per_unit"][u] for i in ingredients if u in i.get("grams_per_unit", {})}
+                  for u in set(COUNT_UNITS.values())}
     per100, stores = defaultdict(list), defaultdict(set)
     with OBSERVATIONS.open(encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
             if row["ingredient_id"] not in app:
                 raise SystemExit(f"unknown ingredient_id {row['ingredient_id']!r}")
-            per100[row["ingredient_id"]].append(float(row["price_egp"]) / grams(row, piece_grams) * 100)
+            per100[row["ingredient_id"]].append(float(row["price_egp"]) / grams(row, unit_grams) * 100)
             stores[row["ingredient_id"]].add(row["store"].strip())
 
     print(f"{'ingredient':<16} {'n':>3} {'stores':>6} {'low':>7} {'median':>7} {'high':>7} {'app':>7}  EGP per 100 g")
