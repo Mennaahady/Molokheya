@@ -294,29 +294,19 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      body: Container(
+      body: SizedBox(
         width: double.infinity,
         height: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: AppTheme.brandGradient,
-        ),
-        child: Stack(
+        // Cream with the shop awning across the top, like every other screen.
+        child: ShopBackdrop(
           children: [
-            const Positioned.fill(child: MolokheyaTexture()),
-            // Cream tabs hanging from the top of the green screen.
-            const Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: ShopEntrance(slideY: -26, child: AwningStripe(color: AppTheme.cream, height: 26)),
-            ),
             SafeArea(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(24),
                 child: Column(
                   children: [
-                    const SizedBox(height: 28),
-                    const MolokheyaLogo(size: 88, shadowed: true, shadowColor: AppTheme.accentGold),
+                    const SizedBox(height: 40),
+                    const MolokheyaLogo(size: 88),
                     const SizedBox(height: 16),
                     ShopEntrance(
                       slideY: 14,
@@ -331,7 +321,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                       child: Text(
                         l10n.heroSubtitle,
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 15),
+                        style: TextStyle(color: AppTheme.darkColor.withValues(alpha: 0.8), fontSize: 15),
                       ),
                     ),
                     const SizedBox(height: 22),
@@ -341,8 +331,8 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: AppTheme.darkColor, width: 2),
-                        boxShadow: const [BoxShadow(color: AppTheme.accentGold, offset: Offset(4, 4))],
+                        border: Border.all(color: AppTheme.darkColor, width: 3),
+                        boxShadow: const [BoxShadow(color: AppTheme.darkColor, offset: Offset(5, 5))],
                       ),
                       child: Padding(
                         padding: const EdgeInsets.all(24),

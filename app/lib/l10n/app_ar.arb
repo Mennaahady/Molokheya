@@ -19,8 +19,9 @@
   "featuredMealsTitle": "الاختيار صعب؟",
   "featuredMealsSubtitle": "هنختارلك طبق يناسبك.",
   "browseByCategoryTitle": "تصفح حسب القسم",
-  "searchMealsHint": "دور على أكلة…",
+  "searchMealsHint": "دوّر على أي حاجة…",
   "noMealSearchResults": "مفيش نتائج مطابقة.",
+  "noAnythingSearchResults": "مفيش حاجة مطابقة لبحثك. جرّب اسم أكلة أو مكوّن أو مطبخ.",
 
   "heroSubtitle": "خططها. اطبخها. وهات اللي ناقصك.",
   "heroPhrase1": "هناكل إيه النهارده؟",

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../core/theme/app_theme.dart';
 
@@ -286,6 +287,88 @@ class ShopCard extends StatelessWidget {
           clipBehavior: clipBehavior == Clip.none ? Clip.hardEdge : clipBehavior,
           child: Material(type: MaterialType.transparency, child: child),
         ),
+      ),
+    );
+  }
+}
+
+/// The landing page's sign board as a card: a dark panel in a gold frame, an
+/// ink outline around the frame and a hard ink shadow. It replaces the green
+/// gradient with the dot grid that used to carry a screen's greeting (Home,
+/// the paywall). Text inside is light; use [AppTheme.accentGold] for the
+/// accent and cream or white for the rest.
+class SignBoardCard extends StatelessWidget {
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final EdgeInsetsGeometry margin;
+
+  const SignBoardCard({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.fromLTRB(20, 18, 20, 20),
+    this.margin = EdgeInsets.zero,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: margin,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppTheme.darkColor,
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: const [BoxShadow(color: AppTheme.darkColor, offset: Offset(5, 5))],
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(3),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: AppTheme.darkColor,
+              borderRadius: BorderRadius.circular(21),
+              border: Border.all(color: AppTheme.accentGold, width: 5),
+            ),
+            child: Padding(padding: padding, child: child),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The page behind the full-screen brand screens (splash, sign-in, language):
+/// cream, with the shop awning across the top edge exactly as the header has
+/// it on every other screen, so the app opens in the same shop. [children]
+/// sit on top; callers keep their own SafeArea.
+class ShopBackdrop extends StatelessWidget {
+  final List<Widget> children;
+
+  const ShopBackdrop({super.key, required this.children});
+
+  @override
+  Widget build(BuildContext context) {
+    final inset = MediaQuery.paddingOf(context).top;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent),
+      child: Stack(
+        children: [
+          const Positioned.fill(child: ColoredBox(color: AppTheme.surfaceLight)),
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: ShopEntrance(
+              slideY: -26,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(height: inset, color: AppTheme.primaryGreen),
+                  const AwningStripe(height: 26),
+                ],
+              ),
+            ),
+          ),
+          ...children,
+        ],
       ),
     );
   }

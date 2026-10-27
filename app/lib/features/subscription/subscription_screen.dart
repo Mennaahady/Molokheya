@@ -192,22 +192,19 @@ class _HeroSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SignBoardCard(
       padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppTheme.cardRadius),
-        gradient: AppTheme.brandGradient,
-      ),
+      margin: const EdgeInsets.only(right: 5, bottom: 5),
       child: Column(
         children: [
-          const MolokheyaLogo(size: 64, shadowed: true, shadowColor: AppTheme.accentGold),
+          const MolokheyaLogo(size: 64, shadowColor: AppTheme.accentGold),
           const SizedBox(height: 16),
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
                 l10n.subscriptionHeroTitle,
-                style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: Colors.white),
+                style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: AppTheme.accentGold),
               ),
               const SizedBox(width: 6),
               const GoldPlusBadge(size: 26),

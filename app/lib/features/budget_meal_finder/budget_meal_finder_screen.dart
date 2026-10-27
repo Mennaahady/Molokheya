@@ -19,7 +19,7 @@ TextStyle? _selectedChipLabel(bool selected) => selected
     ? const TextStyle(
         fontFamily: 'IBM Plex Sans Arabic',
         fontWeight: FontWeight.w700,
-        color: Colors.white,
+        color: AppTheme.darkColor,
       )
     : null;
 
@@ -83,8 +83,7 @@ class _BudgetMealFinderScreenState extends ConsumerState<BudgetMealFinderScreen>
             children: [
               ChoiceChip(
                 label: Text(l10n.budgetMealFinderCategoryAny),
-                labelStyle: _selectedChipLabel(_selectedCategory == null),
-                selectedColor: AppTheme.primaryGreen,
+                labelStyle: _selectedChipLabel(_selectedCategory == null),
                 showCheckmark: false,
                 selected: _selectedCategory == null,
                 onSelected: (_) => setState(() => _selectedCategory = null),
@@ -94,11 +93,10 @@ class _BudgetMealFinderScreenState extends ConsumerState<BudgetMealFinderScreen>
                   avatar: Icon(
                     iconForMealCategory(category),
                     size: 16,
-                    color: _selectedCategory == category ? Colors.white : null,
+                    color: AppTheme.darkColor,
                   ),
                   label: Text(labelForMealCategory(l10n, category)),
-                  labelStyle: _selectedChipLabel(_selectedCategory == category),
-                  selectedColor: AppTheme.primaryGreen,
+                  labelStyle: _selectedChipLabel(_selectedCategory == category),
                   showCheckmark: false,
                   selected: _selectedCategory == category,
                   onSelected: (_) => setState(() => _selectedCategory = category),

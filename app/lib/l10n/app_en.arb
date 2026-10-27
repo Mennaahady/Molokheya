@@ -19,8 +19,9 @@
   "featuredMealsTitle": "Can't decide?",
   "featuredMealsSubtitle": "We'll pick a dish that fits you.",
   "browseByCategoryTitle": "Browse by Category",
-  "searchMealsHint": "Search meals…",
+  "searchMealsHint": "Search anything…",
   "noMealSearchResults": "No meals match your search.",
+  "noAnythingSearchResults": "Nothing matches your search. Try a dish, an ingredient or a kitchen.",
 
   "heroSubtitle": "Plan it. Cook it. Find what you're missing.",
   "heroPhrase1": "What are we cooking today?",

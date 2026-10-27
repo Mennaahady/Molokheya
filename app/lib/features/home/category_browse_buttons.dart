@@ -84,14 +84,16 @@ class _CategoryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = colorForMealCategory(category);
-    return Material(
-      color: color,
-      borderRadius: BorderRadius.circular(AppTheme.cardRadius),
-      elevation: 3,
-      shadowColor: color.withValues(alpha: 0.4),
+    // The landing page's chip: white, an ink outline and a small hard shadow.
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(99),
+        border: Border.all(color: AppTheme.darkColor, width: 2.5),
+        boxShadow: const [BoxShadow(color: AppTheme.darkColor, offset: Offset(3, 3))],
+      ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+        borderRadius: BorderRadius.circular(99),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
@@ -104,7 +106,7 @@ class _CategoryButton extends StatelessWidget {
               // already says what the category is.
               Text(
                 label,
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 15),
+                style: const TextStyle(color: AppTheme.darkColor, fontWeight: FontWeight.w700, fontSize: 15),
               ),
             ],
           ),

@@ -32,6 +32,9 @@ import 'international_kitchens_card.dart';
 import 'today_suggestion_card.dart';
 import 'week_planner_preview.dart';
 import 'what_can_i_cook_card.dart';
+import '../../core/search/meal_search.dart';
+import '../../data/models/ingredient.dart';
+import '../../data/repositories/ingredient_repository.dart';
 
 /// The meal-name search query, live-filtering the catalog as the user
 /// types — kept as a plain query-string provider (not tied into
@@ -215,20 +218,25 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           // so Home and the planner can never quote two different
           // numbers for the same week.
           final weekCost = calculateWeeklyPlanCost(plan: plan, mealsById: mealsById);
-          final languageCode = Localizations.localeOf(context).languageCode;
           final searchQuery = ref.watch(_mealSearchQueryProvider).trim().toLowerCase();
+          // "Search anything": dishes by name, ingredient, type or kitchen,
+          // across every kitchen the app has, not just the Egyptian catalogue.
           final searchResults = searchQuery.isEmpty
               ? const <Meal>[]
-              : meals.where((m) => m.name(languageCode).toLowerCase().contains(searchQuery)).toList();
+              : searchMeals(
+                  query: searchQuery,
+                  meals: allMeals,
+                  ingredientsById: {
+                    for (final i in ref.watch(ingredientsProvider).valueOrNull ?? const <Ingredient>[]) i.id: i,
+                  },
+                );
 
           return ListView(
             padding: EdgeInsets.zero,
             children: [
-              // Greeting and search sit on the brand's green field rather
-              // than on cream, so the app opens on the same surface as the
-              // site and the share card. The search field is given an
-              // explicit light fill here: the themed one is a translucent
-              // tint meant for cream, and it disappears against green.
+              // Greeting and search sit on the landing page's sign board: a dark
+              // panel in a gold frame. The field is white with the themed ink
+              // outline, so it reads as a window cut into the sign.
               _section('hero', 0, BrandHeaderBand(
                         flatBottom: true,
                         child: Column(
@@ -244,18 +252,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         fillColor: Colors.white,
                         hintStyle: TextStyle(color: AppTheme.darkColor.withValues(alpha: 0.45)),
                         contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(AppTheme.inputRadius),
-                          borderSide: BorderSide.none,
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(AppTheme.inputRadius),
-                          borderSide: BorderSide.none,
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(AppTheme.inputRadius),
-                          borderSide: const BorderSide(color: AppTheme.accentGold, width: 2),
-                        ),
                       ),
                       style: const TextStyle(color: AppTheme.darkColor),
                       onChanged: (value) =>
@@ -269,7 +265,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
                   child: searchResults.isEmpty
                       ? Text(
-                          l10n.noMealSearchResults,
+                          l10n.noAnythingSearchResults,
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                 color: Theme.of(context).colorScheme.onSurfaceVariant,
                               ),

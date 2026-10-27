@@ -337,11 +337,9 @@ class _FilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     return Material(
-      color: selected ? AppTheme.primaryGreen : colorScheme.surfaceContainerHighest,
-      borderRadius: BorderRadius.circular(999),
+      color: selected ? AppTheme.accentGold : Colors.white,
+      shape: const StadiumBorder(side: BorderSide(color: AppTheme.darkColor, width: 2)),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(999),
@@ -352,8 +350,8 @@ class _FilterChip extends StatelessWidget {
             style: TextStyle(
               fontFamily: 'IBM Plex Sans Arabic',
               fontSize: 13.5,
-              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-              color: selected ? Colors.white : colorScheme.onSurfaceVariant,
+              fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+              color: AppTheme.darkColor,
             ),
           ),
         ),

@@ -243,9 +243,16 @@ class AppTheme {
         side: BorderSide(color: darkColor, width: 2),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: colorScheme.secondary,
-        foregroundColor: colorScheme.onSecondary,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        backgroundColor: accentGold,
+        foregroundColor: darkColor,
+        elevation: 0,
+        focusElevation: 0,
+        hoverElevation: 0,
+        highlightElevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: const BorderSide(color: darkColor, width: 2.5),
+        ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,

@@ -76,17 +76,16 @@ class _WhatCanICookScreenState extends ConsumerState<WhatCanICookScreen> {
                       avatar: Icon(
                         iconForIngredientCategory(category),
                         size: 16,
-                        color: _selectedIngredientIds.contains(ingredient.id) ? Colors.white : null,
+                        color: AppTheme.darkColor,
                       ),
                       label: Text(ingredient.name(languageCode)),
                       labelStyle: _selectedIngredientIds.contains(ingredient.id)
                           ? const TextStyle(
                               fontFamily: 'IBM Plex Sans Arabic',
                               fontWeight: FontWeight.w700,
-                              color: Colors.white,
+                              color: AppTheme.darkColor,
                             )
-                          : null,
-                      selectedColor: AppTheme.primaryGreen,
+                          : null,
                       showCheckmark: false,
                       selected: _selectedIngredientIds.contains(ingredient.id),
                       onSelected: (selected) => setState(() {

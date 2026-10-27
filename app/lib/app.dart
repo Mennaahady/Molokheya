@@ -161,30 +161,15 @@ class _SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: AppTheme.brandGradient,
-        ),
-        // The gradient on its own is not the brand field: the site's hero
-        // and every other green screen here carry the gold dot grid and
-        // corner glow over it, and without them the same colours read
-        // darker and flatter. The splash was the only green surface
-        // missing it.
-        child: Stack(
+      body: SizedBox.expand(
+        // Cream with the shop awning across the top, like every other screen.
+        child: ShopBackdrop(
           children: [
-            const Positioned.fill(child: MolokheyaTexture()),
-            // Cream awning tabs hanging from the top, as on the sign-in screen.
-            const Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: ShopEntrance(slideY: -26, child: AwningStripe(color: AppTheme.cream, height: 26)),
-            ),
             Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const MolokheyaLogo(size: 88, shadowed: true, shadowColor: AppTheme.accentGold),
+              const MolokheyaLogo(size: 88),
               const SizedBox(height: 16),
               ShopEntrance(
                 slideY: 14,
@@ -200,17 +185,17 @@ class _SplashScreen extends StatelessWidget {
                   child: Text(
                     AppLocalizations.of(context)!.heroSubtitle,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 15),
+                    style: TextStyle(color: AppTheme.darkColor.withValues(alpha: 0.8), fontSize: 15),
                   ),
                 ),
               ],
               const SizedBox(height: 24),
               if (error == null)
-                const CircularProgressIndicator(color: Colors.white)
+                const CircularProgressIndicator(color: AppTheme.primaryGreen)
               else
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Text(error!, style: const TextStyle(color: Colors.white), textAlign: TextAlign.center),
+                  child: Text(error!, style: const TextStyle(color: AppTheme.darkColor), textAlign: TextAlign.center),
                 ),
             ],
           ),
