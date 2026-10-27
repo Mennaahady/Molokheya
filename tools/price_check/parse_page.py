@@ -73,7 +73,7 @@ RULES = [
     (("vermicelli",), "vermicelli", ("rice", "glass", "soup")),
     (("flour",), "flour", ("corn", "rice", "chickpea", "almond", "coconut", "self", "oat", "gluten", "pancake")),
     (("sugar",), "sugar", ("icing", "brown", "free", "vanilla", "cane", "cookie", "biscuit", "syrup", "candy", "cereal", "coffee", "powder", "cube", "sweet", "spread", "peanut", "no added", "sachet")),
-    (("salt",), "salt", ("unsalted", "himalayan", "scrub", "bath", "garlic", "celery", "sea", "pepper", "vinegar", "biscuit", "crackers", "peanut", "nuts", "chips", "dishwasher", "corn", "flavor")),
+    (("salt",), "salt", ("unsalted", "himalayan", "scrub", "bath", "garlic", "celery", "sea", "pepper", "vinegar", "biscuit", "crackers", "peanut", "nuts", "chips", "dishwasher", "corn", "flavor", "seeds", "roasted")),
     (("vinegar",), "vinegar", ("sauce", "chips", "apple", "cider")),
     (("honey",), "honey", ("cereal", "mustard", "bar", "biscuit", "cake", "flakes", "wheat", "sauce", "stroopwafel", "ginseng", "black")),
     (("baking", "powder"), "baking_powder", ()),
@@ -209,7 +209,7 @@ def amazon_products(page):
             continue
         seen.add(asin.group(1))
         title = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", head.group(1)))).strip()
-        now = re.search(r'<span class="a-price"[^>]*><span class="a-offscreen">EGP\xa0([\d.,]+)<', card)
+        now = re.search(r'<span class="a-price"[^>]*><span class="a-offscreen">EGP(?:\xa0|&nbsp;|\s)+([\d.,]+)<', card)
         times = re.search(r"(\d+)\s*-?\s*pack\b|pack of (\d+)", title.lower())
         count = int(times.group(1) or times.group(2)) if times else 1
         size = pack(title, anywhere=True)
