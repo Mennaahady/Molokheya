@@ -61,10 +61,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get browseByCategoryTitle => 'تصفح حسب القسم';
 
   @override
-  String get searchMealsHint => 'دور على أكلة…';
+  String get searchMealsHint => 'دوّر على أي حاجة…';
 
   @override
   String get noMealSearchResults => 'مفيش نتائج مطابقة.';
+
+  @override
+  String get noAnythingSearchResults =>
+      'مفيش حاجة مطابقة لبحثك. جرّب اسم أكلة أو مكوّن أو مطبخ.';
 
   @override
   String get heroSubtitle => 'خططها. اطبخها. وهات اللي ناقصك.';

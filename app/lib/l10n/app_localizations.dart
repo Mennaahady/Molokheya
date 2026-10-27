@@ -203,7 +203,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchMealsHint.
   ///
   /// In en, this message translates to:
-  /// **'Search meals…'**
+  /// **'Search anything…'**
   String get searchMealsHint;
 
   /// No description provided for @noMealSearchResults.
@@ -211,6 +211,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No meals match your search.'**
   String get noMealSearchResults;
+
+  /// No description provided for @noAnythingSearchResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches your search. Try a dish, an ingredient or a kitchen.'**
+  String get noAnythingSearchResults;
 
   /// No description provided for @heroSubtitle.
   ///

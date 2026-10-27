@@ -62,10 +62,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get browseByCategoryTitle => 'Browse by Category';
 
   @override
-  String get searchMealsHint => 'Search meals…';
+  String get searchMealsHint => 'Search anything…';
 
   @override
   String get noMealSearchResults => 'No meals match your search.';
+
+  @override
+  String get noAnythingSearchResults =>
+      'Nothing matches your search. Try a dish, an ingredient or a kitchen.';
 
   @override
   String get heroSubtitle => 'Plan it. Cook it. Find what you\'re missing.';
