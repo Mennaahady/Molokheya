@@ -19,3 +19,13 @@ one is still `draft`: the numbers are estimates, none has been read off a shelf.
 
 `make_sheet.py` rebuilds the empty sheet; it overwrites the file, so do not
 run it over a half-filled one.
+
+## Price ranges from several shops
+
+`observations.csv` holds one row per product seen on a shelf (ingredient, store,
+product, pack, regular price, date; promotions go in `note`). Add rows from any
+shop: Carrefour is in it, send more from Talabat/InstaShop, Spinneys, Kazyon, a
+souk. `python3 tools/price_check/summarize_prices.py` prints the low, median
+and high per 100 g for each ingredient next to the app's price, and says
+"needs more shops" below three shops. Nothing is written to the seed file; the
+app does not show ranges yet.

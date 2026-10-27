@@ -1,0 +1,34 @@
+﻿ingredient_id,store,product,pack_amount,pack_unit,price_egp,date_checked,note
+rice,Carrefour,Almazag Egyptian White Rice,1,kg,26.99,2026-10-27,
+rice,Carrefour,Darahem Egyptian Rice,1,kg,26.99,2026-10-27,
+rice,Carrefour,Al Doha Egyptian Rice,1,kg,44.5,2026-10-27,promo 39.99
+rice,Carrefour,Rehana Egyptian White Rice,1,kg,40.5,2026-10-27,promo 38.50
+rice,Carrefour,El Saa White Rice,1,kg,47.99,2026-10-27,promo 39.99
+rice,Carrefour,Assem Egyptian White Rice,1,kg,37.99,2026-10-27,
+rice,Carrefour,Zamzam Egyptian Rice,1,kg,39.99,2026-10-27,
+rice,Carrefour,Darahem Egyptian Rice 5 kg,5,kg,133.99,2026-10-27,
+pasta_macaroni,Carrefour,El Maleka Penne,1,kg,34.99,2026-10-27,
+pasta_macaroni,Carrefour,El Maleka Elbow,1,kg,34.99,2026-10-27,
+pasta_macaroni,Carrefour,Ahl Alqema Small Rings,1,kg,25.99,2026-10-27,
+pasta_macaroni,Carrefour,Ahl Alqema Elbow,1,kg,25.99,2026-10-27,
+pasta_macaroni,Carrefour,El Maleka Small Rings,400,g,14.5,2026-10-27,
+pasta_macaroni,Carrefour,El Maleka Stripy Penne,400,g,14.5,2026-10-27,
+pasta_macaroni,Carrefour,Ahl Alqema Penne,400,g,10.99,2026-10-27,
+pasta_macaroni,Carrefour,Italiano Small Rings,400,g,25.99,2026-10-27,imported-style brand
+pasta_macaroni,Carrefour,Khatira Big Rings,280,g,9.99,2026-10-27,
+vermicelli,Carrefour,El Maleka Vermicelli,400,g,14.5,2026-10-27,
+flour,Carrefour,El Mazag All Purpose White Flour,1,kg,24.99,2026-10-27,
+flour,Carrefour,Rehana Fine Flour,1,kg,33.99,2026-10-27,
+sugar,Carrefour,El Mazag White Sugar,1,kg,29.99,2026-10-27,
+salt,Carrefour,Al Khair Iodized Table Salt,200,g,2.5,2026-10-27,
+salt,Carrefour,Cook's Salt,400,g,3.99,2026-10-27,
+vinegar,Carrefour,Harvest White Vinegar,1,l,18.99,2026-10-27,promo 17.99
+honey,Carrefour,Hero Delicia Clover Honey,225,g,69.99,2026-10-27,
+honey,Carrefour,Hero Delicia Clover Honey Squeeze,450,g,143.99,2026-10-27,
+honey,Carrefour,Hero Delicia Clover Honey,650,g,178.99,2026-10-27,promo 149.98
+baking_powder,Carrefour,Dreem Baking Powder,16,g,3.5,2026-10-27,
+baking_powder,Carrefour,Cooks Baking Powder,16,g,3.5,2026-10-27,
+baking_powder,Carrefour,Dreem Cake Chef Baking Powder,23,g,5.99,2026-10-27,
+yeast,Carrefour,Dreem Instant Dry Yeast,11,g,4.5,2026-10-27,single sachet
+tomato_paste,Carrefour,Heinz Tomato Paste,360,g,34.99,2026-10-27,
+tomato_paste,Carrefour,Knorr Tomato Paste Pouch,40,g,7.5,2026-10-27,small pouch
