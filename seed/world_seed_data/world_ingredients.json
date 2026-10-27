@@ -47,7 +47,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 3.75,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "400 g at 14.99 (Lametna), 14.50 (El-Maleka). Dry weight."
@@ -102,7 +102,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 43,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "185 g tin at 55.00 to 64.99, about 60; 140 g drained per tin."
@@ -155,7 +155,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 17,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "Shredded: 250 g at 39.99, 500 g at 85.00."
@@ -212,7 +212,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 72,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "500 ml extra virgin at 326.99 to 329.50; density 0.916."
@@ -266,7 +266,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 8,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "Local apple 500 g at 37.50."
@@ -320,7 +320,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 9.5,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "Balady 500 g at 30.00 with the peel; 9.5 per 100 g peeled."
@@ -375,7 +375,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 12.5,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "Breadway 450 g at 54.95; piece 40 g, from 8 pieces for 320 g."
@@ -430,7 +430,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 17,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "400 g can at 37.99 to 42.99; about 240 g drained."
@@ -485,7 +485,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 17,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "400 g can at 42.50 to 46.50; about 250 g drained."
@@ -540,7 +540,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 26.5,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "Haj Arafa 100 g at 26.50."
@@ -595,7 +595,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 33,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "Haj Arafa 250 g at 82.50."
@@ -651,7 +651,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 38,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "Zumra dark 150 ml at 67.50; density 1.2."
@@ -706,7 +706,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 17,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "500 g at 85.00. Grated."
@@ -762,7 +762,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 65,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "Presto 250 ml at 149.50; density 0.92."
@@ -817,7 +817,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 38,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "Haj Arafa 250 g at 95.00. Nutrition estimated from similar spices."
@@ -872,7 +872,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 35,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "Haj Arafa 100 g at 35.00. Nutrition estimated from similar spices."
@@ -927,7 +927,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 77,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "Rehana 70 g at 53.99. Only pack found."
@@ -982,7 +982,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 245,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "Bab Elsham 20 g at 48.99. Only pack found."
@@ -1037,7 +1037,7 @@
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-10-21",
     "price_egp_per_100g": 130,
-    "price_source": "carrefour_talabat_egypt_2026_10",
+    "price_source": "retail_survey_egypt_2026_10",
     "price_status": "draft",
     "price_reviewed_date": "2026-10-21",
     "price_note": "Bab Elsham 15 g at 45.50 or 19.50; the pages disagree, low end used."

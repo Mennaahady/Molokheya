@@ -4,13 +4,14 @@
     python3 tools/price_check/refresh.py --apply    # append rows, then print the range summary
 
 The pages (tools/price_check/pages/*.html) and the list of shops
-(live/shops.json) are the ones scrape.js uses. A shop whose page is missing is
+(live/shops.local.json) are the ones scrape.js uses. A shop whose page is missing is
 reported and skipped. Rows already recorded for the same store and date are not
 added twice; the summary counts each product once, at its latest date.
 """
 import argparse
 import csv
 import json
+import re
 import subprocess
 import sys
 from datetime import date
@@ -32,15 +33,21 @@ def main():
         known = {(r["store"], r["product"], r["date_checked"]) for r in csv.DictReader(f)}
 
     new_rows = []
-    for shop in json.loads((HERE / "live" / "shops.json").read_text(encoding="utf-8")):
+    config = HERE / "live" / "shops.local.json"
+    if not config.exists():
+        raise SystemExit("live/shops.local.json is missing: copy live/shops.example.json and fill in your own shops")
+    for shop in json.loads(config.read_text(encoding="utf-8")):
         page_file = HERE / "pages" / shop["file"]
         if not page_file.exists():
             print(f"{shop['store']:<36} {shop['file']}: not saved yet, skipped")
             continue
         text = page_file.read_text(encoding="utf-8")
-        site = parse_page.detect_site(text)
+        site = shop.get("layout") or parse_page.detect_site(text)
         matched = unmatched = 0
         for row in parse_page.rows_from_page(text, site, shop["store"], args.date, ingredients):
+            if row is not None:
+                for word in shop.get("scrub", []):  # a shop's own brand name is not kept in the data
+                    row["product"] = re.sub(rf"(?i)\b{re.escape(word)}\b\s*", "", row["product"]).strip()
             if row is None:
                 unmatched += 1
             elif (row["store"], row["product"], row["date_checked"]) not in known:

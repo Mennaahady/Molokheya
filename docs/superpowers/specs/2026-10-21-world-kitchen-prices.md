@@ -2,9 +2,9 @@
 
 Researched 2026-10-21 for the 40-dish design in
 `2026-10-21-world-kitchen-design.md`. Prices are Egyptian supermarket listings
-(Carrefour Egypt first, Talabat second), read from search snapshots that carry
+(a large retailer first, an online grocery second), read from search snapshots that carry
 no date. Every row ends up `price_status: draft`, like the 88 existing
-ingredients, and needs one live check on the Carrefour app before it is seeded.
+ingredients, and needs one live check against a retailer app before it is seeded.
 
 ## How the numbers were chosen
 
@@ -31,7 +31,7 @@ ingredients, and needs one live check on the Carrefour app before it is seeded.
 |---|---|---|---|---|
 | pasta_spaghetti | 400 g at 14.99 (Lametna), 14.50 (El-Maleka) | 3.75 | sourced | grams |
 | tuna_canned | 185 g tin at 55.00 (Blue Mare) to 64.99 (Dolphin), about 60 | 43 | sourced, per 100 g drained | tin 140 g drained |
-| mozzarella | 250 g at 39.99 (Carrefour), 500 g at 85.00 (Elhamd, Talabat) | 17 | sourced | grams |
+| mozzarella | 250 g at 39.99 (large retailer), 500 g at 85.00 (online grocery) | 17 | sourced | grams |
 | olive_oil | 500 ml extra virgin at 326.99 (Zitouna), 329.50 (Sinai) | 72 | sourced | tbsp 13.5 g |
 | apple | local apple 500 g at 37.50 | 8 | sourced | piece 180 g |
 | banana | balady 500 g at 30.00 with the peel (6 per 100 g) | 9.5 | sourced, per 100 g peeled | piece 120 g peeled |
@@ -82,6 +82,6 @@ items used in small amounts, so they move a dish by under 1 EGP.
 
 ## Sources
 
-Carrefour Egypt category and product pages for spices, canned goods, pasta,
-fruit and oil, and Talabat grocery listings for mozzarella, tortillas and
-soy sauce, all read on 2026-10-21 through search snapshots.
+Category and product pages of a large Egyptian retailer for spices, canned
+goods, pasta, fruit and oil, and online grocery listings for mozzarella,
+tortillas and soy sauce, all read on 2026-10-21 through search snapshots.

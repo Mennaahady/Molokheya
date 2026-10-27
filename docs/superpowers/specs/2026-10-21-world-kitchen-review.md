@@ -16,7 +16,7 @@ built. The copy gives identical cost and calories to the Dart code on all 117
 existing Egyptian meals (0 differences), but the official run is still
 `flutter test test/tool_compute_world.dart` from `app/` in PowerShell, which
 rewrites `world_meals.json`. Prices are draft until checked on the live
-Carrefour app.
+retailer app.
 
 ## The healthy pass
 

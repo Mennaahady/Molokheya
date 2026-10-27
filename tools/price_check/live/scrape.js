@@ -1,9 +1,9 @@
-// Saves each shop page listed in shops.json to ../pages/<file>, fully loaded.
+// Saves each shop page listed in shops.local.json to ../pages/<file>, fully loaded.
 //
 //   cd tools/price_check/live
 //   npm install && npx playwright install chromium     (once)
 //   node scrape.js                  # every shop
-//   node scrape.js instashop        # only shops whose store/file/url contains "instashop"
+//   node scrape.js "shop a"         # only shops whose store/file/url contains "shop a"
 //
 // It opens a real, visible Chrome-style window from your own computer and your
 // own connection, scrolls until nothing new loads, and saves the rendered HTML.
@@ -16,16 +16,15 @@ const fs = require('fs');
 const path = require('path');
 
 const OUT = path.join(__dirname, '..', 'pages');
-const shops = require('./shops.json');
+const shops = require('./shops.local.json');
 const filter = (process.argv[2] || '').toLowerCase();
 
 // What counts as "a product on the page", per site, to know when scrolling has loaded everything.
 const COUNT = {
-  instashop: () => document.querySelectorAll('.product-title').length,
-  carrefour: () => document.querySelectorAll('a[href*="/p/"] span').length,
-  spinneys: () => document.querySelectorAll('article.ProductCard').length,
+  tiles: () => document.querySelectorAll('.product-title').length,
+  links: () => document.querySelectorAll('a[href*="/p/"] span').length,
+  cards: () => document.querySelectorAll('article.ProductCard').length,
 };
-const siteOf = (url) => (url.includes('carrefouregypt') ? 'carrefour' : url.includes('spinneys-egypt') ? 'spinneys' : 'instashop');
 
 async function loadEverything(page, site) {
   const count = () => page.evaluate(COUNT[site]);
@@ -55,7 +54,7 @@ async function loadEverything(page, site) {
     try {
       console.log(`\n${shop.store}: ${shop.url}`);
       await page.goto(shop.url, { waitUntil: 'domcontentloaded', timeout: 60000 });
-      const n = await loadEverything(page, siteOf(shop.url));
+      const n = await loadEverything(page, shop.layout);
       fs.writeFileSync(path.join(OUT, shop.file), await page.content(), 'utf8');
       console.log(`  saved ${shop.file} (${n} product elements)`);
     } catch (e) {

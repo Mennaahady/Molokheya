@@ -1,182 +1,182 @@
 ﻿ingredient_id,store,product,pack_amount,pack_unit,price_egp,date_checked,note
-rice,Carrefour,Almazag Egyptian White Rice,1,kg,26.99,2026-10-27,
-rice,Carrefour,Darahem Egyptian Rice,1,kg,26.99,2026-10-27,
-rice,Carrefour,Al Doha Egyptian Rice,1,kg,44.5,2026-10-27,promo 39.99
-rice,Carrefour,Rehana Egyptian White Rice,1,kg,40.5,2026-10-27,promo 38.50
-rice,Carrefour,El Saa White Rice,1,kg,47.99,2026-10-27,promo 39.99
-rice,Carrefour,Assem Egyptian White Rice,1,kg,37.99,2026-10-27,
-rice,Carrefour,Zamzam Egyptian Rice,1,kg,39.99,2026-10-27,
-rice,Carrefour,Darahem Egyptian Rice 5 kg,5,kg,133.99,2026-10-27,
-pasta_macaroni,Carrefour,El Maleka Penne,1,kg,34.99,2026-10-27,
-pasta_macaroni,Carrefour,El Maleka Elbow,1,kg,34.99,2026-10-27,
-pasta_macaroni,Carrefour,Ahl Alqema Small Rings,1,kg,25.99,2026-10-27,
-pasta_macaroni,Carrefour,Ahl Alqema Elbow,1,kg,25.99,2026-10-27,
-pasta_macaroni,Carrefour,El Maleka Small Rings,400,g,14.5,2026-10-27,
-pasta_macaroni,Carrefour,El Maleka Stripy Penne,400,g,14.5,2026-10-27,
-pasta_macaroni,Carrefour,Ahl Alqema Penne,400,g,10.99,2026-10-27,
-pasta_macaroni,Carrefour,Italiano Small Rings,400,g,25.99,2026-10-27,imported-style brand
-pasta_macaroni,Carrefour,Khatira Big Rings,280,g,9.99,2026-10-27,
-vermicelli,Carrefour,El Maleka Vermicelli,400,g,14.5,2026-10-27,
-flour,Carrefour,El Mazag All Purpose White Flour,1,kg,24.99,2026-10-27,
-flour,Carrefour,Rehana Fine Flour,1,kg,33.99,2026-10-27,
-sugar,Carrefour,El Mazag White Sugar,1,kg,29.99,2026-10-27,
-salt,Carrefour,Al Khair Iodized Table Salt,200,g,2.5,2026-10-27,
-salt,Carrefour,Cook's Salt,400,g,3.99,2026-10-27,
-vinegar,Carrefour,Harvest White Vinegar,1,l,18.99,2026-10-27,promo 17.99
-honey,Carrefour,Hero Delicia Clover Honey,225,g,69.99,2026-10-27,
-honey,Carrefour,Hero Delicia Clover Honey Squeeze,450,g,143.99,2026-10-27,
-honey,Carrefour,Hero Delicia Clover Honey,650,g,178.99,2026-10-27,promo 149.98
-baking_powder,Carrefour,Dreem Baking Powder,16,g,3.5,2026-10-27,
-baking_powder,Carrefour,Cooks Baking Powder,16,g,3.5,2026-10-27,
-baking_powder,Carrefour,Dreem Cake Chef Baking Powder,23,g,5.99,2026-10-27,
-yeast,Carrefour,Dreem Instant Dry Yeast,11,g,4.5,2026-10-27,single sachet
-tomato_paste,Carrefour,Heinz Tomato Paste,360,g,34.99,2026-10-27,
-tomato_paste,Carrefour,Knorr Tomato Paste Pouch,40,g,7.5,2026-10-27,small pouch
-tomato,Carrefour,Balady Tomatoes,500,g,9.75,2026-10-27,
-potato,Carrefour,Potato for Frying,500,g,15,2026-10-27,
-potato,Carrefour,Potato for Cooking,500,g,18.5,2026-10-27,
-potato,Carrefour,Belco Potatoes - 3 Kg,3,kg,143.99,2026-10-27,packed
-cucumber,Carrefour,Cucumber,500,g,14.75,2026-10-27,
-onion,Carrefour,Red Onions,500,g,15.5,2026-10-27,
-onion,Carrefour,White Onion,500,g,18,2026-10-27,
-eggplant,Carrefour,Big Eggplants,500,g,9.5,2026-10-27,
-eggplant,Carrefour,Eggplant,500,g,16.5,2026-10-27,
-eggplant,Carrefour,Black Eggplants,500,g,15,2026-10-27,
-carrot,Carrefour,Carrot,500,g,18.75,2026-10-27,
-green_pepper,Carrefour,Balady Bell Peppers,500,g,15,2026-10-27,colour not stated
-green_pepper,Carrefour,Green Bell Pepper,500,g,20,2026-10-27,
-zucchini,Carrefour,Zucchini,500,g,20.5,2026-10-27,
-lemon,Carrefour,Balady Lemon,500,g,16.5,2026-10-27,
-lemon,Carrefour,Adalia Lemon,500,g,19,2026-10-27,
-parsley,Carrefour,Parsley - 50 Gram,50,g,3.99,2026-10-27,bunch
-dill,Carrefour,Dill - 50 gm,50,g,3.99,2026-10-27,bunch
-coriander_fresh,Carrefour,Coriander - 50gm,50,g,3.99,2026-10-27,bunch
-beef_cubes,Carrefour,Balady Beef Cubes,500,g,215,2026-10-27,
-beef_cubes,Carrefour,Balady Low Fat Beef Cubes,500,g,275,2026-10-27,low fat
-ground_beef,Carrefour,Balady Minced Beef,500,g,220,2026-10-27,promo 210
-ground_beef,Carrefour,Minced Beef - Low Fat,500,g,275,2026-10-27,low fat
-chicken_breast,Carrefour,Chicken Breast Fillet,500,g,147.5,2026-10-27,
-beef_liver,Carrefour,Healthiest Frozen Sliced Liver,925,g,233.99,2026-10-27,"frozen; pack is 850-1000 g, midpoint used; promo 209.99"
-white_fish,Carrefour,Tilapia Fish - Medium,500,g,49,2026-10-27,"whole fish, with bones"
-eggs,Carrefour,Royal Red Eggs - 30 Pieces,30,piece,136.99,2026-10-27,
-milk,Carrefour,Juhayna Full Cream Milk - 1.5 Liter,1.5,l,74.99,2026-10-27,promo 65.99
-milk,Carrefour,Juhayna Full Cream Milk - 1 Liter,1,l,53.99,2026-10-27,promo 47.50
-milk,Carrefour,Lamar Full Cream Milk - 1 Liter,1,l,52.5,2026-10-27,
-milk,Carrefour,Bekhero Full Cream Milk - 1 Liter,1,l,41.99,2026-10-27,
-milk,Carrefour,Beyti Full Cream Milk - 900 ml,900,ml,50.99,2026-10-27,promo 41.99
-milk,Carrefour,Bekhero Full Cream Milk - 500 ml,500,ml,23.5,2026-10-27,
-white_cheese,Carrefour,Baramily Cheese,250,g,46.25,2026-10-27,promo 42.99
-white_cheese,Carrefour,Fresh Baramily Cheese,250,g,40,2026-10-27,promo 24.99
-white_cheese,Carrefour,Fresh Istamboly Cheese,250,g,40,2026-10-27,promo 24.99
-white_cheese,Carrefour,Feta Cheese,250,g,40,2026-10-27,promo 24.99
-cheese_roumy,Carrefour,Carrefour Romy Extra Cheese,250,g,80,2026-10-27,
-cheese_roumy,Carrefour,Romy Soft Cheese,250,g,70,2026-10-27,
-butter,Carrefour,Fern Mixed Butter - 1 kg,1,kg,158.99,2026-10-27,mixed butter
-yogurt,Carrefour,Juhayna Natural Yogurt - 105 gram x 12,1260,g,100.99,2026-10-27,promo 84.99
-yogurt,Carrefour,Almarai Natural Yogurt - 105 gram x 12,1260,g,103.99,2026-10-27,promo 93.99
-lemon,InstaShop (Yehia Fruits),Lemons Egypt,1,kg,50,2026-10-27,
-lemon,InstaShop (Yehia Fruits),Lemons Adalia,500,g,25,2026-10-27,
-cucumber,InstaShop (Yehia Fruits),Cucumbers,500,g,17,2026-10-27,
-tomato,InstaShop (Yehia Fruits),Tomatoes,500,g,16,2026-10-27,
-carrot,InstaShop (Yehia Fruits),Carrots,500,g,22.5,2026-10-27,
-lettuce,InstaShop (Yehia Fruits),Lettuce Iceberg,1,piece,30,2026-10-27,
-potato,InstaShop (Yehia Fruits),Potatoes Egypt,1,kg,35,2026-10-27,
-green_pepper,InstaShop (Yehia Fruits),Capsicums Green,500,g,25,2026-10-27,
-parsley,InstaShop (Yehia Fruits),Fresh Parsley Leaves,1,bunch,6,2026-10-27,"pack weight not stated, counted as 1 bunch"
-tomato,InstaShop (Yehia Fruits),Tomatoes,1,kg,25,2026-10-27,
-zucchini,InstaShop (Yehia Fruits),Marrows,500,g,25,2026-10-27,
-coriander_fresh,InstaShop (Yehia Fruits),Fresh Coriander Leaves,1,bunch,6,2026-10-27,"pack weight not stated, counted as 1 bunch"
-onion,InstaShop (Yehia Fruits),Onions Red,1,kg,35.5,2026-10-27,
-onion,InstaShop (Yehia Fruits),Onions Brown,1,kg,35,2026-10-27,
-dill,InstaShop (Yehia Fruits),Fresh Dill Leaves,1,bunch,6,2026-10-27,"pack weight not stated, counted as 1 bunch"
-potato,InstaShop (Yehia Fruits),Potatoes for Cooking,500,g,18,2026-10-27,
-eggplant,InstaShop (Yehia Fruits),Eggplants Big,500,g,15,2026-10-27,
-potato,InstaShop (Yehia Fruits),Baby Potatoes,500,g,12.5,2026-10-27,
-carrot,InstaShop (Yehia Fruits),Carrots Peeled,500,g,30,2026-10-27,peeled
-carrot,InstaShop (Yehia Fruits),Carrots,1,kg,40,2026-10-27,
-green_beans,InstaShop (Yehia Fruits),Beans Green,500,g,30,2026-10-27,
-zucchini,InstaShop (Yehia Fruits),Marrows Local,500,g,25,2026-10-27,
-garlic,InstaShop (Yehia Fruits),Garlic Peeled Pack,500,g,60,2026-10-27,peeled
-eggplant,InstaShop (Yehia Fruits),Eggplants Long,500,g,20,2026-10-27,
-onion,InstaShop (Yehia Fruits),Onions Brown Small,500,g,17,2026-10-27,
-cabbage,InstaShop (Yehia Fruits),Cabbage White Round,1,piece,40,2026-10-27,
-cabbage,InstaShop (Yehia Fruits),Cabbage Red,1,piece,40,2026-10-27,
-eggplant,InstaShop (Yehia Fruits),Eggplants White,500,g,25,2026-10-27,
-spinach,InstaShop (Yehia Fruits),Fresh Spinach Leaves Local,500,g,37,2026-10-27,
-lettuce,InstaShop (Yehia Fruits),Lucas Lettuce Romaine,1,piece,15,2026-10-27,
-onion,InstaShop (Yehia Fruits),Onions Brown Bag,2,kg,70,2026-10-27,
-taro,InstaShop (Yehia Fruits),Colocasia,1,kg,44,2026-10-27,
-garlic,InstaShop (Yehia Fruits),Hoor Peeled Garlics - preservatives free,200,g,35,2026-10-27,peeled
-chicken_breast,InstaShop (Qased Kareem Butchery),Fresh Chicken Breast Fillets Local (5 Pieces),500,g,158,2026-10-27,
-pigeon,InstaShop (Qased Kareem Butchery),Frozen Whole Pigeons Local with Stuffing Options,2,piece,350,2026-10-27,frozen
-beef_cubes,InstaShop (Qased Kareem Butchery),Fresh Beef Cubes Local,500,g,381,2026-10-27,
-beef_cubes,InstaShop (Qased Kareem Butchery),Fresh Beef Chuck Cubes Local,1,kg,768,2026-10-27,
-beef_liver,InstaShop (Qased Kareem Butchery),Fresh Beef Liver Slices Local,500,g,393,2026-10-27,
-beef_cubes,InstaShop (Qased Kareem Butchery),Fresh Low Fat Beef Chuck Cubes,3000,g,1875,2026-10-27,low fat; bulk pack
-chicken_breast,InstaShop (Qased Kareem Butchery),Fresh Chicken Breasts (5 Pieces),1500,g,450,2026-10-27,
-chicken_breast,InstaShop (Qased Kareem Butchery),Fresh Chicken Breasts (2 Pieces),500,g,158,2026-10-27,
-chicken_breast,InstaShop (Qased Kareem Butchery),Fresh Chicken Breast Local (3 Pieces),1,kg,315,2026-10-27,
-chicken_breast,InstaShop (Qased Kareem Butchery),Fresh Chicken Breasts (15 Pieces),5000,g,1440,2026-10-27,bulk pack
-chicken_breast,InstaShop (Qased Kareem Butchery),Fresh Chicken Breast Fillet Local with Cut Options (1 Piece),500,g,158,2026-10-27,
-chicken_breast,InstaShop (Qased Kareem Butchery),Fresh Chicken Breast (9 Pieces),3000,g,900,2026-10-27,bulk pack
-ground_beef,InstaShop (Qased Kareem Butchery),Fresh Minced Beef Local 20% Fat,500,g,312.5,2026-10-27,
-ground_beef,InstaShop (Qased Kareem Butchery),Fresh Minced Beef Local,500,g,384,2026-10-27,
-ground_beef,InstaShop (Qased Kareem Butchery),Fresh Minced Beef Local 20% Fat,250,g,156,2026-10-27,
-ground_beef,InstaShop (Qased Kareem Butchery),Fresh Low Fat Minced Beef,3000,g,1850,2026-10-27,low fat; bulk pack
-chicken_whole,InstaShop (Qased Kareem Butchery),Fresh Whole White Chicken Local with Size Options (1 Piece),1,kg,182,2026-10-27,
-chicken_whole,InstaShop (Qased Kareem Butchery),Fresh Whole Baladi Chicken Local with Size Options (1 Piece),1,kg,237,2026-10-27,
-pigeon,InstaShop (Qased Kareem Butchery),Fresh Whole Pigeons Local,2,piece,299,2026-10-27,
-rabbit_meat,InstaShop (Qased Kareem Butchery),Fresh Whole Rabbit Local with Size Options (1 Piece),1200,g,440,2026-10-27,
-pigeon,InstaShop (Qased Kareem Butchery),Frozen Whole Pigeons Local,2,piece,315,2026-10-27,frozen
-yogurt,Carrefour,Juhayna Natural Yogurt - 105 gram - 12 Count,1260,g,100.99,2026-10-27,promo 84.99
-milk,Carrefour,Lamar Full Cream Milk - 200 ml,200,ml,12.5,2026-10-27,
-yogurt,Carrefour,Almarai Natural Yogurt - 105 gram - 12 Count,1260,g,103.99,2026-10-27,promo 93.99
-rice,Carrefour,Almazag Egyptian White Rice - 1kg,1,kg,26.99,2026-10-27,
-pasta_macaroni,Carrefour,El Maleka Penne Pasta - 1 kg,1,kg,34.99,2026-10-27,
-rice,Carrefour,Darahem Egyptian Rice - 1 kg,1,kg,26.99,2026-10-27,
-rice,Carrefour,Al Doha Egyptian Rice - 1kg,1,kg,44.5,2026-10-27,promo 39.99
-rice,Carrefour,Rehana Egyptian White Rice - 1 Kg,1,kg,40.5,2026-10-27,promo 38.5
-honey,Carrefour,Hero Delicia Clover Honey - 225 gm,225,g,69.99,2026-10-27,
-sugar,Carrefour,El Mazag White Sugar - 1 kg,1,kg,29.99,2026-10-27,
-pasta_macaroni,Carrefour,El Maleka Small Rings Pasta - 400 gm,400,g,14.5,2026-10-27,
-salt,Carrefour,Al Khair Pure Refined Iodized Table Salt - 200 gram,200,g,2.5,2026-10-27,
-baking_powder,Carrefour,Dreem Cake Chef Baking Powder - 23 grams,23,g,5.99,2026-10-27,
-flour,Carrefour,El Mazag All Purpose White Flour - 1 kg,1,kg,24.99,2026-10-27,
-pasta_macaroni,Carrefour,El-Maleka Pasta Vermicelli - 400 Gm,400,g,14.5,2026-10-27,
-yeast,Carrefour,Dreem Instant Dry Yeast - 11 grams,11,g,4.5,2026-10-27,
-baking_powder,Carrefour,Dreem Baking powder - 16 grams,16,g,3.5,2026-10-27,
-pasta_macaroni,Carrefour,Ahl Alqema Small Rings Pasta - 1 kg,1,kg,25.99,2026-10-27,
-pasta_macaroni,Carrefour,El-Maleka Spaghetti Pasta - 400 gm,400,g,14.5,2026-10-27,
-vinegar,Carrefour,Harvest White Vinegar - 1 Liters,1,l,18.99,2026-10-27,promo 17.99
-honey,Carrefour,Hero Spring Blossom Honey Squeeze - 450 gm,500,g,153.5,2026-10-27,
-honey,Carrefour,Hero Delicia Clover Honey - 650 gm,650,g,178.99,2026-10-27,promo 149.98
-honey,Carrefour,Hero Delicia Clover Honey Squeeze - 450 gm,500,g,143.99,2026-10-27,
-honey,Carrefour,Hero Delicia Spring Blossom Honey - 650 gm,650,g,178.99,2026-10-27,promo 149.98
-honey,Carrefour,Hero Citrus Honey - 225 gm,225,g,69.99,2026-10-27,
-honey,Carrefour,Hero Delicia Citrus Honey Squeeze - 450 gm,450,g,143.99,2026-10-27,
-pasta_macaroni,Carrefour,El Maleka Elbow Pasta - 1kg,1,kg,34.99,2026-10-27,
-rice,Carrefour,El Saa White Rice - 1kg,1,kg,47.99,2026-10-27,promo 39.99
-tomato_paste,Carrefour,Heinz Tomato Paste - 360 gram,360,g,34.99,2026-10-27,
-flour,Carrefour,Rehana Fine Flour - 1 Kg,1,kg,33.99,2026-10-27,
-pasta_macaroni,Carrefour,Regina Spaghetti Pasta - 400gm,400,g,30.99,2026-10-27,promo 26.25
-baking_powder,Carrefour,Cooks Baking Powder - 16 grams,16,g,3.5,2026-10-27,
-pasta_macaroni,Carrefour,ElMaleka Small Rings Pasta - 1 Kg,1,kg,34.99,2026-10-27,
-rice,Carrefour,Assem Egyptian White Rice - 1 Kg,1,kg,37.99,2026-10-27,
-pasta_macaroni,Carrefour,Italiano Small Rings Pasta - 400 gram,400,g,25.99,2026-10-27,
-pasta_macaroni,Carrefour,El-Maleka Pasta Stripy Penne - 400 Gm,400,g,14.5,2026-10-27,
-rice,Carrefour,Darahem Egyptian Rice - 5 kg,5,kg,133.99,2026-10-27,
-pasta_macaroni,Carrefour,El Maleka Elbow Pasta - 400 gram,400,g,14.5,2026-10-27,
-pasta_macaroni,Carrefour,Khatira Big Rings Pasta - 280 gram,280,g,9.99,2026-10-27,
-pasta_macaroni,Carrefour,Ahl Alqema Elbow Pasta - 1 kg,1,kg,25.99,2026-10-27,
-rice,Carrefour,Zamzam Egyptian Rice - 1 kg,1,kg,39.99,2026-10-27,
-tomato_paste,Carrefour,Knorr Tomato Paste Pouch - 40 gm,40,g,7.5,2026-10-27,
-pasta_macaroni,Carrefour,Ahl Alqema Penne Pasta - 400 gm,400,g,10.99,2026-10-27,
-salt,Carrefour,Cook's Salt - 400gm,400,g,3.99,2026-10-27,
-coriander_fresh,Spinneys,Coriander - 100G,100,g,14.95,2026-10-27,
-onion,Spinneys,White Onions,0.5,kg,18.975,2026-10-27,
-green_pepper,Spinneys,Green Capsicum - Kg,0.5,kg,19.975,2026-10-27,promo 14.475
-onion,Spinneys,Mafa Onion Red Bag - 1 Kilo,1,kg,47.95,2026-10-27,
-lemon,Spinneys,Local Lemons,0.5,kg,19.975,2026-10-27,
-beef_cubes,Spinneys,Beef Cubes With Fat Balady,0.5,kg,234.975,2026-10-27,promo 212.475
-ground_beef,Spinneys,Spinneys Minced Beef With Fat Balady - Kg,0.5,kg,232.475,2026-10-27,promo 209.975
-pasta_macaroni,Spinneys,VALUE - PASTA RISONI - 350G,350,g,9.95,2026-10-27,
+rice,Hypermarket A,Almazag Egyptian White Rice,1,kg,26.99,2026-10-27,
+rice,Hypermarket A,Darahem Egyptian Rice,1,kg,26.99,2026-10-27,
+rice,Hypermarket A,Al Doha Egyptian Rice,1,kg,44.5,2026-10-27,promo 39.99
+rice,Hypermarket A,Rehana Egyptian White Rice,1,kg,40.5,2026-10-27,promo 38.50
+rice,Hypermarket A,El Saa White Rice,1,kg,47.99,2026-10-27,promo 39.99
+rice,Hypermarket A,Assem Egyptian White Rice,1,kg,37.99,2026-10-27,
+rice,Hypermarket A,Zamzam Egyptian Rice,1,kg,39.99,2026-10-27,
+rice,Hypermarket A,Darahem Egyptian Rice 5 kg,5,kg,133.99,2026-10-27,
+pasta_macaroni,Hypermarket A,El Maleka Penne,1,kg,34.99,2026-10-27,
+pasta_macaroni,Hypermarket A,El Maleka Elbow,1,kg,34.99,2026-10-27,
+pasta_macaroni,Hypermarket A,Ahl Alqema Small Rings,1,kg,25.99,2026-10-27,
+pasta_macaroni,Hypermarket A,Ahl Alqema Elbow,1,kg,25.99,2026-10-27,
+pasta_macaroni,Hypermarket A,El Maleka Small Rings,400,g,14.5,2026-10-27,
+pasta_macaroni,Hypermarket A,El Maleka Stripy Penne,400,g,14.5,2026-10-27,
+pasta_macaroni,Hypermarket A,Ahl Alqema Penne,400,g,10.99,2026-10-27,
+pasta_macaroni,Hypermarket A,Italiano Small Rings,400,g,25.99,2026-10-27,imported-style brand
+pasta_macaroni,Hypermarket A,Khatira Big Rings,280,g,9.99,2026-10-27,
+vermicelli,Hypermarket A,El Maleka Vermicelli,400,g,14.5,2026-10-27,
+flour,Hypermarket A,El Mazag All Purpose White Flour,1,kg,24.99,2026-10-27,
+flour,Hypermarket A,Rehana Fine Flour,1,kg,33.99,2026-10-27,
+sugar,Hypermarket A,El Mazag White Sugar,1,kg,29.99,2026-10-27,
+salt,Hypermarket A,Al Khair Iodized Table Salt,200,g,2.5,2026-10-27,
+salt,Hypermarket A,Cook's Salt,400,g,3.99,2026-10-27,
+vinegar,Hypermarket A,Harvest White Vinegar,1,l,18.99,2026-10-27,promo 17.99
+honey,Hypermarket A,Hero Delicia Clover Honey,225,g,69.99,2026-10-27,
+honey,Hypermarket A,Hero Delicia Clover Honey Squeeze,450,g,143.99,2026-10-27,
+honey,Hypermarket A,Hero Delicia Clover Honey,650,g,178.99,2026-10-27,promo 149.98
+baking_powder,Hypermarket A,Dreem Baking Powder,16,g,3.5,2026-10-27,
+baking_powder,Hypermarket A,Cooks Baking Powder,16,g,3.5,2026-10-27,
+baking_powder,Hypermarket A,Dreem Cake Chef Baking Powder,23,g,5.99,2026-10-27,
+yeast,Hypermarket A,Dreem Instant Dry Yeast,11,g,4.5,2026-10-27,single sachet
+tomato_paste,Hypermarket A,Heinz Tomato Paste,360,g,34.99,2026-10-27,
+tomato_paste,Hypermarket A,Knorr Tomato Paste Pouch,40,g,7.5,2026-10-27,small pouch
+tomato,Hypermarket A,Balady Tomatoes,500,g,9.75,2026-10-27,
+potato,Hypermarket A,Potato for Frying,500,g,15,2026-10-27,
+potato,Hypermarket A,Potato for Cooking,500,g,18.5,2026-10-27,
+potato,Hypermarket A,Belco Potatoes - 3 Kg,3,kg,143.99,2026-10-27,packed
+cucumber,Hypermarket A,Cucumber,500,g,14.75,2026-10-27,
+onion,Hypermarket A,Red Onions,500,g,15.5,2026-10-27,
+onion,Hypermarket A,White Onion,500,g,18,2026-10-27,
+eggplant,Hypermarket A,Big Eggplants,500,g,9.5,2026-10-27,
+eggplant,Hypermarket A,Eggplant,500,g,16.5,2026-10-27,
+eggplant,Hypermarket A,Black Eggplants,500,g,15,2026-10-27,
+carrot,Hypermarket A,Carrot,500,g,18.75,2026-10-27,
+green_pepper,Hypermarket A,Balady Bell Peppers,500,g,15,2026-10-27,colour not stated
+green_pepper,Hypermarket A,Green Bell Pepper,500,g,20,2026-10-27,
+zucchini,Hypermarket A,Zucchini,500,g,20.5,2026-10-27,
+lemon,Hypermarket A,Balady Lemon,500,g,16.5,2026-10-27,
+lemon,Hypermarket A,Adalia Lemon,500,g,19,2026-10-27,
+parsley,Hypermarket A,Parsley - 50 Gram,50,g,3.99,2026-10-27,bunch
+dill,Hypermarket A,Dill - 50 gm,50,g,3.99,2026-10-27,bunch
+coriander_fresh,Hypermarket A,Coriander - 50gm,50,g,3.99,2026-10-27,bunch
+beef_cubes,Hypermarket A,Balady Beef Cubes,500,g,215,2026-10-27,
+beef_cubes,Hypermarket A,Balady Low Fat Beef Cubes,500,g,275,2026-10-27,low fat
+ground_beef,Hypermarket A,Balady Minced Beef,500,g,220,2026-10-27,promo 210
+ground_beef,Hypermarket A,Minced Beef - Low Fat,500,g,275,2026-10-27,low fat
+chicken_breast,Hypermarket A,Chicken Breast Fillet,500,g,147.5,2026-10-27,
+beef_liver,Hypermarket A,Healthiest Frozen Sliced Liver,925,g,233.99,2026-10-27,"frozen; pack is 850-1000 g, midpoint used; promo 209.99"
+white_fish,Hypermarket A,Tilapia Fish - Medium,500,g,49,2026-10-27,"whole fish, with bones"
+eggs,Hypermarket A,Royal Red Eggs - 30 Pieces,30,piece,136.99,2026-10-27,
+milk,Hypermarket A,Juhayna Full Cream Milk - 1.5 Liter,1.5,l,74.99,2026-10-27,promo 65.99
+milk,Hypermarket A,Juhayna Full Cream Milk - 1 Liter,1,l,53.99,2026-10-27,promo 47.50
+milk,Hypermarket A,Lamar Full Cream Milk - 1 Liter,1,l,52.5,2026-10-27,
+milk,Hypermarket A,Bekhero Full Cream Milk - 1 Liter,1,l,41.99,2026-10-27,
+milk,Hypermarket A,Beyti Full Cream Milk - 900 ml,900,ml,50.99,2026-10-27,promo 41.99
+milk,Hypermarket A,Bekhero Full Cream Milk - 500 ml,500,ml,23.5,2026-10-27,
+white_cheese,Hypermarket A,Baramily Cheese,250,g,46.25,2026-10-27,promo 42.99
+white_cheese,Hypermarket A,Fresh Baramily Cheese,250,g,40,2026-10-27,promo 24.99
+white_cheese,Hypermarket A,Fresh Istamboly Cheese,250,g,40,2026-10-27,promo 24.99
+white_cheese,Hypermarket A,Feta Cheese,250,g,40,2026-10-27,promo 24.99
+cheese_roumy,Hypermarket A,Romy Extra Cheese,250,g,80,2026-10-27,
+cheese_roumy,Hypermarket A,Romy Soft Cheese,250,g,70,2026-10-27,
+butter,Hypermarket A,Fern Mixed Butter - 1 kg,1,kg,158.99,2026-10-27,mixed butter
+yogurt,Hypermarket A,Juhayna Natural Yogurt - 105 gram x 12,1260,g,100.99,2026-10-27,promo 84.99
+yogurt,Hypermarket A,Almarai Natural Yogurt - 105 gram x 12,1260,g,103.99,2026-10-27,promo 93.99
+lemon,Greengrocer C,Lemons Egypt,1,kg,50,2026-10-27,
+lemon,Greengrocer C,Lemons Adalia,500,g,25,2026-10-27,
+cucumber,Greengrocer C,Cucumbers,500,g,17,2026-10-27,
+tomato,Greengrocer C,Tomatoes,500,g,16,2026-10-27,
+carrot,Greengrocer C,Carrots,500,g,22.5,2026-10-27,
+lettuce,Greengrocer C,Lettuce Iceberg,1,piece,30,2026-10-27,
+potato,Greengrocer C,Potatoes Egypt,1,kg,35,2026-10-27,
+green_pepper,Greengrocer C,Capsicums Green,500,g,25,2026-10-27,
+parsley,Greengrocer C,Fresh Parsley Leaves,1,bunch,6,2026-10-27,"pack weight not stated, counted as 1 bunch"
+tomato,Greengrocer C,Tomatoes,1,kg,25,2026-10-27,
+zucchini,Greengrocer C,Marrows,500,g,25,2026-10-27,
+coriander_fresh,Greengrocer C,Fresh Coriander Leaves,1,bunch,6,2026-10-27,"pack weight not stated, counted as 1 bunch"
+onion,Greengrocer C,Onions Red,1,kg,35.5,2026-10-27,
+onion,Greengrocer C,Onions Brown,1,kg,35,2026-10-27,
+dill,Greengrocer C,Fresh Dill Leaves,1,bunch,6,2026-10-27,"pack weight not stated, counted as 1 bunch"
+potato,Greengrocer C,Potatoes for Cooking,500,g,18,2026-10-27,
+eggplant,Greengrocer C,Eggplants Big,500,g,15,2026-10-27,
+potato,Greengrocer C,Baby Potatoes,500,g,12.5,2026-10-27,
+carrot,Greengrocer C,Carrots Peeled,500,g,30,2026-10-27,peeled
+carrot,Greengrocer C,Carrots,1,kg,40,2026-10-27,
+green_beans,Greengrocer C,Beans Green,500,g,30,2026-10-27,
+zucchini,Greengrocer C,Marrows Local,500,g,25,2026-10-27,
+garlic,Greengrocer C,Garlic Peeled Pack,500,g,60,2026-10-27,peeled
+eggplant,Greengrocer C,Eggplants Long,500,g,20,2026-10-27,
+onion,Greengrocer C,Onions Brown Small,500,g,17,2026-10-27,
+cabbage,Greengrocer C,Cabbage White Round,1,piece,40,2026-10-27,
+cabbage,Greengrocer C,Cabbage Red,1,piece,40,2026-10-27,
+eggplant,Greengrocer C,Eggplants White,500,g,25,2026-10-27,
+spinach,Greengrocer C,Fresh Spinach Leaves Local,500,g,37,2026-10-27,
+lettuce,Greengrocer C,Lucas Lettuce Romaine,1,piece,15,2026-10-27,
+onion,Greengrocer C,Onions Brown Bag,2,kg,70,2026-10-27,
+taro,Greengrocer C,Colocasia,1,kg,44,2026-10-27,
+garlic,Greengrocer C,Hoor Peeled Garlics - preservatives free,200,g,35,2026-10-27,peeled
+chicken_breast,Butcher D,Fresh Chicken Breast Fillets Local (5 Pieces),500,g,158,2026-10-27,
+pigeon,Butcher D,Frozen Whole Pigeons Local with Stuffing Options,2,piece,350,2026-10-27,frozen
+beef_cubes,Butcher D,Fresh Beef Cubes Local,500,g,381,2026-10-27,
+beef_cubes,Butcher D,Fresh Beef Chuck Cubes Local,1,kg,768,2026-10-27,
+beef_liver,Butcher D,Fresh Beef Liver Slices Local,500,g,393,2026-10-27,
+beef_cubes,Butcher D,Fresh Low Fat Beef Chuck Cubes,3000,g,1875,2026-10-27,low fat; bulk pack
+chicken_breast,Butcher D,Fresh Chicken Breasts (5 Pieces),1500,g,450,2026-10-27,
+chicken_breast,Butcher D,Fresh Chicken Breasts (2 Pieces),500,g,158,2026-10-27,
+chicken_breast,Butcher D,Fresh Chicken Breast Local (3 Pieces),1,kg,315,2026-10-27,
+chicken_breast,Butcher D,Fresh Chicken Breasts (15 Pieces),5000,g,1440,2026-10-27,bulk pack
+chicken_breast,Butcher D,Fresh Chicken Breast Fillet Local with Cut Options (1 Piece),500,g,158,2026-10-27,
+chicken_breast,Butcher D,Fresh Chicken Breast (9 Pieces),3000,g,900,2026-10-27,bulk pack
+ground_beef,Butcher D,Fresh Minced Beef Local 20% Fat,500,g,312.5,2026-10-27,
+ground_beef,Butcher D,Fresh Minced Beef Local,500,g,384,2026-10-27,
+ground_beef,Butcher D,Fresh Minced Beef Local 20% Fat,250,g,156,2026-10-27,
+ground_beef,Butcher D,Fresh Low Fat Minced Beef,3000,g,1850,2026-10-27,low fat; bulk pack
+chicken_whole,Butcher D,Fresh Whole White Chicken Local with Size Options (1 Piece),1,kg,182,2026-10-27,
+chicken_whole,Butcher D,Fresh Whole Baladi Chicken Local with Size Options (1 Piece),1,kg,237,2026-10-27,
+pigeon,Butcher D,Fresh Whole Pigeons Local,2,piece,299,2026-10-27,
+rabbit_meat,Butcher D,Fresh Whole Rabbit Local with Size Options (1 Piece),1200,g,440,2026-10-27,
+pigeon,Butcher D,Frozen Whole Pigeons Local,2,piece,315,2026-10-27,frozen
+yogurt,Hypermarket A,Juhayna Natural Yogurt - 105 gram - 12 Count,1260,g,100.99,2026-10-27,promo 84.99
+milk,Hypermarket A,Lamar Full Cream Milk - 200 ml,200,ml,12.5,2026-10-27,
+yogurt,Hypermarket A,Almarai Natural Yogurt - 105 gram - 12 Count,1260,g,103.99,2026-10-27,promo 93.99
+rice,Hypermarket A,Almazag Egyptian White Rice - 1kg,1,kg,26.99,2026-10-27,
+pasta_macaroni,Hypermarket A,El Maleka Penne Pasta - 1 kg,1,kg,34.99,2026-10-27,
+rice,Hypermarket A,Darahem Egyptian Rice - 1 kg,1,kg,26.99,2026-10-27,
+rice,Hypermarket A,Al Doha Egyptian Rice - 1kg,1,kg,44.5,2026-10-27,promo 39.99
+rice,Hypermarket A,Rehana Egyptian White Rice - 1 Kg,1,kg,40.5,2026-10-27,promo 38.5
+honey,Hypermarket A,Hero Delicia Clover Honey - 225 gm,225,g,69.99,2026-10-27,
+sugar,Hypermarket A,El Mazag White Sugar - 1 kg,1,kg,29.99,2026-10-27,
+pasta_macaroni,Hypermarket A,El Maleka Small Rings Pasta - 400 gm,400,g,14.5,2026-10-27,
+salt,Hypermarket A,Al Khair Pure Refined Iodized Table Salt - 200 gram,200,g,2.5,2026-10-27,
+baking_powder,Hypermarket A,Dreem Cake Chef Baking Powder - 23 grams,23,g,5.99,2026-10-27,
+flour,Hypermarket A,El Mazag All Purpose White Flour - 1 kg,1,kg,24.99,2026-10-27,
+pasta_macaroni,Hypermarket A,El-Maleka Pasta Vermicelli - 400 Gm,400,g,14.5,2026-10-27,
+yeast,Hypermarket A,Dreem Instant Dry Yeast - 11 grams,11,g,4.5,2026-10-27,
+baking_powder,Hypermarket A,Dreem Baking powder - 16 grams,16,g,3.5,2026-10-27,
+pasta_macaroni,Hypermarket A,Ahl Alqema Small Rings Pasta - 1 kg,1,kg,25.99,2026-10-27,
+pasta_macaroni,Hypermarket A,El-Maleka Spaghetti Pasta - 400 gm,400,g,14.5,2026-10-27,
+vinegar,Hypermarket A,Harvest White Vinegar - 1 Liters,1,l,18.99,2026-10-27,promo 17.99
+honey,Hypermarket A,Hero Spring Blossom Honey Squeeze - 450 gm,500,g,153.5,2026-10-27,
+honey,Hypermarket A,Hero Delicia Clover Honey - 650 gm,650,g,178.99,2026-10-27,promo 149.98
+honey,Hypermarket A,Hero Delicia Clover Honey Squeeze - 450 gm,500,g,143.99,2026-10-27,
+honey,Hypermarket A,Hero Delicia Spring Blossom Honey - 650 gm,650,g,178.99,2026-10-27,promo 149.98
+honey,Hypermarket A,Hero Citrus Honey - 225 gm,225,g,69.99,2026-10-27,
+honey,Hypermarket A,Hero Delicia Citrus Honey Squeeze - 450 gm,450,g,143.99,2026-10-27,
+pasta_macaroni,Hypermarket A,El Maleka Elbow Pasta - 1kg,1,kg,34.99,2026-10-27,
+rice,Hypermarket A,El Saa White Rice - 1kg,1,kg,47.99,2026-10-27,promo 39.99
+tomato_paste,Hypermarket A,Heinz Tomato Paste - 360 gram,360,g,34.99,2026-10-27,
+flour,Hypermarket A,Rehana Fine Flour - 1 Kg,1,kg,33.99,2026-10-27,
+pasta_macaroni,Hypermarket A,Regina Spaghetti Pasta - 400gm,400,g,30.99,2026-10-27,promo 26.25
+baking_powder,Hypermarket A,Cooks Baking Powder - 16 grams,16,g,3.5,2026-10-27,
+pasta_macaroni,Hypermarket A,ElMaleka Small Rings Pasta - 1 Kg,1,kg,34.99,2026-10-27,
+rice,Hypermarket A,Assem Egyptian White Rice - 1 Kg,1,kg,37.99,2026-10-27,
+pasta_macaroni,Hypermarket A,Italiano Small Rings Pasta - 400 gram,400,g,25.99,2026-10-27,
+pasta_macaroni,Hypermarket A,El-Maleka Pasta Stripy Penne - 400 Gm,400,g,14.5,2026-10-27,
+rice,Hypermarket A,Darahem Egyptian Rice - 5 kg,5,kg,133.99,2026-10-27,
+pasta_macaroni,Hypermarket A,El Maleka Elbow Pasta - 400 gram,400,g,14.5,2026-10-27,
+pasta_macaroni,Hypermarket A,Khatira Big Rings Pasta - 280 gram,280,g,9.99,2026-10-27,
+pasta_macaroni,Hypermarket A,Ahl Alqema Elbow Pasta - 1 kg,1,kg,25.99,2026-10-27,
+rice,Hypermarket A,Zamzam Egyptian Rice - 1 kg,1,kg,39.99,2026-10-27,
+tomato_paste,Hypermarket A,Knorr Tomato Paste Pouch - 40 gm,40,g,7.5,2026-10-27,
+pasta_macaroni,Hypermarket A,Ahl Alqema Penne Pasta - 400 gm,400,g,10.99,2026-10-27,
+salt,Hypermarket A,Cook's Salt - 400gm,400,g,3.99,2026-10-27,
+coriander_fresh,Supermarket B,Coriander - 100G,100,g,14.95,2026-10-27,
+onion,Supermarket B,White Onions,0.5,kg,18.975,2026-10-27,
+green_pepper,Supermarket B,Green Capsicum - Kg,0.5,kg,19.975,2026-10-27,promo 14.475
+onion,Supermarket B,Mafa Onion Red Bag - 1 Kilo,1,kg,47.95,2026-10-27,
+lemon,Supermarket B,Local Lemons,0.5,kg,19.975,2026-10-27,
+beef_cubes,Supermarket B,Beef Cubes With Fat Balady,0.5,kg,234.975,2026-10-27,promo 212.475
+ground_beef,Supermarket B,Minced Beef With Fat Balady - Kg,0.5,kg,232.475,2026-10-27,promo 209.975
+pasta_macaroni,Supermarket B,VALUE - PASTA RISONI - 350G,350,g,9.95,2026-10-27,

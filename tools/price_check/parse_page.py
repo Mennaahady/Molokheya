@@ -1,17 +1,17 @@
-"""Read a saved shop page (InstaShop or Carrefour Egypt) and list its products with pack and price.
+"""Read a saved online-shop page and list its products with pack and price.
 
 The pages are saved to disk first (by hand with Ctrl+S, or by live/scrape.js),
 so this script never touches the network.
 
-    python3 tools/price_check/parse_page.py shop.html "InstaShop (Yehia Fruits)"
-    python3 tools/price_check/parse_page.py shop.html "InstaShop (Yehia Fruits)" --apply
+    python3 tools/price_check/parse_page.py shop.html "Greengrocer C"
+    python3 tools/price_check/parse_page.py shop.html "Greengrocer C" --apply
 
 Without --apply it prints what it found: matched rows, then the products it
 could not match to an ingredient. With --apply the matched rows are appended
 to observations.csv (a product already recorded for that store on that date is
 not added twice). Out-of-stock products are skipped, and the regular price is
-used when there is a discount (the discounted price goes in `note`). The site
-is detected from the page.
+used when there is a discount (the discounted price goes in `note`). The page layout
+(tiles, links or cards) is detected from its markup.
 """
 import argparse
 import csv
@@ -65,7 +65,7 @@ RULES = [
     (("peas",), "green_peas", ()),
     (("colocasia",), "taro", ()),
     (("taro",), "taro", ()),
-    # pantry and dairy, mostly seen at Carrefour
+    # pantry and dairy
     (("rice",), "rice", ("basmati", "parboiled", "brown", "wild", "sushi", "noodle", "cake", "flour", "pudding", "milk", "cracker", "crispy", "krispies", "jasmine", "sauce", "spread", "biscuit", "choco")),
     (("macaroni",), "pasta_macaroni", ("cheese",)),
     (("spaghetti",), "pasta_macaroni", ("sauce",)),
@@ -118,7 +118,7 @@ def pack(text, anywhere=False):
     return (float(found[-1].group(1)), UNITS[found[-1].group(2)]) if found else None
 
 
-def instashop_products(page):
+def tiles_products(page):
     """Yield one dict per product card, once per product id, in page order."""
     seen = set()
     for card in page.split('<div _ngcontent-ng-c3102476179="" class="product mb-4')[1:]:
@@ -145,8 +145,8 @@ def instashop_products(page):
 HERBS = ("parsley", "dill", "coriander_fresh")
 
 
-def carrefour_products(page):
-    """Carrefour cards: a /p/<id> link around the title, then the price, an optional struck-through
+def links_products(page):
+    """Link layout: a /p/<id> link around the title, then the price, an optional struck-through
     regular price, then the pack size."""
     links = list(re.finditer(r'<a [^>]*href="[^"]*/p/(\d+)[^"]*"[^>]*><span [^>]*>([^<]+)</span></a>', page))
     seen = set()
@@ -172,8 +172,8 @@ def carrefour_products(page):
         }
 
 
-def spinneys_products(page):
-    """Spinneys cards: the name, then the price. A weighed item shows its price "/ 0.5 Kg"; others are priced
+def cards_products(page):
+    """Card layout (article.ProductCard): the name, then the price. A weighed item shows its price "/ 0.5 Kg"; others are priced
     per the pack named in the title ("Coriander - 100G"). A "By Weight" item with no unit is skipped."""
     seen = set()
     for card in page.split("<article")[1:]:
@@ -197,14 +197,16 @@ def spinneys_products(page):
 
 
 def products(page, site):
-    return {"carrefour": carrefour_products, "spinneys": spinneys_products}.get(site, instashop_products)(page)
+    return {"links": links_products, "cards": cards_products}.get(site, tiles_products)(page)
 
 
 def detect_site(page):
-    head = page[:200000]
-    if "carrefouregypt.com" in head:
-        return "carrefour"
-    return "spinneys" if "spinneys-egypt.com" in head else "instashop"
+    """Which of the three page layouts this is: "cards", "links" or "tiles"."""
+    if "productCard_name" in page:
+        return "cards"
+    if 'class="product-title' in page or "<app-product" in page:
+        return "tiles"
+    return "links" if re.search(r'href="[^"]*/p/[^"]+"', page) else "tiles"
 
 
 # pre-cut or ready-to-cook packs cost far more per gram than the raw ingredient
@@ -268,7 +270,7 @@ def main():
     by_id = {i["id"]: i for i in json.loads(INGREDIENTS.read_text(encoding="utf-8"))}
     text = args.page.read_text(encoding="utf-8")
     site = detect_site(text)
-    print(f"site: {site}")
+    print(f"layout: {site}")
     rows, skipped = [], []
     for p in products(text, site):
         row, why = classify(p, args.store, args.date, by_id)

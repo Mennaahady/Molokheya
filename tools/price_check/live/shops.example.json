@@ -1,0 +1,17 @@
+[
+ {
+  "store": "Shop label A",
+  "layout": "links",
+  "file": "shop-a-1.html",
+  "url": "https://example.com/category-page",
+  "scrub": [
+   "OwnBrandName"
+  ]
+ },
+ {
+  "store": "Shop label B",
+  "layout": "cards",
+  "file": "shop-b-1.html",
+  "url": "https://example.com/another-category"
+ }
+]

@@ -15,7 +15,7 @@ TAG_KEYS = [
 ]
 
 REVIEWED = "2026-10-21"
-SOURCED = "carrefour_talabat_egypt_2026_10"
+SOURCED = "retail_survey_egypt_2026_10"
 ESTIMATED = "estimated_2026_egypt_retail"
 
 
