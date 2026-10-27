@@ -64,3 +64,24 @@ lists the rows it matched and every product it skipped (out of stock, no
 matching ingredient, ready-made or organic variant, or a pack with no weight).
 Matching is by the keyword rules at the top of `parse_page.py`; add a rule to
 catch more. Herbs sold as "1 pack" count as one bunch (`grams_per_unit.bunch`).
+
+## Weekly refresh
+
+About five minutes, on your own PC, once a week:
+
+1. `cd tools/price_check/live && node scrape.js` saves every page in
+   `shops.local.json` (solve a human check in the window if one appears).
+2. `python3 tools/price_check/refresh.py --apply` adds the new prices to
+   `observations.csv`. A product seen again keeps only its latest price.
+3. `python3 tools/price_check/propose_prices.py` prints the proposal: per
+   ingredient the median of the shops' medians, against the app's price. Look
+   at every `BIG MOVE` and `WIDE SPREAD` line; a wrong match (a snack, a
+   spread, a tiny pack) is fixed in the keyword rules of `parse_page.py`, and
+   the bad row deleted from `observations.csv`.
+4. `python3 tools/price_check/propose_prices.py --apply [--skip id ...]` writes
+   `seed/seed_data/ingredients.json`. Only ingredients seen in 3+ shops within
+   the last 35 days change; the rest keep their price.
+5. Commit, then `node seed/seed_firestore.js` to publish the new prices.
+
+Nothing in steps 1-4 touches Firestore, and nothing changes a price without
+step 4.

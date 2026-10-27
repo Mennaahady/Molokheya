@@ -42,12 +42,12 @@ def grams(row, unit_grams):
     raise ValueError(f"{row['ingredient_id']}: cannot turn {row['pack_amount']} {unit} into grams")
 
 
-def main():
+def load_observations():
+    """Every observation as (row, EGP per 100 g), the latest one per (store, product)."""
     ingredients = json.loads(INGREDIENTS.read_text(encoding="utf-8"))
     app = {i["id"]: i["price_egp_per_100g"] for i in ingredients}
     unit_grams = {u: {i["id"]: i["grams_per_unit"][u] for i in ingredients if u in i.get("grams_per_unit", {})}
                   for u in set(COUNT_UNITS.values())}
-    per100, stores = defaultdict(list), defaultdict(set)
     with OBSERVATIONS.open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
     # a product seen on several dates counts once, at its latest price
@@ -59,7 +59,14 @@ def main():
     for row in latest.values():
         if row["ingredient_id"] not in app:
             raise SystemExit(f"unknown ingredient_id {row['ingredient_id']!r}")
-        per100[row["ingredient_id"]].append(float(row["price_egp"]) / grams(row, unit_grams) * 100)
+    return app, [(row, float(row["price_egp"]) / grams(row, unit_grams) * 100) for row in latest.values()]
+
+
+def main():
+    app, observed = load_observations()
+    per100, stores = defaultdict(list), defaultdict(set)
+    for row, value in observed:
+        per100[row["ingredient_id"]].append(value)
         stores[row["ingredient_id"]].add(row["store"].strip())
 
     print(f"{'ingredient':<16} {'n':>3} {'stores':>6} {'low':>7} {'median':>7} {'high':>7} {'app':>7}  EGP per 100 g")
