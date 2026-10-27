@@ -42,10 +42,10 @@
     "nutrition_source": "standard_reference_estimate",
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
-    "price_egp_per_100g": 2.2,
-    "price_source": "estimated_2026_egypt_retail",
-    "price_status": "draft",
-    "price_reviewed_date": "2026-08-09"
+    "price_egp_per_100g": 3.5,
+    "price_source": "shelf_median_2026-10_3_shops",
+    "price_status": "calculated",
+    "price_reviewed_date": "2026-10-27"
   },
   {
     "id": "garlic",
@@ -138,10 +138,10 @@
     "nutrition_source": "standard_reference_estimate",
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
-    "price_egp_per_100g": 1.8,
-    "price_source": "estimated_2026_egypt_retail",
-    "price_status": "draft",
-    "price_reviewed_date": "2026-08-09"
+    "price_egp_per_100g": 2.49,
+    "price_source": "wfp_egypt_2026-09",
+    "price_status": "calculated",
+    "price_reviewed_date": "2026-10-27"
   },
   {
     "id": "green_pepper",
@@ -186,10 +186,10 @@
     "nutrition_source": "standard_reference_estimate",
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
-    "price_egp_per_100g": 2.8,
-    "price_source": "estimated_2026_egypt_retail",
-    "price_status": "draft",
-    "price_reviewed_date": "2026-08-09"
+    "price_egp_per_100g": 4.0,
+    "price_source": "shelf_median_2026-10_3_shops",
+    "price_status": "calculated",
+    "price_reviewed_date": "2026-10-27"
   },
   {
     "id": "potato",
@@ -754,10 +754,10 @@
     "nutrition_source": "standard_reference_estimate",
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
-    "price_egp_per_100g": 16,
-    "price_source": "estimated_2026_egypt_retail",
-    "price_status": "draft",
-    "price_reviewed_date": "2026-08-09"
+    "price_egp_per_100g": 14.95,
+    "price_source": "shelf_median_2026-10_3_shops",
+    "price_status": "calculated",
+    "price_reviewed_date": "2026-10-27"
   },
   {
     "id": "lemon",
@@ -802,10 +802,10 @@
     "nutrition_source": "standard_reference_estimate",
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
-    "price_egp_per_100g": 3.5,
-    "price_source": "estimated_2026_egypt_retail",
-    "price_status": "draft",
-    "price_reviewed_date": "2026-08-09"
+    "price_egp_per_100g": 4.0,
+    "price_source": "shelf_median_2026-10_3_shops",
+    "price_status": "calculated",
+    "price_reviewed_date": "2026-10-27"
   },
   {
     "id": "cucumber",
@@ -1052,10 +1052,10 @@
     "nutrition_source": "standard_reference_estimate",
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
-    "price_egp_per_100g": 37,
-    "price_source": "estimated_2026_egypt_retail",
-    "price_status": "draft",
-    "price_reviewed_date": "2026-08-09"
+    "price_egp_per_100g": 49.0,
+    "price_source": "shelf_median_2026-10_3_shops",
+    "price_status": "calculated",
+    "price_reviewed_date": "2026-10-27"
   },
   {
     "id": "ground_beef",
@@ -1098,10 +1098,10 @@
     "nutrition_source": "standard_reference_estimate",
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
-    "price_egp_per_100g": 34,
-    "price_source": "estimated_2026_egypt_retail",
-    "price_status": "draft",
-    "price_reviewed_date": "2026-08-09"
+    "price_egp_per_100g": 49.5,
+    "price_source": "shelf_median_2026-10_3_shops",
+    "price_status": "calculated",
+    "price_reviewed_date": "2026-10-27"
   },
   {
     "id": "beef_liver",
@@ -1571,10 +1571,10 @@
     "nutrition_source": "standard_reference_estimate",
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
-    "price_egp_per_100g": 11,
-    "price_source": "estimated_2026_egypt_retail",
-    "price_status": "draft",
-    "price_reviewed_date": "2026-08-09"
+    "price_egp_per_100g": 8.2,
+    "price_source": "wfp_egypt_2026-09",
+    "price_status": "calculated",
+    "price_reviewed_date": "2026-10-27"
   },
   {
     "id": "white_cheese",
@@ -1711,10 +1711,10 @@
     "nutrition_source": "standard_reference_estimate",
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
-    "price_egp_per_100g": 4,
-    "price_source": "estimated_2026_egypt_retail",
-    "price_status": "draft",
-    "price_reviewed_date": "2026-08-09"
+    "price_egp_per_100g": 3.57,
+    "price_source": "shelf_median_2026-10_3_shops",
+    "price_status": "calculated",
+    "price_reviewed_date": "2026-10-27"
   },
   {
     "id": "vermicelli",
@@ -1995,10 +1995,10 @@
     "nutrition_source": "standard_reference_estimate",
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
-    "price_egp_per_100g": 5.5,
-    "price_source": "estimated_2026_egypt_retail",
-    "price_status": "draft",
-    "price_reviewed_date": "2026-08-09"
+    "price_egp_per_100g": 6.55,
+    "price_source": "wfp_egypt_2026-09",
+    "price_status": "calculated",
+    "price_reviewed_date": "2026-10-27"
   },
   {
     "id": "fava_beans_dried",
@@ -2043,10 +2043,10 @@
     "nutrition_source": "standard_reference_estimate",
     "nutrition_status": "calculated",
     "nutrition_reviewed_date": "2026-07-21",
-    "price_egp_per_100g": 4.5,
-    "price_source": "estimated_2026_egypt_retail",
-    "price_status": "draft",
-    "price_reviewed_date": "2026-08-09"
+    "price_egp_per_100g": 5.74,
+    "price_source": "wfp_egypt_2026-09",
+    "price_status": "calculated",
+    "price_reviewed_date": "2026-10-27"
   },
   {
     "id": "chickpeas_canned",

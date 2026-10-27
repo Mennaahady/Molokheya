@@ -8,6 +8,7 @@ WFP_MAP below keeps its current price.
 
     python3 tools/price_check/sync_wfp.py            # dry run, prints a diff
     python3 tools/price_check/sync_wfp.py --apply    # writes the seed file
+    python3 tools/price_check/sync_wfp.py --apply --skip sugar rice   # leave these alone
 
 Rows become price_status "calculated" (derived from a source, not read off a
 shelf by a person) with price_source "wfp_egypt_<YYYY-MM>". A row is skipped
@@ -81,6 +82,7 @@ def per_100g(row, ingredient):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--skip", nargs="*", default=[], metavar="ID", help="ingredient ids to leave alone")
     args = parser.parse_args()
 
     ingredients = json.loads(INGREDIENTS.read_text(encoding="utf-8"))
@@ -90,6 +92,9 @@ def main():
 
     changed = 0
     for ing_id, commodity in WFP_MAP.items():
+        if ing_id in args.skip:
+            print(f"{ing_id:<18} skipped")
+            continue
         ing, row = by_id[ing_id], latest(rows, commodity)
         if row is None:
             print(f"{ing_id:<18} no WFP series for {commodity!r}, kept")
