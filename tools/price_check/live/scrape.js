@@ -24,6 +24,8 @@ const COUNT = {
   tiles: () => document.querySelectorAll('.product-title').length,
   links: () => document.querySelectorAll('a[href*="/p/"] span').length,
   cards: () => document.querySelectorAll('article.ProductCard').length,
+  amazon: () => document.querySelectorAll('[data-component-type="s-search-result"]').length,
+  noon: () => document.querySelectorAll('[data-qa="plp-product-box"]').length,
 };
 
 async function loadEverything(page, site) {
