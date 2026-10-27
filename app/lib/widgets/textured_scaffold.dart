@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'shop_front.dart';
-
 /// A plain Scaffold on the app's flat cream background — used by every
 /// screen instead of building a Scaffold directly, so a future background
 /// treatment only needs to change in one place.
@@ -54,8 +52,6 @@ class TexturedScaffold extends StatelessWidget {
             : Column(
                 children: [
                   band!,
-                  // The shop-front awning hangs from the band, as on Home.
-                  const AwningStripe(),
                   Expanded(child: body),
                 ],
               ),

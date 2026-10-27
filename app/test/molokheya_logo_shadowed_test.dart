@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:molokheya/core/theme/app_theme.dart';
@@ -41,30 +39,18 @@ void main() {
     expect((decoration.border! as Border).top.color, AppTheme.darkColor, reason: 'the ring stays dark');
   });
 
-  testWidgets('the plain logo stays a plain circle', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: Center(child: MolokheyaLogo(size: 28)))));
-    expect(find.descendant(of: find.byType(MolokheyaLogo), matching: find.byType(Container)), findsNothing);
-    expect(find.byType(ClipOval), findsOneWidget);
-  });
-
-  // Small chrome keeps the plain circle: a 3px ring and a hard shadow turn to
-  // mud at 28px. Only these brand moments may ask for the shadow.
-  test('only the brand moments use the shadowed logo', () {
-    final users = <String>[];
-    for (final entity in Directory('lib').listSync(recursive: true)) {
-      if (entity is! File || !entity.path.endsWith('.dart')) continue;
-      if (entity.path.endsWith('molokheya_logo.dart')) continue;
-      if (entity.readAsStringSync().contains('shadowed: true')) {
-        users.add(entity.path.replaceAll(r'\', '/'));
-      }
+  testWidgets('every logo is the same badge, at any size', (tester) async {
+    for (final size in [18.0, 28.0, 64.0, 120.0]) {
+      await tester.pumpWidget(MaterialApp(home: Scaffold(body: Center(child: MolokheyaLogo(size: size)))));
+      final container = tester.widget<Container>(find.descendant(
+        of: find.byType(MolokheyaLogo),
+        matching: find.byType(Container),
+      ));
+      final decoration = container.decoration! as BoxDecoration;
+      expect(decoration.shape, BoxShape.circle, reason: 'size $size');
+      expect((decoration.border! as Border).top.color, AppTheme.darkColor, reason: 'size $size');
+      expect(decoration.boxShadow!.single.blurRadius, 0, reason: 'size $size');
+      expect(tester.getSize(find.byType(MolokheyaLogo)), Size(size, size));
     }
-    users.sort();
-    expect(users, [
-      'lib/app.dart',
-      'lib/features/auth/auth_gate_screen.dart',
-      'lib/features/nutrition_hub/nutrition_hub_screen.dart',
-      'lib/features/onboarding/onboarding_screen.dart',
-      'lib/features/subscription/subscription_screen.dart',
-    ]);
   });
 }

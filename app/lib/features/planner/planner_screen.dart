@@ -21,7 +21,6 @@ import '../../data/repositories/shopping_list_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/cost_figure.dart';
 import '../../widgets/day_labels.dart';
-import '../../widgets/brand_header_band.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/meal_hover_preview.dart';
 import '../../widgets/textured_scaffold.dart';
@@ -130,23 +129,8 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
     final isAutoManaged = isPremium && hasProfile;
 
     return TexturedScaffold(
-      band: BrandHeaderBand(
-        // Tighter than the default, which is sized for Home's greeting,
-        // subtitle and search field. With only a title in it, that padding
-        // left a tall empty green area above the heading.
-        padding: const EdgeInsets.fromLTRB(20, 2, 20, 16),
-        child: Text(
-          l10n.planTitle,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: Colors.white,
-              ),
-        ),
-      ),
       appBar: GradientAppBar(
-        transparentBackground: true,
-        flushBottom: true,
-        title: Text(l10n.appTitle),
+        title: Text(l10n.planTitle),
         actions: [
           if (isPremium) ...[
             // Editing the profile lives one tap further, inside the

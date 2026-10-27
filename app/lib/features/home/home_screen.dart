@@ -17,7 +17,6 @@ import '../../data/repositories/plan_repository.dart';
 import '../../data/repositories/shopping_list_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/brand_header_band.dart';
-import '../../widgets/shop_front.dart';
 import '../../widgets/fade_slide_in.dart';
 import '../../widgets/format_cost.dart';
 import '../../widgets/gradient_app_bar.dart';
@@ -115,13 +114,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   /// Keeps the green field under a transparent app bar while the screen
   /// has no band of its own yet (loading, error).
   Widget _beforeContent(BuildContext context, bool bandLayout, Widget child) {
-    if (!bandLayout) return child;
-    return Column(
-      children: [
-        const BrandHeaderBand(child: SizedBox.shrink()),
-        Expanded(child: child),
-      ],
-    );
+    // The empty green strip that used to sit under the bar is gone: the cream
+    // header carries the awning now, and the greeting band starts the content.
+    return child;
   }
 
   Widget _section(String id, int step, Widget child) {
@@ -269,9 +264,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ],
                 ),
               )),
-              // The awning hangs from the green band, like a shop front. Its
-              // own section index keeps it fading in with the band.
-              const AwningStripe(),
               if (searchQuery.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/localization/locale_controller.dart';
+import '../core/theme/app_theme.dart';
 
 /// A compact one-tap language switch for the app bar — the full AR/EN
 /// segmented control on Settings is still there for anyone who wants a
@@ -19,9 +20,17 @@ class LanguageToggleButton extends ConsumerWidget {
     final nextLocale = Locale(isArabic ? 'en' : 'ar');
     final label = isArabic ? 'English' : 'عربي';
 
+    // The ink-outlined pill the landing page's nav uses for its language link.
     return TextButton(
       onPressed: () => ref.read(localeControllerProvider.notifier).setLocale(nextLocale),
-      style: TextButton.styleFrom(foregroundColor: Colors.white),
+      style: TextButton.styleFrom(
+        foregroundColor: AppTheme.darkColor,
+        backgroundColor: Colors.white,
+        minimumSize: const Size(0, 36),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        side: const BorderSide(color: AppTheme.darkColor, width: 2),
+        shape: const StadiumBorder(),
+      ),
       child: Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
     );
   }

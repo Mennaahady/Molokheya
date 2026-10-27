@@ -355,33 +355,28 @@ class AppTheme {
       // pale strip along the bottom left the screen hanging. White on this
       // green is 4.72:1, and the gold indicator is the one place gold acts
       // as a fill, at a size small enough to stay an accent.
+      // Cream like the header, with the heavy ink rule ShopNavBar draws along
+      // the top. The chosen tab is a gold pill with an ink outline, the way the
+      // landing page marks the chosen chip; every label and icon is ink.
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: primaryGreen,
+        backgroundColor: surfaceLight,
         indicatorColor: accentGold,
         indicatorShape: const StadiumBorder(side: BorderSide(color: darkColor, width: 2)),
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         height: 68,
         labelTextStyle: WidgetStateProperty.resolveWith(
-          (states) => TextStyle(fontFamily: 'IBM Plex Sans Arabic',
-            
+          (states) => TextStyle(
+            fontFamily: 'IBM Plex Sans Arabic',
             fontSize: 12,
-            fontWeight: states.contains(WidgetState.selected)
-                ? FontWeight.w700
-                : FontWeight.w600,
-            color: states.contains(WidgetState.selected)
-                ? Colors.white
-                : Colors.white.withValues(alpha: 0.72),
+            fontWeight: states.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w600,
+            color: darkColor,
           ),
         ),
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
             size: 24,
-            // The selected icon sits on the gold pill, so it goes dark for
-            // contrast; the rest sit on green and stay white.
-            color: states.contains(WidgetState.selected)
-                ? darkColor
-                : Colors.white.withValues(alpha: 0.78),
+            color: states.contains(WidgetState.selected) ? darkColor : darkColor.withValues(alpha: 0.75),
           ),
         ),
       ),

@@ -36,9 +36,9 @@ class BrandHeaderBand extends StatelessWidget {
       borderRadius: BorderRadius.vertical(bottom: Radius.circular(flatBottom ? 0 : 26)),
       child: DecoratedBox(
         decoration: const BoxDecoration(
-          // The vertical variant, not the leaning one: this band's whole
-          // top edge has to be exactly primaryGreen so the flat app bar
-          // above continues into it with no seam.
+          // A heavy ink rule under the band, like the landing page's green
+          // sections, which are cut off from the cream by a 4px ink line.
+          border: Border(bottom: BorderSide(color: AppTheme.darkColor, width: 3)),
           gradient: AppTheme.brandGradientVertical,
         ),
         child: Stack(

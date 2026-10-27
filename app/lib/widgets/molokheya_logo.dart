@@ -24,11 +24,10 @@ class MolokheyaLogo extends StatelessWidget {
   final bool rounded;
 
   /// The shop-front badge the landing page uses: the circle with a dark ring
-  /// and a hard, unblurred shadow down and to the right. For the brand moments
-  /// only (splash, sign-in, onboarding, the empty hub, the paywall), alongside
-  /// [AwningStripe] and [PriceSticker]. Small chrome such as the app bar, a row
-  /// icon or a list bullet keeps the plain circle, where a 3px ring and a hard
-  /// shadow would turn to mud. Takes precedence over [rounded].
+  /// and a hard, unblurred shadow down and to the right. The default, so the
+  /// logo is the same badge on every screen, from the 18 px bullets on the
+  /// paywall to the splash; the ring and the shadow scale with the size.
+  /// Takes precedence over [rounded].
   final bool shadowed;
 
   /// The hard shadow's colour when [shadowed]. Dark ink on the cream screens.
@@ -41,7 +40,7 @@ class MolokheyaLogo extends StatelessWidget {
     super.key,
     this.size = 96,
     this.rounded = false,
-    this.shadowed = false,
+    this.shadowed = true,
     this.shadowColor = AppTheme.darkColor,
   });
 
