@@ -2,6 +2,7 @@
 
     python3 tools/price_check/propose_prices.py            # dry run: prints the proposal
     python3 tools/price_check/propose_prices.py --apply    # writes the seed file
+    python3 tools/price_check/propose_prices.py --min-shops 2   # accept ingredients seen in only two shops
 
 For each ingredient, each shop's products are reduced to that shop's median
 price per 100 g, then the proposal is the median across shops, so a shop that
@@ -56,6 +57,7 @@ def proposals(today):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--min-shops", type=int, default=MIN_STORES, help="shops an ingredient needs (default %(default)s)")
     parser.add_argument("--skip", nargs="*", default=[], metavar="ID", help="ingredient ids to leave alone")
     args = parser.parse_args()
     today = date.today()
@@ -63,7 +65,7 @@ def main():
     app, result, stale = proposals(today)
     ready, waiting = [], []
     for ing_id in sorted(result):
-        (ready if result[ing_id]["stores"] >= MIN_STORES else waiting).append(ing_id)
+        (ready if result[ing_id]["stores"] >= args.min_shops else waiting).append(ing_id)
 
     print(f"{'ingredient':<18} {'app':>7} {'new':>7} {'move':>6} {'low':>7} {'high':>7} shops  items")
     for ing_id in ready:
@@ -80,7 +82,7 @@ def main():
               f"{r['stores']:>5} {r['n']:>6}  {' '.join(flags)}")
 
     if waiting:
-        print(f"\nneeds {MIN_STORES}+ shops, left alone ({len(waiting)}): "
+        print(f"\nneeds {args.min_shops}+ shops, left alone ({len(waiting)}): "
               + ", ".join(f"{i} ({result[i]['stores']})" for i in waiting))
     never = sorted(set(app) - set(result))
     print(f"no observation in the last {MAX_AGE_DAYS} days ({len(never)}): {', '.join(never) or 'none'}")

@@ -84,7 +84,8 @@ About five minutes, on your own PC, once a week:
    the bad row deleted from `observations.csv`.
 4. `python3 tools/price_check/propose_prices.py --apply [--skip id ...]` writes
    `seed/seed_data/ingredients.json`. Only ingredients seen in 3+ shops within
-   the last 35 days change; the rest keep their price.
+   the last 35 days change; the rest keep their price. `--min-shops 2` also accepts
+   ingredients seen in only two shops (the source then reads `..._2_shops`).
 5. Commit, then `node seed/seed_firestore.js` to publish the new prices.
 
 Nothing in steps 1-4 touches Firestore, and nothing changes a price without
