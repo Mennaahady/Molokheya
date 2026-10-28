@@ -11,6 +11,7 @@ import '../../core/theme/app_theme.dart';
 import '../../data/repositories/nutrition_profile_repository.dart';
 import '../../data/repositories/promo_code_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/chalk.dart';
 import '../../widgets/format_cost.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/molokheya_logo.dart';
@@ -202,19 +203,20 @@ class _HeroSection extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
+              ChalkText(
                 l10n.subscriptionHeroTitle,
-                style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: AppTheme.accentGold),
+                chalk: AppTheme.chalkYellow,
+                style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700),
               ),
               const SizedBox(width: 6),
               const GoldPlusBadge(size: 26),
             ],
           ),
           const SizedBox(height: 10),
-          Text(
+          ChalkText(
             l10n.subscriptionHeroTagline,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white, fontSize: 15),
+            style: const TextStyle(fontSize: 15),
           ),
         ],
       ),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../core/theme/app_theme.dart';
+import 'chalk.dart';
 
 /// The shop-front pieces of the brand, shared with the landing page: an
 /// awning, a price sticker and a sign board. They are for brand moments (the
@@ -313,6 +314,9 @@ class SignBoardCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: margin,
+      // A chalkboard in a wooden frame, inked round the outside and with the
+      // same hard shadow as the other cards: slate green, smudged with chalk
+      // dust, and lettered in chalk (see ChalkText).
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: AppTheme.darkColor,
@@ -323,11 +327,23 @@ class SignBoardCard extends StatelessWidget {
           padding: const EdgeInsets.all(3),
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: AppTheme.darkColor,
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [AppTheme.woodLight, AppTheme.woodDark],
+              ),
               borderRadius: BorderRadius.circular(21),
-              border: Border.all(color: AppTheme.accentGold, width: 5),
             ),
-            child: Padding(padding: padding, child: child),
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: CustomPaint(
+                  painter: const ChalkBoardPainter(),
+                  child: Padding(padding: padding, child: child),
+                ),
+              ),
+            ),
           ),
         ),
       ),

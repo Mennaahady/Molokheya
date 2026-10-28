@@ -78,7 +78,7 @@ class PlannedMealCard extends ConsumerWidget {
                           ),
                           Text(
                             '${labelForMealCategory(l10n, meal.category)} · ${l10n.portionLabel} '
-                            '${formatQuantity(servings)}',
+                            '${formatCookingQuantity(servings, Directionality.of(context))}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: Theme.of(context)

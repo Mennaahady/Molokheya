@@ -87,6 +87,15 @@ class AppTheme {
   /// fields (the splash, the auth gate, the header bands).
   static const Color surfaceLight = Color(0xFFFBF6EF);
   static const Color darkColor = Color(0xFF122016);
+
+  /// The chalkboard sign: slate green for the board, wood for the frame
+  /// around it, and the two chalks it is written with.
+  static const Color boardGreen = Color(0xFF244F3A);
+  static const Color boardGreenDark = Color(0xFF173627);
+  static const Color woodLight = Color(0xFFB07A42);
+  static const Color woodDark = Color(0xFF7C5026);
+  static const Color chalkWhite = Color(0xFFF6F2E6);
+  static const Color chalkYellow = Color(0xFFF7D774);
   static const Color flagRed = Color(0xFFCE1126); // Egyptian flag red, kept for warnings/errors
 
   // Per-category accents (meal categories + a couple not otherwise covered).

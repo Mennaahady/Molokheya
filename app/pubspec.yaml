@@ -1,7 +1,7 @@
 name: molokheya
 description: Molokheya — weekly meal prep planner for common Egyptian meals.
 publish_to: "none"
-version: 1.0.0+22
+version: 1.0.0+23
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -67,6 +67,12 @@ flutter:
           weight: 600
         - asset: assets/fonts/IBMPlexSansArabic-Bold.ttf
           weight: 700
+    # Hand lettering for the chalkboard sign only (see widgets/chalk.dart).
+    # One variable file with Arabic and Latin; SIL Open Font License, text
+    # alongside it. Bundled for the same reason as the family above.
+    - family: Playpen Sans Arabic
+      fonts:
+        - asset: assets/fonts/PlaypenSansArabic.ttf
   generate: true
   assets:
     - assets/icon/icon.png
