@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/nutrition/eaten_nutrition_service.dart';
 import '../../data/models/meal.dart';
@@ -10,6 +9,7 @@ import '../../data/repositories/meal_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/format_nutrition_units.dart';
 import '../../widgets/shop_front.dart';
+import '../../core/router/push_once.dart';
 
 /// "Eaten today" on the nutrition hub: the calories of the portions the
 /// person has logged, against their daily target, and the way in to log
@@ -47,7 +47,7 @@ class EatenTodayCard extends ConsumerWidget {
               children: [
                 Expanded(child: Text(l10n.eatenTodayTitle, style: theme.textTheme.titleSmall)),
                 TextButton.icon(
-                  onPressed: () => context.push('/log-meal'),
+                  onPressed: () => context.pushOnce('/log-meal'),
                   icon: const Icon(Icons.add, size: 18),
                   label: Text(l10n.logMealCta),
                 ),

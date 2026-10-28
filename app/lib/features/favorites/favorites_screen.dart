@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../data/repositories/favorites_repository.dart';
 import '../../data/repositories/meal_repository.dart';
@@ -8,6 +7,7 @@ import '../../l10n/app_localizations.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/meal_card.dart';
 import '../../widgets/textured_scaffold.dart';
+import '../../core/router/push_once.dart';
 
 /// A free feature — every meal has a heart toggle (see [MealCard]) that
 /// writes straight to [favoritesProvider]; this screen just filters the
@@ -47,7 +47,7 @@ class FavoritesScreen extends ConsumerWidget {
             separatorBuilder: (context, index) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
               final meal = favorites[index];
-              return MealCard(meal: meal, onTap: () => context.push('/meal/${meal.id}'));
+              return MealCard(meal: meal, onTap: () => context.pushOnce('/meal/${meal.id}'));
             },
           );
         },

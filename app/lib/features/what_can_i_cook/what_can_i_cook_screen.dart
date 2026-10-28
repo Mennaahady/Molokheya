@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../data/models/enums.dart';
@@ -12,6 +11,7 @@ import '../../widgets/category_labels.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/textured_scaffold.dart';
 import '../../widgets/shop_front.dart';
+import '../../core/router/push_once.dart';
 
 /// Real (if simple) ingredient-based recipe matching: pick what you have,
 /// see catalog meals that are fully or almost covered. This is the entry
@@ -109,7 +109,7 @@ class _WhatCanICookScreenState extends ConsumerState<WhatCanICookScreen> {
               _MealMatchTile(
                 match: match,
                 languageCode: languageCode,
-                onTap: () => context.push('/meal/${match.meal.id}'),
+                onTap: () => context.pushOnce('/meal/${match.meal.id}'),
               ),
               const SizedBox(height: 8),
             ],

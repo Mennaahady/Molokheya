@@ -35,6 +35,7 @@ import 'what_can_i_cook_card.dart';
 import '../../core/search/meal_search.dart';
 import '../../data/models/ingredient.dart';
 import '../../data/repositories/ingredient_repository.dart';
+import '../../core/router/push_once.dart';
 
 /// The meal-name search query, live-filtering the catalog as the user
 /// types — kept as a plain query-string provider (not tied into
@@ -81,18 +82,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       case TodaySuggestionKind.weatherLight:
         // Ingredient search is temporarily disabled; the shopping list is
         // the closest stand-in for "go see what you still need."
-        context.push('/shopping-list');
+        context.pushOnce('/shopping-list');
         break;
       case TodaySuggestionKind.pantryIdea:
-        context.push('/what-can-i-cook');
+        context.pushOnce('/what-can-i-cook');
         break;
       case TodaySuggestionKind.friday:
       case TodaySuggestionKind.timeBasedDinner:
       case TodaySuggestionKind.discovery:
         if (suggestion.mealId != null) {
-          context.push('/meal/${suggestion.mealId}');
+          context.pushOnce('/meal/${suggestion.mealId}');
         } else {
-          context.push('/shopping-list');
+          context.pushOnce('/shopping-list');
         }
         break;
     }
@@ -165,12 +166,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           IconButton(
             icon: const Icon(Icons.history),
             tooltip: l10n.historyTitle,
-            onPressed: () => context.push('/history'),
+            onPressed: () => context.pushOnce('/history'),
           ),
           IconButton(
             icon: const Icon(Icons.favorite_border),
             tooltip: l10n.favoritesTitle,
-            onPressed: () => context.push('/favorites'),
+            onPressed: () => context.pushOnce('/favorites'),
           ),
         ],
       ),
@@ -273,7 +274,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       : Column(
                           children: [
                             for (final meal in searchResults) ...[
-                              MealCard(meal: meal, onTap: () => context.push('/meal/${meal.id}')),
+                              MealCard(meal: meal, onTap: () => context.pushOnce('/meal/${meal.id}')),
                               const SizedBox(height: 8),
                             ],
                           ],
@@ -328,7 +329,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
                 FoodRouletteSection(
                   allMeals: meals,
-                  onMealTap: (meal) => context.push('/meal/${meal.id}'),
+                  onMealTap: (meal) => context.pushOnce('/meal/${meal.id}'),
                   // Present when the "hungry and no idea what to cook?"
                   // reminder was tapped, see app.dart.
                   autoSpinToken: GoRouterState.of(context).uri.queryParameters['surprise'],
@@ -341,14 +342,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ],
               _section('budget-finder', 4, Padding(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
-                child: BudgetMealFinderCard(onTap: () => context.push('/budget-meal-finder')),
+                child: BudgetMealFinderCard(onTap: () => context.pushOnce('/budget-meal-finder')),
               )),
               // Hidden unless the World Kitchens collections could
               // be read, so Home is exactly what it was if they cannot.
               if (hasWorldMeals)
                 _section('kitchens', 4, Padding(
                   padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
-                  child: InternationalKitchensCard(onTap: () => context.push('/kitchens')),
+                  child: InternationalKitchensCard(onTap: () => context.pushOnce('/kitchens')),
                 )),
               _section('week-heading', 5, Padding(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
@@ -405,13 +406,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 child: WeekPlannerPreview(
                   upcoming: upcoming,
                   mealsById: mealsById,
-                  onMealTap: (meal) => context.push('/meal/${meal.id}'),
+                  onMealTap: (meal) => context.pushOnce('/meal/${meal.id}'),
                   onViewPlanner: () => context.go('/planner'),
                 ),
               )),
               _section('what-can-i-cook', 7, Padding(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
-                child: WhatCanICookCard(onTap: () => context.push('/what-can-i-cook')),
+                child: WhatCanICookCard(onTap: () => context.pushOnce('/what-can-i-cook')),
               )),
               _section('category-heading', 8, Padding(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
@@ -421,7 +422,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
                 child: CategoryBrowseButtons(
                   meals: meals,
-                  onMealTap: (meal) => context.push('/meal/${meal.id}'),
+                  onMealTap: (meal) => context.pushOnce('/meal/${meal.id}'),
                 ),
               )),
             ],

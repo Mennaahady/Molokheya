@@ -3,7 +3,6 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
 import '../../core/subscription/subscription_config.dart';
@@ -18,6 +17,7 @@ import '../../widgets/molokheya_logo.dart';
 import '../../widgets/molokheya_plus_icon.dart' show GoldPlusBadge;
 import '../../widgets/shop_front.dart';
 import '../../widgets/textured_scaffold.dart';
+import '../../core/router/push_once.dart';
 
 /// The dedicated Molokheya+ page — hero, benefits, plan picker with live
 /// store pricing, restore purchases, legal links, FAQ, and a feature
@@ -85,7 +85,7 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
       final hasProfile = ref.read(nutritionProfileProvider).valueOrNull != null;
       if (hasProfile) return;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) context.push('/nutrition-profile');
+        if (mounted) context.pushOnce('/nutrition-profile');
       });
     });
 
@@ -141,12 +141,12 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               TextButton(
-                onPressed: () => context.push('/terms'),
+                onPressed: () => context.pushOnce('/terms'),
                 child: Text(l10n.termsOfServiceLabel),
               ),
               const Text('·'),
               TextButton(
-                onPressed: () => context.push('/privacy'),
+                onPressed: () => context.pushOnce('/privacy'),
                 child: Text(l10n.privacyPolicyLabel),
               ),
             ],

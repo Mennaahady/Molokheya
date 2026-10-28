@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import '../../widgets/format_date.dart';
 
 import '../../data/models/cooked_meal_entry.dart';
@@ -15,6 +14,7 @@ import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/star_rating.dart';
 import '../../widgets/textured_scaffold.dart';
 import '../../widgets/shop_front.dart';
+import '../../core/router/push_once.dart';
 
 /// Both tiers, identical — every "I cooked this" entry (see
 /// [CookedMealEntry]), most recent first (already the repository's watch
@@ -127,7 +127,7 @@ class _HistoryRow extends ConsumerWidget {
     return ShopCard(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => context.push('/meal/${meal.id}'),
+        onTap: () => context.pushOnce('/meal/${meal.id}'),
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Row(
@@ -186,7 +186,7 @@ class _HistoryRow extends ConsumerWidget {
                 tooltip: l10n.entryOptionsSemanticLabel,
                 itemBuilder: (menuContext) => [
                   PopupMenuItem<void>(
-                    onTap: () => context.push('/meal/${meal.id}'),
+                    onTap: () => context.pushOnce('/meal/${meal.id}'),
                     child: Text(l10n.cookAgainCta),
                   ),
                   PopupMenuItem<void>(

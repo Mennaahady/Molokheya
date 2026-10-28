@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show TextInput;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
@@ -178,6 +179,12 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
     );
   }
 
+  /// The keyboard's Done / Enter key. Same as the button, and like the button
+  /// it does nothing while a request is already in flight.
+  void _submitIfIdle() {
+    if (!_isSubmitting) _submitEmailForm();
+  }
+
   Future<void> _submitEmailForm() async {
     FocusManager.instance.primaryFocus?.unfocus();
     final l10n = AppLocalizations.of(context)!;
@@ -221,6 +228,9 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
           password: _passwordController.text,
         );
       }
+      // Tells the phone this was a real sign-in, so it offers to save the
+      // email and password and fills them in next time.
+      TextInput.finishAutofillContext();
       await _recordConsent(isNewAccount: _isSignUp, termsAccepted: _isSignUp);
       // On success, currentUserProvider emits the new user and app.dart
       // swaps to the main shell automatically — nothing else to do here.
@@ -336,7 +346,8 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                       ),
                       child: Padding(
                         padding: const EdgeInsets.all(24),
-                        child: Column(
+                        child: AutofillGroup(
+                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
@@ -348,6 +359,10 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                             TextField(
                               controller: _emailController,
                               keyboardType: TextInputType.emailAddress,
+                              textInputAction: TextInputAction.next,
+                              autofillHints: const [AutofillHints.email],
+                              autocorrect: false,
+                              enableSuggestions: false,
                               decoration: InputDecoration(
                                 labelText: l10n.authEmailLabel,
                                 border: const OutlineInputBorder(),
@@ -357,6 +372,18 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                             TextField(
                               controller: _passwordController,
                               obscureText: true,
+                              // Sign-up gets a new-password hint so the phone
+                              // offers to generate and save one; sign-in gets
+                              // password so it fills the saved one in.
+                              autofillHints: [
+                                _isSignUp
+                                    ? AutofillHints.newPassword
+                                    : AutofillHints.password,
+                              ],
+                              textInputAction: _isSignUp
+                                  ? TextInputAction.next
+                                  : TextInputAction.done,
+                              onSubmitted: _isSignUp ? null : (_) => _submitIfIdle(),
                               decoration: InputDecoration(
                                 labelText: l10n.authPasswordLabel,
                                 border: const OutlineInputBorder(),
@@ -367,6 +394,9 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                               TextField(
                                 controller: _confirmPasswordController,
                                 obscureText: true,
+                                autofillHints: const [AutofillHints.newPassword],
+                                textInputAction: TextInputAction.done,
+                                onSubmitted: (_) => _submitIfIdle(),
                                 decoration: InputDecoration(
                                   labelText: l10n.authConfirmPasswordLabel,
                                   border: const OutlineInputBorder(),
@@ -453,6 +483,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                               ),
                             ],
                           ],
+                         ),
                         ),
                       ),
                     ),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../data/models/ingredient.dart';
@@ -9,8 +8,8 @@ import '../../widgets/category_labels.dart';
 import '../../widgets/cost_figure.dart';
 import '../../widgets/fade_slide_in.dart';
 import '../../widgets/format_quantity.dart';
-import '../../widgets/format_unit.dart';
 import '../../widgets/shop_front.dart';
+import '../../core/router/push_once.dart';
 
 /// The Plus/premium planner row — a collapsed summary (name, time,
 /// servings) that expands in place to the same ingredients + steps detail
@@ -171,7 +170,7 @@ class _PremiumMealCardState extends State<PremiumMealCard> {
                               ),
                             ),
                             Text(
-                              '${formatCookingQuantity(ref.quantity, Directionality.of(context))} ${localizedUnit(Localizations.localeOf(context).languageCode, ref.unit, ref.quantity)}',
+                              formatIngredientWithUnit(ref.quantity, ref.unit, Localizations.localeOf(context).languageCode, Directionality.of(context)),
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall
@@ -219,7 +218,7 @@ class _PremiumMealCardState extends State<PremiumMealCard> {
                     Align(
                       alignment: AlignmentDirectional.centerEnd,
                       child: TextButton(
-                        onPressed: () => context.push('/meal/${meal.id}'),
+                        onPressed: () => context.pushOnce('/meal/${meal.id}'),
                         child: Text(l10n.viewFullRecipeCta),
                       ),
                     ),

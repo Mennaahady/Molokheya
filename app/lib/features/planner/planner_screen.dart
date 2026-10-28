@@ -27,6 +27,7 @@ import '../../widgets/textured_scaffold.dart';
 import 'add_meal_sheet.dart';
 import 'premium_meal_card.dart';
 import '../../widgets/shop_front.dart';
+import '../../core/router/push_once.dart';
 
 /// A planned day can reference a meal id that's since vanished from the
 /// catalog (rare, but the rest of this screen already guards for it with
@@ -194,7 +195,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
                       ),
                       const SizedBox(height: 12),
                       FilledButton(
-                        onPressed: () => context.push('/nutrition-profile'),
+                        onPressed: () => context.pushOnce('/nutrition-profile'),
                         child: Text(l10n.nutritionCreateCta),
                       ),
                     ],
@@ -329,7 +330,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
                                         ),
                                       ],
                                     ),
-                                    onTap: () => context.push('/meal/$mealId'),
+                                    onTap: () => context.pushOnce('/meal/$mealId'),
                                   ),
                                 ),
                           const SizedBox(height: 4),

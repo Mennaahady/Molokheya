@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:go_router/go_router.dart';
 
+import '../core/router/push_once.dart';
 import '../core/theme/app_theme.dart';
 import 'language_toggle_button.dart';
 import 'molokheya_logo.dart';
@@ -126,11 +126,15 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
                           ],
                           const SizedBox(width: 4),
                           const LanguageToggleButton(),
-                          const SizedBox(width: 4),
-                          IconButton(
-                            icon: const Icon(Icons.settings_outlined),
-                            onPressed: () => context.push('/settings'),
-                          ),
+                          // Not offered on Settings itself: a gear that opens the
+                          // screen you are already on only stacks another copy.
+                          if (!context.isAt('/settings')) ...[
+                            const SizedBox(width: 4),
+                            IconButton(
+                              icon: const Icon(Icons.settings_outlined),
+                              onPressed: () => context.pushOnce('/settings'),
+                            ),
+                          ],
                         ],
                       ),
                     ),

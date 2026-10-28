@@ -12,7 +12,6 @@ import '../../data/repositories/shopping_list_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/format_cost.dart';
 import '../../widgets/format_quantity.dart';
-import '../../widgets/format_unit.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/textured_scaffold.dart';
 import '../../widgets/shop_front.dart';
@@ -92,7 +91,7 @@ class ShoppingListScreen extends ConsumerWidget {
     final lines = items.map((item) {
       final quantityPart = item.isCustom
           ? ''
-          : '${formatCookingQuantity(item.quantity, direction)} ${localizedUnit(languageCode, item.unit, item.quantity)} · ';
+          : '${formatIngredientWithUnit(item.quantity, item.unit, languageCode, direction, forShopping: true)} · ';
       return '• $quantityPart${item.name(languageCode)}';
     });
     SharePlus.instance.share(ShareParams(text: lines.join('\n')));
@@ -391,7 +390,7 @@ class _ShoppingListRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final quantityText =
-        '${formatCookingQuantity(item.quantity, Directionality.of(context))} ${localizedUnit(Localizations.localeOf(context).languageCode, item.unit, item.quantity)}';
+        formatIngredientWithUnit(item.quantity, item.unit, Localizations.localeOf(context).languageCode, Directionality.of(context), forShopping: true);
     final subtitleText = item.isCustom
         ? null
         : [

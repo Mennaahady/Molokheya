@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/nutrition/planned_nutrition_service.dart';
 import '../../core/theme/app_theme.dart';
@@ -16,6 +15,7 @@ import '../../widgets/format_cost.dart';
 import '../../widgets/format_quantity.dart';
 import '../../widgets/mark_cooked_dialog.dart';
 import '../../widgets/shop_front.dart';
+import '../../core/router/push_once.dart';
 
 /// One planned meal on the nutrition dashboard — unlike [PremiumMealCard] on
 /// the plain Planner tab, this always shows the macros and portion actually
@@ -50,7 +50,7 @@ class PlannedMealCard extends ConsumerWidget {
         margin: const EdgeInsets.only(bottom: 10),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => context.push('/meal/${meal.id}'),
+          onTap: () => context.pushOnce('/meal/${meal.id}'),
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Column(

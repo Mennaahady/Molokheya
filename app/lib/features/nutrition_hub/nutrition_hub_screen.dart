@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/nutrition/auto_regenerate_premium_plan.dart';
 import '../../core/theme/app_theme.dart';
@@ -14,6 +13,7 @@ import '../../widgets/textured_scaffold.dart';
 import 'eaten_today_card.dart';
 import 'nutrition_summary_card.dart';
 import 'progress_section.dart';
+import '../../core/router/push_once.dart';
 
 /// The Profile tab — only ever reachable once subscribed (see
 /// ScaffoldWithNavBar), and [PremiumGuard] stays here regardless as a
@@ -53,7 +53,7 @@ class NutritionHubScreen extends ConsumerWidget {
                   Align(
                     alignment: AlignmentDirectional.centerEnd,
                     child: TextButton.icon(
-                      onPressed: () => context.push('/nutrition-profile'),
+                      onPressed: () => context.pushOnce('/nutrition-profile'),
                       icon: const Icon(Icons.edit_outlined, size: 18),
                       label: Text(l10n.editProfileCta),
                     ),
@@ -115,7 +115,7 @@ class _EmptyProfileState extends StatelessWidget {
               width: double.infinity,
               child: FilledButton(
                 style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 18)),
-                onPressed: () => context.push('/nutrition-profile'),
+                onPressed: () => context.pushOnce('/nutrition-profile'),
                 child: Text(l10n.nutritionCreateCta, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
               ),
             ),
