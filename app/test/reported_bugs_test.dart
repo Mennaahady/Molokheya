@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -139,6 +140,14 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Home'), findsOneWidget);
     });
+  });
+
+  test('no header action hardcodes a white icon: the header is cream now', () {
+    // The favourite heart on a dish was white for the old green bar, which
+    // left an empty white circle on the cream header.
+    final source = File('lib/features/meal_detail/meal_detail_screen.dart').readAsStringSync();
+    expect(source, isNot(contains('isFavorite ? AppTheme.flagRed : Colors.white')));
+    expect(source, contains('isFavorite ? AppTheme.flagRed : AppTheme.darkColor'));
   });
 
   group('the login form', () {

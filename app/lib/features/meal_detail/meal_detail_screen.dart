@@ -192,7 +192,9 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
           IconButton(
             icon: Icon(
               isFavorite ? Icons.favorite : Icons.favorite_border,
-              color: isFavorite ? AppTheme.flagRed : Colors.white,
+              // Ink, not white: white was for the old green bar and is invisible on
+              // the cream header's white button.
+              color: isFavorite ? AppTheme.flagRed : AppTheme.darkColor,
             ),
             tooltip: isFavorite ? l10n.unfavoriteCta : l10n.favoriteCta,
             onPressed: () {
