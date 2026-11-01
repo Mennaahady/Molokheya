@@ -1,0 +1,97 @@
+name: iOS Simulator QA
+on:
+  push:
+    branches: [codex/mobile-launch-build]
+    paths:
+      - .github/workflows/ios-simulator-qa.yml
+      - tools/configure_ios_qa.py
+      - tools/ios_qa_driver.dart
+      - tools/run_ios_qa.sh
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-simulator-qa-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  simulator:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      IOS_QA_FIXTURE: demo-molokheya-qa
+      FUNCTIONS_DISCOVERY_TIMEOUT: '120'
+      JAVA_TOOL_OPTIONS: -Xmx1024m
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          flutter-version: '3.47.5'
+          channel: stable
+          cache: true
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.4'
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install local test backend
+        run: |
+          npm ci --prefix qa --ignore-scripts --no-fund
+          npm ci --prefix billing-service --ignore-scripts --no-fund
+          npm install --global firebase-tools@15.30.2 --no-fund
+      - name: Configure disposable iOS test fixture
+        run: |
+          python3 tools/configure_ios_qa.py
+          cd app
+          flutter pub get --enforce-lockfile
+      - name: Select and boot an explicit iPhone Simulator
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          sdk = subprocess.check_output(['xcrun', '--sdk', 'iphonesimulator', '--show-sdk-version'], text=True).strip()
+          major = int(sdk.split('.')[0])
+          data = json.loads(subprocess.check_output(['xcrun', 'simctl', 'list', 'devices', 'available', '-j'], text=True))
+          candidates = []
+          for runtime, devices in data['devices'].items():
+              match = re.search(r'iOS-(\d+)-(\d+)', runtime)
+              if not match or int(match[1]) > major:
+                  continue
+              for device in devices:
+                  if device.get('isAvailable') and device['name'].startswith('iPhone'):
+                      candidates.append(((int(match[1]), int(match[2])), device))
+          if not candidates:
+              raise SystemExit('No available iPhone Simulator compatible with the selected Xcode SDK.')
+          device = sorted(candidates, key=lambda item: item[0], reverse=True)[0][1]
+          udid = device['udid']
+          with open(os.environ['GITHUB_ENV'], 'a') as handle:
+              handle.write('IOS_QA_UDID=' + udid + '\n')
+          print('Selected Simulator:', device['name'], udid)
+          if device['state'] != 'Booted':
+              subprocess.run(['xcrun', 'simctl', 'boot', udid], check=True)
+          subprocess.run(['xcrun', 'simctl', 'bootstatus', udid, '-b'], check=True)
+          PY
+      - name: Run native end-to-end flow against demo emulators
+        run: firebase emulators:exec --project demo-molokheya-qa --only auth,firestore,storage,functions --config firebase.qa.json "bash tools/run_ios_qa.sh"
+      - name: Capture final Simulator screen
+        if: always()
+        run: |
+          mkdir -p app/build/qa-evidence
+          if [ -n "${IOS_QA_UDID:-}" ]; then
+            xcrun simctl io "$IOS_QA_UDID" screenshot app/build/qa-evidence/ios-final-screen.png || true
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: iOS-Simulator-QA-${{ github.sha }}
+          path: app/build/qa-evidence
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Stop owned Simulator
+        if: always()
+        run: |
+          if [ -n "${IOS_QA_UDID:-}" ]; then
+            xcrun simctl shutdown "$IOS_QA_UDID" || true
+          fi
