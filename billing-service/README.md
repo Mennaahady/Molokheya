@@ -1,6 +1,6 @@
 # Verified Molokheya+ billing
 
-Local implementation, not a deployed or store-certified service. Google/Apple developer accounts are outside the current authorization. Never deploy the rules by themselves or blindly copy legacy client-written premium records into the verified collection.
+Implemented and tested, but not deployed or store-certified. See [current release status](../docs/MOBILE_RELEASE_STATUS.md) for the successful unsigned iOS build, current Simulator result and owner-held rollout gates. Google/Apple developer accounts are outside the current authorization. Never deploy the rules by themselves or blindly copy legacy client-written premium records into the verified collection.
 
 ## Trust boundary
 
@@ -61,4 +61,4 @@ An old store receipt with no account token is accepted only if an authorized mig
 
 Deleting the visible entitlement cannot extend a reward. Context can republish the existing private grant at its original expiry, which also permits recovery after a partial account-deletion failure. A hashed uid deletion barrier is read inside every billing transaction, preventing requests authenticated just before erasure from recreating data afterward. The barrier contains no email, purchase proof or raw uid. Its Timestamp TTL is configured in `firestore.indexes.json` to make it eligible for deletion after one day. TTL removal is asynchronous and must be activated in the coordinated rollout; it is not simulated by the emulator. The EN/AR privacy wording describes this limited marker.
 
-`tools/release_preflight.py --probe` requires the deployed HTTPS endpoint before the signed Codemagic workflow can proceed. The compile-only iOS workflow remains unsigned and does not access the Apple developer account. Both workflows pin Flutter 3.47.5, matching this validation. No workflow has been dispatched. User has an iPhone but no Mac; existing cloud-Mac configuration is the prepared validation route.
+`tools/release_preflight.py --probe --require-legacy-review` requires the deployed HTTPS endpoint and explicit `BILLING_LEGACY_REVIEW_COMPLETE=true` before the signed Codemagic workflow can proceed. Keep that acknowledgment unset pending manual review. The compile-only iOS workflow remains unsigned and does not access the Apple developer account; its native release build passed. Both workflows pin Flutter 3.47.5, matching this validation. Signed builds and store uploads have not been dispatched. Cloud Simulator checks use only a synthetic demo project.
