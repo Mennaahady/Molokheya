@@ -17,6 +17,24 @@ source = source.replace("appId: '1:123456789:web:localqa'", "appId: '1:123456789
 source = source.replace("apiKey: 'demo-molokheya-qa-key'", "apiKey: 'AIzaSy" + '0' * 33 + "'")
 entrypoint.write_text(source, encoding='utf-8')
 
+# AuthService imports this file even for email-only QA. Supply a demo-only
+# compile fixture rather than restoring any production project configuration.
+options_path = root / 'app/lib/firebase_options.dart'
+if options_path.exists():
+    raise SystemExit('Refusing to overwrite existing Firebase configuration.')
+options_path.write_text("""import 'package:firebase_core/firebase_core.dart';
+
+class DefaultFirebaseOptions {
+  static const ios = FirebaseOptions(
+    apiKey: 'AIzaSy000000000000000000000000000000000',
+    appId: '1:123456789:ios:0000000000000000',
+    messagingSenderId: '123456789',
+    projectId: 'demo-molokheya-qa',
+    iosBundleId: 'com.molokheya.app',
+  );
+}
+""", encoding='utf-8')
+
 # Permit loopback emulator networking in this disposable test app only. The
 # committed production plist and its external TLS policy remain unchanged.
 plist_path = root / 'app/ios/Runner/Info.plist'
