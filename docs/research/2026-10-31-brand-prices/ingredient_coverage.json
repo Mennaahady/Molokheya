@@ -1,0 +1,765 @@
+[
+  {
+    "ingredient_id": "onion",
+    "name": "Onion",
+    "verified_observations": 13,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 2.2
+  },
+  {
+    "ingredient_id": "garlic",
+    "name": "Garlic",
+    "verified_observations": 5,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 9
+  },
+  {
+    "ingredient_id": "tomato",
+    "name": "Tomato",
+    "verified_observations": 8,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 1.8
+  },
+  {
+    "ingredient_id": "green_pepper",
+    "name": "Green Pepper",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 2.8
+  },
+  {
+    "ingredient_id": "potato",
+    "name": "Potato",
+    "verified_observations": 5,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 2.2
+  },
+  {
+    "ingredient_id": "carrot",
+    "name": "Carrot",
+    "verified_observations": 5,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 2
+  },
+  {
+    "ingredient_id": "molokhia_leaves",
+    "name": "Molokhia Leaves",
+    "verified_observations": 4,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 3.5
+  },
+  {
+    "ingredient_id": "okra",
+    "name": "Okra",
+    "verified_observations": 8,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 4.5
+  },
+  {
+    "ingredient_id": "eggplant",
+    "name": "Eggplant",
+    "verified_observations": 6,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 2.2
+  },
+  {
+    "ingredient_id": "zucchini",
+    "name": "Zucchini",
+    "verified_observations": 4,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 2.2
+  },
+  {
+    "ingredient_id": "green_beans",
+    "name": "Green Beans",
+    "verified_observations": 3,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 4.5
+  },
+  {
+    "ingredient_id": "cabbage",
+    "name": "Cabbage",
+    "verified_observations": 2,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 1.2
+  },
+  {
+    "ingredient_id": "grape_leaves",
+    "name": "Grape Leaves",
+    "verified_observations": 3,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 9
+  },
+  {
+    "ingredient_id": "parsley",
+    "name": "Parsley",
+    "verified_observations": 2,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 14
+  },
+  {
+    "ingredient_id": "dill",
+    "name": "Dill",
+    "verified_observations": 2,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 16
+  },
+  {
+    "ingredient_id": "coriander_fresh",
+    "name": "Fresh Coriander",
+    "verified_observations": 2,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 16
+  },
+  {
+    "ingredient_id": "lemon",
+    "name": "Lemon",
+    "verified_observations": 4,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 3.5
+  },
+  {
+    "ingredient_id": "cucumber",
+    "name": "Cucumber",
+    "verified_observations": 10,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 1.8
+  },
+  {
+    "ingredient_id": "lettuce",
+    "name": "Lettuce",
+    "verified_observations": 5,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 4.3
+  },
+  {
+    "ingredient_id": "turnip",
+    "name": "Turnip",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 1.8
+  },
+  {
+    "ingredient_id": "chicken_whole",
+    "name": "Whole Chicken",
+    "verified_observations": 3,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 10
+  },
+  {
+    "ingredient_id": "beef_cubes",
+    "name": "Beef Cubes",
+    "verified_observations": 5,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 37
+  },
+  {
+    "ingredient_id": "ground_beef",
+    "name": "Ground Beef",
+    "verified_observations": 6,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 34
+  },
+  {
+    "ingredient_id": "beef_liver",
+    "name": "Beef Liver",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 22
+  },
+  {
+    "ingredient_id": "basturma",
+    "name": "Basturma",
+    "verified_observations": 4,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 65
+  },
+  {
+    "ingredient_id": "rabbit_meat",
+    "name": "Rabbit",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 20
+  },
+  {
+    "ingredient_id": "pigeon",
+    "name": "Pigeon",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 35
+  },
+  {
+    "ingredient_id": "sausage_sujuk",
+    "name": "Sausage (Sujuk)",
+    "verified_observations": 10,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 28
+  },
+  {
+    "ingredient_id": "white_fish",
+    "name": "White Fish",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 12
+  },
+  {
+    "ingredient_id": "shrimp",
+    "name": "Shrimp",
+    "verified_observations": 6,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 30
+  },
+  {
+    "ingredient_id": "butter",
+    "name": "Butter",
+    "verified_observations": 8,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 28
+  },
+  {
+    "ingredient_id": "milk",
+    "name": "Milk",
+    "verified_observations": 13,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 3.4
+  },
+  {
+    "ingredient_id": "eggs",
+    "name": "Eggs",
+    "verified_observations": 15,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 11
+  },
+  {
+    "ingredient_id": "white_cheese",
+    "name": "White Cheese",
+    "verified_observations": 3,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 18
+  },
+  {
+    "ingredient_id": "rice",
+    "name": "Rice",
+    "verified_observations": 25,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 4
+  },
+  {
+    "ingredient_id": "pasta_macaroni",
+    "name": "Macaroni",
+    "verified_observations": 11,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 4
+  },
+  {
+    "ingredient_id": "vermicelli",
+    "name": "Vermicelli",
+    "verified_observations": 6,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 4.5
+  },
+  {
+    "ingredient_id": "bread_baladi",
+    "name": "Baladi Bread",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 1.5
+  },
+  {
+    "ingredient_id": "freekeh",
+    "name": "Freekeh",
+    "verified_observations": 2,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 9
+  },
+  {
+    "ingredient_id": "orzo_pasta",
+    "name": "Orzo Pasta (Lisan Asfour)",
+    "verified_observations": 4,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 4.5
+  },
+  {
+    "ingredient_id": "bulgur",
+    "name": "Bulgur",
+    "verified_observations": 2,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 5.5
+  },
+  {
+    "ingredient_id": "brown_lentils",
+    "name": "Brown Lentils",
+    "verified_observations": 4,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 5.5
+  },
+  {
+    "ingredient_id": "fava_beans_dried",
+    "name": "Dried Fava Beans",
+    "verified_observations": 3,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 4.5
+  },
+  {
+    "ingredient_id": "chickpeas_canned",
+    "name": "Canned Chickpeas",
+    "verified_observations": 6,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 11
+  },
+  {
+    "ingredient_id": "white_beans_dried",
+    "name": "Dried White Beans",
+    "verified_observations": 7,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 6.5
+  },
+  {
+    "ingredient_id": "black_eyed_peas_dried",
+    "name": "Dried Black-Eyed Peas",
+    "verified_observations": 6,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 6
+  },
+  {
+    "ingredient_id": "wheat_berries",
+    "name": "Wheat Berries",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 3.5
+  },
+  {
+    "ingredient_id": "tomato_paste",
+    "name": "Tomato Paste",
+    "verified_observations": 12,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 4.5
+  },
+  {
+    "ingredient_id": "vegetable_oil",
+    "name": "Vegetable Oil",
+    "verified_observations": 26,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 7
+  },
+  {
+    "ingredient_id": "ghee_samna",
+    "name": "Ghee (Samna Baladi)",
+    "verified_observations": 9,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 28
+  },
+  {
+    "ingredient_id": "flour",
+    "name": "Flour",
+    "verified_observations": 9,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 3
+  },
+  {
+    "ingredient_id": "sugar",
+    "name": "Sugar",
+    "verified_observations": 7,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 3.2
+  },
+  {
+    "ingredient_id": "vinegar",
+    "name": "Vinegar",
+    "verified_observations": 4,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 2.8
+  },
+  {
+    "ingredient_id": "tahini",
+    "name": "Tahini",
+    "verified_observations": 10,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 17
+  },
+  {
+    "ingredient_id": "semolina",
+    "name": "Semolina",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 3.2
+  },
+  {
+    "ingredient_id": "desiccated_coconut",
+    "name": "Desiccated Coconut",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 18
+  },
+  {
+    "ingredient_id": "rose_water",
+    "name": "Rose Water",
+    "verified_observations": 3,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 14
+  },
+  {
+    "ingredient_id": "raisins",
+    "name": "Raisins",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 17
+  },
+  {
+    "ingredient_id": "nuts_mixed",
+    "name": "Mixed Nuts",
+    "verified_observations": 11,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 45
+  },
+  {
+    "ingredient_id": "kunafa_dough",
+    "name": "Kunafa Dough",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 7
+  },
+  {
+    "ingredient_id": "pine_nuts",
+    "name": "Pine Nuts",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 130
+  },
+  {
+    "ingredient_id": "sesame_seeds",
+    "name": "Sesame Seeds",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 14
+  },
+  {
+    "ingredient_id": "yeast",
+    "name": "Yeast",
+    "verified_observations": 10,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 18
+  },
+  {
+    "ingredient_id": "date_paste",
+    "name": "Date Paste",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 9
+  },
+  {
+    "ingredient_id": "cornstarch",
+    "name": "Cornstarch",
+    "verified_observations": 5,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 4.5
+  },
+  {
+    "ingredient_id": "honey",
+    "name": "Honey",
+    "verified_observations": 8,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 30
+  },
+  {
+    "ingredient_id": "olives",
+    "name": "Olives",
+    "verified_observations": 11,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 18
+  },
+  {
+    "ingredient_id": "salt",
+    "name": "Salt",
+    "verified_observations": 11,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 1.2
+  },
+  {
+    "ingredient_id": "black_pepper",
+    "name": "Black Pepper",
+    "verified_observations": 6,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 70
+  },
+  {
+    "ingredient_id": "cumin",
+    "name": "Cumin",
+    "verified_observations": 8,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 28
+  },
+  {
+    "ingredient_id": "coriander_ground",
+    "name": "Ground Coriander",
+    "verified_observations": 9,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 22
+  },
+  {
+    "ingredient_id": "cardamom",
+    "name": "Cardamom",
+    "verified_observations": 7,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 280
+  },
+  {
+    "ingredient_id": "bay_leaves",
+    "name": "Bay Leaves",
+    "verified_observations": 3,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 35
+  },
+  {
+    "ingredient_id": "cinnamon_stick",
+    "name": "Cinnamon Stick",
+    "verified_observations": 2,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 28
+  },
+  {
+    "ingredient_id": "chili_flakes",
+    "name": "Chili Flakes",
+    "verified_observations": 2,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 28
+  },
+  {
+    "ingredient_id": "spinach",
+    "name": "Spinach",
+    "verified_observations": 2,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 2.5
+  },
+  {
+    "ingredient_id": "green_peas",
+    "name": "Green Peas",
+    "verified_observations": 2,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 6
+  },
+  {
+    "ingredient_id": "taro",
+    "name": "Taro",
+    "verified_observations": 3,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 3.5
+  },
+  {
+    "ingredient_id": "swiss_chard",
+    "name": "Swiss Chard",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 2
+  },
+  {
+    "ingredient_id": "duck_whole",
+    "name": "Whole Duck",
+    "verified_observations": 2,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 22
+  },
+  {
+    "ingredient_id": "squid",
+    "name": "Squid",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 30
+  },
+  {
+    "ingredient_id": "chicken_breast",
+    "name": "Chicken Breast",
+    "verified_observations": 7,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 24
+  },
+  {
+    "ingredient_id": "yogurt",
+    "name": "Plain Yogurt",
+    "verified_observations": 11,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 5
+  },
+  {
+    "ingredient_id": "phyllo_dough",
+    "name": "Phyllo Dough",
+    "verified_observations": 5,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 12
+  },
+  {
+    "ingredient_id": "sahlab_powder",
+    "name": "Sahlab Powder",
+    "verified_observations": 5,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 40
+  },
+  {
+    "ingredient_id": "mint_dried",
+    "name": "Dried Mint",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 20
+  },
+  {
+    "ingredient_id": "cheese_roumy",
+    "name": "Roumy Cheese",
+    "verified_observations": 2,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 25
+  },
+  {
+    "ingredient_id": "baking_powder",
+    "name": "Baking Powder",
+    "verified_observations": 6,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 15
+  },
+  {
+    "ingredient_id": "pasta_spaghetti",
+    "name": "Spaghetti",
+    "verified_observations": 7,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 3.75
+  },
+  {
+    "ingredient_id": "tuna_canned",
+    "name": "Canned Tuna",
+    "verified_observations": 13,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 43
+  },
+  {
+    "ingredient_id": "mozzarella",
+    "name": "Mozzarella",
+    "verified_observations": 6,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 17
+  },
+  {
+    "ingredient_id": "olive_oil",
+    "name": "Olive Oil",
+    "verified_observations": 8,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 72
+  },
+  {
+    "ingredient_id": "apple",
+    "name": "Apple",
+    "verified_observations": 8,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 8
+  },
+  {
+    "ingredient_id": "banana",
+    "name": "Banana",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 9.5
+  },
+  {
+    "ingredient_id": "tortilla_wrap",
+    "name": "Tortilla Wrap",
+    "verified_observations": 8,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 12.5
+  },
+  {
+    "ingredient_id": "kidney_beans_canned",
+    "name": "Canned Kidney Beans",
+    "verified_observations": 5,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 17
+  },
+  {
+    "ingredient_id": "sweet_corn_canned",
+    "name": "Canned Sweet Corn",
+    "verified_observations": 6,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 17
+  },
+  {
+    "ingredient_id": "paprika",
+    "name": "Paprika",
+    "verified_observations": 8,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 26.5
+  },
+  {
+    "ingredient_id": "cinnamon_ground",
+    "name": "Ground Cinnamon",
+    "verified_observations": 2,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 33
+  },
+  {
+    "ingredient_id": "soy_sauce",
+    "name": "Soy Sauce",
+    "verified_observations": 12,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 38
+  },
+  {
+    "ingredient_id": "ginger_fresh",
+    "name": "Fresh Ginger",
+    "verified_observations": 3,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 17
+  },
+  {
+    "ingredient_id": "sesame_oil",
+    "name": "Sesame Oil",
+    "verified_observations": 2,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 65
+  },
+  {
+    "ingredient_id": "sumac",
+    "name": "Sumac",
+    "verified_observations": 3,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 38
+  },
+  {
+    "ingredient_id": "seven_spice",
+    "name": "Seven Spice",
+    "verified_observations": 5,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 35
+  },
+  {
+    "ingredient_id": "turmeric",
+    "name": "Turmeric",
+    "verified_observations": 3,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 77
+  },
+  {
+    "ingredient_id": "oregano_dried",
+    "name": "Dried Oregano",
+    "verified_observations": 2,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 245
+  },
+  {
+    "ingredient_id": "basil_dried",
+    "name": "Dried Basil",
+    "verified_observations": 4,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 130
+  },
+  {
+    "ingredient_id": "mint_fresh",
+    "name": "Fresh Mint",
+    "verified_observations": 1,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 14
+  },
+  {
+    "ingredient_id": "zaatar",
+    "name": "Zaatar Blend",
+    "verified_observations": 3,
+    "status": "observed_listings",
+    "estimated_price_egp_per_100g": 45
+  }
+]

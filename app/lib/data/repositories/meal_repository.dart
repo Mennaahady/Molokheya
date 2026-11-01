@@ -1,3 +1,4 @@
+import '../services/billing_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/enums.dart';
@@ -46,10 +47,11 @@ class MealRepository {
   }
 }
 
-final firestoreServiceProvider = Provider<FirestoreService>((ref) => FirestoreService());
+final firestoreServiceProvider = Provider<FirestoreService>(
+    (ref) => FirestoreService(billing: ref.watch(billingClientProvider)));
 
-final mealRepositoryProvider =
-    Provider<MealRepository>((ref) => MealRepository(ref.watch(firestoreServiceProvider)));
+final mealRepositoryProvider = Provider<MealRepository>(
+    (ref) => MealRepository(ref.watch(firestoreServiceProvider)));
 
 final mealsProvider = FutureProvider<List<Meal>>(
   (ref) => ref.watch(mealRepositoryProvider).fetchAll(),
@@ -104,5 +106,7 @@ final mealPoolProvider = Provider.family<List<Meal>, String?>((ref, kitchen) {
 
 /// Dishes from one kitchen, or the whole Egyptian catalogue for
 /// [Cuisine.egyptian]. A cuisine with no dishes yields an empty list.
-List<Meal> mealsForCuisine(List<Meal> all, Cuisine cuisine) =>
-    [for (final meal in all) if (meal.cuisine == cuisine) meal];
+List<Meal> mealsForCuisine(List<Meal> all, Cuisine cuisine) => [
+      for (final meal in all)
+        if (meal.cuisine == cuisine) meal
+    ];

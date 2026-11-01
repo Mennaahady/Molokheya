@@ -63,7 +63,7 @@ class MealPickerScreen extends ConsumerWidget {
       ),
       body: mealsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) => Center(child: Text(error.toString())),
+        error: (error, stackTrace) => Center(child: Text(l10n.dataLoadError)),
         data: (meals) => Column(
           children: [
             if (addedMealIds.isNotEmpty)

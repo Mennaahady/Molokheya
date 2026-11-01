@@ -3,6 +3,16 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // Published price observations only. Admin SDK owns writes.
+    match /price_catalogs/{catalogId} {
+      allow get: if catalogId == "current";
+      allow list, write: if false;
+    }
+    // Lease, history and diagnostics are server-only.
+    match /price_sync_private/{document} {
+      allow read, write: if false;
+    }
+
     // Catalog data: curated via the seed script / Firebase console only.
     // Public read, no client writes.
     match /meals/{mealId} {
@@ -58,11 +68,9 @@ service cloud.firestore {
     }
 
     // Managed via Firebase console (or a future admin tool) only — clients
-    // can never create a code or edit its terms, only atomically bump its
-    // redemption counter (see isValidPromoCodeRedemption).
+    // cannot read codes or alter counters. Authenticated billing owns redemption.
     match /promoCodes/{code} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && isValidPromoCodeRedemption();
+      allow read, write: if false;
     }
 
     // Per-device (anonymous auth) user data.
@@ -71,12 +79,14 @@ service cloud.firestore {
 
       match /weeklyPlan/{docId} {
         allow read: if isOwner(uid);
-        allow write: if isOwner(uid) && isValidWeeklyPlan();
+        allow create, update: if isOwner(uid) && isValidWeeklyPlan();
+        allow delete: if isOwner(uid);
       }
 
       match /shoppingList/{docId} {
         allow read: if isOwner(uid);
-        allow write: if isOwner(uid) && isValidShoppingList();
+        allow create, update: if isOwner(uid) && isValidShoppingList();
+        allow delete: if isOwner(uid);
       }
 
       // Same delete bug as progressEntries had, except this one was
@@ -113,7 +123,8 @@ service cloud.firestore {
       // A free feature — favoriting is not gated by subscription tier.
       match /favorites/{docId} {
         allow read: if isOwner(uid);
-        allow write: if isOwner(uid) && isValidFavorites();
+        allow create, update: if isOwner(uid) && isValidFavorites();
+        allow delete: if isOwner(uid);
       }
 
       // "I cooked this" log — a real multi-doc collection like
@@ -132,20 +143,27 @@ service cloud.firestore {
 
       match /subscription/{docId} {
         allow read: if isOwner(uid);
-        allow write: if isOwner(uid) && isValidEntitlement();
+        allow create, update: if false;
+        allow delete: if isOwner(uid);
+      }
+
+      // Server-issued access; client deletes permit account erasure only.
+      match /verifiedSubscription/{docId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if false;
       }
 
       match /redeemedPromoCodes/{code} {
         allow read: if isOwner(uid);
-        allow write: if isOwner(uid) && isValidRedeemedPromoCodeMarker();
+        allow create, update: if false;
+        allow delete: if isOwner(uid);
       }
 
-      // Create-only: once this doc exists, it can never be updated or
-      // deleted through the app, so claiming a free trial can only ever
-      // happen once per account via the normal client.
+      // Billing publishes this marker. A private server ledger enforces one trial
+      // per account even if the public marker is deleted.
       match /freeTrial/{docId} {
         allow read: if isOwner(uid);
-        allow create: if isOwner(uid) && isValidFreeTrialMarker();
+        allow create: if false;
         allow update: if false;
         // Same reason as consent. This marker exists to stop one account
         // taking the trial twice, and allowing the owner to delete it
@@ -164,7 +182,8 @@ service cloud.firestore {
       // Portion preferences: household size plus per-meal overrides.
       match /preferences/{docId} {
         allow read: if isOwner(uid);
-        allow write: if isOwner(uid) && isValidPortionPreferences();
+        allow create, update: if isOwner(uid) && isValidPortionPreferences();
+        allow delete: if isOwner(uid);
       }
 
       match /consent/{docId} {
@@ -226,12 +245,6 @@ service cloud.firestore {
     // Function calling the Play Developer API / App Store Server API,
     // which this project doesn't yet have). Documented as a known
     // limitation: see the subscription feature's implementation summary.
-    function isValidEntitlement() {
-      let data = request.resource.data;
-      return data.keys().hasAll(['tier', 'last_verified_at'])
-        && data.tier is string
-        && data.last_verified_at is string;
-    }
 
     function isValidNutritionProfile() {
       let data = request.resource.data;
@@ -256,22 +269,7 @@ service cloud.firestore {
     // PromoCodeRepository checks that client-side before ever attempting
     // the write; this rule's job is just the counter/cap/field-tamper
     // invariants a client could otherwise abuse.
-    function isValidPromoCodeRedemption() {
-      let before = resource.data;
-      let after = request.resource.data;
-      return before.active == true
-        && (before.max_redemptions == null || before.redeemed_count < before.max_redemptions)
-        && after.redeemed_count == before.redeemed_count + 1
-        && after.active == before.active
-        && after.max_redemptions == before.max_redemptions
-        && after.expires_at == before.expires_at
-        && after.grants_days == before.grants_days;
-    }
 
-    function isValidRedeemedPromoCodeMarker() {
-      let data = request.resource.data;
-      return data.keys().hasAll(['redeemed_at']) && data.redeemed_at is string;
-    }
 
     function isValidProgressEntry() {
       let data = request.resource.data;
@@ -295,10 +293,6 @@ service cloud.firestore {
         && (!('photo_path' in data) || data.photo_path == 'users/' + uid + '/cooked/' + docId + '.jpg');
     }
 
-    function isValidFreeTrialMarker() {
-      let data = request.resource.data;
-      return data.keys().hasAll(['claimed_at']) && data.claimed_at is string;
-    }
 
     function isValidWaitlistEntry() {
       let data = request.resource.data;

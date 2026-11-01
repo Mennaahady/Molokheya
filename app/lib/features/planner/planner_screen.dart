@@ -154,7 +154,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
       ),
       body: planAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) => Center(child: Text(error.toString())),
+        error: (error, stackTrace) => Center(child: Text(l10n.dataLoadError)),
         data: (plan) {
           final hasAnyMeal = plan.plannedMealIds.isNotEmpty;
           final hasSelectedMeal = _selectedDays.any((day) => (plan.days[day] ?? const []).isNotEmpty);

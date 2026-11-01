@@ -34,7 +34,7 @@ class AuthService {
         : null,
   );
 
-  Stream<User?> get authStateChanges => _auth.authStateChanges();
+  Stream<User?> get authStateChanges => _auth.userChanges();
 
   User? get currentUser => _auth.currentUser;
 
@@ -46,12 +46,45 @@ class AuthService {
     return user.uid;
   }
 
-  Future<void> signUpWithEmail({required String email, required String password}) {
-    return _auth.createUserWithEmailAndPassword(email: email, password: password);
+  Future<void> signUpWithEmail(
+      {required String email, required String password}) {
+    return _auth.createUserWithEmailAndPassword(
+        email: email, password: password);
   }
 
-  Future<void> signInWithEmail({required String email, required String password}) {
+  Future<void> signInWithEmail(
+      {required String email, required String password}) {
     return _auth.signInWithEmailAndPassword(email: email, password: password);
+  }
+
+  /// Firebase sends the recovery link; the app never receives a reset token.
+  /// Use the same completion message for unknown addresses to avoid exposing
+  /// whether someone has an account, including projects without enumeration protection.
+  Future<void> sendPasswordReset(
+      {required String email, required String languageCode}) async {
+    await _auth.setLanguageCode(languageCode == 'ar' ? 'ar' : 'en');
+    try {
+      await _auth.sendPasswordResetEmail(email: email.trim());
+    } on FirebaseAuthException catch (error) {
+      if (error.code != 'user-not-found') rethrow;
+    }
+  }
+
+  Future<void> sendEmailVerification({required String languageCode}) async {
+    final user = _auth.currentUser;
+    if (user == null) throw StateError('No signed-in account.');
+    await _auth.setLanguageCode(languageCode.startsWith('ar') ? 'ar' : 'en');
+    await user.sendEmailVerification();
+  }
+
+  Future<bool> reloadEmailVerification() async {
+    final user = _auth.currentUser;
+    if (user == null) return false;
+    await user.reload();
+    final current = _auth.currentUser;
+    if (current == null || current.uid != user.uid) return false;
+    await current.getIdToken(true);
+    return current.emailVerified;
   }
 
   /// Returns true when this created a brand-new account, which the caller

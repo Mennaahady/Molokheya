@@ -2,22 +2,16 @@ import 'legal_document_screen.dart';
 
 /// The contact address for legal and privacy requests.
 ///
-/// TEMPORARY. This is Menna's personal inbox, used because the previous
-/// value, support@molokheya-app.com, cannot receive mail: that domain is
-/// suspended on a registrant-contact hold, so it has no MX record. A legal
-/// document whose deletion route goes nowhere is not a usable one, and
-/// under GDPR and Egypt's PDPL that route has to work.
-///
-/// Replace with the app's own address as soon as one exists. It must NOT be
-/// a personal address on the Play listing, which Google displays publicly.
+/// Keep this address in sync with the public legal pages.
 const String legalContactEmail = 'support@molokheya-app.com';
 
 /// The Arabic here is Modern Standard, not the Egyptian dialect the rest of
 /// the app's copy uses. Dialect is right for a recipe step or a caption and
 /// wrong for a contract: these clauses have to read as binding, and a
 /// reader comparing them against the English needs the register to match.
-String legalLastUpdated(String languageCode) =>
-    languageCode == 'ar' ? 'آخر تحديث: 25 يوليو 2026' : 'Last updated: July 25, 2026';
+String legalLastUpdated(String languageCode) => languageCode == 'ar'
+    ? 'آخر تحديث: 1 نوفمبر 2026'
+    : 'Last updated: November 1, 2026';
 
 String termsOfServiceIntro(String languageCode) => languageCode == 'ar'
     ? 'تحكم شروط الاستخدام هذه ("الشروط") استخدامك لتطبيق ملوخية، وهو تطبيق مصري '
@@ -243,10 +237,15 @@ final List<LegalSection> privacyPolicySections = [
         'Progress data (Molokheya+): weight entries you log over time.\n\n'
         'Plan and shopping data: your weekly meal plan, shopping list, and '
         'favorited recipes.\n\n'
-        'Subscription status: whether your account is on the free plan or '
-        'Molokheya+, and its renewal date, supplied to us by Google Play or the '
-        'App Store. We never receive or store your payment card details; those stay '
-        'with Google or Apple entirely.\n\n'
+        'Subscription records: your plan, product, expiry, renewal and verification '
+        'status. To verify purchases and prevent duplicate claims, our server processes'
+        ' purchase tokens or receipts, transaction identifiers and an opaque account '
+        'identifier with Google Play or the App Store. Private verification records and'
+        ' one-time trial or promotional claim records are kept for subscription checks '
+        'and restore, and are removed as part of account deletion. We never receive or '
+        'store your payment card details.\n\n'
+        'A short-lived hashed deletion marker prevents in-flight requests from '
+        'recreating erased records; it is eligible for automatic deletion after one day.\n\n'
         'What we don\'t collect: we don\'t track your precise location, access your '
         'contacts or camera, or use any advertising or analytics SDK to track your '
         'behavior in the app or across other apps and websites.',
@@ -266,9 +265,14 @@ final List<LegalSection> privacyPolicySections = [
         'بيانات التقدم (ملوخية+): سجلات الوزن التي تدوّنها مع الوقت.\n\n'
         'بيانات الخطة والتسوق: خطة وجباتك الأسبوعية، وقائمة التسوق، والوصفات '
         'المفضلة لديك.\n\n'
-        'حالة الاشتراك: ما إذا كان حسابك على الخطة المجانية أم على ملوخية+، وتاريخ '
-        'التجديد، وتصلنا من جوجل بلاي أو متجر أبل. ولا نتلقى أو نخزّن بيانات بطاقة '
-        'الدفع الخاصة بك أبدًا؛ فهي تبقى لدى جوجل أو أبل بالكامل.\n\n'
+        'سجلات الاشتراك: خطتك، والمنتج، وتاريخ الانتهاء، وحالة التجديد والتحقق. للتحقق '
+        'من المشتريات ومنع المطالبات المكررة، يعالج خادمنا رموز الشراء أو الإيصالات، '
+        'ومعرّفات المعاملات، ومعرّفًا غير مباشر للحساب مع جوجل بلاي أو متجر أبل. تُحفظ '
+        'سجلات التحقق الخاصة وسجلات المطالبة بالتجربة أو العروض لمراجعة الاشتراك '
+        'واستعادته، وتُحذف ضمن حذف الحساب. ولا نتلقى أو نخزّن بيانات بطاقة الدفع الخاصة'
+        ' بك أبدًا.\n\n'
+        'تمنع علامة حذف مؤقتة مشتقة من معرّف الحساب باستخدام التجزئة الطلبات الجارية '
+        'من إعادة إنشاء السجلات المحذوفة، وتصبح مؤهلة للحذف التلقائي بعد يوم واحد.\n\n'
         'ما لا نجمعه: لا نتتبع موقعك الدقيق، ولا نصل إلى جهات اتصالك أو الكاميرا، '
         'ولا نستخدم أي أدوات إعلانية أو تحليلية لتتبع سلوكك داخل التطبيق أو عبر '
         'تطبيقات ومواقع أخرى.',
@@ -311,15 +315,15 @@ final List<LegalSection> privacyPolicySections = [
         'parties involved are the ones needed to run the app itself: Firebase/Google '
         'Cloud (our backend infrastructure and, if used, Google Sign-In), Sign in '
         'with Apple, and Google Play or the Apple App Store (who process your '
-        'Molokheya+ payment and tell us only your subscription status, never your '
-        'payment details). We may also disclose information if legally required to '
+        'Molokheya+ payments and verify purchase and subscription records, never card '
+        'details). We may also disclose information if legally required to '
         'do so.',
     '٤. مع من نشارك البيانات',
     'نحن لا نبيع بياناتك، ولا نشاركها مع المعلنين. والأطراف الوحيدة المعنية هي تلك '
         'اللازمة لتشغيل التطبيق نفسه: Firebase وسحابة جوجل (بنيتنا الخلفية، وتسجيل '
         'الدخول بجوجل إن استُخدم)، وتسجيل الدخول بأبل، وجوجل بلاي أو متجر تطبيقات '
-        'أبل (اللذان يعالجان دفعة ملوخية+ ولا يبلغاننا إلا بحالة اشتراكك، لا ببيانات '
-        'دفعك أبدًا). وقد نفصح عن معلومات أيضًا إذا ألزمنا القانون بذلك.',
+        'أبل (اللذان يعالجان دفعات ملوخية+ ويتحققان من سجلات الشراء والاشتراك، دون '
+        'مشاركة بيانات بطاقتك معنا). وقد نفصح عن معلومات أيضًا إذا ألزمنا القانون بذلك.',
   ),
   const LegalSection(
     '5. Your Rights',

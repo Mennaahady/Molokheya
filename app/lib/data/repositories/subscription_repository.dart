@@ -16,11 +16,12 @@ class SubscriptionRepository {
 
   SubscriptionRepository(this._firestore);
 
-  Stream<Entitlement?> watch(String uid) =>
-      _firestore.subscriptionDoc(uid).snapshots().map((snapshot) => snapshot.data());
+  Stream<Entitlement?> watch(String uid) => _firestore
+      .subscriptionDoc(uid)
+      .snapshots()
+      .map((snapshot) => snapshot.data());
 
-  Future<void> save(String uid, Entitlement entitlement) =>
-      _firestore.subscriptionDoc(uid).set(entitlement);
+  // Read-only client boundary. Access is published by the billing server.
 }
 
 final subscriptionRepositoryProvider = Provider<SubscriptionRepository>(

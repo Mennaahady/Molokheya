@@ -17,58 +17,80 @@ class OnboardingScreen extends ConsumerWidget {
       body: ShopBackdrop(
         children: [
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(24, 40, 24, 24),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const MolokheyaLogo(size: 120),
-                  const SizedBox(height: 20),
-                  const ShopSign(text: 'Molokheya'),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'ملوخية',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.greenText),
-                  ),
-                  const SizedBox(height: 10),
-                  const Text(
-                    'Real Egyptian meal planning',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppTheme.darkColor),
-                  ),
-                  const SizedBox(height: 14),
-                  Text(
-                    'Choose your language\nاختر لغتك',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 16, color: AppTheme.darkColor.withValues(alpha: 0.75)),
-                  ),
-                  const SizedBox(height: 32),
-                  // English is the default language, so it comes first and
-                  // takes the gold call to action; Arabic is the outlined
-                  // choice directly below.
-                  SizedBox(
-                    width: double.infinity,
-                    child: FilledButton(
-                      onPressed: () => ref.read(localeControllerProvider.notifier).setLocale(const Locale('en')),
-                      child: const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 12),
-                        child: Text('English', style: TextStyle(fontSize: 18)),
+            child: LayoutBuilder(
+              builder: (context, constraints) => SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(24, 40, 24, 24),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight > 64
+                          ? constraints.maxHeight - 64
+                          : 0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const MolokheyaLogo(size: 120),
+                      const SizedBox(height: 20),
+                      const ShopSign(text: 'Molokheya'),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'ملوخية',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            color: AppTheme.greenText),
                       ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton(
-                      onPressed: () => ref.read(localeControllerProvider.notifier).setLocale(const Locale('ar')),
-                      child: const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 12),
-                        child: Text('العربية', style: TextStyle(fontSize: 18)),
+                      const SizedBox(height: 10),
+                      const Text(
+                        'Real Egyptian meal planning',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                            color: AppTheme.darkColor),
                       ),
-                    ),
+                      const SizedBox(height: 14),
+                      Text(
+                        'Choose your language\nاختار لغتك',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            fontSize: 16,
+                            color: AppTheme.darkColor.withValues(alpha: 0.75)),
+                      ),
+                      const SizedBox(height: 32),
+                      // English is the default language, so it comes first and
+                      // takes the gold call to action; Arabic is the outlined
+                      // choice directly below.
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton(
+                          onPressed: () => ref
+                              .read(localeControllerProvider.notifier)
+                              .setLocale(const Locale('en')),
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 12),
+                            child:
+                                Text('English', style: TextStyle(fontSize: 18)),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton(
+                          onPressed: () => ref
+                              .read(localeControllerProvider.notifier)
+                              .setLocale(const Locale('ar')),
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 12),
+                            child:
+                                Text('العربية', style: TextStyle(fontSize: 18)),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
           ),

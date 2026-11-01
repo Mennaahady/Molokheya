@@ -145,9 +145,12 @@ void main() {
   test('no header action hardcodes a white icon: the header is cream now', () {
     // The favourite heart on a dish was white for the old green bar, which
     // left an empty white circle on the cream header.
-    final source = File('lib/features/meal_detail/meal_detail_screen.dart').readAsStringSync();
-    expect(source, isNot(contains('isFavorite ? AppTheme.flagRed : Colors.white')));
-    expect(source, contains('isFavorite ? AppTheme.flagRed : AppTheme.darkColor'));
+    final source = File('lib/features/meal_detail/meal_detail_screen.dart')
+        .readAsStringSync();
+    expect(source,
+        isNot(contains('isFavorite ? AppTheme.flagRed : Colors.white')));
+    expect(
+        source, contains('isFavorite ? AppTheme.flagRed : AppTheme.darkColor'));
   });
 
   group('the login form', () {
@@ -202,7 +205,12 @@ void main() {
         'sign-up asks for a new password and submits from the last field',
         (tester) async {
       final auth = await pumpGate(tester);
-      await tester.tap(find.byType(TextButton).first);
+      final l10n =
+          AppLocalizations.of(tester.element(find.byType(AuthGateScreen)))!;
+      final signUpLink =
+          find.widgetWithText(TextButton, l10n.authNoAccountPrompt);
+      await tester.ensureVisible(signUpLink);
+      await tester.tap(signUpLink);
       await tester.pumpAndSettle();
 
       final fields = find.byType(TextField);

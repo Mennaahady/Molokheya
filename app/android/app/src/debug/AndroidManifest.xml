@@ -4,4 +4,6 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Plain HTTP is allowed only for the isolated local QA backend. -->
+    <application android:usesCleartextTraffic="${qaLocalHttp}"/>
 </manifest>

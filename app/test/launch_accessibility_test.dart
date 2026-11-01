@@ -1,0 +1,152 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:molokheya/core/theme/app_theme.dart';
+import 'package:molokheya/data/models/enums.dart';
+import 'package:molokheya/data/models/ingredient.dart';
+import 'package:molokheya/data/models/meal.dart';
+import 'package:molokheya/data/repositories/brand_price_repository.dart';
+import 'package:molokheya/data/services/auth_service.dart';
+import 'package:molokheya/features/auth/auth_gate_screen.dart';
+import 'package:molokheya/l10n/app_localizations.dart';
+import 'package:molokheya/widgets/ingredient_brand_prices.dart';
+
+class _AuthFake extends Fake implements AuthService {}
+
+const _capture = ValueKey('launch-capture');
+
+void main() {
+  setUpAll(() async {
+    final loader = FontLoader('IBM Plex Sans Arabic');
+    for (final weight in ['Regular', 'Medium', 'SemiBold', 'Bold']) {
+      loader.addFont(
+          rootBundle.load('assets/fonts/IBMPlexSansArabic-$weight.ttf'));
+    }
+    await loader.load();
+    final icons = FontLoader('MaterialIcons')
+      ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
+    await icons.load();
+  });
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+  Widget shell(String language, double scale, Widget child) => RepaintBoundary(
+        key: _capture,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light(),
+          locale: Locale(language),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          builder: (context, widget) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(scale)),
+            child: widget!,
+          ),
+          home: child,
+        ),
+      );
+  void phone(WidgetTester tester, double width) {
+    tester.view.physicalSize = Size(width, 812);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+  }
+
+  for (final language in ['en', 'ar']) {
+    for (final scale in [1.0, 2.0]) {
+      testWidgets(
+          '$language sign-in at 320px and ${scale}x text is accessible and scrolls',
+          (tester) async {
+        phone(tester, 320);
+        final semantics = tester.ensureSemantics();
+        try {
+          await tester.pumpWidget(ProviderScope(
+              overrides: [authServiceProvider.overrideWithValue(_AuthFake())],
+              child: shell(language, scale, const AuthGateScreen())));
+          await tester.pumpAndSettle();
+          final l10n =
+              AppLocalizations.of(tester.element(find.byType(AuthGateScreen)))!;
+          await tester.ensureVisible(find.text(l10n.authForgotPassword));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(textContrastGuideline));
+        } finally {
+          await tester.pumpWidget(const SizedBox());
+          await tester.pump();
+          semantics.dispose();
+        }
+      });
+    }
+    for (final width in [320.0, 375.0, 768.0]) {
+      testWidgets(
+          '$language comparison at ${width}px has a reviewed visual contract',
+          (tester) async {
+        phone(tester, width);
+        final semantics = tester.ensureSemantics();
+        try {
+          final json = jsonDecode(
+                  File('assets/data/brand_prices.json').readAsStringSync())
+              as Map<String, dynamic>;
+          for (final row in json['products'] as List) {
+            row['checked_at_utc'] = '2000-01-01T00:00:00Z';
+          }
+          final catalog = BrandPriceCatalog.fromJson(json);
+          const cumin = Ingredient(
+              id: 'cumin',
+              nameAr: 'كمون',
+              nameEn: 'Cumin',
+              category: IngredientCategory.spice,
+              defaultUnit: 'g',
+              unitType: UnitType.weight,
+              commonStoreTypeIds: []);
+          const meal = Meal(
+              id: 'qa-visual',
+              nameAr: 'وجبة',
+              nameEn: 'Meal',
+              category: MealCategory.mainDish,
+              prepTimeMin: 1,
+              cookTimeMin: 1,
+              servingsDefault: 1,
+              steps: [],
+              ingredients: [
+                MealIngredientRef(ingredientId: 'cumin', quantity: 5, unit: 'g')
+              ]);
+          await tester.pumpWidget(ProviderScope(
+              overrides: [
+                brandPriceCatalogProvider.overrideWith((ref) async => catalog)
+              ],
+              child: shell(
+                  language,
+                  1,
+                  const Scaffold(
+                      body: SingleChildScrollView(
+                          child: IngredientBrandPrices(
+                              meal: meal,
+                              ingredientsById: {'cumin': cumin}))))));
+          await tester.pumpAndSettle();
+          await tester.tap(find.byType(ExpansionTile));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text(language == 'ar' ? 'كمون' : 'Cumin'));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(textContrastGuideline));
+          await expectLater(
+              find.byKey(_capture),
+              matchesGoldenFile(
+                  'goldens/prices_${language}_${width.toInt()}.png'));
+        } finally {
+          await tester.pumpWidget(const SizedBox());
+          await tester.pump();
+          semantics.dispose();
+        }
+      });
+    }
+  }
+}

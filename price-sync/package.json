@@ -1,0 +1,22 @@
+{
+  "name": "molokheya-price-sync",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "refresh": "node src/cli.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "firebase-admin": "14.5.0",
+    "playwright": "1.64.1"
+  },
+  "overrides": {
+    "rimraf": {
+      "glob": "14.0.3"
+    }
+  }
+}

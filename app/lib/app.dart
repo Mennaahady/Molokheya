@@ -195,7 +195,7 @@ class _SplashScreen extends StatelessWidget {
               else
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Text(error!, style: const TextStyle(color: AppTheme.darkColor), textAlign: TextAlign.center),
+                  child: Text(AppLocalizations.of(context)!.dataLoadError, style: const TextStyle(color: AppTheme.darkColor), textAlign: TextAlign.center),
                 ),
             ],
           ),

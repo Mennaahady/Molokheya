@@ -217,7 +217,7 @@ void main() {
     await tester.tap(_button('اسأل ملوخية'));
     await tester.pumpAndSettle();
 
-    expect(find.text('أهلاً! اسألني على أي حاجة في التطبيق وأنا أساعدك.'), findsOneWidget);
+    expect(find.text('أهلاً! محتاج تلاقي حاجة في ملوخية أو تعرف تستخدمها إزاي؟ اسألني وأنا أساعدك.'), findsOneWidget);
     final direction = Directionality.of(tester.element(find.byType(TextField)));
     expect(direction, TextDirection.rtl);
   });

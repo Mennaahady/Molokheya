@@ -8,12 +8,10 @@
   "tabNutrition": "Profile",
   "nutritionHubTitle": "My Nutrition",
   "tabMolokheyaPlus": "Molokheya+",
-
   "favoriteCta": "Favorite",
   "unfavoriteCta": "Remove from favorites",
   "favoritesTitle": "My Favorites",
   "emptyFavoritesMessage": "No favorites yet. Tap the heart on any meal to save it here.",
-
   "onboardingHeadline": "Molokheya",
   "onboardingSubtitle": "Plan your week with classic Egyptian meals.",
   "featuredMealsTitle": "Can't decide?",
@@ -22,7 +20,6 @@
   "searchMealsHint": "Search anything…",
   "noMealSearchResults": "No meals match your search.",
   "noAnythingSearchResults": "Nothing matches your search. Try a dish, an ingredient or a kitchen.",
-
   "heroSubtitle": "Plan it. Cook it. Find what you're missing.",
   "heroPhrase1": "What are we cooking today?",
   "heroPhrase2": "Hungry? We have a plan.",
@@ -34,59 +31,78 @@
   "heroPhrase8": "Less thinking. More eating.",
   "heroPhrase9": "Your next favorite meal is right here.",
   "heroPhrase10": "Open the fridge. We'll handle the rest.",
-
   "forYouTodayTitle": "For You Today",
-
   "suggestionMissingIngredientsTitle": "You planned {meal} for {day}.",
   "@suggestionMissingIngredientsTitle": {
-    "placeholders": { "meal": { "type": "String" }, "day": { "type": "String" } }
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "suggestionMissingIngredientsSubtitleOne": "You're missing {first}.",
   "@suggestionMissingIngredientsSubtitleOne": {
-    "placeholders": { "first": { "type": "String" } }
+    "placeholders": {
+      "first": {
+        "type": "String"
+      }
+    }
   },
   "suggestionMissingIngredientsSubtitleTwo": "You're missing {first} and {second}.",
   "@suggestionMissingIngredientsSubtitleTwo": {
-    "placeholders": { "first": { "type": "String" }, "second": { "type": "String" } }
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
   },
   "suggestionMissingIngredientsSubtitleMany": "You're missing {count} ingredients.",
   "@suggestionMissingIngredientsSubtitleMany": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "suggestionFindIngredientsCta": "Find ingredients",
-
   "suggestionNearRecipeTitle": "You're only {count} ingredients away from {meal}.",
   "@suggestionNearRecipeTitle": {
-    "placeholders": { "count": { "type": "int" }, "meal": { "type": "String" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "meal": {
+        "type": "String"
+      }
+    }
   },
   "suggestionNearRecipeSubtitle": "Find what you're missing and start cooking.",
-
-"suggestionFridayTitle":"Friday calls for something special",
+  "suggestionFridayTitle": "Friday calls for something special",
   "suggestionFridaySubtitle": "A meal made for the whole family.",
   "suggestionFridayCta": "See Friday favorites",
-
   "suggestionEveningTitle": "It's getting late. Dinner in 20 minutes?",
   "suggestionEveningSubtitle": "Let's find you something quick.",
   "suggestionEveningCta": "Show me",
-
   "suggestionPantryTitle": "Got eggs, basterma and bread? Dinner solved.",
   "suggestionPantrySubtitle": "Turn what you have into a meal.",
   "suggestionPantryCta": "Start cooking",
-
   "suggestionWeatherTitle": "It's hot today. Let's keep cooking light.",
   "suggestionWeatherSubtitle": "Try something fresh and quick.",
   "suggestionWeatherCta": "See light meals",
-
   "suggestionDiscoveryTitle": "Not sure what to cook today?",
   "suggestionDiscoverySubtitle": "Here's something delicious to try.",
   "suggestionDiscoveryCta": "Explore",
-
   "yourWeekTitle": "Your Week",
-"yourWeekEmptyTitle":"Your week is looking a little hungry",
+  "yourWeekEmptyTitle": "Your week is looking a little hungry",
   "yourWeekEmptySubtitle": "Plan your meals and let Molokheya do the thinking.",
   "yourWeekPlanCta": "Plan my week",
   "yourWeekViewPlannerCta": "View Planner",
-
   "whatCanICookTitle": "What can I cook?",
   "whatCanICookSubtitle": "Tell us what you have. We'll find the meal.",
   "whatCanICookCta": "Choose ingredients",
@@ -103,39 +119,61 @@
   "rouletteAnyPrice": "Any price",
   "rouletteUnderPrice": "Under {amount} a serving",
   "@rouletteUnderPrice": {
-    "placeholders": { "amount": { "type": "String" } }
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "rouletteBudgetTooltip": "Cap the price per serving",
   "rouletteReasonNeverCooked": "You haven't made this one yet",
   "rouletteReasonNotCookedInAWhile": "You haven't made this in {weeks} weeks",
   "@rouletteReasonNotCookedInAWhile": {
-    "placeholders": { "weeks": { "type": "int" } }
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
   },
   "rouletteReasonRatedHighly": "You rated this {stars} stars",
   "@rouletteReasonRatedHighly": {
-    "placeholders": { "stars": { "type": "int" } }
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
   },
   "rouletteReasonFavorite": "One of your favorites",
   "rouletteReasonCheap": "{cost} a serving",
   "@rouletteReasonCheap": {
-    "placeholders": { "cost": { "type": "String" } }
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
   },
   "rouletteNoMatchForBudget": "Nothing here under {amount}. Try a higher cap.",
   "@rouletteNoMatchForBudget": {
-    "placeholders": { "amount": { "type": "String" } }
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "whatCanICookReadyBadge": "Ready to cook",
   "whatCanICookMissingBadge": "{count} missing",
   "@whatCanICookMissingBadge": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "chooseLanguage": "Choose your language",
   "languageArabic": "العربية",
   "languageEnglish": "English",
   "continueButton": "Continue",
-
   "searchTooltip": "Search ingredients",
-
   "authSignInTitle": "Sign In",
   "authSignUpTitle": "Create Account",
   "authEmailLabel": "Email",
@@ -174,46 +212,60 @@
   "authMarketingOptIn": "Send me occasional emails about new recipes and features. Optional, and you can stop any time.",
   "authGenericError": "Something went wrong: {message}",
   "@authGenericError": {
-    "placeholders": { "message": { "type": "String" } }
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
   },
-
   "settingsSignOut": "Sign out",
   "settingsSignedInAs": "Signed in as {email}",
   "@settingsSignedInAs": {
-    "placeholders": { "email": { "type": "String" } }
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
   },
-
   "emptyMealsMessage": "No meals yet. Once the catalog is seeded, they'll show up here.",
   "seeMore": "See more",
   "seeLess": "See less",
-
   "categoryBreakfast": "Breakfast",
   "categoryMainDish": "Main Dish",
   "categorySide": "Side",
   "categorySoupStew": "Soup & Stew",
   "categoryDessert": "Dessert",
-
   "prepTimeMinutes": "{minutes} min prep",
   "@prepTimeMinutes": {
-    "placeholders": { "minutes": { "type": "int" } }
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
   "cookTimeMinutes": "{minutes} min cook",
   "@cookTimeMinutes": {
-    "placeholders": { "minutes": { "type": "int" } }
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
   "servingsLabel": "Servings",
   "ingredientsHeading": "Ingredients",
   "stepsHeading": "Steps",
   "viewFullRecipeCta": "View full recipe",
   "addToPlanButton": "Add to weekly plan",
-
   "chooseDayTitle": "Add to which day?",
   "clearDay": "Clear this day",
   "mealAddedToDay": "Added to {day}",
   "@mealAddedToDay": {
-    "placeholders": { "day": { "type": "String" } }
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
-
   "planTitle": "This Week",
   "tapToChoose": "Tap to choose a meal",
   "addMealToDay": "Add a meal",
@@ -229,7 +281,6 @@
   "rerollMealTooltip": "Pick something different",
   "changeMealCta": "Change",
   "noAlternativeMealMessage": "No other meal fits your profile here right now.",
-
   "shoppingListTitle": "Shopping List",
   "addItemButton": "Add item",
   "addItemDialogTitle": "Add an item",
@@ -243,21 +294,18 @@
     "description": "Under the shopping list total. The planner week total counts whole dishes; this counts the ingredients being bought, so the two differ by design and this says which is which."
   },
   "shoppingListCostIncomplete": "Some items don't have a price yet, so this total is a partial estimate.",
-
   "searchIngredientTitle": "Find an ingredient",
   "searchIngredientHint": "Search for an ingredient…",
   "usuallyAvailableAt": "Usually available at",
   "noIngredientResults": "No ingredients found.",
   "searchStartPrompt": "Start typing to find an ingredient and where to buy it.",
   "openInMaps": "Open in Maps",
-
   "settingsTitle": "Settings",
   "languageSectionTitle": "Language",
   "aboutSectionTitle": "About",
   "aboutBody": "Molokheya helps you plan a week of classic Egyptian meals and turns your plan into a shopping list automatically, so you're never standing in the kitchen wondering what's for dinner or what you're missing.",
   "aboutBodyPremium": "With Molokheya+, it goes further: tell us your goals and we build a personalized weekly nutrition plan with exact calories, macros, and portions for every meal, and keep it up to date as your needs change.",
   "aboutBodyPrivacy": "Every recipe is real home-style Egyptian cooking, never AI-generated. Your profile and progress data stay private to your account.",
-
   "daySat": "Saturday",
   "daySun": "Sunday",
   "dayMon": "Monday",
@@ -265,19 +313,16 @@
   "dayWed": "Wednesday",
   "dayThu": "Thursday",
   "dayFri": "Friday",
-
   "cancel": "Cancel",
   "save": "Save",
   "delete": "Delete",
   "doneButton": "Done",
-
   "storeCategorySupermarket": "Supermarket",
   "storeCategorySouk": "Local Souk / Greengrocer",
   "storeCategoryButcher": "Butcher",
   "storeCategorySpiceShop": "Spice Shop",
   "storeCategoryBakery": "Bakery",
   "storeCategoryFishmonger": "Fishmonger",
-
   "sectionProduce": "Produce",
   "sectionMeatPoultry": "Meat & Poultry",
   "sectionFish": "Fish",
@@ -287,38 +332,60 @@
   "sectionLegume": "Legumes & Dried Beans",
   "sectionBreadGrain": "Bread & Grains",
   "sectionOther": "Other",
-
   "addSheetHiddenNote": "Meals that clash with your profile are hidden.",
   "addSheetFitsDay": "fits today's target",
   "addSheetOverDay": "over today's target",
   "addSheetRemainingCalories": "{amount} left for today",
   "@addSheetRemainingCalories": {
-    "placeholders": { "amount": { "type": "String" } }
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "addSheetOverCalories": "{amount} over today's target",
   "@addSheetOverCalories": {
     "description": "Replaces addSheetRemainingCalories once the day is already past its calorie target, so the number never shows with a minus sign.",
-    "placeholders": { "amount": { "type": "String" } }
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
-
   "shoppingListViewByMeal": "By meal",
   "shoppingListViewCombined": "Combined",
   "shoppingListUsedInMeals": "{count, plural, one{for 1 meal} other{for {count} meals}}",
   "@shoppingListUsedInMeals": {
     "description": "Trailing note on a combined shopping line: how many planned meals it is summed across.",
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
-
   "progressSaveFailed": "Couldn't save this entry. Please try again.",
   "progressWaistRangeError": "Enter a waist between {min} and {max} cm",
   "@progressWaistRangeError": {
-    "placeholders": { "min": { "type": "int" }, "max": { "type": "int" } }
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "progressBodyFatRangeError": "Enter body fat between {min}% and {max}%",
   "@progressBodyFatRangeError": {
-    "placeholders": { "min": { "type": "int" }, "max": { "type": "int" } }
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
   },
-
   "nutritionProfileTitle": "My Nutrition Profile",
   "nutritionCreateCta": "Create My Nutrition Profile",
   "nutritionEditCta": "Edit Profile",
@@ -327,7 +394,6 @@
   "nutritionDeleteCta": "Delete Nutrition Profile",
   "nutritionDeleteConfirmMessage": "This will delete your nutrition profile. Your saved recipes and weekly plan will not be affected.",
   "nutritionSaveCta": "Save Profile",
-
   "nutritionSectionBasicInfo": "Basic Information",
   "nutritionAge": "Age",
   "nutritionHeightCm": "Height (cm)",
@@ -336,21 +402,41 @@
   "nutritionFieldRequired": "Required",
   "nutritionAgeRangeError": "Enter an age between {min} and {max}",
   "@nutritionAgeRangeError": {
-    "placeholders": { "min": { "type": "int" }, "max": { "type": "int" } }
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "nutritionHeightRangeError": "Enter a height between {min} and {max} cm",
   "@nutritionHeightRangeError": {
-    "placeholders": { "min": { "type": "int" }, "max": { "type": "int" } }
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "nutritionWeightRangeError": "Enter a weight between {min} and {max} kg",
   "@nutritionWeightRangeError": {
-    "placeholders": { "min": { "type": "int" }, "max": { "type": "int" } }
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "nutritionSex": "Biological sex",
   "nutritionSexNote": "Used only for calorie calculations",
   "nutritionSexMale": "Male",
   "nutritionSexFemale": "Female",
-
   "nutritionActivityLevelTitle": "Activity Level",
   "activitySedentary": "Sedentary",
   "activitySedentaryDesc": "Little or no exercise, a desk job",
@@ -362,13 +448,11 @@
   "activityVeryActiveDesc": "Hard exercise 6-7 days a week",
   "activityExtremelyActive": "Extremely active",
   "activityExtremelyActiveDesc": "Very hard training or a physical job, sometimes twice a day",
-
   "nutritionGoalTitle": "Your Goal",
   "goalMaintain": "Maintain weight",
   "goalLoseGradually": "Lose weight gradually",
   "goalGainGradually": "Gain weight gradually",
   "goalCustom": "Use custom nutrition targets",
-
   "nutritionCalculatedTargetTitle": "Estimated Daily Target",
   "nutritionCalculationExplanationTitle": "Calorie breakdown",
   "nutritionSeeCalculationSubtitle": "See the numbers behind your estimate",
@@ -379,7 +463,6 @@
   "nutritionFinalEstimate": "Estimated daily calorie target",
   "nutritionBelowSafetyFloorWarning": "This calculated value is quite low, so we've suggested a safer minimum instead. Consider using a manual target or speaking with a qualified dietitian or doctor.",
   "nutritionEstimateNotPrescription": "These are estimates for general informational purposes, not a medical prescription.",
-
   "nutritionManualModeToggle": "Set my own targets manually",
   "nutritionDailyCalories": "Daily calories (kcal)",
   "nutritionDailyProtein": "Daily protein (g)",
@@ -389,7 +472,6 @@
   "nutritionSodiumLimit": "Sodium limit (mg, optional)",
   "nutritionSugarLimit": "Sugar limit (g, optional)",
   "nutritionSatFatLimit": "Saturated fat limit (g, optional)",
-
   "nutritionAllergiesTitle": "Allergies & Intolerances",
   "nutritionAllergiesSubtitle": "Tap anything you need to avoid. Skip this if none apply.",
   "nutritionPreferencesTitle": "Dietary Preferences",
@@ -399,9 +481,12 @@
   "nutritionNoneSelected": "None selected",
   "nutritionSelectedCount": "{count} selected",
   "@nutritionSelectedCount": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
-
   "allergyLactoseIntolerance": "Lactose intolerance",
   "allergyMilkAllergy": "Milk allergy",
   "allergyEggAllergy": "Egg allergy",
@@ -413,7 +498,6 @@
   "allergySoyAllergy": "Soy allergy",
   "allergyFishAllergy": "Fish allergy",
   "allergyShellfishAllergy": "Shellfish allergy",
-
   "prefVegetarian": "Vegetarian",
   "prefVegan": "Vegan",
   "prefPescatarian": "Pescatarian",
@@ -427,27 +511,22 @@
   "prefHighProtein": "High protein",
   "prefHighFiber": "High fiber",
   "prefLowerCarb": "Lower carbohydrate",
-
   "religHalalOnly": "Halal ingredients only",
   "religNoPork": "No pork-derived ingredients",
   "religSyamiFasting": "Syami (Coptic Christian fasting)",
-
   "nutritionExcludedIngredientsTitle": "Excluded Ingredients",
   "nutritionExcludedIngredientsSubtitle": "We'll never include these in your plan.",
   "nutritionDislikedIngredientsTitle": "Ingredients You Dislike",
   "nutritionDislikedIngredientsSubtitle": "Also kept out of your plan, as a separate list for things you'd simply rather not eat.",
   "nutritionAddIngredient": "Add ingredient",
-
   "nutritionDisclaimerTitle": "Please note",
   "nutritionDisclaimerBody": "Nutrition values and daily targets are estimates for general informational purposes. They are not medical advice. People with medical conditions, allergies, pregnancy, eating disorders, or specialized nutritional needs should consult a qualified healthcare professional.",
   "nutritionUnder18Label": "I am under 18",
   "nutritionPregnantLabel": "I am pregnant or breastfeeding",
   "nutritionMedicalDietLabel": "I follow a medically prescribed diet",
   "nutritionSafetyRedirectMessage": "Based on what you've told us, we recommend manual targets and a conversation with a qualified professional instead of an automatic calculation.",
-
   "nutritionNoProfileTitle": "Let's build your plan",
   "nutritionNoProfileBody": "Tell us your goals, activity level, and any dietary needs, and we'll turn it into a personalized weekly meal plan with exact calories, macros, and portions, ready in a couple of minutes.",
-
   "nutritionSectionTitle": "Nutrition",
   "nutritionServingSize": "Serving size",
   "nutritionServings": "Servings",
@@ -462,7 +541,6 @@
   "nutritionDataIncomplete": "Nutrition information is awaiting review.",
   "nutritionPerServing": "Per serving",
   "nutritionForYourServing": "For your serving",
-
   "costLabel": "Cost",
   "costSectionTitle": "Estimated Cost",
   "costForYourServing": "For your serving",
@@ -471,25 +549,42 @@
   "costPerServingShortCaption": "per serving",
   "costAmountEgp": "{amount} EGP",
   "@costAmountEgp": {
-    "placeholders": { "amount": { "type": "String" } }
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
-
   "weekCostTitle": "This week's plan",
   "weekCostCaption": "estimated, whole dishes",
   "weekCostPartialNote": "{priced} of {planned} planned meals have a price so far, so this is a partial estimate.",
   "@weekCostPartialNote": {
-    "placeholders": { "priced": { "type": "int" }, "planned": { "type": "int" } }
+    "placeholders": {
+      "priced": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
   },
   "weekCostNonePriced": "None of this week's meals have a cost estimate yet.",
   "homeWeekCostLine": "This week's dishes: about {amount}",
   "@homeWeekCostLine": {
-    "placeholders": { "amount": { "type": "String" } }
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "homeWeekCostPartial": "This week's dishes: about {amount} so far",
   "@homeWeekCostPartial": {
-    "placeholders": { "amount": { "type": "String" } }
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
-
   "budgetMealFinderTitle": "Meals within your budget",
   "budgetMealFinderSubtitle": "Tell us what you have to spend, and we'll find meals that fit.",
   "budgetMealFinderCta": "Find meals",
@@ -499,7 +594,6 @@
   "budgetMealFinderEmptyResults": "No meals fit that budget yet. Try a higher amount.",
   "budgetMealFinderNoInput": "Enter an amount to see meals you can afford.",
   "budgetMealFinderCostNote": "Every recipe shows its estimated cost per serving, free to start.",
-
   "nutritionBudgetSectionTitle": "Budget (optional)",
   "nutritionBudgetSubtitle": "Set a spending limit and we'll keep your plan within it.",
   "nutritionBudgetAmountLabel": "Amount (EGP)",
@@ -508,10 +602,8 @@
   "nutritionBudgetPeriodDay": "Day",
   "nutritionBudgetPeriodWeek": "Week",
   "nutritionBudgetPeriodMonth": "Month",
-
   "allergenBannerTitle": "Allergen information",
   "allergenBannerCrossContamination": "This kitchen may prepare other dishes containing allergens not listed here.",
-
   "whyThisFitsYouTitle": "Why this meal fits you",
   "doesNotFitProfileTitle": "Doesn't fit your profile",
   "reasonFitsCalorieTarget": "Fits your calorie target",
@@ -524,36 +616,48 @@
   "reasonNutritionDataIncomplete": "Nutrition information is awaiting review",
   "violatesStrictAllergyReason": "Contains {allergy}",
   "@violatesStrictAllergyReason": {
-    "placeholders": { "allergy": { "type": "String" } }
+    "placeholders": {
+      "allergy": {
+        "type": "String"
+      }
+    }
   },
   "violatesStrictPreferenceReason": "Conflicts with your {preference} preference",
   "@violatesStrictPreferenceReason": {
-    "placeholders": { "preference": { "type": "String" } }
+    "placeholders": {
+      "preference": {
+        "type": "String"
+      }
+    }
   },
   "violatesExcludedIngredientReason": "Contains {ingredient}, which you've excluded",
   "@violatesExcludedIngredientReason": {
-    "placeholders": { "ingredient": { "type": "String" } }
+    "placeholders": {
+      "ingredient": {
+        "type": "String"
+      }
+    }
   },
   "violatesDislikedIngredientReason": "Contains {ingredient}, which you dislike",
   "@violatesDislikedIngredientReason": {
-    "placeholders": { "ingredient": { "type": "String" } }
+    "placeholders": {
+      "ingredient": {
+        "type": "String"
+      }
+    }
   },
-
   "plannerNutritionSummaryTitle": "Planned Nutrition",
   "plannerTargetBelow": "Below target",
   "plannerTargetNear": "Near target",
   "plannerTargetAbove": "Above target",
-
   "substituteIngredientCta": "Substitute this ingredient",
   "substituteIngredientTitle": "Substitute ingredient",
   "substituteUseOriginal": "Use original ingredient",
   "substituteMayChangeTasteNote": "May change the taste or texture",
   "substitutedBadge": "Substituted",
-
   "premiumLockedTitle": "Unlock with Molokheya+",
   "premiumLockedGenericDescription": "This feature is part of Molokheya+.",
   "premiumUnlockCta": "Upgrade to Molokheya+",
-
   "subscriptionScreenTitle": "Molokheya+",
   "subscriptionHeroTitle": "Molokheya",
   "subscriptionHeroTagline": "Your Egyptian diet, personalized: calories, macros, and meals picked to fit you.",
@@ -564,12 +668,15 @@
   "benefitDashboardTracking": "Weekly nutrition dashboard & macro tracking",
   "benefitFiltersSubstitutions": "Advanced nutrition filters & ingredient substitutions",
   "benefitFutureFeatures": "Future premium features",
-
   "planMonthlyLabel": "Monthly",
   "planYearlyLabel": "Yearly",
   "planYearlySavings": "Save {percent}%",
   "@planYearlySavings": {
-    "placeholders": { "percent": { "type": "int" } }
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
   },
   "subscribeCta": "Subscribe",
   "restorePurchasesCta": "Restore Purchases",
@@ -577,10 +684,8 @@
   "restorePurchasesNone": "No previous purchase was found for this account.",
   "purchaseErrorGeneric": "Something went wrong completing the purchase. Please try again.",
   "purchaseInProgress": "Processing...",
-
   "termsOfServiceLabel": "Terms of Service",
   "privacyPolicyLabel": "Privacy Policy",
-
   "faqTitle": "Frequently Asked Questions",
   "faqQ1": "Can I cancel anytime?",
   "faqA1": "Yes, cancel anytime from your device's subscription settings. You'll keep Molokheya+ until the current billing period ends.",
@@ -590,7 +695,6 @@
   "faqA3": "No. Molokheya+ gives general nutrition estimates for everyday planning, not medical advice. See the disclaimer on your nutrition profile.",
   "faqQ4": "Which payment methods are supported?",
   "faqA4": "Whatever payment method is already on file with your Google Play or App Store account.",
-
   "comparisonTitle": "Compare Plans",
   "comparisonSubtitle": "Tap to see everything included in each plan",
   "comparisonFreeTitle": "Molokheya",
@@ -613,25 +717,31 @@
   "compareSubstitutions": "Ingredient substitutions",
   "compareAdvancedFilters": "Advanced nutrition filters",
   "compareFutureFeatures": "Future premium features",
-
   "currentPlanFreeTitle": "Molokheya",
   "currentPlanFreeSubtitle": "Free Plan",
   "currentPlanPremiumTitle": "Molokheya",
   "upgradeCta": "Upgrade",
   "activeSubscriptionLabel": "Active Subscription",
-  "renewalDateLabel": "Renews {date}",
+  "renewalDateLabel": "Plus access until {date}",
   "@renewalDateLabel": {
-    "placeholders": { "date": { "type": "String" } }
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "manageSubscriptionCta": "Manage Subscription",
   "subscriptionSectionTitle": "Subscription",
-
   "promoCodeSectionTitle": "Have a promo code?",
   "promoCodeHint": "Enter code",
   "promoCodeRedeemCta": "Redeem",
   "promoCodeSuccess": "Success! Molokheya+ is now active for {days} more days.",
   "@promoCodeSuccess": {
-    "placeholders": { "days": { "type": "int" } }
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
   },
   "promoCodeNotFound": "That code isn't valid.",
   "promoCodeInactive": "That code is no longer active.",
@@ -639,8 +749,6 @@
   "promoCodeLimitReached": "That code has reached its redemption limit.",
   "promoCodeAlreadyRedeemed": "You've already redeemed this code.",
   "promoCodeGenericError": "Something went wrong redeeming that code. Please try again.",
-
-
   "creatingPersonalizedPlanMessage": "Creating your plan…",
   "creatingPersonalizedPlanSubtitle": "We're preparing meals that fit your goals and lifestyle.",
   "updatingPlanMessage": "Updating your plan…",
@@ -648,13 +756,11 @@
   "planReadyTitle": "Your plan is ready",
   "planGenerationErrorMessage": "We couldn't create your plan right now. Your profile was saved, please try again.",
   "retryCta": "Retry",
-
   "todaysMealsTitle": "Today's meals",
   "weeklyPlanTitle": "Weekly plan",
   "editProfileCta": "Edit profile",
   "portionLabel": "Portion",
   "noMealsPlannedTodayMessage": "No meals planned for today yet.",
-
   "progressTitle": "Progress",
   "addProgressCta": "Add progress",
   "progressDateLabel": "Date",
@@ -669,68 +775,89 @@
   "startingWeightLabel": "Starting weight",
   "currentWeightSummaryLabel": "Current weight",
   "goalWeightLabel": "Goal weight",
-
   "timeToGoalWeeks": "{count, plural, one{About 1 week to your goal weight} other{About {count} weeks to your goal weight}}",
   "@timeToGoalWeeks": {
     "description": "Rough pace estimate under the progress stats. Never a promise — see estimateDaysToGoalWeight.",
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
-
   "timeToGoalMonths": "{count, plural, one{About 1 month to your goal weight} other{About {count} months to your goal weight}}",
   "@timeToGoalMonths": {
     "description": "Same estimate as timeToGoalWeeks, used once the distance stops reading sensibly in weeks.",
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
-
   "goalWeightReachedNote": "Goal weight reached: no calorie deficit is being applied.",
   "@goalWeightReachedNote": {
     "description": "Shown instead of the pace estimate once the target is met."
   },
   "weightChangeLabel": "Weight change",
   "recentEntriesTitle": "Recent entries",
-
   "weightAmountKg": "{weight} kg",
   "@weightAmountKg": {
-    "placeholders": { "weight": { "type": "String" } }
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
   },
-
   "kcalAmount": "{amount} kcal",
   "@kcalAmount": {
-    "placeholders": { "amount": { "type": "String" } }
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
-
   "gramsAmount": "{amount} g",
   "@gramsAmount": {
-    "placeholders": { "amount": { "type": "String" } }
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
-
   "milligramsAmount": "{amount} mg",
   "@milligramsAmount": {
-    "placeholders": { "amount": { "type": "String" } }
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
-
-"progressCelebrationTitle":"Amazing progress!",
+  "progressCelebrationTitle": "Amazing progress!",
   "progressCloserToGoalMessage": "You're {kg} kg closer to your goal.",
   "@progressCloserToGoalMessage": {
-    "placeholders": { "kg": { "type": "String" } }
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
   },
   "progressSteadyMessage": "Nice and steady, right where you want to be.",
   "celebrationDismissCta": "Nice!",
-
   "dailyCalorieTargetLabel": "Daily calorie target",
   "proteinTargetLabel": "Protein target",
   "carbTargetLabel": "Carb target",
   "fatTargetLabel": "Fat target",
   "activityLevelLabel": "Activity level",
-
   "customTargetsExplanationNote": "Custom targets are controlled manually. Changes to weight, activity, or goal will not automatically change your calorie or macro targets. Dietary restrictions and allergies will still update your meal plan.",
-
   "markCookedCta": "Mark as cooked",
   "cookedSectionTitle": "Cooked this?",
   "alreadyCookedLabel": "You've cooked this",
   "cookedOnLabel": "Cooked on {date}",
   "@cookedOnLabel": {
-    "placeholders": { "date": { "type": "String" } }
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "rateMealTitle": "How was it?",
   "rateMealPrompt": "Tap a star to rate this meal",
@@ -742,7 +869,11 @@
   "historyEmptyMessage": "Nothing cooked yet. Mark a meal as cooked to start building your history.",
   "ratingStarSemanticLabel": "{rating} out of 5 stars",
   "@ratingStarSemanticLabel": {
-    "placeholders": { "rating": { "type": "int" } }
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
   },
   "addPhotoCta": "Add a photo",
   "changePhotoCta": "Change photo",
@@ -780,7 +911,6 @@
   "reminderTestBody": "You can turn each one on or off in Settings.",
   "subscriptionRenewalNoticeApple": "Renews automatically until you cancel. Cancel at least 24 hours before the period ends in your Apple ID settings. Payment is charged to your Apple ID.",
   "subscriptionRenewalNoticeGoogle": "Renews automatically until you cancel. Cancel at least 24 hours before the period ends in Google Play, under Subscriptions. Payment is charged to your Google Play account.",
-
   "assistantButtonLabel": "Ask Molokheya",
   "assistantTitle": "Ask Molokheya",
   "assistantHint": "Ask about the app…",
@@ -797,7 +927,9 @@
   "assistantRemaining": "Messages left today: {count}",
   "@assistantRemaining": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "assistantLimitReached": "You've used today's messages. Come back tomorrow.",
@@ -828,11 +960,17 @@
   "planKitchensRegenerateCta": "Plan again",
   "planKitchensKeepCta": "Keep this week",
   "addSheetKitchenLabel": "Kitchen",
-
   "eatenTodayTitle": "Eaten today",
   "eatenTodayOfTarget": "{eaten} of {target}",
   "@eatenTodayOfTarget": {
-    "placeholders": { "eaten": { "type": "String" }, "target": { "type": "String" } }
+    "placeholders": {
+      "eaten": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
   },
   "eatenTodayNothing": "Nothing logged yet today.",
   "eatenTodayPartial": "Some dishes have no calorie data yet, so this total is partial.",
@@ -847,7 +985,11 @@
   "logMealCaloriesLabel": "Calories for the Molokheya recipe at this portion",
   "logMealServingWeight": "One serving is about {weight}",
   "@logMealServingWeight": {
-    "placeholders": { "weight": { "type": "String" } }
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
   },
   "logMealNoCalorieData": "This dish has no calorie data yet.",
   "logMealConfirm": "Log it",
@@ -856,5 +998,148 @@
   "logMealCameraCta": "Photograph the plate",
   "logMealRecognizing": "Looking at your plate…",
   "logMealLooksLike": "Looks like one of these",
-  "logMealRecognizeFailed": "Couldn't tell what this is. Search for it by name instead."
+  "logMealRecognizeFailed": "Couldn't tell what this is. Search for it by name instead.",
+  "brandPricesTitle": "Compare ingredient brands",
+  "brandPricesArea": "Checked listings for Cairo / Giza",
+  "brandPricesScope": "Compare matching products by pack price and price per unit. Prices are indicative and may change. No paid placements or affiliate links.",
+  "brandPricesMissing": "No checked brand prices yet",
+  "brandPricesCompare": "Compare brand prices",
+  "brandPricesLoadError": "Could not load the price snapshot.",
+  "brandPricesRetry": "Try again",
+  "brandPricesProductType": "Compare matching product types",
+  "brandPricesOutdated": "These prices need rechecking. Rankings and suggestions are hidden until fresh observations are available.",
+  "brandPricesPickReason": "Our price pick has the lowest available price per unit for this product type. Equal prices share the label. Price is not a quality rating.",
+  "brandPricesSingleBrand": "One priced option is available for this type.",
+  "brandPricesLowest": "Lowest checked unit price",
+  "brandPricesHighest": "Highest checked unit price",
+  "brandPricesPick": "Our price pick",
+  "brandPricesRecheck": "Needs rechecking",
+  "brandPricesOffer": "Observed offer",
+  "brandPricesKg": "kg",
+  "brandPricesLitre": "litre",
+  "brandPricesPiece": "piece",
+  "brandPricesPack": "Quantity: {quantity} {unit} · {price}",
+  "@brandPricesPack": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "brandPricesPerUnit": "{price} / {unit}",
+  "@brandPricesPerUnit": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "brandPricesChecked": "Checked: {date}",
+  "@brandPricesChecked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "brandPricesSource": "Source: {seller}",
+  "@brandPricesSource": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "brandPricesOpen": "View stores",
+  "brandPricesClose": "Close",
+  "brandPricesLinkError": "Could not open this listing. Please try again.",
+  "brandPricesSafety": "Check the final price, seller, quantity, expiry date and allergen label before buying. A brand listing does not confirm suitability for your dietary needs.",
+  "brandPricesStoreNote": "These stores list this brand and priced quantity. Confirm the final price and availability before buying.",
+  "brandPricesUnbranded": "Unbranded",
+  "brandPricesEstimated": "Estimated ingredient price",
+  "brandPricesEstimateNote": "An ingredient estimate, not a verified brand offer. Store links will appear when matching listings are available.",
+  "brandPricesEstimateUnit": "{price} / 100 g",
+  "@brandPricesEstimateUnit": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "authForgotPassword": "Forgot password?",
+  "authResetInstructions": "Enter your email and we’ll send you a link to reset your password.",
+  "authResetSend": "Send reset link",
+  "authResetSending": "Sending reset link",
+  "authResetSentTitle": "Check your email",
+  "authResetSentMessage": "If this email can receive a password reset, you’ll get a link shortly. Check your spam folder too. If you signed in with Google or Apple, you can also use that button to sign in.",
+  "authResetRateLimited": "Too many requests. Please wait a little before trying again.",
+  "authResetNetworkError": "Check your connection and try again.",
+  "authResetFailed": "Could not send the reset link. Please try again.",
+  "authResetCancel": "Cancel",
+  "authResetDone": "Back to sign in",
+  "brandPricesVariantsNote": "Pack prices are shown for these options. Their blends, preparation or drained weights differ or are unverified, so we do not rank them.",
+  "brandPricesGram": "g",
+  "brandPricesMillilitre": "ml",
+  "brandPricesQuantity": "Quantity: {quantity} {unit}",
+  "@brandPricesQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "brandPricesUnitRate": "{price} per {unit}",
+  "@brandPricesUnitRate": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "priceRefresh": "Refresh prices",
+  "priceRefreshing": "Refreshing prices…",
+  "priceRefreshUpdated": "Prices updated.",
+  "priceRefreshUnchanged": "You have the latest available prices.",
+  "priceRefreshUnavailable": "New price checks are not available yet. Showing saved prices.",
+  "priceRefreshFailed": "Could not refresh prices. Your saved prices are still available.",
+  "increaseServings": "Increase servings",
+  "decreaseServings": "Decrease servings",
+  "authInvalidCredentials": "Check your email and password, then try again.",
+  "authEmailInUse": "This email is already in use. Sign in or reset your password.",
+  "authNetworkError": "Check your connection and try again.",
+  "authTooManyAttempts": "Too many attempts. Wait a little and try again.",
+  "authAccountDisabled": "This account is disabled. Contact support for help.",
+  "authSignInFailed": "We could not sign you in. Please try again.",
+  "dataLoadError": "We could not load this information. Please try again shortly.",
+  "subscriptionLoadError": "We could not load the subscription options. Please try again shortly.",
+  "deleteAccountError": "We could not delete your account. Please try again.",
+  "purchaseVerifying": "Checking your purchase…",
+  "purchaseVerificationPending": "We could not finish checking your purchase. Please try Restore Purchases before buying again.",
+  "restorePurchasesRequested": "Restore requested. Any purchases found will appear after verification.",
+  "emailVerificationTitle": "Verify your email",
+  "emailVerificationBody": "Confirm your email so we can securely check any waitlist reward for your account.",
+  "emailVerificationSend": "Send verification link",
+  "emailVerificationCheck": "I have verified my email",
+  "emailVerificationSent": "Check your inbox and spam folder, then return here after opening the verification link.",
+  "emailVerificationVerified": "Your email is verified.",
+  "emailVerificationNotYet": "Your email is not verified yet. Open the link in your email, then check again.",
+  "emailVerificationFailed": "We could not complete this step. Please try again shortly.",
+  "emailVerificationRewardPending": "Your email is verified. We could not check your reward yet; try again from Settings after reconnecting.",
+  "waitlistRewardCheck": "Check waitlist reward",
+  "waitlistRewardUnavailable": "There is no new waitlist reward available for this account."
 }

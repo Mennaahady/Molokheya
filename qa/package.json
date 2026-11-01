@@ -1,0 +1,24 @@
+{
+  "name": "molokheya-launch-qa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:rules": "node --test rules.test.js",
+    "fixtures": "node seed-local.js",
+    "test:billing-http": "node --test billing-http.test.js",
+    "test:billing-persistence": "node --test billing-persistence.test.js"
+  },
+  "dependencies": {
+    "@firebase/rules-unit-testing": "^5.0.0",
+    "firebase": "^12.0.0",
+    "firebase-admin": "14.5.0"
+  },
+  "overrides": {
+    "@firebase/firestore": {
+      "@grpc/grpc-js": "1.13.6"
+    },
+    "rimraf": {
+      "glob": "14.0.3"
+    }
+  }
+}

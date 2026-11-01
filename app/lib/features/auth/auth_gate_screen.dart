@@ -10,6 +10,8 @@ import '../../data/services/firestore_service.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/molokheya_logo.dart';
 import '../../widgets/shop_front.dart';
+import 'forgot_password_dialog.dart';
+import 'auth_error_message.dart';
 import '../legal/privacy_policy_screen.dart';
 import '../legal/terms_of_service_screen.dart';
 
@@ -291,13 +293,8 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
     }
   }
 
-  String _messageFor(Object error) {
-    final text = error.toString();
-    // FirebaseAuthException.toString() already includes a readable message;
-    // strip the "[firebase_auth/code]" prefix if present for a cleaner display.
-    final match = RegExp(r'\]\s*(.+)$').firstMatch(text);
-    return match?.group(1) ?? text;
-  }
+  String _messageFor(Object error) =>
+      authErrorMessage(error, AppLocalizations.of(context)!);
 
   @override
   Widget build(BuildContext context) {
@@ -389,6 +386,18 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                                 border: const OutlineInputBorder(),
                               ),
                             ),
+                            if (!_isSignUp)
+                              Align(
+                                alignment: AlignmentDirectional.centerEnd,
+                                child: TextButton(
+                                  onPressed: _isSubmitting ? null : () => showDialog<void>(
+                                    context: context,
+                                    barrierDismissible: false,
+                                    builder: (_) => ForgotPasswordDialog(initialEmail: _emailController.text),
+                                  ),
+                                  child: Text(l10n.authForgotPassword),
+                                ),
+                              ),
                             if (_isSignUp) ...[
                               const SizedBox(height: 12),
                               TextField(
@@ -451,7 +460,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                                 const Expanded(child: Divider()),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(horizontal: 12),
-                                  child: Text(l10n.authOrDivider),
+                                  child: Text(l10n.authOrDivider, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppTheme.darkColor, fontWeight: FontWeight.w600)),
                                 ),
                                 const Expanded(child: Divider()),
                               ],

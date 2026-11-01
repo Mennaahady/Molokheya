@@ -43,12 +43,12 @@ class HistoryScreen extends ConsumerWidget {
       appBar: GradientAppBar(title: Text(l10n.historyTitle)),
       body: mealsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) => Center(child: Text(error.toString())),
+        error: (error, stackTrace) => Center(child: Text(l10n.dataLoadError)),
         data: (meals) {
           final mealsById = {for (final m in meals) m.id: m};
           return entriesAsync.when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (error, stackTrace) => Center(child: Text(error.toString())),
+            error: (error, stackTrace) => Center(child: Text(l10n.dataLoadError)),
             data: (entries) {
               if (entries.isEmpty) {
                 return Center(

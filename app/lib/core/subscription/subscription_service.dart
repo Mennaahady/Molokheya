@@ -1,134 +1,158 @@
 import 'dart:async';
-import 'dart:io' show Platform;
-
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
-
 import '../../data/models/entitlement.dart';
 import '../../data/repositories/plan_repository.dart';
 import '../../data/repositories/promo_code_repository.dart';
 import '../../data/repositories/purchase_repository.dart';
 import '../../data/repositories/subscription_repository.dart';
-import 'entitlement_after_promo_redemption.dart';
-import 'entitlement_from_purchase.dart';
+import '../../data/services/billing_client.dart';
 import 'subscription_config.dart';
 
-/// The one place purchase results turn into an [Entitlement] and get
-/// persisted — every premium-feature check elsewhere reads
-/// [isPremiumProvider] instead of touching [PurchaseRepository] or
-/// [SubscriptionRepository] directly, so there's exactly one code path
-/// that can grant premium access.
-///
-/// Subscribes to [PurchaseRepository.purchaseStream] once, for the whole
-/// app session (see [subscriptionServiceProvider] and where it's read in
-/// app.dart) — every purchase/restore update, on any screen, flows through
-/// [_onPurchaseUpdate] and updates the same Firestore-backed entitlement
-/// doc that [entitlementProvider] watches, which is what makes "notify the
-/// UI instantly" work: it's just a stream, not a manual refresh.
+/// Store events are submitted to the server. Client timestamps never grant Plus.
 class SubscriptionService {
   final Ref _ref;
   final PurchaseRepository _purchases;
-  final SubscriptionRepository _repository;
   final PromoCodeRepository _promoCodes;
+  final BillingClient _billing;
   StreamSubscription<List<PurchaseDetails>>? _subscription;
-
-  SubscriptionService(this._ref, this._purchases, this._repository, this._promoCodes) {
-    _subscription = _purchases.purchaseStream.listen(_onPurchaseUpdate, onError: (_) {});
+  final Set<String> _processing = {};
+  final Set<Future<void>> _pending = {};
+  bool _disposed = false;
+  int _verifiedCount = 0, _failedCount = 0;
+  SubscriptionService(
+      this._ref, this._purchases, this._promoCodes, this._billing) {
+    _subscription = _purchases.purchaseStream.listen((batch) {
+      late Future<void> work;
+      work = _onPurchaseUpdate(batch).whenComplete(() => _pending.remove(work));
+      _pending.add(work);
+    }, onError: (_) => _issue('store_unavailable'));
+  }
+  void dispose() {
+    _disposed = true;
+    _subscription?.cancel();
   }
 
-  void dispose() => _subscription?.cancel();
-
-  EntitlementSource _currentSource() {
-    if (kIsWeb) return EntitlementSource.none;
-    return Platform.isIOS ? EntitlementSource.appStore : EntitlementSource.googlePlay;
+  void _issue(String code) {
+    if (!_disposed) {
+      _ref.read(billingVerificationIssueProvider.notifier).state = code;
+    }
   }
 
   Future<void> _onPurchaseUpdate(List<PurchaseDetails> purchases) async {
-    final uid = _ref.read(currentUidProvider);
-
+    String uid;
+    try {
+      uid = _ref.read(currentUidProvider);
+    } catch (_) {
+      _issue('unauthorized');
+      return;
+    }
     for (final purchase in purchases) {
-      switch (purchase.status) {
-        case PurchaseStatus.purchased:
-        case PurchaseStatus.restored:
-          final entitlement = entitlementFromPurchase(
-            productId: purchase.productID,
-            transactionDateMillis: purchase.transactionDate,
-            source: _currentSource(),
-          );
-          await _repository.save(uid, entitlement);
-          break;
-        case PurchaseStatus.error:
-        case PurchaseStatus.canceled:
-        case PurchaseStatus.pending:
-          break;
+      if (purchase.status == PurchaseStatus.error) {
+        _failedCount++;
+        _issue('store_failed');
+        continue;
       }
-      await _purchases.completePurchase(purchase);
+      if (purchase.status != PurchaseStatus.purchased &&
+          purchase.status != PurchaseStatus.restored) {
+        continue;
+      }
+      final key =
+          '${purchase.verificationData.source}:${purchase.purchaseID}:${purchase.productID}:${purchase.verificationData.serverVerificationData}';
+      if (!_processing.add(key)) continue;
+      if (!_disposed) {
+        _ref.read(billingVerificationBusyProvider.notifier).state = true;
+        _ref.read(billingVerificationIssueProvider.notifier).state = null;
+      }
+      try {
+        if (!SubscriptionConfig.allProductIds.contains(purchase.productID)) {
+          throw const BillingClientException('invalid_purchase');
+        }
+        final source = purchase.verificationData.source;
+        if (!const ['google_play', 'app_store'].contains(source)) {
+          throw const BillingClientException('invalid_purchase');
+        }
+        final proof =
+            source == 'app_store' && (purchase.purchaseID?.isNotEmpty ?? false)
+                ? purchase.purchaseID ?? ''
+                : purchase.verificationData.serverVerificationData;
+        await _billing.verify(
+            platform: source,
+            productId: purchase.productID,
+            proof: proof,
+            transactionId: source == 'app_store' ? purchase.purchaseID : null);
+        if (!_disposed && _ref.read(currentUidProvider) != uid) {
+          throw const BillingClientException('account_changed');
+        }
+        await _purchases.completePurchase(purchase);
+        _verifiedCount++;
+      } catch (error) {
+        if (error is BillingClientException &&
+            error.code == 'purchase_inactive') {
+          // Finish only the verified inactive StoreKit transaction. Never
+          // acknowledge an inactive/rejected Play purchase.
+          if (purchase.verificationData.source == 'app_store') {
+            try {
+              await _purchases.completePurchase(purchase);
+            } catch (_) {}
+          }
+        } else {
+          _failedCount++;
+          _issue('verification_pending');
+        }
+      } finally {
+        _processing.remove(key);
+        if (!_disposed) {
+          _ref.read(billingVerificationBusyProvider.notifier).state =
+              _processing.isNotEmpty;
+        }
+      }
     }
   }
 
   Future<void> buyMonthly() => _buy(SubscriptionConfig.monthlyProductId);
-
   Future<void> buyYearly() => _buy(SubscriptionConfig.yearlyProductId);
-
   Future<void> _buy(String productId) async {
+    final token = await _billing.purchaseContext();
     final response = await _purchases.queryProducts();
-    final matches = response.productDetails.where((p) => p.id == productId);
-    if (matches.isEmpty) {
-      throw StateError('Product $productId was not returned by the store — check it is configured '
-          'and active in Google Play Console / App Store Connect.');
+    final products = response.productDetails.where((p) => p.id == productId);
+    if (products.isEmpty ||
+        !await _purchases.buy(products.first, accountToken: token)) {
+      throw const BillingClientException('store_unavailable');
     }
-    await _purchases.buy(matches.first);
   }
 
-  Future<void> restorePurchases() => _purchases.restorePurchases();
-
-  /// Redeems a promo/discount code — grants or extends premium directly
-  /// (see [PromoCodeRepository] for why this doesn't touch real store
-  /// pricing) and persists the result the same way a purchase would, so
-  /// the UI updates instantly either way. The returned [PromoCodeRedemption]
-  /// carries [PromoCodeRedemption.grantsDays] on success, so callers can
-  /// tell the user how many days they just got without a second lookup.
-  Future<PromoCodeRedemption> redeemPromoCode(String code) async {
-    final uid = _ref.read(currentUidProvider);
-    final redemption = await _promoCodes.redeem(code, uid);
-    if (redemption.result != PromoCodeRedemptionResult.success) {
-      return redemption;
+  Future<int> restorePurchases() async {
+    final token = await _billing.purchaseContext();
+    final before = _verifiedCount, failures = _failedCount;
+    await _purchases.restorePurchases(accountToken: token);
+    await Future<void>.delayed(Duration.zero);
+    while (_pending.isNotEmpty) {
+      await Future.wait(_pending.toList());
     }
-
-    final current = _ref.read(entitlementProvider);
-    final updated = entitlementAfterPromoRedemption(current: current, grantsDays: redemption.grantsDays!);
-    await _repository.save(uid, updated);
-    return redemption;
+    if (_failedCount != failures) {
+      throw const BillingClientException('verification_pending');
+    }
+    return _verifiedCount - before;
   }
+
+  Future<PromoCodeRedemption> redeemPromoCode(String code) =>
+      _promoCodes.redeem(code, _ref.read(currentUidProvider));
 }
 
 final subscriptionServiceProvider = Provider<SubscriptionService>((ref) {
   final service = SubscriptionService(
-    ref,
-    ref.watch(purchaseRepositoryProvider),
-    ref.watch(subscriptionRepositoryProvider),
-    ref.watch(promoCodeRepositoryProvider),
-  );
+      ref,
+      ref.watch(purchaseRepositoryProvider),
+      ref.watch(promoCodeRepositoryProvider),
+      ref.watch(billingClientProvider));
   ref.onDispose(service.dispose);
   return service;
 });
-
-
-/// The entitlement the rest of the app should read — a brand-new account
-/// (no doc yet) reads as [Entitlement.free], never an error state.
-final entitlementProvider = Provider<Entitlement>((ref) {
-  return ref.watch(rawEntitlementProvider).valueOrNull ?? Entitlement.free();
-});
-
-/// The single boolean every premium-feature check should use.
-final isPremiumProvider = Provider<bool>((ref) => ref.watch(entitlementProvider).isActive);
-
-/// Live store product details (price, currency, title) for the monthly and
-/// yearly plans — queried fresh each time the subscription screen is
-/// opened, so a price change in Google Play Console / App Store Connect
-/// shows up with no app update needed.
-final subscriptionProductsProvider = FutureProvider<List<ProductDetails>>((ref) async {
-  final response = await ref.watch(purchaseRepositoryProvider).queryProducts();
-  return response.productDetails;
-});
+final entitlementProvider = Provider<Entitlement>((ref) =>
+    ref.watch(rawEntitlementProvider).valueOrNull ?? Entitlement.free());
+final isPremiumProvider =
+    Provider<bool>((ref) => ref.watch(entitlementProvider).isActive);
+final subscriptionProductsProvider = FutureProvider<List<ProductDetails>>(
+    (ref) async => (await ref.watch(purchaseRepositoryProvider).queryProducts())
+        .productDetails);

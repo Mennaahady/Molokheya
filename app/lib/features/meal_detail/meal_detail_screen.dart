@@ -25,6 +25,7 @@ import '../../widgets/day_labels.dart';
 import '../../widgets/format_quantity.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/ingredient_substitution_button.dart';
+import '../../widgets/ingredient_brand_prices.dart';
 import '../../widgets/premium_guard.dart';
 import '../../widgets/recipe_cost_section.dart';
 import '../../widgets/recipe_nutrition_section.dart';
@@ -283,11 +284,13 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
               const Spacer(),
               IconButton(
                 icon: const Icon(Icons.remove_circle_outline),
+                tooltip: l10n.decreaseServings,
                 onPressed: servings > 1 ? () => setState(() => _servings = servings - 1) : null,
               ),
               Text('$servings', style: Theme.of(context).textTheme.titleMedium),
               IconButton(
                 icon: const Icon(Icons.add_circle_outline),
+                tooltip: l10n.increaseServings,
                 onPressed: () => setState(() => _servings = servings + 1),
               ),
             ],
@@ -368,6 +371,8 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
               ),
             ),
           const Divider(height: 32),
+          IngredientBrandPrices(meal: effectiveMeal, ingredientsById: ingredientsById),
+          const SizedBox(height: 24),
           Text(l10n.stepsHeading, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           for (final step in meal.steps)

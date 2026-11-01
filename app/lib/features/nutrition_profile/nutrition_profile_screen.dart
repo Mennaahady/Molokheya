@@ -427,7 +427,7 @@ class _NutritionProfileScreenState extends ConsumerState<NutritionProfileScreen>
       appBar: GradientAppBar(title: Text(l10n.nutritionProfileTitle)),
       body: profileAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) => Center(child: Text(error.toString())),
+        error: (error, stackTrace) => Center(child: Text(l10n.dataLoadError)),
         data: (profile) {
           _initFromProfile(profile);
           return PremiumGuard(

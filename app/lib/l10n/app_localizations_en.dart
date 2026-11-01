@@ -1520,7 +1520,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String renewalDateLabel(String date) {
-    return 'Renews $date';
+    return 'Plus access until $date';
   }
 
   @override
@@ -2104,4 +2104,285 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get logMealRecognizeFailed =>
       'Couldn\'t tell what this is. Search for it by name instead.';
+
+  @override
+  String get brandPricesTitle => 'Compare ingredient brands';
+
+  @override
+  String get brandPricesArea => 'Checked listings for Cairo / Giza';
+
+  @override
+  String get brandPricesScope =>
+      'Compare matching products by pack price and price per unit. Prices are indicative and may change. No paid placements or affiliate links.';
+
+  @override
+  String get brandPricesMissing => 'No checked brand prices yet';
+
+  @override
+  String get brandPricesCompare => 'Compare brand prices';
+
+  @override
+  String get brandPricesLoadError => 'Could not load the price snapshot.';
+
+  @override
+  String get brandPricesRetry => 'Try again';
+
+  @override
+  String get brandPricesProductType => 'Compare matching product types';
+
+  @override
+  String get brandPricesOutdated =>
+      'These prices need rechecking. Rankings and suggestions are hidden until fresh observations are available.';
+
+  @override
+  String get brandPricesPickReason =>
+      'Our price pick has the lowest available price per unit for this product type. Equal prices share the label. Price is not a quality rating.';
+
+  @override
+  String get brandPricesSingleBrand =>
+      'One priced option is available for this type.';
+
+  @override
+  String get brandPricesLowest => 'Lowest checked unit price';
+
+  @override
+  String get brandPricesHighest => 'Highest checked unit price';
+
+  @override
+  String get brandPricesPick => 'Our price pick';
+
+  @override
+  String get brandPricesRecheck => 'Needs rechecking';
+
+  @override
+  String get brandPricesOffer => 'Observed offer';
+
+  @override
+  String get brandPricesKg => 'kg';
+
+  @override
+  String get brandPricesLitre => 'litre';
+
+  @override
+  String get brandPricesPiece => 'piece';
+
+  @override
+  String brandPricesPack(String quantity, String unit, String price) {
+    return 'Quantity: $quantity $unit · $price';
+  }
+
+  @override
+  String brandPricesPerUnit(String price, String unit) {
+    return '$price / $unit';
+  }
+
+  @override
+  String brandPricesChecked(String date) {
+    return 'Checked: $date';
+  }
+
+  @override
+  String brandPricesSource(String seller) {
+    return 'Source: $seller';
+  }
+
+  @override
+  String get brandPricesOpen => 'View stores';
+
+  @override
+  String get brandPricesClose => 'Close';
+
+  @override
+  String get brandPricesLinkError =>
+      'Could not open this listing. Please try again.';
+
+  @override
+  String get brandPricesSafety =>
+      'Check the final price, seller, quantity, expiry date and allergen label before buying. A brand listing does not confirm suitability for your dietary needs.';
+
+  @override
+  String get brandPricesStoreNote =>
+      'These stores list this brand and priced quantity. Confirm the final price and availability before buying.';
+
+  @override
+  String get brandPricesUnbranded => 'Unbranded';
+
+  @override
+  String get brandPricesEstimated => 'Estimated ingredient price';
+
+  @override
+  String get brandPricesEstimateNote =>
+      'An ingredient estimate, not a verified brand offer. Store links will appear when matching listings are available.';
+
+  @override
+  String brandPricesEstimateUnit(String price) {
+    return '$price / 100 g';
+  }
+
+  @override
+  String get authForgotPassword => 'Forgot password?';
+
+  @override
+  String get authResetInstructions =>
+      'Enter your email and we’ll send you a link to reset your password.';
+
+  @override
+  String get authResetSend => 'Send reset link';
+
+  @override
+  String get authResetSending => 'Sending reset link';
+
+  @override
+  String get authResetSentTitle => 'Check your email';
+
+  @override
+  String get authResetSentMessage =>
+      'If this email can receive a password reset, you’ll get a link shortly. Check your spam folder too. If you signed in with Google or Apple, you can also use that button to sign in.';
+
+  @override
+  String get authResetRateLimited =>
+      'Too many requests. Please wait a little before trying again.';
+
+  @override
+  String get authResetNetworkError => 'Check your connection and try again.';
+
+  @override
+  String get authResetFailed =>
+      'Could not send the reset link. Please try again.';
+
+  @override
+  String get authResetCancel => 'Cancel';
+
+  @override
+  String get authResetDone => 'Back to sign in';
+
+  @override
+  String get brandPricesVariantsNote =>
+      'Pack prices are shown for these options. Their blends, preparation or drained weights differ or are unverified, so we do not rank them.';
+
+  @override
+  String get brandPricesGram => 'g';
+
+  @override
+  String get brandPricesMillilitre => 'ml';
+
+  @override
+  String brandPricesQuantity(String quantity, String unit) {
+    return 'Quantity: $quantity $unit';
+  }
+
+  @override
+  String brandPricesUnitRate(String price, String unit) {
+    return '$price per $unit';
+  }
+
+  @override
+  String get priceRefresh => 'Refresh prices';
+
+  @override
+  String get priceRefreshing => 'Refreshing prices…';
+
+  @override
+  String get priceRefreshUpdated => 'Prices updated.';
+
+  @override
+  String get priceRefreshUnchanged => 'You have the latest available prices.';
+
+  @override
+  String get priceRefreshUnavailable =>
+      'New price checks are not available yet. Showing saved prices.';
+
+  @override
+  String get priceRefreshFailed =>
+      'Could not refresh prices. Your saved prices are still available.';
+
+  @override
+  String get increaseServings => 'Increase servings';
+
+  @override
+  String get decreaseServings => 'Decrease servings';
+
+  @override
+  String get authInvalidCredentials =>
+      'Check your email and password, then try again.';
+
+  @override
+  String get authEmailInUse =>
+      'This email is already in use. Sign in or reset your password.';
+
+  @override
+  String get authNetworkError => 'Check your connection and try again.';
+
+  @override
+  String get authTooManyAttempts =>
+      'Too many attempts. Wait a little and try again.';
+
+  @override
+  String get authAccountDisabled =>
+      'This account is disabled. Contact support for help.';
+
+  @override
+  String get authSignInFailed => 'We could not sign you in. Please try again.';
+
+  @override
+  String get dataLoadError =>
+      'We could not load this information. Please try again shortly.';
+
+  @override
+  String get subscriptionLoadError =>
+      'We could not load the subscription options. Please try again shortly.';
+
+  @override
+  String get deleteAccountError =>
+      'We could not delete your account. Please try again.';
+
+  @override
+  String get purchaseVerifying => 'Checking your purchase…';
+
+  @override
+  String get purchaseVerificationPending =>
+      'We could not finish checking your purchase. Please try Restore Purchases before buying again.';
+
+  @override
+  String get restorePurchasesRequested =>
+      'Restore requested. Any purchases found will appear after verification.';
+
+  @override
+  String get emailVerificationTitle => 'Verify your email';
+
+  @override
+  String get emailVerificationBody =>
+      'Confirm your email so we can securely check any waitlist reward for your account.';
+
+  @override
+  String get emailVerificationSend => 'Send verification link';
+
+  @override
+  String get emailVerificationCheck => 'I have verified my email';
+
+  @override
+  String get emailVerificationSent =>
+      'Check your inbox and spam folder, then return here after opening the verification link.';
+
+  @override
+  String get emailVerificationVerified => 'Your email is verified.';
+
+  @override
+  String get emailVerificationNotYet =>
+      'Your email is not verified yet. Open the link in your email, then check again.';
+
+  @override
+  String get emailVerificationFailed =>
+      'We could not complete this step. Please try again shortly.';
+
+  @override
+  String get emailVerificationRewardPending =>
+      'Your email is verified. We could not check your reward yet; try again from Settings after reconnecting.';
+
+  @override
+  String get waitlistRewardCheck => 'Check waitlist reward';
+
+  @override
+  String get waitlistRewardUnavailable =>
+      'There is no new waitlist reward available for this account.';
 }

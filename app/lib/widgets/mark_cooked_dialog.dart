@@ -114,6 +114,8 @@ class _MarkCookedDialogState extends ConsumerState<MarkCookedDialog> {
     final theme = Theme.of(context);
 
     return AlertDialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      scrollable: true,
       title: Text(l10n.rateMealTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,

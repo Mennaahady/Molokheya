@@ -11,6 +11,7 @@ import '../../core/theme/app_theme.dart';
 import '../../data/repositories/nutrition_profile_repository.dart';
 import '../../data/repositories/promo_code_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../../data/services/billing_client.dart';
 import '../../widgets/chalk.dart';
 import '../../widgets/format_cost.dart';
 import '../../widgets/gradient_app_bar.dart';
@@ -47,7 +48,8 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.purchaseErrorGeneric)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.purchaseErrorGeneric)));
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -60,11 +62,13 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
     try {
       await ref.read(subscriptionServiceProvider).restorePurchases();
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.restorePurchasesSuccess)));
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l10n.restorePurchasesRequested)));
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.purchaseErrorGeneric)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.purchaseErrorGeneric)));
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -74,6 +78,15 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final verifying = ref.watch(billingVerificationBusyProvider);
+    ref.listen<String?>(billingVerificationIssueProvider, (before, issue) {
+      if (issue != null && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(issue == 'verification_pending'
+                ? l10n.purchaseVerificationPending
+                : l10n.purchaseErrorGeneric)));
+      }
+    });
     final productsAsync = ref.watch(subscriptionProductsProvider);
     final isPremium = ref.watch(isPremiumProvider);
 
@@ -102,62 +115,68 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
         ),
       ),
       body: Column(children: [
-        Expanded(child: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          _HeroSection(l10n: l10n),
-          const SizedBox(height: 24),
-          _BenefitsSection(l10n: l10n),
-          const SizedBox(height: 24),
-          if (!isPremium) ...[
-            productsAsync.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (error, stackTrace) => Text(error.toString()),
-              data: (products) => _PlanPickerSection(
-                l10n: l10n,
-                products: products,
-                selected: _selected,
-                onSelect: (choice) => setState(() => _selected = choice),
-                busy: _busy,
-                onSubscribe: _subscribe,
-              ),
-            ),
-            const SizedBox(height: 10),
-            // App Store guideline 3.1.2: renewal and cancellation terms sit
-            // with the price and the Subscribe button, not only behind the
-            // Terms link further down.
-            _RenewalNotice(l10n: l10n),
-          ],
-          const SizedBox(height: 12),
-          Center(
-            child: TextButton(
-              onPressed: _busy ? null : _restore,
-              child: Text(l10n.restorePurchasesCta),
-            ),
-          ),
-          const SizedBox(height: 12),
-          const _PromoCodeSection(),
-          const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              TextButton(
-                onPressed: () => context.pushOnce('/terms'),
-                child: Text(l10n.termsOfServiceLabel),
-              ),
-              const Text('·'),
-              TextButton(
-                onPressed: () => context.pushOnce('/privacy'),
-                child: Text(l10n.privacyPolicyLabel),
-              ),
+        Expanded(
+            child: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            if (verifying) ...[
+              const LinearProgressIndicator(),
+              Text(l10n.purchaseVerifying),
+              const SizedBox(height: 12),
             ],
-          ),
-          const SizedBox(height: 24),
-          _ComparisonSection(l10n: l10n),
-          const SizedBox(height: 24),
-          _FaqSection(l10n: l10n),
-        ],
-      )),
+            _HeroSection(l10n: l10n),
+            const SizedBox(height: 24),
+            _BenefitsSection(l10n: l10n),
+            const SizedBox(height: 24),
+            if (!isPremium) ...[
+              productsAsync.when(
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (error, stackTrace) => Text(l10n.subscriptionLoadError),
+                data: (products) => _PlanPickerSection(
+                  l10n: l10n,
+                  products: products,
+                  selected: _selected,
+                  onSelect: (choice) => setState(() => _selected = choice),
+                  busy: _busy || verifying,
+                  onSubscribe: _subscribe,
+                ),
+              ),
+              const SizedBox(height: 10),
+              // App Store guideline 3.1.2: renewal and cancellation terms sit
+              // with the price and the Subscribe button, not only behind the
+              // Terms link further down.
+              _RenewalNotice(l10n: l10n),
+            ],
+            const SizedBox(height: 12),
+            Center(
+              child: TextButton(
+                onPressed: (_busy || verifying) ? null : _restore,
+                child: Text(l10n.restorePurchasesCta),
+              ),
+            ),
+            const SizedBox(height: 12),
+            const _PromoCodeSection(),
+            const SizedBox(height: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                TextButton(
+                  onPressed: () => context.pushOnce('/terms'),
+                  child: Text(l10n.termsOfServiceLabel),
+                ),
+                const Text('·'),
+                TextButton(
+                  onPressed: () => context.pushOnce('/privacy'),
+                  child: Text(l10n.privacyPolicyLabel),
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            _ComparisonSection(l10n: l10n),
+            const SizedBox(height: 24),
+            _FaqSection(l10n: l10n),
+          ],
+        )),
       ]),
     );
   }
@@ -177,7 +196,9 @@ class _RenewalNotice extends StatelessWidget {
   Widget build(BuildContext context) {
     final onApple = !kIsWeb && Platform.isIOS;
     return Text(
-      onApple ? l10n.subscriptionRenewalNoticeApple : l10n.subscriptionRenewalNoticeGoogle,
+      onApple
+          ? l10n.subscriptionRenewalNoticeApple
+          : l10n.subscriptionRenewalNoticeGoogle,
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.bodySmall?.copyWith(
             color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -206,7 +227,8 @@ class _HeroSection extends StatelessWidget {
               ChalkText(
                 l10n.subscriptionHeroTitle,
                 chalk: AppTheme.chalkYellow,
-                style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700),
+                style:
+                    const TextStyle(fontSize: 32, fontWeight: FontWeight.w700),
               ),
               const SizedBox(width: 6),
               const GoldPlusBadge(size: 26),
@@ -246,14 +268,16 @@ class _BenefitsSection extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.subscriptionBenefitsTitle, style: Theme.of(context).textTheme.titleMedium),
+            Text(l10n.subscriptionBenefitsTitle,
+                style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 10),
             for (final benefit in benefits)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Row(
                   children: [
-                    const Icon(Icons.check_circle, color: AppTheme.primaryGreen, size: 20),
+                    const Icon(Icons.check_circle,
+                        color: AppTheme.primaryGreen, size: 20),
                     const SizedBox(width: 10),
                     Expanded(child: Text(benefit)),
                   ],
@@ -306,8 +330,10 @@ class _PlanPickerSection extends StatelessWidget {
     // fallback so the paywall shows real numbers before that setup exists
     // instead of a blank dash — it's never used once a live price is
     // available.
-    final monthlyPrice = monthly?.rawPrice ?? SubscriptionConfig.referenceMonthlyPriceEgp;
-    final yearlyPrice = yearly?.rawPrice ?? SubscriptionConfig.referenceYearlyPriceEgp;
+    final monthlyPrice =
+        monthly?.rawPrice ?? SubscriptionConfig.referenceMonthlyPriceEgp;
+    final yearlyPrice =
+        yearly?.rawPrice ?? SubscriptionConfig.referenceYearlyPriceEgp;
     final l10n = AppLocalizations.of(context)!;
     final monthlyDisplay = monthly?.price ?? formatCostEgp(l10n, monthlyPrice);
     final yearlyDisplay = yearly?.price ?? formatCostEgp(l10n, yearlyPrice);
@@ -361,7 +387,9 @@ class _PlanCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return Material(
-      color: selected ? AppTheme.primaryGreen.withValues(alpha: 0.08) : colorScheme.surface,
+      color: selected
+          ? AppTheme.primaryGreen.withValues(alpha: 0.08)
+          : colorScheme.surface,
       borderRadius: BorderRadius.circular(AppTheme.cardRadius),
       child: InkWell(
         borderRadius: BorderRadius.circular(AppTheme.cardRadius),
@@ -371,15 +399,20 @@ class _PlanCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppTheme.cardRadius),
             border: Border.all(
-              color: selected ? AppTheme.primaryGreen : colorScheme.outlineVariant,
+              color:
+                  selected ? AppTheme.primaryGreen : colorScheme.outlineVariant,
               width: selected ? 2 : 1,
             ),
           ),
           child: Row(
             children: [
               Icon(
-                selected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
-                color: selected ? AppTheme.primaryGreen : colorScheme.onSurfaceVariant,
+                selected
+                    ? Icons.radio_button_checked
+                    : Icons.radio_button_unchecked,
+                color: selected
+                    ? AppTheme.primaryGreen
+                    : colorScheme.onSurfaceVariant,
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -390,14 +423,19 @@ class _PlanCard extends StatelessWidget {
                     if (badge != null)
                       Text(
                         badge!,
-                        style: const TextStyle(color: AppTheme.greenText, fontWeight: FontWeight.w700),
+                        style: const TextStyle(
+                            color: AppTheme.greenText,
+                            fontWeight: FontWeight.w700),
                       ),
                   ],
                 ),
               ),
               Text(
                 price ?? '—',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                style: Theme.of(context)
+                    .textTheme
+                    .titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w700),
               ),
             ],
           ),
@@ -429,13 +467,17 @@ class _PromoCodeSectionState extends ConsumerState<_PromoCodeSection> {
     super.dispose();
   }
 
-  String _messageFor(AppLocalizations l10n, PromoCodeRedemptionResult result, int? grantsDays) => switch (result) {
-        PromoCodeRedemptionResult.success => l10n.promoCodeSuccess(grantsDays ?? 0),
+  String _messageFor(AppLocalizations l10n, PromoCodeRedemptionResult result,
+          int? grantsDays) =>
+      switch (result) {
+        PromoCodeRedemptionResult.success =>
+          l10n.promoCodeSuccess(grantsDays ?? 0),
         PromoCodeRedemptionResult.notFound => l10n.promoCodeNotFound,
         PromoCodeRedemptionResult.inactive => l10n.promoCodeInactive,
         PromoCodeRedemptionResult.expired => l10n.promoCodeExpired,
         PromoCodeRedemptionResult.limitReached => l10n.promoCodeLimitReached,
-        PromoCodeRedemptionResult.alreadyRedeemed => l10n.promoCodeAlreadyRedeemed,
+        PromoCodeRedemptionResult.alreadyRedeemed =>
+          l10n.promoCodeAlreadyRedeemed,
       };
 
   Future<void> _redeem() async {
@@ -445,10 +487,13 @@ class _PromoCodeSectionState extends ConsumerState<_PromoCodeSection> {
 
     setState(() => _busy = true);
     try {
-      final redemption = await ref.read(subscriptionServiceProvider).redeemPromoCode(code);
+      final redemption =
+          await ref.read(subscriptionServiceProvider).redeemPromoCode(code);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(_messageFor(l10n, redemption.result, redemption.grantsDays))),
+        SnackBar(
+            content: Text(
+                _messageFor(l10n, redemption.result, redemption.grantsDays))),
       );
       if (redemption.result == PromoCodeRedemptionResult.success) {
         _controller.clear();
@@ -456,7 +501,8 @@ class _PromoCodeSectionState extends ConsumerState<_PromoCodeSection> {
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.promoCodeGenericError)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.promoCodeGenericError)));
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -535,13 +581,12 @@ class _ComparisonSection extends StatelessWidget {
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
-          title: Text(l10n.comparisonTitle, style: Theme.of(context).textTheme.titleMedium),
+          title: Text(l10n.comparisonTitle,
+              style: Theme.of(context).textTheme.titleMedium),
           subtitle: Text(
             l10n.comparisonSubtitle,
-            style: Theme.of(context)
-                .textTheme
-                .bodySmall
-                ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           expandedCrossAxisAlignment: CrossAxisAlignment.start,
@@ -550,7 +595,8 @@ class _ComparisonSection extends StatelessWidget {
               children: [
                 const MolokheyaLogo(size: 18),
                 const SizedBox(width: 6),
-                Text(l10n.comparisonFreeTitle, style: const TextStyle(fontWeight: FontWeight.w700)),
+                Text(l10n.comparisonFreeTitle,
+                    style: const TextStyle(fontWeight: FontWeight.w700)),
               ],
             ),
             for (final row in freeRows) _compareRow(context, row),
@@ -559,7 +605,8 @@ class _ComparisonSection extends StatelessWidget {
               children: [
                 const MolokheyaLogo(size: 18),
                 const SizedBox(width: 6),
-                Text(l10n.comparisonPremiumTitle, style: const TextStyle(fontWeight: FontWeight.w700)),
+                Text(l10n.comparisonPremiumTitle,
+                    style: const TextStyle(fontWeight: FontWeight.w700)),
                 const SizedBox(width: 4),
                 const GoldPlusBadge(size: 14),
               ],
@@ -577,7 +624,9 @@ class _ComparisonSection extends StatelessWidget {
           children: [
             const Icon(Icons.check, size: 16, color: AppTheme.primaryGreen),
             const SizedBox(width: 8),
-            Expanded(child: Text(label, style: Theme.of(context).textTheme.bodyMedium)),
+            Expanded(
+                child:
+                    Text(label, style: Theme.of(context).textTheme.bodyMedium)),
           ],
         ),
       );
@@ -605,11 +654,13 @@ class _FaqSection extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: Text(l10n.faqTitle, style: Theme.of(context).textTheme.titleMedium),
+              child: Text(l10n.faqTitle,
+                  style: Theme.of(context).textTheme.titleMedium),
             ),
             for (final entry in entries)
               ExpansionTile(
-                title: Text(entry.$1, style: const TextStyle(fontWeight: FontWeight.bold)),
+                title: Text(entry.$1,
+                    style: const TextStyle(fontWeight: FontWeight.bold)),
                 childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                 expandedCrossAxisAlignment: CrossAxisAlignment.start,
                 children: [Text(entry.$2)],

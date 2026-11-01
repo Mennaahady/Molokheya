@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../core/router/push_once.dart';
 import '../core/theme/app_theme.dart';
+import '../l10n/app_localizations.dart';
 import 'language_toggle_button.dart';
 import 'molokheya_logo.dart';
 import 'shop_front.dart';
@@ -63,7 +64,8 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       // White status-bar icons over the green strip.
-      value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent),
+      value: SystemUiOverlayStyle.light
+          .copyWith(statusBarColor: Colors.transparent),
       child: ColoredBox(
         color: AppTheme.surfaceLight,
         child: Column(
@@ -75,19 +77,22 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
               height: rowHeight,
               child: DecoratedBox(
                 decoration: const BoxDecoration(
-                  border: Border(bottom: BorderSide(color: AppTheme.darkColor, width: 3)),
+                  border: Border(
+                      bottom: BorderSide(color: AppTheme.darkColor, width: 3)),
                 ),
                 child: Padding(
                   padding: const EdgeInsetsDirectional.only(start: 10, end: 6),
                   child: IconTheme(
-                    data: const IconThemeData(color: AppTheme.darkColor, size: 20),
+                    data: const IconThemeData(
+                        color: AppTheme.darkColor, size: 20),
                     child: IconButtonTheme(
                       data: IconButtonThemeData(style: _chromeButtonStyle),
                       child: Row(
                         children: [
                           if (canGoBack) ...[
                             IconButton(
-                              tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                              tooltip: MaterialLocalizations.of(context)
+                                  .backButtonTooltip,
                               icon: const Icon(Icons.arrow_back),
                               onPressed: () => Navigator.of(context).maybePop(),
                             ),
@@ -131,6 +136,8 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
                           if (!context.isAt('/settings')) ...[
                             const SizedBox(width: 4),
                             IconButton(
+                              tooltip:
+                                  AppLocalizations.of(context)?.settingsTitle,
                               icon: const Icon(Icons.settings_outlined),
                               onPressed: () => context.pushOnce('/settings'),
                             ),

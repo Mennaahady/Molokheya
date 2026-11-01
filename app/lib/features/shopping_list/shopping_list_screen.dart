@@ -126,7 +126,7 @@ class ShoppingListScreen extends ConsumerWidget {
       ),
       body: listAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) => Center(child: Text(error.toString())),
+        error: (error, stackTrace) => Center(child: Text(l10n.dataLoadError)),
         data: (list) {
           if (list.items.isEmpty) {
             return Center(
@@ -333,14 +333,14 @@ class _MealSectionHeader extends StatelessWidget {
               children: [
                 IconButton(
                   icon: const Icon(Icons.remove_circle_outline, size: 20),
-                  tooltip: l10n.servingsLabel,
+                  tooltip: l10n.decreaseServings,
                   onPressed: onDecrement,
                   visualDensity: VisualDensity.compact,
                 ),
                 Text('${servings.round()}', style: Theme.of(context).textTheme.labelLarge),
                 IconButton(
                   icon: const Icon(Icons.add_circle_outline, size: 20),
-                  tooltip: l10n.servingsLabel,
+                  tooltip: l10n.increaseServings,
                   onPressed: onIncrement,
                   visualDensity: VisualDensity.compact,
                 ),
@@ -409,7 +409,11 @@ class _ShoppingListRow extends StatelessWidget {
             : null,
       ),
       subtitle: subtitleText != null ? Text(subtitleText) : null,
-      trailing: IconButton(icon: const Icon(Icons.delete_outline), onPressed: onRemove),
+      trailing: IconButton(
+        icon: const Icon(Icons.delete_outline),
+        tooltip: AppLocalizations.of(context)!.removeItem,
+        onPressed: onRemove,
+      ),
       onTap: () => onToggle(!item.purchased),
     );
   }
