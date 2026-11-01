@@ -140,7 +140,7 @@ void main() {
           await expectLater(
               find.byKey(_capture),
               matchesGoldenFile(
-                  'goldens/prices_${language}_${width.toInt()}.png'));
+                  'goldens/${Platform.operatingSystem}/prices_${language}_${width.toInt()}.png'));
         } finally {
           await tester.pumpWidget(const SizedBox());
           await tester.pump();

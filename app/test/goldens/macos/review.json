@@ -1,0 +1,33 @@
+{
+  "source_run": 41285203764,
+  "source_commit": "5b5bf84b23ab6a48a64b8527b9967a34813860e9",
+  "flutter": "3.47.5",
+  "host": "macos-15",
+  "review": "All six images visually reviewed. Layout, spacing, prices and EN/AR directionality preserved; platform font-rendering differences accepted. Exact comparison remains enabled.",
+  "images": [
+    {
+      "file": "prices_en_320.png",
+      "sha256": "9b67147a77df5dee3709672e62f19beff586f4fcd8b9290ed28b28470969f73d"
+    },
+    {
+      "file": "prices_en_375.png",
+      "sha256": "574d8dc4d721b70a3ba2fa647738b0e6281577baa4a5f172cbccdc15dc910eb0"
+    },
+    {
+      "file": "prices_en_768.png",
+      "sha256": "ad3f27e9aa2f1d8d74d3695e11790fef9a7cf6a4ef3733df55beb417ad37818f"
+    },
+    {
+      "file": "prices_ar_320.png",
+      "sha256": "dea5bdb2bfcc22cc6ab07a438a2e3e43ba965f6ecd14735e4a5de486ea481945"
+    },
+    {
+      "file": "prices_ar_375.png",
+      "sha256": "d9355682d9a22745d55cf1e3275323c9735b293bb71c72ff1ce5828546d19b38"
+    },
+    {
+      "file": "prices_ar_768.png",
+      "sha256": "83d8c38d0798631d998a8f9cb6ef03187f3dae479513ec2976ad13e950f1a555"
+    }
+  ]
+}
