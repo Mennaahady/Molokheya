@@ -45,7 +45,12 @@ def probe_billing(value, opener=urlopen):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--probe', action='store_true')
+    parser.add_argument('--require-legacy-review', action='store_true')
     args = parser.parse_args()
+    if (args.require_legacy_review
+            and os.environ.get('BILLING_LEGACY_REVIEW_COMPLETE') != 'true'):
+        print('Paid release blocked: complete the legacy trial/promo review and explicitly set BILLING_LEGACY_REVIEW_COMPLETE=true.', file=sys.stderr)
+        return 1
     try:
         endpoint = validate_billing_url(os.environ.get('BILLING_URL', '').strip())
         if args.probe:

@@ -1,5 +1,7 @@
 # Current work handoff: 31 October 2026
 
+Current release evidence and rollout holds are in [MOBILE_RELEASE_STATUS.md](MOBILE_RELEASE_STATUS.md). That status supersedes historical local-only, build-pending and dependency findings below. The authoritative integration checkout is recorded there; preserve the older preview and original checkout.
+
 ## Mobile release integration update
 
 The current release branch is `codex/mobile-launch-build`, based on build 24. It integrates the session's native app, localization, pricing and server-verified billing work. Android emulator functional testing is valid evidence for those flows; physical-device results must not be invented. The existing landing page is already prepared. No web app is being launched.

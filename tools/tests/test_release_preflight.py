@@ -1,7 +1,9 @@
 import io
+import os
 import unittest
+from unittest.mock import patch
 from urllib.error import HTTPError
-from tools.release_preflight import validate_billing_url, probe_billing
+from tools.release_preflight import validate_billing_url, probe_billing, main
 
 URL='https://europe-west1-project-id.cloudfunctions.net/billing'
 
@@ -31,6 +33,27 @@ class PreflightTests(unittest.TestCase):
                 raise HTTPError(URL,status,'failed',{},io.BytesIO(body))
             with self.subTest(status=status), self.assertRaises(ValueError):
                 probe_billing(URL, opener)
+
+    def test_pending_legacy_review_blocks_before_any_network_probe(self):
+        for value in [None, 'false', 'yes', '1']:
+            env = {'BILLING_URL': URL}
+            if value is not None:
+                env['BILLING_LEGACY_REVIEW_COMPLETE'] = value
+            with self.subTest(value=value), patch.dict(os.environ, env, clear=True), \
+                    patch('sys.argv', ['release_preflight.py', '--probe', '--require-legacy-review']), \
+                    patch('tools.release_preflight.probe_billing') as probe, \
+                    patch('sys.stderr', new_callable=io.StringIO):
+                self.assertEqual(main(), 1)
+                probe.assert_not_called()
+
+    def test_explicit_legacy_review_still_requires_valid_billing_configuration(self):
+        for endpoint, expected in [(URL, 0), ('', 1)]:
+            with self.subTest(endpoint=endpoint), patch.dict(os.environ, {
+                    'BILLING_URL': endpoint, 'BILLING_LEGACY_REVIEW_COMPLETE': 'true'}, clear=True), \
+                    patch('sys.argv', ['release_preflight.py', '--require-legacy-review']), \
+                    patch('sys.stdout', new_callable=io.StringIO), \
+                    patch('sys.stderr', new_callable=io.StringIO):
+                self.assertEqual(main(), expected)
 
 
 if __name__ == '__main__':

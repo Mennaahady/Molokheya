@@ -67,7 +67,7 @@ workflows:
       - name: Validate billing release configuration
         script: |
           set -e
-          python3 tools/release_preflight.py --probe
+          python3 tools/release_preflight.py --probe --require-legacy-review
 
       - name: Work out the next build number
         script: |
