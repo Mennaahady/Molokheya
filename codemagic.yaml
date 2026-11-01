@@ -229,8 +229,8 @@ workflows:
           set -e
           cd app
           # --no-codesign needs no Apple account at all, so this workflow is
-          # runnable the day you connect the repo. It proves the Podfile, the
-          # deployment target, the plugins and the Swift build all hold
+          # runnable the day you connect the repo. It proves Swift packages,
+          # the deployment target, the plugins and the Swift build all hold
           # together; it just cannot be installed on a device.
           flutter build ios --release --no-codesign --dart-define=BILLING_URL="${BILLING_URL:-}"
     artifacts:
