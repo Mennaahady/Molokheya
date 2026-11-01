@@ -16,6 +16,7 @@ import '../../widgets/format_nutrition_units.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/premium_guard.dart';
 import '../../widgets/textured_scaffold.dart';
+import '../../widgets/shop_front.dart';
 
 /// Log a portion of a dish you ate: find the dish, choose how much, and the
 /// calories shown and recorded are the ones the app already computed for it.
@@ -229,7 +230,7 @@ class _PortionCard extends StatelessWidget {
     // logged honestly: it would add nothing to the day and look like it had.
     final hasCalories = nutrition != null && meal.nutritionDataComplete;
 
-    return Card(
+    return ShopCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

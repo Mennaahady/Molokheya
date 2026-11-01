@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/theme/app_theme.dart';
+import '../l10n/app_localizations.dart';
 
 const int _starCount = 5;
 
@@ -12,21 +13,27 @@ class StarRating extends StatelessWidget {
   final double size;
   final Color? color;
 
-  const StarRating({super.key, required this.rating, this.size = 18, this.color});
+  const StarRating(
+      {super.key, required this.rating, this.size = 18, this.color});
 
   @override
   Widget build(BuildContext context) {
     final starColor = color ?? AppTheme.accentGold;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (var i = 1; i <= _starCount; i++)
-          Icon(
-            i <= rating ? Icons.star : Icons.star_border,
-            size: size,
-            color: starColor,
-          ),
-      ],
+    return Semantics(
+      label: AppLocalizations.of(context)?.ratingStarSemanticLabel(rating) ??
+          '$rating / $_starCount',
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var i = 1; i <= _starCount; i++)
+            Icon(
+              i <= rating ? Icons.star : Icons.star_border,
+              size: size,
+              color: starColor,
+            ),
+        ],
+      ),
     );
   }
 }
@@ -60,12 +67,13 @@ class _StarRatingPickerState extends State<StarRatingPicker> {
       children: [
         for (var i = 1; i <= _starCount; i++)
           IconButton(
+            tooltip: AppLocalizations.of(context)?.ratingStarSemanticLabel(i) ??
+                '$i / $_starCount',
             icon: Icon(
               _rating != null && i <= _rating! ? Icons.star : Icons.star_border,
               color: AppTheme.accentGold,
             ),
             iconSize: widget.size,
-            visualDensity: VisualDensity.compact,
             onPressed: () {
               setState(() => _rating = i);
               widget.onRatingSelected(i);

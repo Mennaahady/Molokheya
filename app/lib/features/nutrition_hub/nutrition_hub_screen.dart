@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/nutrition/auto_regenerate_premium_plan.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/repositories/nutrition_profile_repository.dart';
 import '../../data/repositories/progress_repository.dart';
 import '../../l10n/app_localizations.dart';
-import '../../widgets/brand_header_band.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/molokheya_logo.dart';
 import '../../widgets/premium_guard.dart';
@@ -15,6 +13,7 @@ import '../../widgets/textured_scaffold.dart';
 import 'eaten_today_card.dart';
 import 'nutrition_summary_card.dart';
 import 'progress_section.dart';
+import '../../core/router/push_once.dart';
 
 /// The Profile tab — only ever reachable once subscribed (see
 /// ScaffoldWithNavBar), and [PremiumGuard] stays here regardless as a
@@ -37,23 +36,8 @@ class NutritionHubScreen extends ConsumerWidget {
     ref.watch(autoRegeneratePremiumPlanProvider);
 
     return TexturedScaffold(
-      band: BrandHeaderBand(
-        // Tighter than the default, which is sized for Home's greeting,
-        // subtitle and search field. With only a title in it, that padding
-        // left a tall empty green area above the heading.
-        padding: const EdgeInsets.fromLTRB(20, 2, 20, 16),
-        child: Text(
-          l10n.nutritionHubTitle,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: Colors.white,
-              ),
-        ),
-      ),
       appBar: GradientAppBar(
-        transparentBackground: true,
-        flushBottom: true,
-        title: Text(l10n.appTitle),
+        title: Text(l10n.nutritionHubTitle),
       ),
       // Subscriber-only screen, so it carries the Molokheya+ treatment.
       // PremiumGuard itself stays outside the wrap: a free user seeing the
@@ -69,7 +53,7 @@ class NutritionHubScreen extends ConsumerWidget {
                   Align(
                     alignment: AlignmentDirectional.centerEnd,
                     child: TextButton.icon(
-                      onPressed: () => context.push('/nutrition-profile'),
+                      onPressed: () => context.pushOnce('/nutrition-profile'),
                       icon: const Icon(Icons.edit_outlined, size: 18),
                       label: Text(l10n.editProfileCta),
                     ),
@@ -109,7 +93,7 @@ class _EmptyProfileState extends StatelessWidget {
                 shape: BoxShape.circle,
                 color: AppTheme.accentGold.withValues(alpha: 0.15),
               ),
-              child: const MolokheyaLogo(size: 72),
+              child: const MolokheyaLogo(size: 72, shadowed: true),
             ),
             const SizedBox(height: 24),
             Text(
@@ -131,7 +115,7 @@ class _EmptyProfileState extends StatelessWidget {
               width: double.infinity,
               child: FilledButton(
                 style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 18)),
-                onPressed: () => context.push('/nutrition-profile'),
+                onPressed: () => context.pushOnce('/nutrition-profile'),
                 child: Text(l10n.nutritionCreateCta, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
               ),
             ),

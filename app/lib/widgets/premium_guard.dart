@@ -8,6 +8,7 @@ import '../core/subscription/subscription_service.dart';
 import '../core/theme/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import 'molokheya_logo.dart';
+import 'shop_front.dart';
 
 /// Gates premium content — reads [isPremiumProvider] once, in one place, so
 /// individual features never need their own subscription check. Renders
@@ -46,7 +47,7 @@ class PremiumGuard extends ConsumerWidget {
     // content needs.
     final unlockCard = ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 360),
-      child: Card(
+      child: ShopCard(
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(

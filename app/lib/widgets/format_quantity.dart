@@ -1,5 +1,7 @@
 import 'dart:ui' show TextDirection;
 
+import 'format_unit.dart';
+
 /// Formats a recipe/shopping quantity: whole numbers with no decimal part,
 /// fractional amounts trimmed to at most 2 decimal places (e.g. 1.5, 0.25).
 ///
@@ -50,4 +52,70 @@ String formatCookingQuantity(num value, TextDirection direction) {
   if (whole == 0) return glyph;
   if (direction == TextDirection.rtl) return formatQuantity(value);
   return '$whole$glyph';
+}
+
+/// Whole things that are counted, not measured: an egg, a clove, a bunch.
+const Set<String> _countedUnits = {'piece', 'clove', 'bunch', 'can'};
+
+/// Spoons and cups, which a cook measures in quarter steps.
+const Set<String> _measuredUnits = {'cup', 'tbsp', 'tsp'};
+
+/// The amount a person can actually measure out, for a recipe scaled to their
+/// servings. Scaling a recipe for 3 down to 1 serving gives 0.67 of an egg,
+/// which nobody can cook, so the figure is rounded to something a kitchen has:
+///
+/// * counted things (piece, clove, bunch, can) to the nearest half, never
+///   below a half. For a shopping list ([forShopping]) up to the next whole
+///   one instead, because a shop does not sell two thirds of an egg.
+/// * cups and spoons to the nearest quarter, never below a quarter.
+/// * grams to a weighable step: 1 g under 20, 5 g under 100, 10 g above.
+///
+/// Costs and nutrition are worked out from the true quantity and are not
+/// touched by this: it only changes what is written on the screen.
+///
+/// Anything else (a unit this does not know) is returned as given.
+num roundIngredientAmount(num value, String unit, {bool forShopping = false}) {
+  if (value <= 0) return value;
+  // 1 * 3 / 3 is 1.0000000000000002 in floating point; a ceil on that would
+  // turn one egg into two.
+  final v = double.parse(value.toStringAsFixed(6));
+  if (_countedUnits.contains(unit)) {
+    if (forShopping) return v.ceil();
+    final halves = (v * 2).round() / 2;
+    return halves < 0.5 ? 0.5 : halves;
+  }
+  if (_measuredUnits.contains(unit)) {
+    final quarters = (v * 4).round() / 4;
+    return quarters < 0.25 ? 0.25 : quarters;
+  }
+  if (unit == 'g') {
+    final step = v < 20 ? 1 : (v < 100 ? 5 : 10);
+    final stepped = (v / step).round() * step;
+    return stepped < 1 ? 1 : stepped;
+  }
+  return value;
+}
+
+/// [roundIngredientAmount] written the way [formatCookingQuantity] writes it.
+String formatIngredientAmount(
+  num value,
+  String unit,
+  TextDirection direction, {
+  bool forShopping = false,
+}) =>
+    formatCookingQuantity(
+        roundIngredientAmount(value, unit, forShopping: forShopping), direction);
+
+/// "¾ cup", "2 حبات": the rounded amount followed by its unit in the reading
+/// language. The unit is inflected for the rounded amount, so an egg that
+/// rounds to two reads "حبتين", not the singular it would be at 1.67.
+String formatIngredientWithUnit(
+  num value,
+  String unit,
+  String languageCode,
+  TextDirection direction, {
+  bool forShopping = false,
+}) {
+  final rounded = roundIngredientAmount(value, unit, forShopping: forShopping);
+  return '${formatCookingQuantity(rounded, direction)} ${localizedUnit(languageCode, unit, rounded)}';
 }

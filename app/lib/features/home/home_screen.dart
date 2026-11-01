@@ -32,6 +32,10 @@ import 'international_kitchens_card.dart';
 import 'today_suggestion_card.dart';
 import 'week_planner_preview.dart';
 import 'what_can_i_cook_card.dart';
+import '../../core/search/meal_search.dart';
+import '../../data/models/ingredient.dart';
+import '../../data/repositories/ingredient_repository.dart';
+import '../../core/router/push_once.dart';
 
 /// The meal-name search query, live-filtering the catalog as the user
 /// types — kept as a plain query-string provider (not tied into
@@ -78,18 +82,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       case TodaySuggestionKind.weatherLight:
         // Ingredient search is temporarily disabled; the shopping list is
         // the closest stand-in for "go see what you still need."
-        context.push('/shopping-list');
+        context.pushOnce('/shopping-list');
         break;
       case TodaySuggestionKind.pantryIdea:
-        context.push('/what-can-i-cook');
+        context.pushOnce('/what-can-i-cook');
         break;
       case TodaySuggestionKind.friday:
       case TodaySuggestionKind.timeBasedDinner:
       case TodaySuggestionKind.discovery:
         if (suggestion.mealId != null) {
-          context.push('/meal/${suggestion.mealId}');
+          context.pushOnce('/meal/${suggestion.mealId}');
         } else {
-          context.push('/shopping-list');
+          context.pushOnce('/shopping-list');
         }
         break;
     }
@@ -114,13 +118,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   /// Keeps the green field under a transparent app bar while the screen
   /// has no band of its own yet (loading, error).
   Widget _beforeContent(BuildContext context, bool bandLayout, Widget child) {
-    if (!bandLayout) return child;
-    return Column(
-      children: [
-        const BrandHeaderBand(child: SizedBox.shrink()),
-        Expanded(child: child),
-      ],
-    );
+    // The empty green strip that used to sit under the bar is gone: the cream
+    // header carries the awning now, and the greeting band starts the content.
+    return child;
   }
 
   Widget _section(String id, int step, Widget child) {
@@ -166,12 +166,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           IconButton(
             icon: const Icon(Icons.history),
             tooltip: l10n.historyTitle,
-            onPressed: () => context.push('/history'),
+            onPressed: () => context.pushOnce('/history'),
           ),
           IconButton(
             icon: const Icon(Icons.favorite_border),
             tooltip: l10n.favoritesTitle,
-            onPressed: () => context.push('/favorites'),
+            onPressed: () => context.pushOnce('/favorites'),
           ),
         ],
       ),
@@ -187,7 +187,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         error: (error, stackTrace) => _beforeContent(
           context,
           bandLayout,
-          Center(child: Text(error.toString())),
+          Center(child: Text(l10n.dataLoadError)),
         ),
         data: (meals) {
           // `meals` is the Egyptian catalogue, the pool Home suggests and
@@ -219,21 +219,27 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           // so Home and the planner can never quote two different
           // numbers for the same week.
           final weekCost = calculateWeeklyPlanCost(plan: plan, mealsById: mealsById);
-          final languageCode = Localizations.localeOf(context).languageCode;
           final searchQuery = ref.watch(_mealSearchQueryProvider).trim().toLowerCase();
+          // "Search anything": dishes by name, ingredient, type or kitchen,
+          // across every kitchen the app has, not just the Egyptian catalogue.
           final searchResults = searchQuery.isEmpty
               ? const <Meal>[]
-              : meals.where((m) => m.name(languageCode).toLowerCase().contains(searchQuery)).toList();
+              : searchMeals(
+                  query: searchQuery,
+                  meals: allMeals,
+                  ingredientsById: {
+                    for (final i in ref.watch(ingredientsProvider).valueOrNull ?? const <Ingredient>[]) i.id: i,
+                  },
+                );
 
           return ListView(
             padding: EdgeInsets.zero,
             children: [
-              // Greeting and search sit on the brand's green field rather
-              // than on cream, so the app opens on the same surface as the
-              // site and the share card. The search field is given an
-              // explicit light fill here: the themed one is a translucent
-              // tint meant for cream, and it disappears against green.
+              // Greeting and search sit on the landing page's sign board: a dark
+              // panel in a gold frame. The field is white with the themed ink
+              // outline, so it reads as a window cut into the sign.
               _section('hero', 0, BrandHeaderBand(
+                        flatBottom: true,
                         child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -247,18 +253,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         fillColor: Colors.white,
                         hintStyle: TextStyle(color: AppTheme.darkColor.withValues(alpha: 0.45)),
                         contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(AppTheme.inputRadius),
-                          borderSide: BorderSide.none,
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(AppTheme.inputRadius),
-                          borderSide: BorderSide.none,
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(AppTheme.inputRadius),
-                          borderSide: const BorderSide(color: AppTheme.accentGold, width: 2),
-                        ),
                       ),
                       style: const TextStyle(color: AppTheme.darkColor),
                       onChanged: (value) =>
@@ -272,7 +266,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
                   child: searchResults.isEmpty
                       ? Text(
-                          l10n.noMealSearchResults,
+                          l10n.noAnythingSearchResults,
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                 color: Theme.of(context).colorScheme.onSurfaceVariant,
                               ),
@@ -280,7 +274,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       : Column(
                           children: [
                             for (final meal in searchResults) ...[
-                              MealCard(meal: meal, onTap: () => context.push('/meal/${meal.id}')),
+                              MealCard(meal: meal, onTap: () => context.pushOnce('/meal/${meal.id}')),
                               const SizedBox(height: 8),
                             ],
                           ],
@@ -310,54 +304,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         onCta: () => _openSuggestion(context, suggestion),
                       ),
               )),
-              if (meals.isNotEmpty) ...[
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.featuredMealsTitle,
-                        style: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', 
-                          fontSize: 22,
-                          fontWeight: FontWeight.w700,
-                          color: AppTheme.primaryGreen,
-                        ),
-                      ),
-                      Text(
-                        l10n.featuredMealsSubtitle,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: Theme.of(context).colorScheme.onSurfaceVariant,
-                            ),
-                      ),
-                    ],
-                  ),
-                ),
-                FoodRouletteSection(
-                  allMeals: meals,
-                  onMealTap: (meal) => context.push('/meal/${meal.id}'),
-                  // Present when the "hungry and no idea what to cook?"
-                  // reminder was tapped, see app.dart.
-                  autoSpinToken: GoRouterState.of(context).uri.queryParameters['surprise'],
-                  // Already watched above for the plan card. The roulette
-                  // used to pick uniformly over the category and could hand
-                  // someone a dish containing an allergen they declared
-                  // strict at onboarding; it filters on this now.
-                  nutritionProfile: nutritionProfile,
-                ),
-              ],
-              _section('budget-finder', 4, Padding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
-                child: BudgetMealFinderCard(onTap: () => context.push('/budget-meal-finder')),
-              )),
-              // Hidden unless the World Kitchens collections could
-              // be read, so Home is exactly what it was if they cannot.
-              if (hasWorldMeals)
-                _section('kitchens', 4, Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
-                  child: InternationalKitchensCard(onTap: () => context.push('/kitchens')),
-                )),
-              _section('week-heading', 5, Padding(
+              _section('week-heading', 3, Padding(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -407,28 +354,75 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ],
                 ),
               )),
-              _section('week-preview', 6, Padding(
+              _section('week-preview', 4, Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: WeekPlannerPreview(
                   upcoming: upcoming,
                   mealsById: mealsById,
-                  onMealTap: (meal) => context.push('/meal/${meal.id}'),
+                  onMealTap: (meal) => context.pushOnce('/meal/${meal.id}'),
                   onViewPlanner: () => context.go('/planner'),
                 ),
               )),
-              _section('what-can-i-cook', 7, Padding(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
-                child: WhatCanICookCard(onTap: () => context.push('/what-can-i-cook')),
+              if (meals.isNotEmpty) ...[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.featuredMealsTitle,
+                        style: const TextStyle(fontFamily: 'IBM Plex Sans Arabic',
+                          fontSize: 22,
+                          fontWeight: FontWeight.w700,
+                          color: AppTheme.primaryGreen,
+                        ),
+                      ),
+                      Text(
+                        l10n.featuredMealsSubtitle,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
+                            ),
+                      ),
+                    ],
+                  ),
+                ),
+                FoodRouletteSection(
+                  allMeals: meals,
+                  onMealTap: (meal) => context.pushOnce('/meal/${meal.id}'),
+                  // Present when the "hungry and no idea what to cook?"
+                  // reminder was tapped, see app.dart.
+                  autoSpinToken: GoRouterState.of(context).uri.queryParameters['surprise'],
+                  // Already watched above for the plan card. The roulette
+                  // used to pick uniformly over the category and could hand
+                  // someone a dish containing an allergen they declared
+                  // strict at onboarding; it filters on this now.
+                  nutritionProfile: nutritionProfile,
+                ),
+              ],
+              _section('budget-finder', 5, Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
+                child: BudgetMealFinderCard(onTap: () => context.pushOnce('/budget-meal-finder')),
               )),
-              _section('category-heading', 8, Padding(
+              // Hidden unless the World Kitchens collections could
+              // be read, so Home is exactly what it was if they cannot.
+              if (hasWorldMeals)
+                _section('kitchens', 5, Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
+                  child: InternationalKitchensCard(onTap: () => context.pushOnce('/kitchens')),
+                )),
+              _section('what-can-i-cook', 6, Padding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+                child: WhatCanICookCard(onTap: () => context.pushOnce('/what-can-i-cook')),
+              )),
+              _section('category-heading', 7, Padding(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
                 child: Text(l10n.browseByCategoryTitle, style: Theme.of(context).textTheme.titleMedium),
               )),
-              _section('category-buttons', 9, Padding(
+              _section('category-buttons', 8, Padding(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
                 child: CategoryBrowseButtons(
                   meals: meals,
-                  onMealTap: (meal) => context.push('/meal/${meal.id}'),
+                  onMealTap: (meal) => context.pushOnce('/meal/${meal.id}'),
                 ),
               )),
             ],

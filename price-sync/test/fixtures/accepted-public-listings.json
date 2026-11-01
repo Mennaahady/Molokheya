@@ -1,0 +1,111 @@
+[
+  {
+    "host": "baladyfarms.co",
+    "row": {
+      "ingredient_id": "pigeon",
+      "comparison_group": "pigeon_pair",
+      "brand": "BaladyFarms",
+      "product": "Pairs of Pigeon (Per Two)",
+      "pack_quantity": 2,
+      "pack_unit": "piece",
+      "price_egp": 275,
+      "seller": "BaladyFarms",
+      "market_area": "Public Egyptian listing; confirm delivery coverage",
+      "rankable": false,
+      "checked_at_utc": "2026-10-31T10:45:15.266Z",
+      "product_url": "https://baladyfarms.co/en/shop/products/Pairs-of-Pigeons-Per-Two-",
+      "evidence": "visible_live_browser_listing",
+      "price_type": "displayed_price_no_promotion_badge",
+      "promotion_expiry_display": null,
+      "unit_price_egp": 137.5
+    },
+    "evidence": {
+      "title": "Pairs of Pigeon (Per Two)",
+      "text": "Home\nShop\nPairs of Pigeon (Per Two)\nProduct Details\n\nProduct description:\n\n\n\n\n\n\n\n\n\nNote that: The actual exact weight of the order would be after cutting and packing, the total charge may be increased or decreased slightly, so the checkout would be an approximate charge till the exact weight occurred.\n\nPairs of Pigeon (Per Two)\nBALADYFARMS\nEGP 275\nNO. Of Pairs\nExtra Comment (min: 0, max: 1000 letters)\nAdd To Cart\nBuy It Now\nShipping, Return & Refund Policies\n",
+      "available": true
+    }
+  },
+  {
+    "host": "zadnaeg.com",
+    "row": {
+      "ingredient_id": "date_paste",
+      "comparison_group": "egyptian_date_paste",
+      "brand": "Zadna",
+      "product": "Egyptian Date Paste - 1 kg",
+      "pack_quantity": 1,
+      "pack_unit": "kg",
+      "price_egp": 85,
+      "seller": "Zadna",
+      "market_area": "Public Egyptian listing; confirm delivery coverage",
+      "rankable": true,
+      "checked_at_utc": "2026-10-31T10:46:21.940Z",
+      "product_url": "https://zadnaeg.com/en/products/%D8%B9%D8%AC%D9%8A%D9%86%D8%A9-%D8%AA%D9%85%D8%B1-%D9%85%D8%B5%D8%B1%D9%8A",
+      "evidence": "visible_live_browser_listing",
+      "price_type": "displayed_price_no_promotion_badge",
+      "promotion_expiry_display": null,
+      "unit_price_egp": 85
+    },
+    "evidence": {
+      "title": "Egyptian Date Paste",
+      "text": "ZADNA\n\nEgyptian Date Paste\nRegular price\nLE 85.00 EGP\nShipping calculated at checkout.\nعجينة تمر مصري\nعجينة تمر مصري 1 كجم \nعجينة تمر مصري 500 جرام\nQuantity\nQuantity\nDecrease quantity for Egyptian Date Paste\nIncrease quantity for Egyptian Date Paste\nAdd to cart\nBuy it now\nEgyptian Date Paste\n\nEgyptian date paste from Zadna is a natural paste made from pitted Egyptian dates, finely ground with no additives, with a smooth, soft texture, a dark color, and a naturally sweet taste.\n\nIt is used for filling maamoul, cakes, and baked goods, preparing energy balls and desserts, and as a natural alternative to refined sugar in your everyday recipes.\n\nKey Benefits:\n\nNatural Egyptian date paste with no added sugar or preservatives.\nSmooth, even texture ready to use straight in recipes.\nSweetens baking and drinks naturally instead of sugar.\nSupplies the body with natural energy and fiber.\nPerfect for filling maamoul and cakes or making energy balls.\n\nShare",
+      "packText": "عجينة تمر مصري 1 kg",
+      "available": true
+    }
+  },
+  {
+    "host": "spinneys-egypt.com",
+    "row": {
+      "ingredient_id": "apple",
+      "comparison_group": "apple_fresh",
+      "brand": "Unbranded",
+      "product": "Yellow Apples",
+      "pack_quantity": 0.5,
+      "pack_unit": "kg",
+      "price_egp": 49.975,
+      "unit_price_egp": 99.95,
+      "price_type": "displayed_price_no_promotion_badge",
+      "promotion_expiry_display": null,
+      "seller": "Spinneys Egypt",
+      "market_area": "Giza - Dokki (research sample)",
+      "checked_at_utc": "2026-10-31T07:35:59.576Z",
+      "product_url": "https://spinneys-egypt.com/en/imported-golden-apple-by-weight",
+      "source_page_url": "https://spinneys-egypt.com/en/search?q=apple",
+      "pack_evidence": "price_increment",
+      "evidence": "visible_live_browser_listing",
+      "rankable": true
+    },
+    "evidence": {
+      "title": "Yellow Apples",
+      "text": "Yellow Apples\n49.975 EGP\n/ 0.5 Kg\nAdd To Cart\nPlease Note: Weights for scalable items may vary slightly. Packaging may change based on availability.\nSpecifications\nSKU\n231838",
+      "packText": " 0.5 Kg",
+      "available": true
+    }
+  },
+  {
+    "host": "www.talabat.com",
+    "row": {
+      "ingredient_id": "turnip",
+      "comparison_group": "fresh_turnip",
+      "brand": "Unbranded",
+      "product": "Turnip 1 Kilo",
+      "pack_quantity": 1,
+      "pack_unit": "kg",
+      "price_egp": 15,
+      "seller": "El Horya via Talabat",
+      "market_area": "New Maadi - Modern Academy (research sample)",
+      "rankable": true,
+      "availability_evidence": "Enabled Add button in the Turnip 1 Kilo product card",
+      "checked_at_utc": "2026-10-31T10:49:12.598Z",
+      "product_url": "https://www.talabat.com/egypt/restaurant/628315/el-horyamaadi-old?aid=7884",
+      "evidence": "visible_live_browser_listing",
+      "price_type": "displayed_price_no_promotion_badge",
+      "promotion_expiry_display": null,
+      "unit_price_egp": 15
+    },
+    "evidence": {
+      "title": "Turnip 1 Kilo",
+      "text": "Turnip 1 Kilo\n1 Kilo\nEGP 15.00",
+      "available": true
+    }
+  }
+]

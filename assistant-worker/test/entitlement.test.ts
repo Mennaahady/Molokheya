@@ -4,14 +4,19 @@ import { EntitlementLookupError, isPlus, planIsActive } from "../src/entitlement
 const NOW = new Date("2026-10-15T12:00:00Z");
 
 describe("planIsActive", () => {
-  it("is true for premium with no expiry", () => {
-    expect(planIsActive({ tier: { stringValue: "premium" } }, NOW)).toBe(true);
+  it("rejects unversioned and unsupported verification records", () => {
+    const fields = {tier:{stringValue:"premium"},expires_at:{stringValue:"2026-11-01T00:00:00Z"}};
+    expect(planIsActive(fields,NOW)).toBe(false);
+    expect(planIsActive({...fields,verification_version:{integerValue:"2"}},NOW)).toBe(false);
+  });
+  it("fails closed for premium with no expiry", () => {
+    expect(planIsActive({ verification_version: { integerValue: "1" }, tier: { stringValue: "premium" } }, NOW)).toBe(false);
   });
 
   it("is true for premium that expires in the future", () => {
     expect(
       planIsActive(
-        { tier: { stringValue: "premium" }, expires_at: { stringValue: "2026-11-01T00:00:00Z" } },
+        { verification_version: { integerValue: "1" }, tier: { stringValue: "premium" }, expires_at: { stringValue: "2026-11-01T00:00:00Z" } },
         NOW,
       ),
     ).toBe(true);
@@ -20,29 +25,29 @@ describe("planIsActive", () => {
   it("is false for premium that has expired", () => {
     expect(
       planIsActive(
-        { tier: { stringValue: "premium" }, expires_at: { stringValue: "2026-10-01T00:00:00Z" } },
+        { verification_version: { integerValue: "1" }, tier: { stringValue: "premium" }, expires_at: { stringValue: "2026-10-01T00:00:00Z" } },
         NOW,
       ),
     ).toBe(false);
   });
 
   it("is false for the free tier", () => {
-    expect(planIsActive({ tier: { stringValue: "free" } }, NOW)).toBe(false);
+    expect(planIsActive({ verification_version: { integerValue: "1" }, tier: { stringValue: "free" } }, NOW)).toBe(false);
   });
 
   it("fails closed on an unparseable expiry", () => {
     expect(
       planIsActive(
-        { tier: { stringValue: "premium" }, expires_at: { stringValue: "garbage" } },
+        { verification_version: { integerValue: "1" }, tier: { stringValue: "premium" }, expires_at: { stringValue: "garbage" } },
         NOW,
       ),
     ).toBe(false);
   });
 
-  it("treats a null expiry as no expiry", () => {
+  it("fails closed on a null expiry", () => {
     expect(
-      planIsActive({ tier: { stringValue: "premium" }, expires_at: { nullValue: null } }, NOW),
-    ).toBe(true);
+      planIsActive({ verification_version: { integerValue: "1" }, tier: { stringValue: "premium" }, expires_at: { nullValue: null } }, NOW),
+    ).toBe(false);
   });
 });
 
@@ -62,11 +67,11 @@ describe("isPlus", () => {
       uid: "abc",
       idToken: "tok",
       now: NOW,
-      fetchImpl: fakeFetch(200, { fields: { tier: { stringValue: "premium" } } }, seen),
+      fetchImpl: fakeFetch(200, { fields: { verification_version: { integerValue: "1" }, tier: { stringValue: "premium" }, expires_at: { stringValue: "2026-11-01T00:00:00Z" } } }, seen),
     });
     expect(result).toBe(true);
     expect(seen.url).toBe(
-      "https://firestore.googleapis.com/v1/projects/molokheyaapp/databases/(default)/documents/users/abc/subscription/current",
+      "https://firestore.googleapis.com/v1/projects/molokheyaapp/databases/(default)/documents/users/abc/verifiedSubscription/current",
     );
     expect(seen.auth).toBe("Bearer tok");
   });

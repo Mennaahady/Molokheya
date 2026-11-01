@@ -5,14 +5,15 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 /// than a matrix of feature flags.
 enum SubscriptionTier { free, premium }
 
-SubscriptionTier subscriptionTierFromId(String id) =>
-    SubscriptionTier.values.firstWhere((t) => t.name == id, orElse: () => SubscriptionTier.free);
+SubscriptionTier subscriptionTierFromId(String id) => SubscriptionTier.values
+    .firstWhere((t) => t.name == id, orElse: () => SubscriptionTier.free);
 
 enum BillingPeriod { monthly, yearly }
 
 BillingPeriod? billingPeriodFromId(String? id) {
   if (id == null) return null;
-  return BillingPeriod.values.firstWhere((p) => p.name == id, orElse: () => BillingPeriod.monthly);
+  return BillingPeriod.values
+      .firstWhere((p) => p.name == id, orElse: () => BillingPeriod.monthly);
 }
 
 /// Which store (or non-store mechanism) last verified this entitlement —
@@ -44,7 +45,7 @@ String entitlementSourceToId(EntitlementSource source) => switch (source) {
     };
 
 /// The one piece of state every premium-feature check reads. Lives at
-/// `users/{uid}/subscription/current` (see SubscriptionRepository) — the
+/// `users/{uid}/verifiedSubscription/current` (see SubscriptionRepository) — the
 /// same per-account singleton-doc pattern as weeklyPlan/shoppingList/
 /// nutritionProfile, which is what makes it work offline: Firestore's own
 /// client cache serves the last-verified value the moment the stream is
@@ -78,26 +79,34 @@ class Entitlement {
     required this.lastVerifiedAt,
   });
 
-  static Entitlement free() => Entitlement(tier: SubscriptionTier.free, lastVerifiedAt: DateTime.now());
+  static Entitlement free() =>
+      Entitlement(tier: SubscriptionTier.free, lastVerifiedAt: DateTime.now());
 
   bool get isActive {
     if (tier != SubscriptionTier.premium) return false;
     final expiry = expiresAt;
-    if (expiry == null) return true;
+    if (expiry == null) return false;
     return expiry.isAfter(DateTime.now());
   }
 
   factory Entitlement.fromJson(Map<String, dynamic> json) => Entitlement(
-        tier: subscriptionTierFromId(json['tier'] as String? ?? 'free'),
+        tier: json['verification_version'] == 1
+            ? subscriptionTierFromId(json['tier'] as String? ?? 'free')
+            : SubscriptionTier.free,
         billingPeriod: billingPeriodFromId(json['billing_period'] as String?),
-        expiresAt: json['expires_at'] != null ? DateTime.tryParse(json['expires_at'] as String) : null,
+        expiresAt: json['expires_at'] != null
+            ? DateTime.tryParse(json['expires_at'] as String)
+            : null,
         willRenew: json['will_renew'] as bool? ?? false,
         source: entitlementSourceFromId(json['source'] as String?),
         productId: json['product_id'] as String?,
-        lastVerifiedAt: DateTime.tryParse(json['last_verified_at'] as String? ?? '') ?? DateTime.now(),
+        lastVerifiedAt:
+            DateTime.tryParse(json['last_verified_at'] as String? ?? '') ??
+                DateTime.now(),
       );
 
   Map<String, dynamic> toJson() => {
+        'verification_version': 1,
         'tier': tier.name,
         'billing_period': billingPeriod?.name,
         'expires_at': expiresAt?.toIso8601String(),
@@ -116,6 +125,7 @@ class Entitlement {
     return Entitlement.fromJson(data);
   }
 
-  static Map<String, dynamic> toFirestore(Entitlement? entitlement, SetOptions? options) =>
+  static Map<String, dynamic> toFirestore(
+          Entitlement? entitlement, SetOptions? options) =>
       entitlement?.toJson() ?? {};
 }

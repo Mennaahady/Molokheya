@@ -203,7 +203,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchMealsHint.
   ///
   /// In en, this message translates to:
-  /// **'Search meals…'**
+  /// **'Search anything…'**
   String get searchMealsHint;
 
   /// No description provided for @noMealSearchResults.
@@ -211,6 +211,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No meals match your search.'**
   String get noMealSearchResults;
+
+  /// No description provided for @noAnythingSearchResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches your search. Try a dish, an ingredient or a kitchen.'**
+  String get noAnythingSearchResults;
 
   /// No description provided for @heroSubtitle.
   ///
@@ -2807,7 +2813,7 @@ abstract class AppLocalizations {
   /// No description provided for @renewalDateLabel.
   ///
   /// In en, this message translates to:
-  /// **'Renews {date}'**
+  /// **'Plus access until {date}'**
   String renewalDateLabel(String date);
 
   /// No description provided for @manageSubscriptionCta.
@@ -3829,6 +3835,480 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t tell what this is. Search for it by name instead.'**
   String get logMealRecognizeFailed;
+
+  /// No description provided for @brandPricesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare ingredient brands'**
+  String get brandPricesTitle;
+
+  /// No description provided for @brandPricesArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked listings for Cairo / Giza'**
+  String get brandPricesArea;
+
+  /// No description provided for @brandPricesScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare matching products by pack price and price per unit. Prices are indicative and may change. No paid placements or affiliate links.'**
+  String get brandPricesScope;
+
+  /// No description provided for @brandPricesMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No checked brand prices yet'**
+  String get brandPricesMissing;
+
+  /// No description provided for @brandPricesCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare brand prices'**
+  String get brandPricesCompare;
+
+  /// No description provided for @brandPricesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the price snapshot.'**
+  String get brandPricesLoadError;
+
+  /// No description provided for @brandPricesRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get brandPricesRetry;
+
+  /// No description provided for @brandPricesProductType.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare matching product types'**
+  String get brandPricesProductType;
+
+  /// No description provided for @brandPricesOutdated.
+  ///
+  /// In en, this message translates to:
+  /// **'These prices need rechecking. Rankings and suggestions are hidden until fresh observations are available.'**
+  String get brandPricesOutdated;
+
+  /// No description provided for @brandPricesPickReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Our price pick has the lowest available price per unit for this product type. Equal prices share the label. Price is not a quality rating.'**
+  String get brandPricesPickReason;
+
+  /// No description provided for @brandPricesSingleBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'One priced option is available for this type.'**
+  String get brandPricesSingleBrand;
+
+  /// No description provided for @brandPricesLowest.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest checked unit price'**
+  String get brandPricesLowest;
+
+  /// No description provided for @brandPricesHighest.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest checked unit price'**
+  String get brandPricesHighest;
+
+  /// No description provided for @brandPricesPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Our price pick'**
+  String get brandPricesPick;
+
+  /// No description provided for @brandPricesRecheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs rechecking'**
+  String get brandPricesRecheck;
+
+  /// No description provided for @brandPricesOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Observed offer'**
+  String get brandPricesOffer;
+
+  /// No description provided for @brandPricesKg.
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get brandPricesKg;
+
+  /// No description provided for @brandPricesLitre.
+  ///
+  /// In en, this message translates to:
+  /// **'litre'**
+  String get brandPricesLitre;
+
+  /// No description provided for @brandPricesPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'piece'**
+  String get brandPricesPiece;
+
+  /// No description provided for @brandPricesPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity: {quantity} {unit} · {price}'**
+  String brandPricesPack(String quantity, String unit, String price);
+
+  /// No description provided for @brandPricesPerUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / {unit}'**
+  String brandPricesPerUnit(String price, String unit);
+
+  /// No description provided for @brandPricesChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked: {date}'**
+  String brandPricesChecked(String date);
+
+  /// No description provided for @brandPricesSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {seller}'**
+  String brandPricesSource(String seller);
+
+  /// No description provided for @brandPricesOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'View stores'**
+  String get brandPricesOpen;
+
+  /// No description provided for @brandPricesClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get brandPricesClose;
+
+  /// No description provided for @brandPricesLinkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open this listing. Please try again.'**
+  String get brandPricesLinkError;
+
+  /// No description provided for @brandPricesSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the final price, seller, quantity, expiry date and allergen label before buying. A brand listing does not confirm suitability for your dietary needs.'**
+  String get brandPricesSafety;
+
+  /// No description provided for @brandPricesStoreNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These stores list this brand and priced quantity. Confirm the final price and availability before buying.'**
+  String get brandPricesStoreNote;
+
+  /// No description provided for @brandPricesUnbranded.
+  ///
+  /// In en, this message translates to:
+  /// **'Unbranded'**
+  String get brandPricesUnbranded;
+
+  /// No description provided for @brandPricesEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated ingredient price'**
+  String get brandPricesEstimated;
+
+  /// No description provided for @brandPricesEstimateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'An ingredient estimate, not a verified brand offer. Store links will appear when matching listings are available.'**
+  String get brandPricesEstimateNote;
+
+  /// No description provided for @brandPricesEstimateUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / 100 g'**
+  String brandPricesEstimateUnit(String price);
+
+  /// No description provided for @authForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get authForgotPassword;
+
+  /// No description provided for @authResetInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and we’ll send you a link to reset your password.'**
+  String get authResetInstructions;
+
+  /// No description provided for @authResetSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset link'**
+  String get authResetSend;
+
+  /// No description provided for @authResetSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending reset link'**
+  String get authResetSending;
+
+  /// No description provided for @authResetSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get authResetSentTitle;
+
+  /// No description provided for @authResetSentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'If this email can receive a password reset, you’ll get a link shortly. Check your spam folder too. If you signed in with Google or Apple, you can also use that button to sign in.'**
+  String get authResetSentMessage;
+
+  /// No description provided for @authResetRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests. Please wait a little before trying again.'**
+  String get authResetRateLimited;
+
+  /// No description provided for @authResetNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get authResetNetworkError;
+
+  /// No description provided for @authResetFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the reset link. Please try again.'**
+  String get authResetFailed;
+
+  /// No description provided for @authResetCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get authResetCancel;
+
+  /// No description provided for @authResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get authResetDone;
+
+  /// No description provided for @brandPricesVariantsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack prices are shown for these options. Their blends, preparation or drained weights differ or are unverified, so we do not rank them.'**
+  String get brandPricesVariantsNote;
+
+  /// No description provided for @brandPricesGram.
+  ///
+  /// In en, this message translates to:
+  /// **'g'**
+  String get brandPricesGram;
+
+  /// No description provided for @brandPricesMillilitre.
+  ///
+  /// In en, this message translates to:
+  /// **'ml'**
+  String get brandPricesMillilitre;
+
+  /// No description provided for @brandPricesQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity: {quantity} {unit}'**
+  String brandPricesQuantity(String quantity, String unit);
+
+  /// No description provided for @brandPricesUnitRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} per {unit}'**
+  String brandPricesUnitRate(String price, String unit);
+
+  /// No description provided for @priceRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh prices'**
+  String get priceRefresh;
+
+  /// No description provided for @priceRefreshing.
+  ///
+  /// In en, this message translates to:
+  /// **'Refreshing prices…'**
+  String get priceRefreshing;
+
+  /// No description provided for @priceRefreshUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices updated.'**
+  String get priceRefreshUpdated;
+
+  /// No description provided for @priceRefreshUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'You have the latest available prices.'**
+  String get priceRefreshUnchanged;
+
+  /// No description provided for @priceRefreshUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'New price checks are not available yet. Showing saved prices.'**
+  String get priceRefreshUnavailable;
+
+  /// No description provided for @priceRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh prices. Your saved prices are still available.'**
+  String get priceRefreshFailed;
+
+  /// No description provided for @increaseServings.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase servings'**
+  String get increaseServings;
+
+  /// No description provided for @decreaseServings.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease servings'**
+  String get decreaseServings;
+
+  /// No description provided for @authInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email and password, then try again.'**
+  String get authInvalidCredentials;
+
+  /// No description provided for @authEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already in use. Sign in or reset your password.'**
+  String get authEmailInUse;
+
+  /// No description provided for @authNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get authNetworkError;
+
+  /// No description provided for @authTooManyAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a little and try again.'**
+  String get authTooManyAttempts;
+
+  /// No description provided for @authAccountDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is disabled. Contact support for help.'**
+  String get authAccountDisabled;
+
+  /// No description provided for @authSignInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not sign you in. Please try again.'**
+  String get authSignInFailed;
+
+  /// No description provided for @dataLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load this information. Please try again shortly.'**
+  String get dataLoadError;
+
+  /// No description provided for @subscriptionLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load the subscription options. Please try again shortly.'**
+  String get subscriptionLoadError;
+
+  /// No description provided for @deleteAccountError.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not delete your account. Please try again.'**
+  String get deleteAccountError;
+
+  /// No description provided for @purchaseVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your purchase…'**
+  String get purchaseVerifying;
+
+  /// No description provided for @purchaseVerificationPending.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not finish checking your purchase. Please try Restore Purchases before buying again.'**
+  String get purchaseVerificationPending;
+
+  /// No description provided for @restorePurchasesRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore requested. Any purchases found will appear after verification.'**
+  String get restorePurchasesRequested;
+
+  /// No description provided for @emailVerificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your email'**
+  String get emailVerificationTitle;
+
+  /// No description provided for @emailVerificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your email so we can securely check any waitlist reward for your account.'**
+  String get emailVerificationBody;
+
+  /// No description provided for @emailVerificationSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send verification link'**
+  String get emailVerificationSend;
+
+  /// No description provided for @emailVerificationCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'I have verified my email'**
+  String get emailVerificationCheck;
+
+  /// No description provided for @emailVerificationSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox and spam folder, then return here after opening the verification link.'**
+  String get emailVerificationSent;
+
+  /// No description provided for @emailVerificationVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email is verified.'**
+  String get emailVerificationVerified;
+
+  /// No description provided for @emailVerificationNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email is not verified yet. Open the link in your email, then check again.'**
+  String get emailVerificationNotYet;
+
+  /// No description provided for @emailVerificationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not complete this step. Please try again shortly.'**
+  String get emailVerificationFailed;
+
+  /// No description provided for @emailVerificationRewardPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email is verified. We could not check your reward yet; try again from Settings after reconnecting.'**
+  String get emailVerificationRewardPending;
+
+  /// No description provided for @waitlistRewardCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check waitlist reward'**
+  String get waitlistRewardCheck;
+
+  /// No description provided for @waitlistRewardUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no new waitlist reward available for this account.'**
+  String get waitlistRewardUnavailable;
 }
 
 class _AppLocalizationsDelegate

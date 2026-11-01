@@ -1,3 +1,4 @@
+import 'email_verification_card.dart';
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -14,6 +15,7 @@ import '../../core/theme/app_theme.dart';
 import '../../data/models/entitlement.dart';
 import '../../data/repositories/meal_repository.dart';
 import '../../data/services/auth_service.dart';
+import '../../data/services/billing_client.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/molokheya_logo.dart';
@@ -21,6 +23,7 @@ import '../../widgets/molokheya_plus_icon.dart' show GoldPlusBadge;
 import '../../widgets/textured_scaffold.dart';
 import 'plan_kitchens_section.dart';
 import 'reminders_section.dart';
+import '../../widgets/shop_front.dart';
 
 /// The real version and build number, read from the running package.
 ///
@@ -50,7 +53,8 @@ class SettingsScreen extends ConsumerWidget {
         children: [
           const _CurrentPlanCard(),
           const SizedBox(height: 32),
-          Text(l10n.languageSectionTitle, style: Theme.of(context).textTheme.titleSmall),
+          Text(l10n.languageSectionTitle,
+              style: Theme.of(context).textTheme.titleSmall),
           const SizedBox(height: 8),
           SegmentedButton<String>(
             segments: [
@@ -67,6 +71,8 @@ class SettingsScreen extends ConsumerWidget {
           const SizedBox(height: 32),
           const PlanKitchensSection(),
           if (user != null) ...[
+            EmailVerificationCard(verified: user.emailVerified),
+            const SizedBox(height: 16),
             Text(
               l10n.settingsSignedInAs(user.email ?? user.uid),
               style: Theme.of(context).textTheme.bodyMedium,
@@ -82,7 +88,8 @@ class SettingsScreen extends ConsumerWidget {
             // that lets you create an account, alongside a public web page
             // (landing/delete-account.html) for people who have uninstalled.
             TextButton.icon(
-              icon: Icon(Icons.delete_outline, size: 18, color: Theme.of(context).colorScheme.error),
+              icon: Icon(Icons.delete_outline,
+                  size: 18, color: Theme.of(context).colorScheme.error),
               label: Text(
                 l10n.settingsDeleteAccount,
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
@@ -91,26 +98,24 @@ class SettingsScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 32),
           ],
-          Text(l10n.aboutSectionTitle, style: Theme.of(context).textTheme.titleSmall),
+          Text(l10n.aboutSectionTitle,
+              style: Theme.of(context).textTheme.titleSmall),
           const SizedBox(height: 8),
           Text(l10n.aboutBody, style: Theme.of(context).textTheme.bodyMedium),
           const SizedBox(height: 10),
-          Text(l10n.aboutBodyPremium, style: Theme.of(context).textTheme.bodyMedium),
+          Text(l10n.aboutBodyPremium,
+              style: Theme.of(context).textTheme.bodyMedium),
           const SizedBox(height: 10),
           Text(
             l10n.aboutBodyPrivacy,
-            style: Theme.of(context)
-                .textTheme
-                .bodyMedium
-                ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 12),
           Text(
             '${l10n.appTitle} · v${ref.watch(appVersionProvider).valueOrNull ?? ''}',
-            style: Theme.of(context)
-                .textTheme
-                .bodySmall
-                ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
         ],
       ),
@@ -120,7 +125,8 @@ class SettingsScreen extends ConsumerWidget {
   /// Confirmation for an irreversible action, gated on typing the word
   /// rather than on a second tap. A plain "are you sure" dialog is one
   /// mis-tap away from erasing someone's weight history.
-  Future<void> _confirmDeleteAccount(BuildContext context, WidgetRef ref) async {
+  Future<void> _confirmDeleteAccount(
+      BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context)!;
     final controller = TextEditingController();
     final confirmed = await showDialog<bool>(
@@ -161,7 +167,9 @@ class SettingsScreen extends ConsumerWidget {
                 style: FilledButton.styleFrom(
                   backgroundColor: Theme.of(dialogContext).colorScheme.error,
                 ),
-                onPressed: matches ? () => Navigator.of(dialogContext).pop(true) : null,
+                onPressed: matches
+                    ? () => Navigator.of(dialogContext).pop(true)
+                    : null,
                 child: Text(l10n.deleteAccountCta),
               ),
             ],
@@ -186,7 +194,7 @@ class SettingsScreen extends ConsumerWidget {
       );
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text(l10n.deleteAccountFailed(e.toString()))),
+        SnackBar(content: Text(l10n.deleteAccountError)),
       );
     }
   }
@@ -203,6 +211,30 @@ class _CurrentPlanCard extends ConsumerWidget {
   String _formatDate(DateTime date) =>
       '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
 
+  Future<void> _restore(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    try {
+      await ref.read(subscriptionServiceProvider).restorePurchases();
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l10n.restorePurchasesRequested)));
+      }
+    } catch (error, stack) {
+      assert(() {
+        final code =
+            error is BillingClientException ? error.code : 'unexpected';
+        debugPrintStack(
+            label: 'Restore request failed (${error.runtimeType}, $code)',
+            stackTrace: stack);
+        return true;
+      }());
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l10n.purchaseVerificationPending)));
+      }
+    }
+  }
+
   Future<void> _openManageSubscription(BuildContext context) async {
     final url = kIsWeb
         ? SubscriptionConfig.googlePlaySubscriptionsUrl
@@ -218,8 +250,9 @@ class _CurrentPlanCard extends ConsumerWidget {
     final entitlement = ref.watch(entitlementProvider);
     final isPremium = ref.watch(isPremiumProvider);
 
-    return Card(
-      color: isPremium ? AppTheme.primaryGreen.withValues(alpha: 0.08) : null,
+    return StickerCard(
+      color: isPremium ? const Color(0xFFE9F3EC) : Colors.white,
+      padding: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -230,8 +263,13 @@ class _CurrentPlanCard extends ConsumerWidget {
                 const MolokheyaLogo(size: 24),
                 const SizedBox(width: 8),
                 Text(
-                  isPremium ? l10n.currentPlanPremiumTitle : l10n.currentPlanFreeTitle,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+                  isPremium
+                      ? l10n.currentPlanPremiumTitle
+                      : l10n.currentPlanFreeTitle,
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 if (isPremium) ...[
                   const SizedBox(width: 6),
@@ -242,22 +280,23 @@ class _CurrentPlanCard extends ConsumerWidget {
             if (!isPremium)
               Text(
                 l10n.currentPlanFreeSubtitle,
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyMedium
-                    ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
             const SizedBox(height: 12),
             if (isPremium) ...[
               Row(
                 children: [
-                  const Icon(Icons.check_circle, color: AppTheme.primaryGreen, size: 18),
+                  const Icon(Icons.check_circle,
+                      color: AppTheme.primaryGreen, size: 18),
                   const SizedBox(width: 6),
                   Text(l10n.activeSubscriptionLabel),
                   const SizedBox(width: 10),
                   if (entitlement.billingPeriod != null)
                     Text(
-                      entitlement.billingPeriod == BillingPeriod.yearly ? l10n.planYearlyLabel : l10n.planMonthlyLabel,
+                      entitlement.billingPeriod == BillingPeriod.yearly
+                          ? l10n.planYearlyLabel
+                          : l10n.planMonthlyLabel,
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                 ],
@@ -266,10 +305,8 @@ class _CurrentPlanCard extends ConsumerWidget {
                 const SizedBox(height: 4),
                 Text(
                   l10n.renewalDateLabel(_formatDate(entitlement.expiresAt!)),
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodySmall
-                      ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant),
                 ),
               ],
               const SizedBox(height: 12),
@@ -277,15 +314,19 @@ class _CurrentPlanCard extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: OutlinedButton(
-                      onPressed: () => ref.read(subscriptionServiceProvider).restorePurchases(),
-                      child: Text(l10n.restorePurchasesCta),
+                      onPressed: () => _restore(context, ref),
+                      child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(l10n.restorePurchasesCta)),
                     ),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () => _openManageSubscription(context),
-                      child: Text(l10n.manageSubscriptionCta),
+                      child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(l10n.manageSubscriptionCta)),
                     ),
                   ),
                 ],

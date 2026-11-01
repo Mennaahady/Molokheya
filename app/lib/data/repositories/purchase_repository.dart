@@ -30,9 +30,12 @@ class PurchaseRepository {
   /// never hardcoded in the app.
   Future<ProductDetailsResponse> queryProducts() async {
     if (kIsWeb) {
-      return ProductDetailsResponse(productDetails: const [], notFoundIDs: SubscriptionConfig.allProductIds.toList());
+      return ProductDetailsResponse(
+          productDetails: const [],
+          notFoundIDs: SubscriptionConfig.allProductIds.toList());
     }
-    return InAppPurchase.instance.queryProductDetails(SubscriptionConfig.allProductIds);
+    return InAppPurchase.instance
+        .queryProductDetails(SubscriptionConfig.allProductIds);
   }
 
   Stream<List<PurchaseDetails>> get purchaseStream {
@@ -40,23 +43,25 @@ class PurchaseRepository {
     return InAppPurchase.instance.purchaseStream;
   }
 
-  Future<bool> buy(ProductDetails product) async {
+  Future<bool> buy(ProductDetails product, {String? accountToken}) async {
     if (kIsWeb) return false;
-    final param = PurchaseParam(productDetails: product);
+    final param = PurchaseParam(
+        productDetails: product, applicationUserName: accountToken);
     // Subscriptions are modeled as non-consumables in this package: once
     // granted, a purchase isn't "consumed" — it's just active until it
     // expires or is cancelled.
     return InAppPurchase.instance.buyNonConsumable(purchaseParam: param);
   }
 
-  Future<void> restorePurchases() async {
+  Future<void> restorePurchases({String? accountToken}) async {
     if (kIsWeb) return;
-    await InAppPurchase.instance.restorePurchases();
+    await InAppPurchase.instance
+        .restorePurchases(applicationUserName: accountToken);
   }
 
   /// Must be called for every [PurchaseDetails] once SubscriptionService has
   /// recorded it — required by both platforms to finalize the transaction,
-  /// regardless of whether the purchase was granted or rejected.
+  /// only after authoritative verification and delivery.
   Future<void> completePurchase(PurchaseDetails purchase) async {
     if (kIsWeb) return;
     if (purchase.pendingCompletePurchase) {
@@ -65,4 +70,5 @@ class PurchaseRepository {
   }
 }
 
-final purchaseRepositoryProvider = Provider<PurchaseRepository>((ref) => PurchaseRepository());
+final purchaseRepositoryProvider =
+    Provider<PurchaseRepository>((ref) => PurchaseRepository());

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../data/models/enums.dart';
 import '../../data/models/meal.dart';
@@ -14,6 +13,7 @@ import '../../widgets/meal_card.dart';
 import '../../widgets/meals_by_category_list.dart' show mealCategoryOrder;
 import '../../widgets/textured_scaffold.dart';
 import '../home/food_roulette_section.dart';
+import '../../core/router/push_once.dart';
 
 /// Pick a kitchen from the flag dropdown, then browse its dishes, spin
 /// Surprise me over just that kitchen, or search it by cupboard or budget.
@@ -70,7 +70,7 @@ class _InternationalKitchensScreenState extends ConsumerState<InternationalKitch
             FoodRouletteSection(
               key: ValueKey('kitchen-roulette-$_kitchenParam'),
               allMeals: pool,
-              onMealTap: (meal) => context.push('/meal/${meal.id}'),
+              onMealTap: (meal) => context.pushOnce('/meal/${meal.id}'),
               nutritionProfile: profile,
             ),
             const SizedBox(height: 20),
@@ -83,12 +83,12 @@ class _InternationalKitchensScreenState extends ConsumerState<InternationalKitch
                 FilledButton.tonalIcon(
                   icon: const Icon(Icons.kitchen_outlined),
                   label: Text(l10n.kitchenCupboardCta),
-                  onPressed: () => context.push('/what-can-i-cook?kitchen=$_kitchenParam'),
+                  onPressed: () => context.pushOnce('/what-can-i-cook?kitchen=$_kitchenParam'),
                 ),
                 FilledButton.tonalIcon(
                   icon: const Icon(Icons.payments_outlined),
                   label: Text(l10n.kitchenBudgetCta),
-                  onPressed: () => context.push('/budget-meal-finder?kitchen=$_kitchenParam'),
+                  onPressed: () => context.pushOnce('/budget-meal-finder?kitchen=$_kitchenParam'),
                 ),
               ],
             ),
@@ -116,7 +116,7 @@ class _InternationalKitchensScreenState extends ConsumerState<InternationalKitch
         child: Text(labelForMealCategory(l10n, category), style: Theme.of(context).textTheme.titleSmall),
       ),
       for (final meal in meals) ...[
-        MealCard(meal: meal, onTap: () => context.push('/meal/${meal.id}')),
+        MealCard(meal: meal, onTap: () => context.pushOnce('/meal/${meal.id}')),
         const SizedBox(height: 8),
       ],
     ];

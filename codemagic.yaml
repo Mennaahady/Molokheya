@@ -26,7 +26,7 @@ definitions:
     instance_type: mac_mini_m2
     max_build_duration: 45
     environment:
-      flutter: stable
+      flutter: 3.47.5
       xcode: latest
       cocoapods: default
 
@@ -40,7 +40,7 @@ workflows:
     integrations:
       app_store_connect: codemagic
     environment:
-      flutter: stable
+      flutter: 3.47.5
       xcode: latest
       cocoapods: default
       # Manual code signing with the Codemagic CLI, on purpose. The
@@ -64,6 +64,11 @@ workflows:
       events: []
 
     scripts:
+      - name: Validate billing release configuration
+        script: |
+          set -e
+          python3 tools/release_preflight.py --probe --require-legacy-review
+
       - name: Work out the next build number
         script: |
           set -e
@@ -154,6 +159,7 @@ workflows:
           set -e
           cd app
           flutter build ipa \
+            --dart-define=BILLING_URL="$BILLING_URL" \
             --release \
             --build-number=$BUILD_NUMBER \
             --export-options-plist=/Users/builder/export_options.plist
@@ -178,14 +184,14 @@ workflows:
           success: true
           failure: true
 
-  # Builds an .ipa and stops. Use this to prove the pipeline works before you
-  # have an App Store Connect app record to upload into — which you will not
-  # have until enrolment finishes.
+  # Compiles an unsigned .app and stops, with no store upload or Apple account.
+  # This proves native compilation; it does not produce an installable iPhone
+  # IPA or replace signed physical-device testing.
   ios-build-only:
     <<: *flutter_app
     name: iOS — build only, no upload
     environment:
-      flutter: stable
+      flutter: 3.47.5
       xcode: latest
       cocoapods: default
       groups:
@@ -218,15 +224,15 @@ workflows:
           cd app
           flutter analyze
           flutter test
-      - name: Build unsigned IPA
+      - name: Build unsigned iOS app
         script: |
           set -e
           cd app
           # --no-codesign needs no Apple account at all, so this workflow is
-          # runnable the day you connect the repo. It proves the Podfile, the
-          # deployment target, the plugins and the Swift build all hold
+          # runnable the day you connect the repo. It proves Swift packages,
+          # the deployment target, the plugins and the Swift build all hold
           # together; it just cannot be installed on a device.
-          flutter build ios --release --no-codesign
+          flutter build ios --release --no-codesign --dart-define=BILLING_URL="${BILLING_URL:-}"
     artifacts:
       - app/build/ios/iphoneos/*.app
       - /tmp/xcodebuild_logs/*.log

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/chalk.dart';
 
 /// Picked once per app session and cached — not re-rolled on every
 /// rebuild, so the greeting doesn't change while the user is mid-read.
@@ -43,22 +44,34 @@ class HomeHeroSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          phrases[phraseIndex],
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: onDark ? Colors.white : AppTheme.greenText,
-              ),
-        ),
+        // On the chalkboard the lettering is chalk; on the cream page it is
+        // the plain green headline it always was.
+        if (onDark)
+          ChalkText(
+            phrases[phraseIndex],
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+          )
+        else
+          Text(
+            phrases[phraseIndex],
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: AppTheme.greenText,
+                ),
+          ),
         const SizedBox(height: 6),
-        Text(
-          l10n.heroSubtitle,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: onDark
-                    ? Colors.white.withValues(alpha: 0.82)
-                    : Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-        ),
+        if (onDark)
+          ChalkText(
+            l10n.heroSubtitle,
+            style: Theme.of(context).textTheme.bodyMedium,
+          )
+        else
+          Text(
+            l10n.heroSubtitle,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+          ),
       ],
     );
   }

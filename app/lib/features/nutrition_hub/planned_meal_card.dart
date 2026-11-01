@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/nutrition/planned_nutrition_service.dart';
 import '../../core/theme/app_theme.dart';
@@ -15,6 +14,8 @@ import '../../widgets/fade_slide_in.dart';
 import '../../widgets/format_cost.dart';
 import '../../widgets/format_quantity.dart';
 import '../../widgets/mark_cooked_dialog.dart';
+import '../../widgets/shop_front.dart';
+import '../../core/router/push_once.dart';
 
 /// One planned meal on the nutrition dashboard — unlike [PremiumMealCard] on
 /// the plain Planner tab, this always shows the macros and portion actually
@@ -45,11 +46,11 @@ class PlannedMealCard extends ConsumerWidget {
     final isCooked = cookedEntries.any((e) => e.mealId == meal.id);
 
     return FadeSlideIn(
-      child: Card(
+      child: ShopCard(
         margin: const EdgeInsets.only(bottom: 10),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => context.push('/meal/${meal.id}'),
+          onTap: () => context.pushOnce('/meal/${meal.id}'),
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Column(
@@ -77,7 +78,7 @@ class PlannedMealCard extends ConsumerWidget {
                           ),
                           Text(
                             '${labelForMealCategory(l10n, meal.category)} · ${l10n.portionLabel} '
-                            '${formatQuantity(servings)}',
+                            '${formatCookingQuantity(servings, Directionality.of(context))}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: Theme.of(context)

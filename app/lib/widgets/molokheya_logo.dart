@@ -23,11 +23,49 @@ class MolokheyaLogo extends StatelessWidget {
   /// where a squircle reads as a stray rounded rectangle.
   final bool rounded;
 
-  const MolokheyaLogo({super.key, this.size = 96, this.rounded = false});
+  /// The shop-front badge the landing page uses: the circle with a dark ring
+  /// and a hard, unblurred shadow down and to the right. The default, so the
+  /// logo is the same badge on every screen, from the 18 px bullets on the
+  /// paywall to the splash; the ring and the shadow scale with the size.
+  /// Takes precedence over [rounded].
+  final bool shadowed;
+
+  /// The hard shadow's colour when [shadowed]. Dark ink on the cream screens.
+  /// On the green gradient screens (splash, sign-in, onboarding, the paywall
+  /// header) ink disappears into the dark end of the gradient, so those pass
+  /// [AppTheme.accentGold], the same shadow the sign-in card already uses.
+  final Color shadowColor;
+
+  const MolokheyaLogo({
+    super.key,
+    this.size = 96,
+    this.rounded = false,
+    this.shadowed = true,
+    this.shadowColor = AppTheme.darkColor,
+  });
 
   @override
   Widget build(BuildContext context) {
     final image = Image.asset('assets/icon/icon.png', fit: BoxFit.cover);
+
+    if (shadowed) {
+      // Same proportions as the landing page's .logo-mark (a 3px ring and a 4px
+      // shadow at 56px), kept in step as the mark grows. The shadow paints
+      // outside the box, so it takes no room from the layout.
+      final ring = (size * 0.054).clamp(2.0, 6.0).toDouble();
+      final lift = size * 0.071;
+      return Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: AppTheme.surfaceLight,
+          border: Border.all(color: AppTheme.darkColor, width: ring),
+          boxShadow: [BoxShadow(color: shadowColor, offset: Offset(lift, lift))],
+        ),
+        child: ClipOval(child: image),
+      );
+    }
 
     if (!rounded) {
       return SizedBox(
@@ -59,56 +97,4 @@ class MolokheyaLogo extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Background treatment matching the website hero's `.hero-texture` +
-/// `.hero-glow` exactly (see landing/index.html) — an even grid of tiny
-/// gold dots plus a soft gold glow in the top-right corner. Meant as a
-/// Positioned.fill overlay on top of a solid/gradient background — not a
-/// standalone widget with its own size.
-class MolokheyaTexture extends StatelessWidget {
-  const MolokheyaTexture({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return IgnorePointer(
-      child: Stack(
-        children: [
-          Positioned(
-            top: -220,
-            right: -180,
-            child: Container(
-              width: 620,
-              height: 620,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [AppTheme.accentGold.withValues(alpha: 0.16), Colors.transparent],
-                ),
-              ),
-            ),
-          ),
-          Positioned.fill(child: CustomPaint(painter: _DotGridPainter())),
-        ],
-      ),
-    );
-  }
-}
-
-class _DotGridPainter extends CustomPainter {
-  static const _spacing = 34.0;
-  static const _dotRadius = 1.5;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = AppTheme.accentGold.withValues(alpha: 0.09);
-    for (var y = 0.0; y < size.height; y += _spacing) {
-      for (var x = 0.0; x < size.width; x += _spacing) {
-        canvas.drawCircle(Offset(x, y), _dotRadius, paint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _DotGridPainter oldDelegate) => false;
 }

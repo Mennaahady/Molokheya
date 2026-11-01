@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show TextInput;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
@@ -8,6 +9,9 @@ import '../../data/services/auth_service.dart';
 import '../../data/services/firestore_service.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/molokheya_logo.dart';
+import '../../widgets/shop_front.dart';
+import 'forgot_password_dialog.dart';
+import 'auth_error_message.dart';
 import '../legal/privacy_policy_screen.dart';
 import '../legal/terms_of_service_screen.dart';
 
@@ -177,6 +181,12 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
     );
   }
 
+  /// The keyboard's Done / Enter key. Same as the button, and like the button
+  /// it does nothing while a request is already in flight.
+  void _submitIfIdle() {
+    if (!_isSubmitting) _submitEmailForm();
+  }
+
   Future<void> _submitEmailForm() async {
     FocusManager.instance.primaryFocus?.unfocus();
     final l10n = AppLocalizations.of(context)!;
@@ -220,6 +230,9 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
           password: _passwordController.text,
         );
       }
+      // Tells the phone this was a real sign-in, so it offers to save the
+      // email and password and fills them in next time.
+      TextInput.finishAutofillContext();
       await _recordConsent(isNewAccount: _isSignUp, termsAccepted: _isSignUp);
       // On success, currentUserProvider emits the new user and app.dart
       // swaps to the main shell automatically — nothing else to do here.
@@ -280,42 +293,58 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
     }
   }
 
-  String _messageFor(Object error) {
-    final text = error.toString();
-    // FirebaseAuthException.toString() already includes a readable message;
-    // strip the "[firebase_auth/code]" prefix if present for a cleaner display.
-    final match = RegExp(r'\]\s*(.+)$').firstMatch(text);
-    return match?.group(1) ?? text;
-  }
+  String _messageFor(Object error) =>
+      authErrorMessage(error, AppLocalizations.of(context)!);
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      body: Container(
+      body: SizedBox(
         width: double.infinity,
         height: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: AppTheme.brandGradient,
-        ),
-        child: Stack(
+        // Cream with the shop awning across the top, like every other screen.
+        child: ShopBackdrop(
           children: [
-            const Positioned.fill(child: MolokheyaTexture()),
             SafeArea(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(24),
                 child: Column(
                   children: [
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 40),
                     const MolokheyaLogo(size: 88),
-                    const SizedBox(height: 24),
-                    Card(
-                      color: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                    const SizedBox(height: 16),
+                    ShopEntrance(
+                      slideY: 14,
+                      scaleFrom: 0.92,
+                      delay: const Duration(milliseconds: 150),
+                      child: ShopSign(text: l10n.appTitle),
+                    ),
+                    const SizedBox(height: 12),
+                    ShopEntrance(
+                      slideY: 8,
+                      delay: const Duration(milliseconds: 300),
+                      child: Text(
+                        l10n.heroSubtitle,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: AppTheme.darkColor.withValues(alpha: 0.8), fontSize: 15),
+                      ),
+                    ),
+                    const SizedBox(height: 22),
+                    // A card in the landing page's sticker style: dark outline
+                    // and a hard gold shadow.
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: AppTheme.darkColor, width: 3),
+                        boxShadow: const [BoxShadow(color: AppTheme.darkColor, offset: Offset(5, 5))],
+                      ),
                       child: Padding(
                         padding: const EdgeInsets.all(24),
-                        child: Column(
+                        child: AutofillGroup(
+                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
@@ -327,6 +356,10 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                             TextField(
                               controller: _emailController,
                               keyboardType: TextInputType.emailAddress,
+                              textInputAction: TextInputAction.next,
+                              autofillHints: const [AutofillHints.email],
+                              autocorrect: false,
+                              enableSuggestions: false,
                               decoration: InputDecoration(
                                 labelText: l10n.authEmailLabel,
                                 border: const OutlineInputBorder(),
@@ -336,16 +369,43 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                             TextField(
                               controller: _passwordController,
                               obscureText: true,
+                              // Sign-up gets a new-password hint so the phone
+                              // offers to generate and save one; sign-in gets
+                              // password so it fills the saved one in.
+                              autofillHints: [
+                                _isSignUp
+                                    ? AutofillHints.newPassword
+                                    : AutofillHints.password,
+                              ],
+                              textInputAction: _isSignUp
+                                  ? TextInputAction.next
+                                  : TextInputAction.done,
+                              onSubmitted: _isSignUp ? null : (_) => _submitIfIdle(),
                               decoration: InputDecoration(
                                 labelText: l10n.authPasswordLabel,
                                 border: const OutlineInputBorder(),
                               ),
                             ),
+                            if (!_isSignUp)
+                              Align(
+                                alignment: AlignmentDirectional.centerEnd,
+                                child: TextButton(
+                                  onPressed: _isSubmitting ? null : () => showDialog<void>(
+                                    context: context,
+                                    barrierDismissible: false,
+                                    builder: (_) => ForgotPasswordDialog(initialEmail: _emailController.text),
+                                  ),
+                                  child: Text(l10n.authForgotPassword),
+                                ),
+                              ),
                             if (_isSignUp) ...[
                               const SizedBox(height: 12),
                               TextField(
                                 controller: _confirmPasswordController,
                                 obscureText: true,
+                                autofillHints: const [AutofillHints.newPassword],
+                                textInputAction: TextInputAction.done,
+                                onSubmitted: (_) => _submitIfIdle(),
                                 decoration: InputDecoration(
                                   labelText: l10n.authConfirmPasswordLabel,
                                   border: const OutlineInputBorder(),
@@ -365,13 +425,20 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                             const SizedBox(height: 20),
                             FilledButton(
                               onPressed: _isSubmitting ? null : _submitEmailForm,
+                              // Gold with dark type, like the landing page's
+                              // "Open app" button (dark on gold clears AA).
+                              style: FilledButton.styleFrom(
+                                backgroundColor: AppTheme.accentGold,
+                                foregroundColor: AppTheme.darkColor,
+                                side: const BorderSide(color: AppTheme.darkColor, width: 2),
+                              ),
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(vertical: 12),
                                 child: _isSubmitting
                                     ? const SizedBox(
                                         width: 20,
                                         height: 20,
-                                        child: CircularProgressIndicator(strokeWidth: 2),
+                                        child: CircularProgressIndicator(strokeWidth: 2, color: AppTheme.darkColor),
                                       )
                                     : Text(_isSignUp ? l10n.authSignUpButton : l10n.authSignInButton),
                               ),
@@ -393,7 +460,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                                 const Expanded(child: Divider()),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(horizontal: 12),
-                                  child: Text(l10n.authOrDivider),
+                                  child: Text(l10n.authOrDivider, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppTheme.darkColor, fontWeight: FontWeight.w600)),
                                 ),
                                 const Expanded(child: Divider()),
                               ],
@@ -425,6 +492,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                               ),
                             ],
                           ],
+                         ),
                         ),
                       ),
                     ),

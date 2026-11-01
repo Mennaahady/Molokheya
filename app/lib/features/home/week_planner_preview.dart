@@ -5,6 +5,7 @@ import '../../core/theme/app_theme.dart';
 import '../../data/models/meal.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/day_labels.dart';
+import '../../widgets/shop_front.dart';
 
 /// The "Your Week" preview: the next few planned days as a compact stacked
 /// list — one meal each — or an empty-state prompt to plan the week. Both
@@ -29,7 +30,7 @@ class WeekPlannerPreview extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     if (upcoming.isEmpty) {
-      return Card(
+      return ShopCard(
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
@@ -58,7 +59,7 @@ class WeekPlannerPreview extends StatelessWidget {
       );
     }
 
-    return Card(
+    return ShopCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

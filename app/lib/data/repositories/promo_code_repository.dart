@@ -1,13 +1,18 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../services/firestore_service.dart';
-import 'meal_repository.dart';
+import '../services/billing_client.dart';
 
 /// Every way a redemption attempt can resolve — deliberately explicit
 /// (not a single bool) so the UI can give a specific, honest reason
 /// instead of a generic "invalid code."
-enum PromoCodeRedemptionResult { success, notFound, inactive, expired, limitReached, alreadyRedeemed }
+enum PromoCodeRedemptionResult {
+  success,
+  notFound,
+  inactive,
+  expired,
+  limitReached,
+  alreadyRedeemed
+}
 
 class PromoCodeRedemption {
   final PromoCodeRedemptionResult result;
@@ -27,49 +32,22 @@ class PromoCodeRedemption {
 /// TRUST MODEL as the rest of this app's client-verified entitlement
 /// (see SubscriptionService's docs), just extended to codes.
 class PromoCodeRepository {
-  final FirestoreService _firestore;
-
-  PromoCodeRepository(this._firestore);
-
+  final BillingClient _billing;
+  PromoCodeRepository(this._billing);
   Future<PromoCodeRedemption> redeem(String rawCode, String uid) async {
     final code = rawCode.trim();
     if (code.isEmpty) {
-      return const PromoCodeRedemption(result: PromoCodeRedemptionResult.notFound);
+      return const PromoCodeRedemption(
+          result: PromoCodeRedemptionResult.notFound);
     }
-
-    return FirebaseFirestore.instance.runTransaction<PromoCodeRedemption>((transaction) async {
-      final codeRef = _firestore.promoCodeDoc(code);
-      final redeemedRef = _firestore.redeemedPromoCodeDoc(uid, code);
-
-      final codeSnapshot = await transaction.get(codeRef);
-      final promo = codeSnapshot.data();
-      if (promo == null) {
-        return const PromoCodeRedemption(result: PromoCodeRedemptionResult.notFound);
-      }
-
-      final alreadyRedeemedSnapshot = await transaction.get(redeemedRef);
-      if (alreadyRedeemedSnapshot.exists) {
-        return const PromoCodeRedemption(result: PromoCodeRedemptionResult.alreadyRedeemed);
-      }
-
-      if (!promo.active) {
-        return const PromoCodeRedemption(result: PromoCodeRedemptionResult.inactive);
-      }
-      if (promo.isExpired) {
-        return const PromoCodeRedemption(result: PromoCodeRedemptionResult.expired);
-      }
-      if (promo.isAtRedemptionLimit) {
-        return const PromoCodeRedemption(result: PromoCodeRedemptionResult.limitReached);
-      }
-
-      transaction.update(codeRef, {'redeemed_count': promo.redeemedCount + 1});
-      transaction.set(redeemedRef, {'redeemed_at': DateTime.now().toIso8601String()});
-
-      return PromoCodeRedemption(result: PromoCodeRedemptionResult.success, grantsDays: promo.grantsDays);
-    });
+    final response = await _billing.call('promo', {'code': code});
+    final result = PromoCodeRedemptionResult.values.firstWhere(
+        (value) => value.name == response['result'],
+        orElse: () => PromoCodeRedemptionResult.notFound);
+    return PromoCodeRedemption(
+        result: result, grantsDays: (response['grantsDays'] as num?)?.toInt());
   }
 }
 
 final promoCodeRepositoryProvider = Provider<PromoCodeRepository>(
-  (ref) => PromoCodeRepository(ref.watch(firestoreServiceProvider)),
-);
+    (ref) => PromoCodeRepository(ref.watch(billingClientProvider)));

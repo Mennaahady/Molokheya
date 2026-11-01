@@ -12,8 +12,8 @@ LABEL tabNutrition = Profile | بياناتي
 LABEL tabMolokheyaPlus = Molokheya+ | ملوخية+
 LABEL settingsTitle = Settings | الإعدادات
 LABEL favoritesTitle = My Favorites | المفضلة
-LABEL historyTitle = History | السجل
-LABEL addToPlanButton = Add to weekly plan | أضف لخطة الأسبوع
+LABEL historyTitle = History | سجل الطبخ
+LABEL addToPlanButton = Add to weekly plan | ضيف لخطة الأسبوع
 
 ## The bottom bar
 

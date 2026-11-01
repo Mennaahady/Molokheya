@@ -1,5 +1,15 @@
 # iOS launch, from a Windows machine
 
+Current build configuration: Flutter 3.47.5 uses Swift Package Manager for all
+of this app's iOS plugins. The Xcode project, workspace and scheme already have
+Swift-package integration. The legacy Podfile was removed after the cloud build
+showed that it introduced a stale CocoaPods manifest check. There are no custom
+non-Flutter pod dependencies or remaining Pods references in the committed
+project/configuration files. Older Podfile setup notes are historical.
+
+The current unsigned GitHub Actions build uses no Apple account or signing keys.
+It proves compilation only; installing on an iPhone still requires signing.
+
 Everything below can be done without ever touching a Mac. The build happens
 on a cloud Mac (Codemagic), and every Apple artefact — signing certificate,
 provisioning profile, the `.ipa`, the TestFlight upload — is produced from an

@@ -5,6 +5,7 @@ import '../../l10n/app_localizations.dart';
 import '../../widgets/format_nutrition_units.dart';
 import '../../widgets/format_weight.dart';
 import '../../widgets/nutrition_labels.dart';
+import '../../widgets/shop_front.dart';
 
 /// The dashboard's "at a glance" card — current weight, goal, and every
 /// daily target, so a returning user sees their whole plan's basis without
@@ -17,7 +18,8 @@ class NutritionSummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Card(
+    return StickerCard(
+      padding: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

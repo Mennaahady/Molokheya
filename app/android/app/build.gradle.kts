@@ -4,11 +4,16 @@ import java.io.FileInputStream
 plugins {
     id("com.android.application")
     // START: FlutterFire Configuration
-    id("com.google.gms.google-services")
+    id("com.google.gms.google-services") apply false
     // END: FlutterFire Configuration
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// Local-only QA uses a separate app id and an explicit demo Firebase project.
+// Production builds retain their existing id, Google configuration and signing.
+val isLocalQa = providers.gradleProperty("localQa").orNull == "true"
+if (!isLocalQa) apply(plugin = "com.google.gms.google-services")
 
 // Release signing — loaded from android/key.properties (gitignored, never
 // committed). If that file is missing (e.g. a fresh checkout that hasn't
@@ -38,7 +43,9 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.molokheya.app"
+        applicationId = if (isLocalQa) "com.molokheya.app.qa" else "com.molokheya.app"
+        manifestPlaceholders["qaLocalHttp"] = isLocalQa.toString()
+        manifestPlaceholders["appDisplayName"] = if (isLocalQa) "Molokheya QA" else "Molokheya"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

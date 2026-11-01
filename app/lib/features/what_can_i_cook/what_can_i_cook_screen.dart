@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../data/models/enums.dart';
@@ -11,6 +10,8 @@ import '../../l10n/app_localizations.dart';
 import '../../widgets/category_labels.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/textured_scaffold.dart';
+import '../../widgets/shop_front.dart';
+import '../../core/router/push_once.dart';
 
 /// Real (if simple) ingredient-based recipe matching: pick what you have,
 /// see catalog meals that are fully or almost covered. This is the entry
@@ -75,17 +76,16 @@ class _WhatCanICookScreenState extends ConsumerState<WhatCanICookScreen> {
                       avatar: Icon(
                         iconForIngredientCategory(category),
                         size: 16,
-                        color: _selectedIngredientIds.contains(ingredient.id) ? Colors.white : null,
+                        color: AppTheme.darkColor,
                       ),
                       label: Text(ingredient.name(languageCode)),
                       labelStyle: _selectedIngredientIds.contains(ingredient.id)
                           ? const TextStyle(
                               fontFamily: 'IBM Plex Sans Arabic',
                               fontWeight: FontWeight.w700,
-                              color: Colors.white,
+                              color: AppTheme.darkColor,
                             )
-                          : null,
-                      selectedColor: AppTheme.primaryGreen,
+                          : null,
                       showCheckmark: false,
                       selected: _selectedIngredientIds.contains(ingredient.id),
                       onSelected: (selected) => setState(() {
@@ -109,7 +109,7 @@ class _WhatCanICookScreenState extends ConsumerState<WhatCanICookScreen> {
               _MealMatchTile(
                 match: match,
                 languageCode: languageCode,
-                onTap: () => context.push('/meal/${match.meal.id}'),
+                onTap: () => context.pushOnce('/meal/${match.meal.id}'),
               ),
               const SizedBox(height: 8),
             ],
@@ -156,7 +156,7 @@ class _MealMatchTile extends StatelessWidget {
     final categoryColor = colorForMealCategory(match.meal.category);
     final isReady = match.missingCount == 0;
 
-    return Card(
+    return ShopCard(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,

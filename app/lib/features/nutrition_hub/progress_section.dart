@@ -21,6 +21,7 @@ import '../../l10n/app_localizations.dart';
 import '../../widgets/branded_loading_modal.dart';
 import '../../widgets/celebration_modal.dart';
 import '../../widgets/format_weight.dart';
+import '../../widgets/shop_front.dart';
 
 /// Weight history: starting/current/change summary, recent entries, and the
 /// add-progress form. Logging a new weight here is what feeds
@@ -159,7 +160,7 @@ class _ProgressSectionState extends ConsumerState<ProgressSection> {
             ? l10n.goalWeightReachedNote
             : _paceText(l10n, pace.daysRemaining!);
 
-    return Card(
+    return ShopCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

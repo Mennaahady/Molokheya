@@ -87,6 +87,15 @@ class AppTheme {
   /// fields (the splash, the auth gate, the header bands).
   static const Color surfaceLight = Color(0xFFFBF6EF);
   static const Color darkColor = Color(0xFF122016);
+
+  /// The chalkboard sign: slate green for the board, wood for the frame
+  /// around it, and the two chalks it is written with.
+  static const Color boardGreen = Color(0xFF244F3A);
+  static const Color boardGreenDark = Color(0xFF173627);
+  static const Color woodLight = Color(0xFFB07A42);
+  static const Color woodDark = Color(0xFF7C5026);
+  static const Color chalkWhite = Color(0xFFF6F2E6);
+  static const Color chalkYellow = Color(0xFFF7D774);
   static const Color flagRed = Color(0xFFCE1126); // Egyptian flag red, kept for warnings/errors
 
   // Per-category accents (meal categories + a couple not otherwise covered).
@@ -226,37 +235,48 @@ class AppTheme {
         // Explicit, rather than falling through to colorScheme.surface,
         // which is what made a card indistinguishable from its page.
         color: Colors.white,
-        elevation: 1.5,
-        shadowColor: primaryGreen.withValues(alpha: 0.18),
+        elevation: 0,
         surfaceTintColor: Colors.transparent,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(cardRadius),
+          side: const BorderSide(color: darkColor, width: 2),
+        ),
       ),
-      chipTheme: ChipThemeData(
-        backgroundColor: colorScheme.secondaryContainer,
-        labelStyle: TextStyle(fontFamily: 'IBM Plex Sans Arabic', color: colorScheme.onSecondaryContainer),
-        shape: const StadiumBorder(),
-        side: BorderSide.none,
+      chipTheme: const ChipThemeData(
+        backgroundColor: Colors.white,
+        selectedColor: accentGold,
+        checkmarkColor: darkColor,
+        labelStyle: TextStyle(fontFamily: 'IBM Plex Sans Arabic', color: darkColor, fontWeight: FontWeight.w600),
+        shape: StadiumBorder(),
+        side: BorderSide(color: darkColor, width: 2),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: colorScheme.secondary,
-        foregroundColor: colorScheme.onSecondary,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        backgroundColor: accentGold,
+        foregroundColor: darkColor,
+        elevation: 0,
+        focusElevation: 0,
+        hoverElevation: 0,
+        highlightElevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: const BorderSide(color: darkColor, width: 2.5),
+        ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
+        fillColor: Colors.white,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(inputRadius),
-          borderSide: BorderSide.none,
+          borderSide: const BorderSide(color: darkColor, width: 2.5),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(inputRadius),
-          borderSide: BorderSide.none,
+          borderSide: const BorderSide(color: darkColor, width: 2.5),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(inputRadius),
-          borderSide: BorderSide(color: colorScheme.primary, width: 2),
+          borderSide: const BorderSide(color: accentGold, width: 3.5),
         ),
       ),
       // Buttons had no theme at all, so all 19 screens fell back to
@@ -265,32 +285,34 @@ class AppTheme {
       // 48px minimum height for thumbs.
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: primaryGreen,
-          foregroundColor: Colors.white,
+          backgroundColor: accentGold,
+          foregroundColor: darkColor,
           minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 24),
+          side: const BorderSide(color: darkColor, width: 2.5),
           shape: const StadiumBorder(),
           textStyle: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', fontSize: 15, fontWeight: FontWeight.w700),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: primaryGreen,
-          foregroundColor: Colors.white,
-          elevation: 1.5,
-          shadowColor: primaryGreen.withValues(alpha: 0.3),
+          backgroundColor: accentGold,
+          foregroundColor: darkColor,
+          elevation: 0,
           minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 24),
+          side: const BorderSide(color: darkColor, width: 2.5),
           shape: const StadiumBorder(),
           textStyle: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', fontSize: 15, fontWeight: FontWeight.w700),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: primaryGreen,
+          foregroundColor: darkColor,
+          backgroundColor: Colors.white,
           minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 24),
-          side: BorderSide(color: primaryGreen.withValues(alpha: 0.45), width: 1.5),
+          side: const BorderSide(color: darkColor, width: 2.5),
           shape: const StadiumBorder(),
           textStyle: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', fontSize: 15, fontWeight: FontWeight.w700),
         ),
@@ -303,6 +325,43 @@ class AppTheme {
           textStyle: const TextStyle(fontFamily: 'IBM Plex Sans Arabic', fontSize: 14, fontWeight: FontWeight.w700),
         ),
       ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          side: const WidgetStatePropertyAll(BorderSide(color: darkColor, width: 2.5)),
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected) ? accentGold : Colors.white,
+          ),
+          foregroundColor: const WidgetStatePropertyAll(darkColor),
+          iconColor: const WidgetStatePropertyAll(darkColor),
+          textStyle: const WidgetStatePropertyAll(
+            TextStyle(fontFamily: 'IBM Plex Sans Arabic', fontSize: 14, fontWeight: FontWeight.w700),
+          ),
+        ),
+      ),
+      switchTheme: SwitchThemeData(
+        trackOutlineColor: const WidgetStatePropertyAll(darkColor),
+        trackOutlineWidth: const WidgetStatePropertyAll(2),
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected) ? accentGold : Colors.white,
+        ),
+        thumbColor: const WidgetStatePropertyAll(darkColor),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(cardRadius),
+          side: const BorderSide(color: darkColor, width: 3),
+        ),
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(cardRadius)),
+          side: BorderSide(color: darkColor, width: 3),
+        ),
+      ),
       dividerTheme: DividerThemeData(
         color: primaryGreen.withValues(alpha: 0.12),
         thickness: 1,
@@ -312,32 +371,28 @@ class AppTheme {
       // pale strip along the bottom left the screen hanging. White on this
       // green is 4.72:1, and the gold indicator is the one place gold acts
       // as a fill, at a size small enough to stay an accent.
+      // Cream like the header, with the heavy ink rule ShopNavBar draws along
+      // the top. The chosen tab is a gold pill with an ink outline, the way the
+      // landing page marks the chosen chip; every label and icon is ink.
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: primaryGreen,
-        indicatorColor: accentGold.withValues(alpha: 0.9),
+        backgroundColor: surfaceLight,
+        indicatorColor: accentGold,
+        indicatorShape: const StadiumBorder(side: BorderSide(color: darkColor, width: 2)),
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         height: 68,
         labelTextStyle: WidgetStateProperty.resolveWith(
-          (states) => TextStyle(fontFamily: 'IBM Plex Sans Arabic',
-            
+          (states) => TextStyle(
+            fontFamily: 'IBM Plex Sans Arabic',
             fontSize: 12,
-            fontWeight: states.contains(WidgetState.selected)
-                ? FontWeight.w700
-                : FontWeight.w600,
-            color: states.contains(WidgetState.selected)
-                ? Colors.white
-                : Colors.white.withValues(alpha: 0.72),
+            fontWeight: states.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w600,
+            color: darkColor,
           ),
         ),
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
             size: 24,
-            // The selected icon sits on the gold pill, so it goes dark for
-            // contrast; the rest sit on green and stay white.
-            color: states.contains(WidgetState.selected)
-                ? darkColor
-                : Colors.white.withValues(alpha: 0.78),
+            color: states.contains(WidgetState.selected) ? darkColor : darkColor.withValues(alpha: 0.75),
           ),
         ),
       ),

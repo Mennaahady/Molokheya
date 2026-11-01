@@ -6,6 +6,7 @@ import '../subscription/subscription_service.dart';
 import '../theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/molokheya_plus_icon.dart';
+import '../../widgets/shop_nav_bar.dart';
 
 // Ingredient search ('/search', tabFind) is temporarily disabled — the
 // route is removed from app_router.dart too. Re-add '/search' here (in its
@@ -47,9 +48,7 @@ class ScaffoldWithNavBar extends ConsumerWidget {
 
     return Scaffold(
       body: child,
-      bottomNavigationBar: ClipRRect(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        child: NavigationBar(
+      bottomNavigationBar: ShopNavBar(
           selectedIndex: currentIndex,
           onDestinationSelected: (index) => context.go(tabPaths[index]),
           destinations: [
@@ -73,7 +72,6 @@ class ScaffoldWithNavBar extends ConsumerWidget {
               ),
             NavigationDestination(icon: const MolokheyaPlusIcon(size: 22), label: l10n.tabMolokheyaPlus),
           ],
-        ),
       ),
     );
   }

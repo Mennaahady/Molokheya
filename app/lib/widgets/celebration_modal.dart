@@ -85,7 +85,7 @@ class CelebrationModal extends StatelessWidget {
 
 /// A small ring of colored dots at varying distance/size from center —
 /// evokes confetti without an actual particle-physics animation. Static
-/// (no repaint), matching [MolokheyaTexture]'s existing seeded-Random
+/// (no repaint), matching the app's other seeded-Random
 /// approach for decorative dots elsewhere in the app.
 class _ConfettiBurstPainter extends CustomPainter {
   @override

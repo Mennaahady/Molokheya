@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
@@ -10,44 +9,51 @@ import 'package:molokheya/data/repositories/plan_repository.dart';
 import 'package:molokheya/data/repositories/promo_code_repository.dart';
 import 'package:molokheya/data/repositories/purchase_repository.dart';
 import 'package:molokheya/data/repositories/subscription_repository.dart';
+import 'package:molokheya/data/services/billing_client.dart';
 
-// Implements (not extends) the real repositories so no real InAppPurchase
-// platform channel or Firestore/FirebaseApp is ever touched — `implements`
-// only borrows the public interface, never runs the real constructor.
-class _FakePurchaseRepository implements PurchaseRepository {
-  final _controller = StreamController<List<PurchaseDetails>>.broadcast();
-  final List<PurchaseDetails> completedPurchases = [];
+const accountToken = '12345678-1234-4234-8234-123456789012';
 
-  void emit(PurchaseDetails purchase) => _controller.add([purchase]);
-
-  void close() => _controller.close();
-
+class Purchases implements PurchaseRepository {
+  final events = StreamController<List<PurchaseDetails>>.broadcast();
+  final completed = <PurchaseDetails>[];
+  String? boundToken;
+  PurchaseDetails? restored;
+  void emit(PurchaseDetails purchase) => events.add([purchase]);
   @override
-  Stream<List<PurchaseDetails>> get purchaseStream => _controller.stream;
-
+  Stream<List<PurchaseDetails>> get purchaseStream => events.stream;
   @override
   Future<void> completePurchase(PurchaseDetails purchase) async {
-    completedPurchases.add(purchase);
+    completed.add(purchase);
   }
 
   @override
   Future<bool> isAvailable() async => true;
-
   @override
   Future<ProductDetailsResponse> queryProducts() async =>
-      ProductDetailsResponse(productDetails: const [], notFoundIDs: const []);
+      ProductDetailsResponse(productDetails: [
+        ProductDetails(
+            id: SubscriptionConfig.monthlyProductId,
+            title: 'Monthly',
+            description: 'Test product',
+            price: 'EGP 1',
+            rawPrice: 1,
+            currencyCode: 'EGP')
+      ], notFoundIDs: []);
+  @override
+  Future<bool> buy(ProductDetails product, {String? accountToken}) async {
+    boundToken = accountToken;
+    return true;
+  }
 
   @override
-  Future<bool> buy(ProductDetails product) async => true;
-
-  @override
-  Future<void> restorePurchases() async {}
+  Future<void> restorePurchases({String? accountToken}) async {
+    boundToken = accountToken;
+    if (restored != null) emit(restored!);
+  }
 }
 
-class _FakeSubscriptionRepository implements SubscriptionRepository {
-  final List<Entitlement> saved = [];
-
-  @override
+class Subscriptions implements SubscriptionRepository {
+  final saved = <Entitlement>[];
   Future<void> save(String uid, Entitlement entitlement) async {
     saved.add(entitlement);
   }
@@ -56,158 +62,174 @@ class _FakeSubscriptionRepository implements SubscriptionRepository {
   Stream<Entitlement?> watch(String uid) => const Stream.empty();
 }
 
-class _FakePromoCodeRepository implements PromoCodeRepository {
-  PromoCodeRedemption Function(String code, String uid)? onRedeem;
-
+class Promos implements PromoCodeRepository {
+  PromoCodeRedemptionResult result = PromoCodeRedemptionResult.notFound;
   @override
-  Future<PromoCodeRedemption> redeem(String rawCode, String uid) async {
-    return onRedeem?.call(rawCode, uid) ?? const PromoCodeRedemption(result: PromoCodeRedemptionResult.notFound);
+  Future<PromoCodeRedemption> redeem(String rawCode, String uid) async =>
+      PromoCodeRedemption(
+          result: result,
+          grantsDays: result == PromoCodeRedemptionResult.success ? 14 : null);
+}
+
+class Billing extends BillingClient {
+  int verifications = 0;
+  String? error;
+  Completer<void>? pending;
+  @override
+  Future<String> purchaseContext() async => accountToken;
+  @override
+  Future<void> verify(
+      {required String platform,
+      required String productId,
+      required String proof,
+      String? transactionId}) async {
+    verifications++;
+    if (pending != null) await pending!.future;
+    if (error != null) throw BillingClientException(error!);
   }
 }
 
-
-PurchaseDetails _purchase(String productId, PurchaseStatus status) => PurchaseDetails(
-      productID: productId,
+PurchaseDetails purchase(PurchaseStatus status, {String? productId}) =>
+    PurchaseDetails(
+      productID: productId ?? SubscriptionConfig.monthlyProductId,
       verificationData: PurchaseVerificationData(
-        localVerificationData: 'local',
-        serverVerificationData: 'server',
-        source: 'google_play',
-      ),
-      transactionDate: DateTime.now().millisecondsSinceEpoch.toString(),
+          localVerificationData: 'test',
+          serverVerificationData: 'test-token',
+          source: 'google_play'),
+      transactionDate: '0',
       status: status,
     );
-
+Future<void> flush() => Future<void>.delayed(const Duration(milliseconds: 20));
 void main() {
-  late _FakePurchaseRepository fakePurchases;
-  late _FakeSubscriptionRepository fakeRepository;
-  late _FakePromoCodeRepository fakePromoCodes;
+  late Purchases purchases;
+  late Subscriptions subscriptions;
+  late Promos promos;
+  late Billing billing;
   late ProviderContainer container;
-
   setUp(() {
-    fakePurchases = _FakePurchaseRepository();
-    fakeRepository = _FakeSubscriptionRepository();
-    fakePromoCodes = _FakePromoCodeRepository();
+    purchases = Purchases();
+    subscriptions = Subscriptions();
+    promos = Promos();
+    billing = Billing();
     container = ProviderContainer(overrides: [
-      currentUidProvider.overrideWithValue('test-uid'),
-      purchaseRepositoryProvider.overrideWithValue(fakePurchases),
-      subscriptionRepositoryProvider.overrideWithValue(fakeRepository),
-      promoCodeRepositoryProvider.overrideWithValue(fakePromoCodes),
+      currentUidProvider.overrideWithValue('qa-owner'),
+      purchaseRepositoryProvider.overrideWithValue(purchases),
+      subscriptionRepositoryProvider.overrideWithValue(subscriptions),
+      promoCodeRepositoryProvider.overrideWithValue(promos),
+      billingClientProvider.overrideWithValue(billing)
     ]);
-    // Reading the provider (for its side effect: subscribing to the fake
-    // purchase stream) is all setUp needs it for.
     container.read(subscriptionServiceProvider);
   });
-
-  tearDown(() {
+  tearDown(() async {
     container.dispose();
-    fakePurchases.close();
+    await purchases.events.close();
   });
-
-  test('a successful purchase saves a premium entitlement', () async {
-    fakePurchases.emit(_purchase(SubscriptionConfig.monthlyProductId, PurchaseStatus.purchased));
-    await Future<void>.delayed(const Duration(milliseconds: 10));
-
-    expect(fakeRepository.saved, hasLength(1));
-    expect(fakeRepository.saved.single.tier, SubscriptionTier.premium);
-    expect(fakeRepository.saved.single.billingPeriod, BillingPeriod.monthly);
+  test(
+      'successful purchase is verified before completion and never grants locally',
+      () async {
+    billing.pending = Completer<void>();
+    purchases.emit(purchase(PurchaseStatus.purchased));
+    await flush();
+    expect(purchases.completed, isEmpty);
+    expect(container.read(billingVerificationBusyProvider), isTrue);
+    billing.pending!.complete();
+    await flush();
+    expect(billing.verifications, 1);
+    expect(purchases.completed, hasLength(1));
+    expect(subscriptions.saved, isEmpty);
+    expect(container.read(billingVerificationBusyProvider), isFalse);
   });
-
-  test('a failed purchase does not save any entitlement', () async {
-    fakePurchases.emit(_purchase(SubscriptionConfig.monthlyProductId, PurchaseStatus.error));
-    await Future<void>.delayed(const Duration(milliseconds: 10));
-
-    expect(fakeRepository.saved, isEmpty);
+  test(
+      'verification failure leaves transaction pending and exposes retry feedback',
+      () async {
+    billing.error = 'billing_unavailable';
+    purchases.emit(purchase(PurchaseStatus.purchased));
+    await flush();
+    expect(purchases.completed, isEmpty);
+    expect(subscriptions.saved, isEmpty);
+    expect(container.read(billingVerificationIssueProvider),
+        'verification_pending');
   });
-
-  test('a canceled purchase does not save any entitlement', () async {
-    fakePurchases.emit(_purchase(SubscriptionConfig.monthlyProductId, PurchaseStatus.canceled));
-    await Future<void>.delayed(const Duration(milliseconds: 10));
-
-    expect(fakeRepository.saved, isEmpty);
+  test('pending, canceled and failed events do not grant or acknowledge',
+      () async {
+    for (final status in [
+      PurchaseStatus.pending,
+      PurchaseStatus.canceled,
+      PurchaseStatus.error
+    ]) {
+      purchases.emit(purchase(status));
+    }
+    await flush();
+    expect(billing.verifications, 0);
+    expect(purchases.completed, isEmpty);
+    expect(subscriptions.saved, isEmpty);
   });
-
-  test('a pending purchase does not save any entitlement yet', () async {
-    fakePurchases.emit(_purchase(SubscriptionConfig.yearlyProductId, PurchaseStatus.pending));
-    await Future<void>.delayed(const Duration(milliseconds: 10));
-
-    expect(fakeRepository.saved, isEmpty);
+  test('unknown products never reach verification or completion', () async {
+    purchases
+        .emit(purchase(PurchaseStatus.purchased, productId: 'unrecognized'));
+    await flush();
+    expect(billing.verifications, 0);
+    expect(purchases.completed, isEmpty);
   });
-
-  test('a restored purchase (from Restore Purchases) saves a premium entitlement same as a fresh purchase', () async {
-    fakePurchases.emit(_purchase(SubscriptionConfig.yearlyProductId, PurchaseStatus.restored));
-    await Future<void>.delayed(const Duration(milliseconds: 10));
-
-    expect(fakeRepository.saved, hasLength(1));
-    expect(fakeRepository.saved.single.tier, SubscriptionTier.premium);
-    expect(fakeRepository.saved.single.billingPeriod, BillingPeriod.yearly);
+  test('duplicate concurrent delivery is verified once', () async {
+    billing.pending = Completer<void>();
+    final value = purchase(PurchaseStatus.purchased);
+    purchases.emit(value);
+    purchases.emit(value);
+    await flush();
+    expect(billing.verifications, 1);
+    billing.pending!.complete();
+    await flush();
+    expect(purchases.completed, hasLength(1));
   });
-
-  test('every purchase update is completed on the platform, regardless of status', () async {
-    fakePurchases.emit(_purchase(SubscriptionConfig.monthlyProductId, PurchaseStatus.purchased));
-    await Future<void>.delayed(const Duration(milliseconds: 10));
-    fakePurchases.emit(_purchase(SubscriptionConfig.monthlyProductId, PurchaseStatus.error));
-    await Future<void>.delayed(const Duration(milliseconds: 10));
-
-    expect(fakePurchases.completedPurchases, hasLength(2));
+  test(
+      'new purchase passes only the server-created opaque account token to the store',
+      () async {
+    await container.read(subscriptionServiceProvider).buyMonthly();
+    expect(purchases.boundToken, accountToken);
+    expect(purchases.boundToken, isNot('qa-owner'));
+    expect(subscriptions.saved, isEmpty);
   });
-
-  test('entitlementProvider reads free by default (no cached doc yet)', () {
+  test('restore waits for verification and reports an actual verified count',
+      () async {
+    purchases.restored = purchase(PurchaseStatus.restored);
+    expect(await container.read(subscriptionServiceProvider).restorePurchases(),
+        1);
+    expect(purchases.completed, hasLength(1));
+    expect(purchases.boundToken, accountToken);
+    expect(subscriptions.saved, isEmpty);
+  });
+  test(
+      'empty and expired restores do not claim an active purchase was restored',
+      () async {
+    expect(await container.read(subscriptionServiceProvider).restorePurchases(),
+        0);
+    purchases.restored = purchase(PurchaseStatus.restored);
+    billing.error = 'purchase_inactive';
+    expect(await container.read(subscriptionServiceProvider).restorePurchases(),
+        0);
+    expect(purchases.completed, isEmpty);
+  });
+  test('failed restore cannot return a success count', () async {
+    purchases.restored = purchase(PurchaseStatus.restored);
+    billing.error = 'billing_unavailable';
+    await expectLater(
+        container.read(subscriptionServiceProvider).restorePurchases(),
+        throwsA(isA<BillingClientException>()));
+  });
+  test('server-handled promo success does not write a client entitlement',
+      () async {
+    promos.result = PromoCodeRedemptionResult.success;
+    expect(
+        (await container
+                .read(subscriptionServiceProvider)
+                .redeemPromoCode('QA14'))
+            .grantsDays,
+        14);
+    expect(subscriptions.saved, isEmpty);
+  });
+  test('free is the default until a verified server record is observed', () {
     expect(container.read(entitlementProvider).tier, SubscriptionTier.free);
     expect(container.read(isPremiumProvider), isFalse);
   });
-
-  group('redeemPromoCode', () {
-    test('a successful redemption saves a premium entitlement for the granted days', () async {
-      fakePromoCodes.onRedeem =
-          (code, uid) => const PromoCodeRedemption(result: PromoCodeRedemptionResult.success, grantsDays: 14);
-
-      final result = await container.read(subscriptionServiceProvider).redeemPromoCode('WELCOME14');
-
-      expect(result.result, PromoCodeRedemptionResult.success);
-      expect(fakeRepository.saved, hasLength(1));
-      expect(fakeRepository.saved.single.tier, SubscriptionTier.premium);
-      expect(fakeRepository.saved.single.source, EntitlementSource.promoCode);
-      final daysGranted = fakeRepository.saved.single.expiresAt!.difference(DateTime.now()).inDays;
-      expect(daysGranted, closeTo(14, 1));
-    });
-
-    test('an invalid code does not save any entitlement', () async {
-      fakePromoCodes.onRedeem = (code, uid) => const PromoCodeRedemption(result: PromoCodeRedemptionResult.notFound);
-
-      final result = await container.read(subscriptionServiceProvider).redeemPromoCode('DOES_NOT_EXIST');
-
-      expect(result.result, PromoCodeRedemptionResult.notFound);
-      expect(fakeRepository.saved, isEmpty);
-    });
-
-    test('an already-redeemed code does not save any entitlement', () async {
-      fakePromoCodes.onRedeem =
-          (code, uid) => const PromoCodeRedemption(result: PromoCodeRedemptionResult.alreadyRedeemed);
-
-      final result = await container.read(subscriptionServiceProvider).redeemPromoCode('USED_BEFORE');
-
-      expect(result.result, PromoCodeRedemptionResult.alreadyRedeemed);
-      expect(fakeRepository.saved, isEmpty);
-    });
-
-    test('an expired code does not save any entitlement', () async {
-      fakePromoCodes.onRedeem = (code, uid) => const PromoCodeRedemption(result: PromoCodeRedemptionResult.expired);
-
-      final result = await container.read(subscriptionServiceProvider).redeemPromoCode('OLD_CODE');
-
-      expect(result.result, PromoCodeRedemptionResult.expired);
-      expect(fakeRepository.saved, isEmpty);
-    });
-
-    test('a code at its redemption limit does not save any entitlement', () async {
-      fakePromoCodes.onRedeem =
-          (code, uid) => const PromoCodeRedemption(result: PromoCodeRedemptionResult.limitReached);
-
-      final result = await container.read(subscriptionServiceProvider).redeemPromoCode('POPULAR_CODE');
-
-      expect(result.result, PromoCodeRedemptionResult.limitReached);
-      expect(fakeRepository.saved, isEmpty);
-    });
-  });
-
 }

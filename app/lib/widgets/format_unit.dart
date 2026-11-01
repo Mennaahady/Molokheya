@@ -16,7 +16,11 @@ String localizedUnit(String languageCode, String unit, num quantity) {
   if (languageCode == 'ar' && forms != null) {
     return forms.forQuantity(quantity);
   }
-  return _englishLabels[unit] ?? unit;
+  final label = _englishLabels[unit];
+  if (label == null) return unit;
+  // More than one takes the plural: "2 cloves", "1½ cups". One or a fraction
+  // of one stays singular, and the measures (tbsp, tsp, g) never change.
+  return quantity > 1 ? (_englishPlurals[unit] ?? label) : label;
 }
 
 /// Singular, dual, small plural (3-10) and large plural (11+).
@@ -60,4 +64,12 @@ const Map<String, String> _englishLabels = {
   'bunch': 'bunch',
   'can': 'can',
   'g': 'g',
+};
+
+const Map<String, String> _englishPlurals = {
+  'piece': 'pieces',
+  'clove': 'cloves',
+  'bunch': 'bunches',
+  'cup': 'cups',
+  'can': 'cans',
 };

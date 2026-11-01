@@ -8,9 +8,10 @@ void main() {
       expect(entitlement.isActive, isFalse);
     });
 
-    test('premium with no known expiry is active (e.g. right after a fresh purchase)', () {
-      final entitlement = Entitlement(tier: SubscriptionTier.premium, lastVerifiedAt: DateTime.now());
-      expect(entitlement.isActive, isTrue);
+    test('premium without a verified expiry fails closed', () {
+      final entitlement = Entitlement(
+          tier: SubscriptionTier.premium, lastVerifiedAt: DateTime.now());
+      expect(entitlement.isActive, isFalse);
     });
 
     test('premium with a future expiry is active', () {
@@ -31,7 +32,9 @@ void main() {
       expect(entitlement.isActive, isFalse);
     });
 
-    test('a downgrade to free tier is not active even with a future "expiry" left over', () {
+    test(
+        'a downgrade to free tier is not active even with a future "expiry" left over',
+        () {
       final entitlement = Entitlement(
         tier: SubscriptionTier.free,
         expiresAt: DateTime.now().add(const Duration(days: 10)),
@@ -39,6 +42,32 @@ void main() {
       );
       expect(entitlement.isActive, isFalse);
     });
+  });
+
+  test('legacy, malformed and missing verification data cannot unlock Plus',
+      () {
+    final future =
+        DateTime.now().add(const Duration(days: 20)).toIso8601String();
+    expect(
+        Entitlement.fromJson({'tier': 'premium', 'expires_at': future})
+            .isActive,
+        isFalse);
+    expect(
+        Entitlement.fromJson({
+          'verification_version': 2,
+          'tier': 'premium',
+          'expires_at': future
+        }).isActive,
+        isFalse);
+    for (final expiry in [null, 'broken']) {
+      expect(
+          Entitlement.fromJson({
+            'verification_version': 1,
+            'tier': 'premium',
+            'expires_at': expiry
+          }).isActive,
+          isFalse);
+    }
   });
 
   group('Entitlement JSON round-trip', () {
@@ -68,8 +97,10 @@ void main() {
       expect(restored.isActive, isFalse);
     });
 
-    test('an unrecognized tier string falls back to free rather than throwing', () {
-      expect(subscriptionTierFromId('something_unexpected'), SubscriptionTier.free);
+    test('an unrecognized tier string falls back to free rather than throwing',
+        () {
+      expect(subscriptionTierFromId('something_unexpected'),
+          SubscriptionTier.free);
     });
   });
 }

@@ -6,7 +6,7 @@ export class EntitlementLookupError extends Error {
   }
 }
 
-type FirestoreValue = { stringValue?: string; nullValue?: null; booleanValue?: boolean };
+type FirestoreValue = { stringValue?: string; nullValue?: null; booleanValue?: boolean; integerValue?: string };
 export type FirestoreFields = Record<string, FirestoreValue | undefined>;
 
 /**
@@ -15,9 +15,9 @@ export type FirestoreFields = Record<string, FirestoreValue | undefined>;
  * closed here, where the app treats it as no expiry.
  */
 export function planIsActive(fields: FirestoreFields, now: Date): boolean {
-  if (fields.tier?.stringValue !== "premium") return false;
+  if (fields.verification_version?.integerValue !== "1" || fields.tier?.stringValue !== "premium") return false;
   const expires = fields.expires_at?.stringValue;
-  if (expires === undefined) return true;
+  if (expires === undefined) return false;
   const time = Date.parse(expires);
   if (Number.isNaN(time)) return false;
   return time > now.getTime();
@@ -32,7 +32,7 @@ export async function isPlus(opts: {
 }): Promise<boolean> {
   const url =
     `https://firestore.googleapis.com/v1/projects/${opts.projectId}` +
-    `/databases/(default)/documents/users/${encodeURIComponent(opts.uid)}/subscription/current`;
+    `/databases/(default)/documents/users/${encodeURIComponent(opts.uid)}/verifiedSubscription/current`;
   const response = await (opts.fetchImpl ?? fetch)(url, {
     headers: { authorization: `Bearer ${opts.idToken}` },
   });

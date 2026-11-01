@@ -135,7 +135,7 @@ class _AssistantPanelState extends ConsumerState<AssistantPanel> {
         child: Column(
           children: [
             Container(
-              decoration: const BoxDecoration(gradient: AppTheme.brandGradient),
+              decoration: const BoxDecoration(color: AppTheme.darkColor),
               padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 4, 8),
               child: Row(
                 children: [

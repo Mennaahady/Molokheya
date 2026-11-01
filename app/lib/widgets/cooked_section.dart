@@ -10,6 +10,7 @@ import '../l10n/app_localizations.dart';
 import 'cooked_photo.dart';
 import 'mark_cooked_dialog.dart';
 import 'star_rating.dart';
+import 'shop_front.dart';
 
 /// Meal-detail "cooked this?" card — mirrors [RecipeCostSection]'s styling.
 /// Shows a plain "Mark as Cooked" button the first time; once cooked, that
@@ -42,7 +43,7 @@ class CookedSection extends ConsumerWidget {
     final mealEntries = entries.where((e) => e.mealId == mealId).toList();
     final latest = mealEntries.isEmpty ? null : mealEntries.first;
 
-    return Card(
+    return ShopCard(
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(

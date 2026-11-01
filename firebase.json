@@ -10,65 +10,130 @@
     {
       "target": "app",
       "public": "app/build/web",
-      "ignore": ["firebase.json", "**/.*"],
+      "ignore": [
+        "firebase.json",
+        "**/.*"
+      ],
       "rewrites": [
-        { "source": "**", "destination": "/index.html" }
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
       ],
       "headers": [
         {
           "source": "/index.html",
-          "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }]
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
         },
         {
           "source": "/flutter_service_worker.js",
-          "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }]
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
         },
         {
           "source": "/version.json",
-          "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }]
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
         },
         {
           "source": "/manifest.json",
-          "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }]
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
         },
         {
           "source": "/main.dart.js",
-          "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }]
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
         },
         {
           "source": "/flutter.js",
-          "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }]
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
         },
         {
           "source": "/flutter_bootstrap.js",
-          "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }]
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
         }
       ]
     },
     {
       "target": "landing",
       "public": "landing",
-      "ignore": ["firebase.json", "**/.*"],
+      "ignore": [
+        "firebase.json",
+        "**/.*"
+      ],
       "headers": [
         {
           "source": "/index.html",
-          "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }]
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
         }
       ]
     },
     {
       "target": "media",
       "public": "social/out/media",
-      "ignore": ["firebase.json", "**/.*"],
+      "ignore": [
+        "firebase.json",
+        "**/.*"
+      ],
       "headers": [
         {
           "source": "**/*.jpg",
           "headers": [
-            { "key": "Cache-Control", "value": "public, max-age=3600" },
-            { "key": "X-Robots-Tag", "value": "noindex" }
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600"
+            },
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex"
+            }
           ]
         }
       ]
+    }
+  ],
+  "functions": [
+    {
+      "source": "billing-service",
+      "codebase": "billing",
+      "runtime": "nodejs22"
     }
   ]
 }

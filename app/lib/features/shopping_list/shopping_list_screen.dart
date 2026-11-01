@@ -12,10 +12,9 @@ import '../../data/repositories/shopping_list_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/format_cost.dart';
 import '../../widgets/format_quantity.dart';
-import '../../widgets/format_unit.dart';
-import '../../widgets/brand_header_band.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/textured_scaffold.dart';
+import '../../widgets/shop_front.dart';
 
 /// Which way the list is laid out: per meal (the stored shape) or with the
 /// same ingredient summed across meals. In-memory only; it is a way of
@@ -92,7 +91,7 @@ class ShoppingListScreen extends ConsumerWidget {
     final lines = items.map((item) {
       final quantityPart = item.isCustom
           ? ''
-          : '${formatCookingQuantity(item.quantity, direction)} ${localizedUnit(languageCode, item.unit, item.quantity)} · ';
+          : '${formatIngredientWithUnit(item.quantity, item.unit, languageCode, direction, forShopping: true)} · ';
       return '• $quantityPart${item.name(languageCode)}';
     });
     SharePlus.instance.share(ShareParams(text: lines.join('\n')));
@@ -107,23 +106,8 @@ class ShoppingListScreen extends ConsumerWidget {
     final ingredientsById = {for (final i in ingredients) i.id: i};
 
     return TexturedScaffold(
-      band: BrandHeaderBand(
-        // Tighter than the default, which is sized for Home's greeting,
-        // subtitle and search field. With only a title in it, that padding
-        // left a tall empty green area above the heading.
-        padding: const EdgeInsets.fromLTRB(20, 2, 20, 16),
-        child: Text(
-          l10n.shoppingListTitle,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: Colors.white,
-              ),
-        ),
-      ),
       appBar: GradientAppBar(
-        transparentBackground: true,
-        flushBottom: true,
-        title: Text(l10n.appTitle),
+        title: Text(l10n.shoppingListTitle),
         actions: [
           IconButton(
             icon: const Icon(Icons.share_outlined),
@@ -142,7 +126,7 @@ class ShoppingListScreen extends ConsumerWidget {
       ),
       body: listAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) => Center(child: Text(error.toString())),
+        error: (error, stackTrace) => Center(child: Text(l10n.dataLoadError)),
         data: (list) {
           if (list.items.isEmpty) {
             return Center(
@@ -265,8 +249,9 @@ class _ShoppingListCostSummary extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
+    return StickerCard(
+      margin: const EdgeInsets.only(bottom: 12, right: 4),
+      padding: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(
@@ -348,14 +333,14 @@ class _MealSectionHeader extends StatelessWidget {
               children: [
                 IconButton(
                   icon: const Icon(Icons.remove_circle_outline, size: 20),
-                  tooltip: l10n.servingsLabel,
+                  tooltip: l10n.decreaseServings,
                   onPressed: onDecrement,
                   visualDensity: VisualDensity.compact,
                 ),
                 Text('${servings.round()}', style: Theme.of(context).textTheme.labelLarge),
                 IconButton(
                   icon: const Icon(Icons.add_circle_outline, size: 20),
-                  tooltip: l10n.servingsLabel,
+                  tooltip: l10n.increaseServings,
                   onPressed: onIncrement,
                   visualDensity: VisualDensity.compact,
                 ),
@@ -405,7 +390,7 @@ class _ShoppingListRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final quantityText =
-        '${formatCookingQuantity(item.quantity, Directionality.of(context))} ${localizedUnit(Localizations.localeOf(context).languageCode, item.unit, item.quantity)}';
+        formatIngredientWithUnit(item.quantity, item.unit, Localizations.localeOf(context).languageCode, Directionality.of(context), forShopping: true);
     final subtitleText = item.isCustom
         ? null
         : [
@@ -424,7 +409,11 @@ class _ShoppingListRow extends StatelessWidget {
             : null,
       ),
       subtitle: subtitleText != null ? Text(subtitleText) : null,
-      trailing: IconButton(icon: const Icon(Icons.delete_outline), onPressed: onRemove),
+      trailing: IconButton(
+        icon: const Icon(Icons.delete_outline),
+        tooltip: AppLocalizations.of(context)!.removeItem,
+        onPressed: onRemove,
+      ),
       onTap: () => onToggle(!item.purchased),
     );
   }

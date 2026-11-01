@@ -41,7 +41,7 @@ app/ios/Runner/GoogleService-Info.plist
 !.claude/skills/molokheya-dish-art/
 
 # Stale early scaffold, superseded by app/ — kept on disk, never committed.
-molokheya/
+/molokheya/
 
 # Generated social cards - re-runnable from seed data, never committed
 social/out/
@@ -58,3 +58,10 @@ social/.env
 # session can sweep into a commit by accident.
 .agents/
 skills-lock.json
+
+# Local launch-validation evidence and emulator logs
+app/coverage/
+firestore-debug.log
+storage-debug.log
+ui-debug.log
+app/test/failures/

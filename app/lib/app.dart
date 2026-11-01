@@ -14,6 +14,7 @@ import 'features/auth/auth_gate_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'widgets/molokheya_logo.dart';
+import 'widgets/shop_front.dart';
 
 const _localizationsDelegates = [
   AppLocalizations.delegate,
@@ -160,30 +161,41 @@ class _SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: AppTheme.brandGradient,
-        ),
-        // The gradient on its own is not the brand field: the site's hero
-        // and every other green screen here carry the gold dot grid and
-        // corner glow over it, and without them the same colours read
-        // darker and flatter. The splash was the only green surface
-        // missing it.
-        child: Stack(
+      body: SizedBox.expand(
+        // Cream with the shop awning across the top, like every other screen.
+        child: ShopBackdrop(
           children: [
-            const Positioned.fill(child: MolokheyaTexture()),
             Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               const MolokheyaLogo(size: 88),
+              const SizedBox(height: 16),
+              ShopEntrance(
+                slideY: 14,
+                scaleFrom: 0.92,
+                delay: const Duration(milliseconds: 150),
+                child: ShopSign(text: AppLocalizations.of(context)?.appTitle ?? 'Molokheya'),
+              ),
+              if (AppLocalizations.of(context) != null) ...[
+                const SizedBox(height: 12),
+                ShopEntrance(
+                  slideY: 8,
+                  delay: const Duration(milliseconds: 300),
+                  child: Text(
+                    AppLocalizations.of(context)!.heroSubtitle,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: AppTheme.darkColor.withValues(alpha: 0.8), fontSize: 15),
+                  ),
+                ),
+              ],
               const SizedBox(height: 24),
               if (error == null)
-                const CircularProgressIndicator(color: Colors.white)
+                const CircularProgressIndicator(color: AppTheme.primaryGreen)
               else
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Text(error!, style: const TextStyle(color: Colors.white), textAlign: TextAlign.center),
+                  child: Text(AppLocalizations.of(context)!.dataLoadError, style: const TextStyle(color: AppTheme.darkColor), textAlign: TextAlign.center),
                 ),
             ],
           ),

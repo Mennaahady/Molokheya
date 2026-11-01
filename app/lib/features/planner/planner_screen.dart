@@ -21,12 +21,13 @@ import '../../data/repositories/shopping_list_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/cost_figure.dart';
 import '../../widgets/day_labels.dart';
-import '../../widgets/brand_header_band.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/meal_hover_preview.dart';
 import '../../widgets/textured_scaffold.dart';
 import 'add_meal_sheet.dart';
 import 'premium_meal_card.dart';
+import '../../widgets/shop_front.dart';
+import '../../core/router/push_once.dart';
 
 /// A planned day can reference a meal id that's since vanished from the
 /// catalog (rare, but the rest of this screen already guards for it with
@@ -129,23 +130,8 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
     final isAutoManaged = isPremium && hasProfile;
 
     return TexturedScaffold(
-      band: BrandHeaderBand(
-        // Tighter than the default, which is sized for Home's greeting,
-        // subtitle and search field. With only a title in it, that padding
-        // left a tall empty green area above the heading.
-        padding: const EdgeInsets.fromLTRB(20, 2, 20, 16),
-        child: Text(
-          l10n.planTitle,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: Colors.white,
-              ),
-        ),
-      ),
       appBar: GradientAppBar(
-        transparentBackground: true,
-        flushBottom: true,
-        title: Text(l10n.appTitle),
+        title: Text(l10n.planTitle),
         actions: [
           if (isPremium) ...[
             // Editing the profile lives one tap further, inside the
@@ -168,7 +154,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
       ),
       body: planAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) => Center(child: Text(error.toString())),
+        error: (error, stackTrace) => Center(child: Text(l10n.dataLoadError)),
         data: (plan) {
           final hasAnyMeal = plan.plannedMealIds.isNotEmpty;
           final hasSelectedMeal = _selectedDays.any((day) => (plan.days[day] ?? const []).isNotEmpty);
@@ -209,7 +195,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
                       ),
                       const SizedBox(height: 12),
                       FilledButton(
-                        onPressed: () => context.push('/nutrition-profile'),
+                        onPressed: () => context.pushOnce('/nutrition-profile'),
                         child: Text(l10n.nutritionCreateCta),
                       ),
                     ],
@@ -255,7 +241,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
                   itemBuilder: (context, index) {
                     final day = weekDayOrder[index];
                     final dayMealIds = plan.days[day] ?? const <String>[];
-                    return Card(
+                    return ShopCard(
                       margin: const EdgeInsets.only(bottom: 12),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -344,7 +330,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
                                         ),
                                       ],
                                     ),
-                                    onTap: () => context.push('/meal/$mealId'),
+                                    onTap: () => context.pushOnce('/meal/$mealId'),
                                   ),
                                 ),
                           const SizedBox(height: 4),
@@ -393,7 +379,8 @@ class _WeekCostCard extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final nonePriced = result.pricedMealCount == 0;
 
-    return Card(
+    return StickerCard(
+      padding: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(

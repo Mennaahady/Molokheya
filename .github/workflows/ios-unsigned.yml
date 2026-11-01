@@ -1,0 +1,74 @@
+name: Unsigned iOS build
+on:
+  push:
+    branches: [codex/mobile-launch-build]
+    paths: ["app/**", ".github/workflows/ios-unsigned.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: unsigned-ios-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          flutter-version: '3.47.5'
+          channel: stable
+          cache: true
+      - name: Restore Firebase application configuration
+        env:
+          FIREBASE_OPTIONS_B64: ${{ secrets.MOLOKHEYA_FIREBASE_OPTIONS_B64 }}
+        run: |
+          python3 - <<'PY'
+          import base64, os
+          from pathlib import Path
+          value = os.environ.get('FIREBASE_OPTIONS_B64', '')
+          if not value:
+              raise SystemExit('Missing Firebase application configuration for this compile-only job.')
+          Path('app/lib/firebase_options.dart').write_bytes(base64.b64decode(value, validate=True))
+          PY
+      - name: Resolve dependencies
+        id: resolve
+        working-directory: app
+        run: flutter pub get --enforce-lockfile
+      - name: Analyze and test
+        working-directory: app
+        run: |
+          flutter analyze --no-pub
+          flutter test --no-pub
+      - name: Preserve visual-test evidence
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: macOS-visual-test-evidence-${{ github.sha }}
+          path: app/test/**/failures/*.png
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Compile unsigned iOS app
+        # Compile for diagnostics even if visual comparisons fail. The job
+        # remains failed until all tests pass; this never approves a release.
+        if: ${{ !cancelled() && steps.resolve.outcome == 'success' }}
+        id: compile
+        working-directory: app
+        env:
+          BILLING_URL: ${{ vars.BILLING_URL }}
+        run: flutter build ios --release --no-codesign --no-pub --dart-define=BILLING_URL="$BILLING_URL"
+      - name: Package unsigned app
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        id: package
+        working-directory: app
+        run: ditto -c -k --sequesterRsrc --keepParent build/ios/iphoneos/Runner.app build/ios/iphoneos/Molokheya-unsigned.app.zip
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        with:
+          name: Molokheya-unsigned-iOS-${{ github.sha }}
+          path: app/build/ios/iphoneos/Molokheya-unsigned.app.zip
+          if-no-files-found: error
+          retention-days: 14

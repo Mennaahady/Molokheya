@@ -1,3 +1,4 @@
+import 'billing_client.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../models/cooked_meal_entry.dart';
@@ -15,20 +16,25 @@ import '../models/weekly_plan.dart';
 /// are public read-only catalog data; the per-user docs live under
 /// `users/{uid}` and are read/write only for that uid (see firestore.rules).
 class FirestoreService {
+  final BillingClient _billing;
+  FirestoreService({BillingClient? billing})
+      : _billing = billing ?? BillingClient();
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
-  CollectionReference<Meal> get meals => _db.collection('meals').withConverter<Meal>(
-        fromFirestore: Meal.fromFirestore,
-        toFirestore: Meal.toFirestore,
-      );
+  CollectionReference<Meal> get meals =>
+      _db.collection('meals').withConverter<Meal>(
+            fromFirestore: Meal.fromFirestore,
+            toFirestore: Meal.toFirestore,
+          );
 
   /// The World Kitchens dishes. A separate collection, not extra
   /// documents in `meals`, so the 1.0 apps that read `meals` never see a
   /// dish they were not built to show.
-  CollectionReference<Meal> get worldMeals => _db.collection('world_meals').withConverter<Meal>(
-        fromFirestore: Meal.fromFirestore,
-        toFirestore: Meal.toFirestore,
-      );
+  CollectionReference<Meal> get worldMeals =>
+      _db.collection('world_meals').withConverter<Meal>(
+            fromFirestore: Meal.fromFirestore,
+            toFirestore: Meal.toFirestore,
+          );
 
   CollectionReference<Ingredient> get worldIngredients =>
       _db.collection('world_ingredients').withConverter<Ingredient>(
@@ -87,7 +93,7 @@ class FirestoreService {
   DocumentReference<Entitlement?> subscriptionDoc(String uid) => _db
       .collection('users')
       .doc(uid)
-      .collection('subscription')
+      .collection('verifiedSubscription')
       .doc('current')
       .withConverter<Entitlement?>(
         fromFirestore: Entitlement.fromFirestore,
@@ -106,8 +112,13 @@ class FirestoreService {
   /// A per-user marker recording that [code] has already been redeemed by
   /// this account — its mere existence is the signal, so no custom model
   /// is needed for it.
-  DocumentReference<Map<String, dynamic>> redeemedPromoCodeDoc(String uid, String code) =>
-      _db.collection('users').doc(uid).collection('redeemedPromoCodes').doc(code);
+  DocumentReference<Map<String, dynamic>> redeemedPromoCodeDoc(
+          String uid, String code) =>
+      _db
+          .collection('users')
+          .doc(uid)
+          .collection('redeemedPromoCodes')
+          .doc(code);
 
   /// A per-user marker recording that the one-time free trial has already
   /// been claimed by this account — same "existence is the signal" pattern
@@ -159,7 +170,11 @@ class FirestoreService {
   /// reasoning as [favoritesDoc]: a household size and a small override
   /// table do not earn a converter.
   DocumentReference<Map<String, dynamic>> portionPreferencesDoc(String uid) =>
-      _db.collection('users').doc(uid).collection('preferences').doc('portions');
+      _db
+          .collection('users')
+          .doc(uid)
+          .collection('preferences')
+          .doc('portions');
 
   /// Every per-user subcollection, for [deleteAllUserData].
   ///
@@ -171,6 +186,7 @@ class FirestoreService {
     'weeklyPlan',
     'shoppingList',
     'subscription',
+    'verifiedSubscription',
     'favorites',
     'nutritionProfile',
     'cookedMeals',
@@ -193,11 +209,13 @@ class FirestoreService {
       final snapshot =
           await _db.collection('users').doc(uid).collection(name).get();
       if (snapshot.docs.isEmpty) continue;
-      final batch = _db.batch();
-      for (final doc in snapshot.docs) {
-        batch.delete(doc.reference);
+      for (var offset = 0; offset < snapshot.docs.length; offset += 400) {
+        final batch = _db.batch();
+        for (final doc in snapshot.docs.skip(offset).take(400)) {
+          batch.delete(doc.reference);
+        }
+        await batch.commit();
       }
-      await batch.commit();
     }
   }
 
@@ -243,23 +261,7 @@ class FirestoreService {
     required String uid,
     required String? email,
   }) async {
-    final address = email?.trim().toLowerCase();
-    if (address == null || address.isEmpty) return false;
-
-    final listed = await _db.collection('waitlist').doc(address).get();
-    if (!listed.exists) return false;
-
-    final existing = await subscriptionDoc(uid).get();
-    if (existing.data() != null) return false;
-
-    final now = DateTime.now().toUtc();
-    await subscriptionDoc(uid).set(Entitlement(
-      tier: SubscriptionTier.premium,
-      expiresAt: now.add(const Duration(days: waitlistGrantDays)),
-      willRenew: false,
-      source: EntitlementSource.promoCode,
-      lastVerifiedAt: now,
-    ));
-    return true;
+    final result = await _billing.call('waitlist');
+    return result['result'] == 'success';
   }
 }
