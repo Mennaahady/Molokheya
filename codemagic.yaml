@@ -117,14 +117,8 @@ workflows:
           # test/launch_accessibility_test.dart.
           flutter test --dart-define=SKIP_GOLDEN=true
 
-      - name: Install pods
-        script: |
-          set -e
-          cd app/ios
-          # `flutter build ipa` would do this, but running it separately means
-          # a CocoaPods failure is reported as a CocoaPods failure rather than
-          # buried a hundred lines into an Xcode log.
-          pod install --repo-update
+      # No CocoaPods step: Flutter 3.47.5 builds every iOS plugin of this app as
+      # a Swift package and the Podfile was removed (see docs/IOS_LAUNCH.md).
 
       - name: Set up code signing
         script: |
