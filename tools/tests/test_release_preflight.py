@@ -23,7 +23,8 @@ class PreflightTests(unittest.TestCase):
     def test_an_expected_anonymous_method_gate_proves_the_route_exists(self):
         def opener(request, timeout):
             self.assertEqual(request.get_method(), 'GET')
-            self.assertEqual(dict(request.headers), {})
+            # Anonymous: the only header is the User-Agent Cloudflare insists on.
+            self.assertEqual(dict(request.headers), {'User-agent': 'molokheya-release-preflight/1'})
             raise HTTPError(URL,405,'not allowed',{},io.BytesIO(b'{"error":"method_not_allowed"}'))
         probe_billing(URL, opener)
 
