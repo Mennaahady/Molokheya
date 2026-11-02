@@ -113,7 +113,9 @@ workflows:
         script: |
           set -e
           cd app
-          flutter test
+          # The pixel references were reviewed elsewhere; see _skipGolden in
+          # test/launch_accessibility_test.dart.
+          flutter test --dart-define=SKIP_GOLDEN=true
 
       - name: Install pods
         script: |
@@ -223,7 +225,7 @@ workflows:
           set -e
           cd app
           flutter analyze
-          flutter test
+          flutter test --dart-define=SKIP_GOLDEN=true
       - name: Build unsigned iOS app
         script: |
           set -e
