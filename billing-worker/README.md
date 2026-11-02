@@ -52,6 +52,6 @@ The integration file needs a running Firestore emulator (firebase-tools 13 works
 5. **Deploy:** `npx wrangler deploy`. With the account that hosts `molokheya-assistant`, the URL is `https://molokheya-billing.mennaadel62.workers.dev`.
 6. **Check it:** `BILLING_URL=<url> python tools/release_preflight.py --probe` from the repo root.
 7. **App Store Connect:** App Information, App Store Server Notifications, set the production and sandbox URL to `<url>/apple-notification` (version 2).
-8. **Firestore:** deploy `firestore.rules` and `firestore.indexes.json` (the `billing_erased` TTL) together with the app build that uses this endpoint, never before it. Older builds still write `subscription/current` and would lose Plus.
+8. **Firestore:** deploy `firestore.rules` (`npx firebase-tools deploy --only firestore:rules`) together with the app build that uses this endpoint, never before it. Older builds still write `subscription/current` and would lose Plus. There is no TTL policy on `billing_erased`: Google only allows TTL on projects with billing, so the small erase markers stay.
 9. **Build the apps** with `--dart-define=BILLING_URL=<url>`.
 10. **Test with real stores** before announcing paid launch: purchase, restore on a second device, cancel, refund, account deletion, using a Play license tester and an Apple sandbox account.
