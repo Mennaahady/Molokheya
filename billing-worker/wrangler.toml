@@ -1,0 +1,27 @@
+name = "molokheya-billing"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+# core.js (shared with billing-service) hashes with node:crypto.
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+FIREBASE_PROJECT_ID = "molokheyaapp"
+# Browsers only. The mobile apps send no Origin header at all.
+ALLOWED_ORIGINS = "https://molokheyaapp.web.app,https://molokheya-app.com"
+# Accept store sandbox purchases from every signed-in account. Apple App
+# Review and TestFlight pay in the sandbox, and a rejected review purchase is
+# a rejected app. Sandbox identities are created by this team (Apple Sandbox
+# Apple Accounts, Play license testers), so a normal customer cannot produce
+# one. Set to "false" to require the server-side billingSandbox claim instead.
+ALLOW_SANDBOX = "true"
+
+# Free plan: 50 subrequests per run, so the sweep handles three purchases an
+# hour. Each purchase is re-checked every six hours (refresh_after).
+[triggers]
+crons = ["0 * * * *"]
+
+# Secrets (wrangler secret put <NAME>), never in this file:
+#   GOOGLE_SERVICE_ACCOUNT  service-account JSON: Firestore + Play verification
+#   APPLE_IAP_PRIVATE_KEY   the .p8 contents from App Store Connect
+#   APPLE_IAP_KEY_ID
+#   APPLE_IAP_ISSUER_ID

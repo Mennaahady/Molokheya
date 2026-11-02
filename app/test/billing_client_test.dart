@@ -91,4 +91,25 @@ void main() {
         client.purchaseContext(), throwsA(isA<BillingClientException>()));
     expect(requests, 0);
   });
+  test('erase sends the token it is given, since the user is already gone',
+      () async {
+    final client = BillingClient(
+        endpoint: 'https://billing.example.test',
+        tokenProvider: () async => null,
+        transport: MockClient((request) async {
+          expect(request.headers['authorization'], 'Bearer saved-token');
+          expect((jsonDecode(request.body) as Map)['action'], 'erase');
+          return http.Response(jsonEncode({'erased': true}), 200);
+        }));
+    await client.erase('saved-token');
+  });
+  test('erase reports anything but a confirmed erase as unavailable',
+      () async {
+    final client = BillingClient(
+        endpoint: 'https://billing.example.test',
+        tokenProvider: () async => null,
+        transport: MockClient((_) async => http.Response('{}', 200)));
+    await expectLater(client.erase('saved-token'),
+        throwsA(isA<BillingClientException>()));
+  });
 }
