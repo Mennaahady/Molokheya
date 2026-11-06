@@ -21,8 +21,9 @@ class HomeHeroSection extends ConsumerWidget {
   /// Renders light-on-dark, for use inside [BrandHeaderBand]. The green
   /// headline and muted subtitle only work on the cream background.
   final bool onDark;
+  final bool compact;
 
-  const HomeHeroSection({super.key, this.onDark = false});
+  const HomeHeroSection({super.key, this.onDark = false, this.compact = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -49,23 +50,29 @@ class HomeHeroSection extends ConsumerWidget {
         if (onDark)
           ChalkText(
             phrases[phraseIndex],
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+            style: (compact
+                    ? Theme.of(context).textTheme.titleLarge
+                    : Theme.of(context).textTheme.headlineSmall)
+                ?.copyWith(fontWeight: FontWeight.w700),
           )
         else
           Text(
             phrases[phraseIndex],
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: AppTheme.greenText,
-                ),
+            style: (compact
+                    ? Theme.of(context).textTheme.titleLarge
+                    : Theme.of(context).textTheme.headlineSmall)
+                ?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: AppTheme.greenText,
+            ),
           ),
-        const SizedBox(height: 6),
-        if (onDark)
+        if (!compact) const SizedBox(height: 6),
+        if (!compact && onDark)
           ChalkText(
             l10n.heroSubtitle,
             style: Theme.of(context).textTheme.bodyMedium,
           )
-        else
+        else if (!compact)
           Text(
             l10n.heroSubtitle,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(

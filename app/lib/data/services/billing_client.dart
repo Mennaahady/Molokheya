@@ -23,7 +23,7 @@ class BillingClient {
       : tokenProvider = tokenProvider ??
             (() async => FirebaseAuth.instance.currentUser?.getIdToken());
   Future<Map<String, dynamic>> call(String action,
-      [Map<String, dynamic> values = const {}]) async {
+      [Map<String, dynamic> values = const {}, String? idToken]) async {
     if (endpoint.isEmpty) {
       throw const BillingClientException('billing_unavailable');
     }
@@ -34,7 +34,7 @@ class BillingClient {
             const ['localhost', '127.0.0.1', '10.0.2.2'].contains(uri.host))) {
       throw const BillingClientException('billing_unavailable');
     }
-    final token = await tokenProvider();
+    final token = idToken ?? await tokenProvider();
     if (token == null) throw const BillingClientException('unauthorized');
     final client = transport ?? http.Client();
     try {
@@ -81,6 +81,18 @@ class BillingClient {
       throw const BillingClientException('billing_unavailable');
     }
     return token;
+  }
+
+  /// Asks the server to remove this account's private billing records.
+  ///
+  /// Called after the Firebase user is deleted, with the ID token read just
+  /// before: the server accepts it until it expires, and a deleted user can
+  /// no longer mint a new one. Repeating the call is safe.
+  Future<void> erase(String idToken) async {
+    final result = await call('erase', const {}, idToken);
+    if (result['erased'] != true) {
+      throw const BillingClientException('billing_unavailable');
+    }
   }
 
   Future<void> verify(

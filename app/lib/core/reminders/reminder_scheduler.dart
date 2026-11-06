@@ -14,7 +14,8 @@ import 'reminder_plan.dart';
 import 'reminder_settings_controller.dart';
 
 final reminderNotificationServiceProvider =
-    Provider<ReminderNotificationService>((ref) => ReminderNotificationService());
+    Provider<ReminderNotificationService>(
+        (ref) => ReminderNotificationService());
 
 /// Bumped when the app comes back to the foreground, so the 7-day window
 /// is rebuilt from "now" every time someone opens the app. That rebuild is
@@ -26,19 +27,28 @@ final reminderRefreshTickProvider = StateProvider<int>((ref) => 0);
 /// their phone's settings. Null while the first check is still running.
 final reminderPermissionProvider = FutureProvider.autoDispose<bool>((ref) {
   ref.watch(reminderRefreshTickProvider);
-  return ref.watch(reminderNotificationServiceProvider).permissionGrantedAfterSettling();
+  return ref
+      .watch(reminderNotificationServiceProvider)
+      .permissionGrantedAfterSettling();
 });
 
 /// The reminder texts for a language, built from the same arb strings as the
 /// rest of the app so English and Arabic cannot drift apart.
-Future<({ReminderText Function(ReminderKind) textFor, ReminderChannelText channel})> reminderTextsFor(
+Future<
+    ({
+      ReminderText Function(ReminderKind) textFor,
+      ReminderChannelText channel
+    })> reminderTextsFor(
   Locale locale,
 ) async {
   final l10n = await AppLocalizations.delegate.load(locale);
   ReminderText textFor(ReminderKind kind) => switch (kind) {
-        ReminderKind.idea => ReminderText(title: l10n.reminderIdeaTitle, body: l10n.reminderIdeaBody),
-        ReminderKind.cookedLog => ReminderText(title: l10n.reminderCookedTitle, body: l10n.reminderCookedBody),
-        ReminderKind.progress => ReminderText(title: l10n.reminderProgressTitle, body: l10n.reminderProgressBody),
+        ReminderKind.idea => ReminderText(
+            title: l10n.reminderIdeaTitle, body: l10n.reminderIdeaBody),
+        ReminderKind.cookedLog => ReminderText(
+            title: l10n.reminderCookedTitle, body: l10n.reminderCookedBody),
+        ReminderKind.progress => ReminderText(
+            title: l10n.reminderProgressTitle, body: l10n.reminderProgressBody),
       };
   return (
     textFor: textFor,
@@ -53,7 +63,7 @@ Future<({ReminderText Function(ReminderKind) textFor, ReminderChannelText channe
 /// depends on changes, the whole schedule is rebuilt and replaced.
 ///
 /// It is a plain provider that returns nothing: its job is the side effect.
-final reminderSchedulerProvider = Provider<void>((ref) {
+final reminderSchedulerProvider = Provider.autoDispose<void>((ref) {
   final settings = ref.watch(reminderSettingsProvider);
   final cooked = ref.watch(cookedMealsProvider).valueOrNull ?? const [];
   final progress = ref.watch(progressEntriesProvider).valueOrNull ?? const [];
@@ -62,6 +72,11 @@ final reminderSchedulerProvider = Provider<void>((ref) {
   final locale = ref.watch(localeControllerProvider) ?? const Locale('en');
   ref.watch(reminderRefreshTickProvider);
   final service = ref.watch(reminderNotificationServiceProvider);
+  var active = true;
+  ref.onDispose(() {
+    active = false;
+    unawaited(service.cancelAll());
+  });
 
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
@@ -71,7 +86,9 @@ final reminderSchedulerProvider = Provider<void>((ref) {
   });
   DateTime? lastProgress;
   for (final entry in progress) {
-    if (lastProgress == null || entry.date.isAfter(lastProgress)) lastProgress = entry.date;
+    if (lastProgress == null || entry.date.isAfter(lastProgress)) {
+      lastProgress = entry.date;
+    }
   }
 
   final plan = buildReminderPlan(
@@ -84,6 +101,8 @@ final reminderSchedulerProvider = Provider<void>((ref) {
 
   unawaited(() async {
     final texts = await reminderTextsFor(locale);
-    await service.apply(plan: plan, textFor: texts.textFor, channel: texts.channel);
+    if (!active) return;
+    await service.apply(
+        plan: plan, textFor: texts.textFor, channel: texts.channel);
   }());
 });

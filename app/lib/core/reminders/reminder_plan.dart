@@ -76,13 +76,14 @@ class ReminderSettings {
     required this.progress,
   });
 
-  /// Everything off until the person opts in. The times are the ones agreed
+  /// Reminders are automatic, subject to the phone's notification permission.
+  /// The times are the ones agreed
   /// on 2026-10-14: a mid-afternoon idea, an evening log prompt and a Friday
   /// morning weigh-in.
   static const defaults = ReminderSettings(
-    idea: ReminderConfig(enabled: false, time: ReminderTime(13, 30)),
-    cookedLog: ReminderConfig(enabled: false, time: ReminderTime(20, 30)),
-    progress: ReminderConfig(enabled: false, time: ReminderTime(10, 0)),
+    idea: ReminderConfig(enabled: true, time: ReminderTime(13, 30)),
+    cookedLog: ReminderConfig(enabled: true, time: ReminderTime(20, 30)),
+    progress: ReminderConfig(enabled: true, time: ReminderTime(10, 0)),
   );
 
   ReminderConfig of(ReminderKind kind) => switch (kind) {
@@ -91,10 +92,14 @@ class ReminderSettings {
         ReminderKind.progress => progress,
       };
 
-  ReminderSettings with_(ReminderKind kind, ReminderConfig config) => switch (kind) {
-        ReminderKind.idea => ReminderSettings(idea: config, cookedLog: cookedLog, progress: progress),
-        ReminderKind.cookedLog => ReminderSettings(idea: idea, cookedLog: config, progress: progress),
-        ReminderKind.progress => ReminderSettings(idea: idea, cookedLog: cookedLog, progress: config),
+  ReminderSettings with_(ReminderKind kind, ReminderConfig config) =>
+      switch (kind) {
+        ReminderKind.idea => ReminderSettings(
+            idea: config, cookedLog: cookedLog, progress: progress),
+        ReminderKind.cookedLog =>
+          ReminderSettings(idea: idea, cookedLog: config, progress: progress),
+        ReminderKind.progress =>
+          ReminderSettings(idea: idea, cookedLog: cookedLog, progress: config),
       };
 
   bool get anyEnabled => idea.enabled || cookedLog.enabled || progress.enabled;
@@ -191,7 +196,8 @@ List<PlannedReminder> buildReminderPlan({
     PlannedReminder? candidateFor(ReminderKind kind) {
       final config = settings.of(kind);
       if (!config.enabled) return null;
-      final at = DateTime(day.year, day.month, day.day, config.time.hour, config.time.minute);
+      final at = DateTime(
+          day.year, day.month, day.day, config.time.hour, config.time.minute);
       if (!at.isAfter(now)) return null;
       return PlannedReminder(
         id: reminderIdFor(day, kind),

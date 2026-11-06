@@ -98,6 +98,13 @@ class _SignedInAppState extends ConsumerState<_SignedInApp> with WidgetsBindingO
     reminders.launchRoute().then((route) {
       if (route != null) _openReminderRoute(route);
     }).catchError((_) {});
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      await reminders.requestPermissionOnce();
+      if (!mounted) return;
+      ref.invalidate(reminderPermissionProvider);
+      ref.read(reminderRefreshTickProvider.notifier).state++;
+    });
   }
 
   /// Opens the screen a reminder points at. The idea reminder carries

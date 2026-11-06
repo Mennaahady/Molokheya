@@ -22,7 +22,8 @@ class LanguageToggleButton extends ConsumerWidget {
 
     // The ink-outlined pill the landing page's nav uses for its language link.
     return TextButton(
-      onPressed: () => ref.read(localeControllerProvider.notifier).setLocale(nextLocale),
+      onPressed: () =>
+          ref.read(localeControllerProvider.notifier).setLocale(nextLocale),
       style: TextButton.styleFrom(
         foregroundColor: AppTheme.darkColor,
         backgroundColor: Colors.white,
@@ -31,7 +32,10 @@ class LanguageToggleButton extends ConsumerWidget {
         side: const BorderSide(color: AppTheme.darkColor, width: 2),
         shape: const StadiumBorder(),
       ),
-      child: Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
+      ),
     );
   }
 }

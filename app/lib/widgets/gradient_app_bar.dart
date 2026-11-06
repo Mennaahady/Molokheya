@@ -130,7 +130,10 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
                             action,
                           ],
                           const SizedBox(width: 4),
-                          const LanguageToggleButton(),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 120),
+                            child: const LanguageToggleButton(),
+                          ),
                           // Not offered on Settings itself: a gear that opens the
                           // screen you are already on only stacks another copy.
                           if (!context.isAt('/settings')) ...[

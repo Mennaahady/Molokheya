@@ -30,7 +30,9 @@ def probe_billing(value, opener=urlopen):
     """An anonymous GET must reach our method gate, not an absent function."""
     validate_billing_url(value)
     try:
-        response = opener(Request(value, method='GET'), timeout=30)
+        # Cloudflare answers Python's default User-Agent with error 1010 before
+        # the request reaches the Worker, which would read as a missing gate.
+        response = opener(Request(value, method='GET', headers={'User-Agent': 'molokheya-release-preflight/1'}), timeout=30)
     except HTTPError as response:
         if response.code == 405 and response.geturl() == value:
             body = response.read(4097)

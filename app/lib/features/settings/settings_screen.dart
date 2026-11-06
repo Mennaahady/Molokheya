@@ -182,11 +182,23 @@ class SettingsScreen extends ConsumerWidget {
 
     final messenger = ScaffoldMessenger.of(context);
     try {
-      final uid = ref.read(authServiceProvider).currentUid;
+      final auth = ref.read(authServiceProvider);
+      final billing = ref.read(billingClientProvider);
+      final uid = auth.currentUid;
+      // Read before the user goes: the billing server needs it afterwards.
+      final idToken = await auth.currentIdToken();
       // Data first, then the account: once the auth user is gone the
       // security rules stop matching and the documents are unreachable.
       await ref.read(firestoreServiceProvider).deleteAllUserData(uid);
-      await ref.read(authServiceProvider).deleteAccount();
+      await auth.deleteAccount();
+      // Private billing records are server-only, so the server removes them.
+      // The account is already gone, so a failure here must not read as one;
+      // the call is safe to repeat and nothing user-visible depends on it.
+      if (idToken != null) {
+        try {
+          await billing.erase(idToken);
+        } catch (_) {}
+      }
       // currentUserProvider emits null and app.dart swaps to the auth gate.
     } on AccountDeletionNeedsRecentLogin {
       messenger.showSnackBar(

@@ -147,6 +147,9 @@ class AuthService {
   static bool get supportsAppleSignIn =>
       !kIsWeb && (Platform.isIOS || Platform.isMacOS);
 
+  /// A fresh ID token for the signed-in user, or null when signed out.
+  Future<String?> currentIdToken() async => _auth.currentUser?.getIdToken();
+
   /// Deletes the Firebase Auth user. Call only after the account's
   /// Firestore data is already gone.
   ///

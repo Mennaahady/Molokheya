@@ -12,7 +12,8 @@ ReminderSettings _on({
 }) =>
     ReminderSettings(
       idea: ReminderSettings.defaults.idea.copyWith(enabled: idea),
-      cookedLog: ReminderSettings.defaults.cookedLog.copyWith(enabled: cookedLog),
+      cookedLog:
+          ReminderSettings.defaults.cookedLog.copyWith(enabled: cookedLog),
       progress: ReminderSettings.defaults.progress.copyWith(enabled: progress),
     );
 
@@ -33,15 +34,18 @@ List<PlannedReminder> _plan({
 
 void main() {
   group('defaults', () {
-    test('everything is off until the person opts in', () {
-      expect(ReminderSettings.defaults.anyEnabled, isFalse);
-      expect(_plan(settings: ReminderSettings.defaults), isEmpty);
+    test('automatic defaults produce a schedule within the daily cap', () {
+      expect(ReminderSettings.defaults.anyEnabled, isTrue);
+      expect(_plan(settings: ReminderSettings.defaults),
+          hasLength(2 * reminderHorizonDays));
     });
 
     test('the agreed default times', () {
       expect(ReminderSettings.defaults.idea.time, const ReminderTime(13, 30));
-      expect(ReminderSettings.defaults.cookedLog.time, const ReminderTime(20, 30));
-      expect(ReminderSettings.defaults.progress.time, const ReminderTime(10, 0));
+      expect(
+          ReminderSettings.defaults.cookedLog.time, const ReminderTime(20, 30));
+      expect(
+          ReminderSettings.defaults.progress.time, const ReminderTime(10, 0));
     });
   });
 
@@ -72,7 +76,7 @@ void main() {
     });
 
     test('a changed time is respected', () {
-      final settings = ReminderSettings.defaults.with_(
+      final settings = _on(cookedLog: true).with_(
         ReminderKind.cookedLog,
         const ReminderConfig(enabled: true, time: ReminderTime(22, 15)),
       );
@@ -91,31 +95,36 @@ void main() {
     });
 
     test('is never scheduled for someone who is not Plus with a profile', () {
-      final plan = _plan(settings: _on(progress: true), progressEligible: false);
+      final plan =
+          _plan(settings: _on(progress: true), progressEligible: false);
       expect(plan, isEmpty);
     });
 
     test('is skipped when progress was added within the last week', () {
       final threeDaysAgo = DateTime(2026, 10, 11, 9, 0);
-      final plan = _plan(settings: _on(progress: true), lastProgressAt: threeDaysAgo);
+      final plan =
+          _plan(settings: _on(progress: true), lastProgressAt: threeDaysAgo);
       expect(plan, isEmpty);
     });
 
     test('comes back once the last entry is a week old', () {
       final tenDaysAgo = DateTime(2026, 10, 4, 9, 0);
-      final plan = _plan(settings: _on(progress: true), lastProgressAt: tenDaysAgo);
+      final plan =
+          _plan(settings: _on(progress: true), lastProgressAt: tenDaysAgo);
       expect(plan, hasLength(1));
     });
 
     test('logging a meal today does not cancel the weekly progress nudge', () {
-      final plan = _plan(settings: _on(progress: true), cookedLoggedToday: true);
+      final plan =
+          _plan(settings: _on(progress: true), cookedLoggedToday: true);
       expect(plan, hasLength(1));
     });
   });
 
   group('the daily cap', () {
     test('never more than two on any day', () {
-      final plan = _plan(settings: _on(idea: true, cookedLog: true, progress: true));
+      final plan =
+          _plan(settings: _on(idea: true, cookedLog: true, progress: true));
       final perDay = <int, int>{};
       for (final r in plan) {
         perDay.update(r.at.day, (n) => n + 1, ifAbsent: () => 1);
@@ -124,13 +133,16 @@ void main() {
     });
 
     test('on a Friday the idea nudge is the one that gives way', () {
-      final plan = _plan(settings: _on(idea: true, cookedLog: true, progress: true));
-      final friday = plan.where((r) => r.at.day == 16).map((r) => r.kind).toSet();
+      final plan =
+          _plan(settings: _on(idea: true, cookedLog: true, progress: true));
+      final friday =
+          plan.where((r) => r.at.day == 16).map((r) => r.kind).toSet();
       expect(friday, {ReminderKind.progress, ReminderKind.cookedLog});
     });
 
     test('the other days keep both daily reminders', () {
-      final plan = _plan(settings: _on(idea: true, cookedLog: true, progress: true));
+      final plan =
+          _plan(settings: _on(idea: true, cookedLog: true, progress: true));
       expect(plan.where((r) => r.at.day == 15), hasLength(2));
     });
   });
@@ -143,23 +155,29 @@ void main() {
     });
 
     test('every id in a plan is unique', () {
-      final plan = _plan(settings: _on(idea: true, cookedLog: true, progress: true));
+      final plan =
+          _plan(settings: _on(idea: true, cookedLog: true, progress: true));
       expect(plan.map((r) => r.id).toSet(), hasLength(plan.length));
     });
 
     test('ids are stable for a given day and kind', () {
-      expect(reminderIdFor(DateTime(2026, 10, 14), ReminderKind.cookedLog), 202610141);
-      expect(reminderIdFor(DateTime(2026, 10, 14), ReminderKind.idea), 202610140);
-      expect(reminderIdFor(DateTime(2026, 10, 14), ReminderKind.progress), 202610142);
+      expect(reminderIdFor(DateTime(2026, 10, 14), ReminderKind.cookedLog),
+          202610141);
+      expect(
+          reminderIdFor(DateTime(2026, 10, 14), ReminderKind.idea), 202610140);
+      expect(reminderIdFor(DateTime(2026, 10, 14), ReminderKind.progress),
+          202610142);
     });
 
     test('ids fit in a signed 32-bit integer', () {
-      final largest = reminderIdFor(DateTime(2099, 12, 31), ReminderKind.progress);
+      final largest =
+          reminderIdFor(DateTime(2099, 12, 31), ReminderKind.progress);
       expect(largest, lessThan(2147483647));
     });
 
     test('the plan is sorted by time', () {
-      final plan = _plan(settings: _on(idea: true, cookedLog: true, progress: true));
+      final plan =
+          _plan(settings: _on(idea: true, cookedLog: true, progress: true));
       for (var i = 1; i < plan.length; i++) {
         expect(plan[i].at.isBefore(plan[i - 1].at), isFalse);
       }

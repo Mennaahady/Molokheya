@@ -38,7 +38,7 @@ class _Billing extends BillingClient {
   String result = 'success';
   @override
   Future<Map<String, dynamic>> call(String action,
-      [Map<String, dynamic> values = const {}]) async {
+      [Map<String, dynamic> values = const {}, String? idToken]) async {
     expect(action, 'waitlist');
     expect(values, isEmpty);
     calls++;
