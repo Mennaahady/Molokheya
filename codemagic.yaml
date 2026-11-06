@@ -156,6 +156,8 @@ workflows:
           cd app
           flutter build ipa \
             --dart-define=BILLING_URL="$BILLING_URL" \
+            --dart-define=ASSISTANT_URL="${ASSISTANT_URL:-https://molokheya-assistant.mennaadel62.workers.dev}" \
+            --dart-define=PRICE_SYNC_URL="${PRICE_SYNC_URL:-}" \
             --release \
             --build-number=$BUILD_NUMBER \
             --export-options-plist=/Users/builder/export_options.plist
@@ -228,7 +230,10 @@ workflows:
           # runnable the day you connect the repo. It proves Swift packages,
           # the deployment target, the plugins and the Swift build all hold
           # together; it just cannot be installed on a device.
-          flutter build ios --release --no-codesign --dart-define=BILLING_URL="${BILLING_URL:-}"
+          flutter build ios --release --no-codesign \
+            --dart-define=BILLING_URL="${BILLING_URL:-}" \
+            --dart-define=ASSISTANT_URL="${ASSISTANT_URL:-https://molokheya-assistant.mennaadel62.workers.dev}" \
+            --dart-define=PRICE_SYNC_URL="${PRICE_SYNC_URL:-}"
     artifacts:
       - app/build/ios/iphoneos/*.app
       - /tmp/xcodebuild_logs/*.log
