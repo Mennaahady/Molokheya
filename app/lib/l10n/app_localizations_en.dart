@@ -1848,8 +1848,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remindersSectionTitle => 'Reminders';
 
   @override
+  String get reminderAutomaticStatus =>
+      'Notifications are allowed. Reminders are scheduled automatically.';
+
+  @override
   String get remindersSectionSubtitle =>
-      'Gentle nudges, only when you turn them on. They are scheduled on your phone and nothing is sent anywhere.';
+      'Reminders are scheduled automatically on your phone. Manage notification permission in your phone\'s settings.';
 
   @override
   String get reminderIdeaLabel => 'Meal idea';
@@ -2385,4 +2389,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get waitlistRewardUnavailable =>
       'There is no new waitlist reward available for this account.';
+
+  @override
+  String get homeExploreMeals => 'Explore meals';
+
+  @override
+  String get homeExploreSubtitle =>
+      'Budget ideas, kitchens and your saved favourites';
+
+  @override
+  String get homeTodayMealTitle => 'Today\'s meal';
+
+  @override
+  String get homeMealIdeaTitle => 'A meal idea for today';
+
+  @override
+  String get homeNoMealIdea =>
+      'Meal ideas will appear here when recipes are available.';
+
+  @override
+  String get homeClearSearch => 'Clear search';
+
+  @override
+  String homePlannedMeals(int count) {
+    return '$count planned meals';
+  }
 }

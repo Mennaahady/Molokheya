@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/nutrition/auto_regenerate_premium_plan.dart';
+import '../../core/nutrition/reroll_meal_action.dart';
+import '../../data/models/weekly_plan.dart';
+import '../../data/repositories/plan_repository.dart';
+import '../../data/repositories/meal_repository.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/repositories/nutrition_profile_repository.dart';
 import '../../data/repositories/progress_repository.dart';
@@ -12,6 +16,7 @@ import '../../widgets/premium_guard.dart';
 import '../../widgets/textured_scaffold.dart';
 import 'eaten_today_card.dart';
 import 'nutrition_summary_card.dart';
+import 'planner_nutrition_summary.dart';
 import 'progress_section.dart';
 import '../../core/router/push_once.dart';
 
@@ -20,8 +25,7 @@ import '../../core/router/push_once.dart';
 /// second line of defense against a stale deep link. Before a profile
 /// exists, this is just the setup CTA; once one exists, it's "about you":
 /// the target summary, editing the profile, and progress tracking. The
-/// actual meal plan lives on the Home tab now, not here — this screen
-/// deliberately doesn't repeat it.
+/// detailed daily plan and nutrition live here; Home shows one meal only.
 class NutritionHubScreen extends ConsumerWidget {
   const NutritionHubScreen({super.key});
 
@@ -29,7 +33,8 @@ class NutritionHubScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final profile = ref.watch(nutritionProfileProvider).valueOrNull;
-    final progressEntries = ref.watch(progressEntriesProvider).valueOrNull ?? const [];
+    final progressEntries =
+        ref.watch(progressEntriesProvider).valueOrNull ?? const [];
     // Still watched here (not just from Home) so a premium user who only
     // ever opens this tab still gets their plan auto-regenerated once a
     // new week starts or their profile changes.
@@ -59,6 +64,36 @@ class NutritionHubScreen extends ConsumerWidget {
                     ),
                   ),
                   NutritionSummaryCard(profile: profile),
+                  const SizedBox(height: 16),
+                  ExpansionTile(
+                    title: Text(l10n.weeklyPlanTitle),
+                    leading: const Icon(Icons.calendar_view_week_outlined),
+                    children: [
+                      Consumer(builder: (context, ref, child) {
+                        final plan =
+                            ref.watch(weeklyPlanProvider).valueOrNull ??
+                                WeeklyPlan.empty();
+                        final meals =
+                            ref.watch(allMealsProvider).valueOrNull ?? const [];
+                        return PlannerNutritionSummary(
+                            plan: plan,
+                            mealsById: {
+                              for (final meal in meals) meal.id: meal
+                            },
+                            targets: profile.targets,
+                            onReroll: (day, mealId) async {
+                              final changed = await rerollPlannedMeal(ref,
+                                  day: day, mealId: mealId);
+                              if (!changed && context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                        content: Text(
+                                            l10n.noAlternativeMealMessage)));
+                              }
+                            });
+                      })
+                    ],
+                  ),
                   const SizedBox(height: 16),
                   EatenTodayCard(profile: profile),
                   const SizedBox(height: 16),
@@ -99,24 +134,28 @@ class _EmptyProfileState extends StatelessWidget {
             Text(
               l10n.nutritionNoProfileTitle,
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+              style: Theme.of(context)
+                  .textTheme
+                  .headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 12),
             Text(
               l10n.nutritionNoProfileBody,
               textAlign: TextAlign.center,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 28),
             SizedBox(
               width: double.infinity,
               child: FilledButton(
-                style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 18)),
+                style: FilledButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 18)),
                 onPressed: () => context.pushOnce('/nutrition-profile'),
-                child: Text(l10n.nutritionCreateCta, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                child: Text(l10n.nutritionCreateCta,
+                    style: const TextStyle(
+                        fontSize: 17, fontWeight: FontWeight.w700)),
               ),
             ),
           ],

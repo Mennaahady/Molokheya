@@ -3368,10 +3368,16 @@ abstract class AppLocalizations {
   /// **'Reminders'**
   String get remindersSectionTitle;
 
+  /// No description provided for @reminderAutomaticStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are allowed. Reminders are scheduled automatically.'**
+  String get reminderAutomaticStatus;
+
   /// No description provided for @remindersSectionSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Gentle nudges, only when you turn them on. They are scheduled on your phone and nothing is sent anywhere.'**
+  /// **'Reminders are scheduled automatically on your phone. Manage notification permission in your phone\'s settings.'**
   String get remindersSectionSubtitle;
 
   /// No description provided for @reminderIdeaLabel.
@@ -4309,6 +4315,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'There is no new waitlist reward available for this account.'**
   String get waitlistRewardUnavailable;
+
+  /// No description provided for @homeExploreMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore meals'**
+  String get homeExploreMeals;
+
+  /// No description provided for @homeExploreSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget ideas, kitchens and your saved favourites'**
+  String get homeExploreSubtitle;
+
+  /// No description provided for @homeTodayMealTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s meal'**
+  String get homeTodayMealTitle;
+
+  /// No description provided for @homeMealIdeaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A meal idea for today'**
+  String get homeMealIdeaTitle;
+
+  /// No description provided for @homeNoMealIdea.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal ideas will appear here when recipes are available.'**
+  String get homeNoMealIdea;
+
+  /// No description provided for @homeClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get homeClearSearch;
+
+  /// No description provided for @homePlannedMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} planned meals'**
+  String homePlannedMeals(int count);
 }
 
 class _AppLocalizationsDelegate

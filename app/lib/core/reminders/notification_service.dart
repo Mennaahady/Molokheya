@@ -1,8 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show TargetPlatform, debugPrint, defaultTargetPlatform, kIsWeb;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, debugPrint, defaultTargetPlatform, kIsWeb;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -22,7 +24,8 @@ class ReminderChannelText {
   final String channelName;
   final String channelDescription;
 
-  const ReminderChannelText({required this.channelName, required this.channelDescription});
+  const ReminderChannelText(
+      {required this.channelName, required this.channelDescription});
 }
 
 /// The only place that touches the platform notification APIs.
@@ -42,8 +45,11 @@ class ReminderNotificationService {
 
   static const _testId = 9;
 
-  final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _plugin =
+      FlutterLocalNotificationsPlugin();
   bool _initialised = false;
+  Future<bool>? _initialising;
+  Future<bool>? _automaticPermission;
   Future<void> _queue = Future<void>.value();
 
   /// Called with the in-app route when a notification is tapped.
@@ -51,7 +57,8 @@ class ReminderNotificationService {
 
   bool get _supported =>
       !kIsWeb &&
-      (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
 
   /// Prepares the plugin. Returns false, and leaves reminders unavailable,
   /// if anything about the platform setup is wrong. It never throws: a
@@ -60,7 +67,15 @@ class ReminderNotificationService {
   Future<bool> init() async {
     if (!_supported) return false;
     if (_initialised) return true;
+    if (_initialising != null) return _initialising!;
+    final work = _initialise();
+    _initialising = work;
+    final result = await work;
+    _initialising = null;
+    return result;
+  }
 
+  Future<bool> _initialise() async {
     try {
       tz_data.initializeTimeZones();
       try {
@@ -74,8 +89,8 @@ class ReminderNotificationService {
       await _plugin.initialize(
         settings: const InitializationSettings(
           android: AndroidInitializationSettings(_androidIcon),
-          // The permission prompt is raised on purpose from Settings, never
-          // at launch, so nothing is requested here.
+          // Permission is requested separately after the signed-in screen
+          // appears, rather than implicitly during plugin initialization.
           iOS: DarwinInitializationSettings(
             requestAlertPermission: false,
             requestBadgePermission: false,
@@ -115,10 +130,12 @@ class ReminderNotificationService {
     if (!await init()) return false;
     try {
       if (defaultTargetPlatform == TargetPlatform.android) {
-        final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+        final android = _plugin.resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>();
         return await android?.areNotificationsEnabled() ?? false;
       }
-      final ios = _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
+      final ios = _plugin.resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin>();
       return (await ios?.checkPermissions())?.isEnabled ?? false;
     } catch (_) {
       return false;
@@ -146,11 +163,38 @@ class ReminderNotificationService {
     if (!await init()) return false;
     try {
       if (defaultTargetPlatform == TargetPlatform.android) {
-        final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+        final android = _plugin.resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>();
         return await android?.requestNotificationsPermission() ?? false;
       }
-      final ios = _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
-      return await ios?.requestPermissions(alert: true, badge: false, sound: true) ?? false;
+      final ios = _plugin.resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin>();
+      return await ios?.requestPermissions(
+              alert: true, badge: false, sound: true) ??
+          false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Ask automatically once per installation. Later denial/revocation is
+  /// respected; Settings provides an explicit route to the OS controls.
+  Future<bool> requestPermissionOnce() {
+    if (!_supported) return Future.value(false);
+    return _automaticPermission ??= _requestPermissionOnce();
+  }
+
+  Future<bool> _requestPermissionOnce() async {
+    if (!await init()) return false;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      const key = 'reminder_permission_requested_v1';
+      final granted = await permissionGrantedAfterSettling();
+      if (prefs.getBool(key) == true) return granted;
+      // Persist before opening the dialog, so interrupted sessions and
+      // concurrent callers cannot repeatedly ask after a denial.
+      if (!await prefs.setBool(key, true)) return granted;
+      return granted || await requestPermission();
     } catch (_) {
       return false;
     }
@@ -171,7 +215,8 @@ class ReminderNotificationService {
     required ReminderChannelText channel,
   }) {
     if (!_supported) return Future<void>.value();
-    _queue = _queue.then((_) => _apply(plan, textFor, channel)).catchError((_) {});
+    _queue =
+        _queue.then((_) => _apply(plan, textFor, channel)).catchError((_) {});
     return _queue;
   }
 
@@ -221,13 +266,20 @@ class ReminderNotificationService {
     );
   }
 
-  Future<void> cancelAll() async {
+  Future<void> cancelAll() {
+    if (!_supported) return Future.value();
+    _queue = _queue.then((_) => _cancelAll()).catchError((_) {});
+    return _queue;
+  }
+
+  Future<void> _cancelAll() async {
     if (!_supported) return;
     if (!await init()) return;
     await _plugin.cancelAll();
   }
 
-  NotificationDetails _details(ReminderChannelText channel) => NotificationDetails(
+  NotificationDetails _details(ReminderChannelText channel) =>
+      NotificationDetails(
         android: AndroidNotificationDetails(
           _channelId,
           channel.channelName,

@@ -897,7 +897,8 @@
   "reminderProgressTitle": "Time to add your progress",
   "reminderProgressBody": "A weekly check-in keeps your targets honest.",
   "remindersSectionTitle": "Reminders",
-  "remindersSectionSubtitle": "Gentle nudges, only when you turn them on. They are scheduled on your phone and nothing is sent anywhere.",
+  "reminderAutomaticStatus": "Notifications are allowed. Reminders are scheduled automatically.",
+  "remindersSectionSubtitle": "Reminders are scheduled automatically on your phone. Manage notification permission in your phone's settings.",
   "reminderIdeaLabel": "Meal idea",
   "reminderIdeaHint": "Hungry and no idea what to cook",
   "reminderCookedLabel": "Cooking log",
@@ -1141,5 +1142,13 @@
   "emailVerificationFailed": "We could not complete this step. Please try again shortly.",
   "emailVerificationRewardPending": "Your email is verified. We could not check your reward yet; try again from Settings after reconnecting.",
   "waitlistRewardCheck": "Check waitlist reward",
-  "waitlistRewardUnavailable": "There is no new waitlist reward available for this account."
+  "waitlistRewardUnavailable": "There is no new waitlist reward available for this account.",
+  "homeExploreMeals": "Explore meals",
+  "homeExploreSubtitle": "Budget ideas, kitchens and your saved favourites",
+  "homeTodayMealTitle": "Today's meal",
+  "homeMealIdeaTitle": "A meal idea for today",
+  "homeNoMealIdea": "Meal ideas will appear here when recipes are available.",
+  "homeClearSearch": "Clear search",
+  "homePlannedMeals": "{count} planned meals",
+  "@homePlannedMeals": {"placeholders": {"count": {"type": "int"}}}
 }

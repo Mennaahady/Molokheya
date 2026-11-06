@@ -669,7 +669,8 @@
   "reminderProgressTitle": "نسجّل قياس الأسبوع؟",
   "reminderProgressBody": "قياس كل أسبوع يساعدك تتابع هدفك.",
   "remindersSectionTitle": "التذكيرات",
-  "remindersSectionSubtitle": "تنبيهات خفيفة، ومش بتشتغل غير لما تفعّلها. بتتجدول على موبايلك ومفيش حاجة بتتبعت لأي مكان.",
+  "reminderAutomaticStatus": "الإشعارات مسموح بيها، والتذكيرات متظبطة تلقائيًا.",
+  "remindersSectionSubtitle": "التذكيرات بتتظبط تلقائيًا على موبايلك. تقدر تتحكم في السماح بالإشعارات من إعدادات الموبايل.",
   "reminderIdeaLabel": "فكرة أكلة",
   "reminderIdeaHint": "لما الجوع يجي ومفيش فكرة",
   "reminderCookedLabel": "سجل الطبخ",
@@ -832,5 +833,13 @@
   "emailVerificationFailed": "معرفناش نكمّل الخطوة دي دلوقتي. جرّب تاني بعد شوية.",
   "emailVerificationRewardPending": "إيميلك اتأكد، بس لسه معرفناش نراجع المكافأة. جرّب تاني من الإعدادات لما النت يرجع.",
   "waitlistRewardCheck": "راجع مكافأة قائمة الانتظار",
-  "waitlistRewardUnavailable": "مفيش مكافأة جديدة من قائمة الانتظار للحساب ده."
+  "waitlistRewardUnavailable": "مفيش مكافأة جديدة من قائمة الانتظار للحساب ده.",
+  "homeExploreMeals": "اكتشف أكلات",
+  "homeExploreSubtitle": "أكلات على قد الميزانية، ومطابخ مختلفة، ومفضلاتك",
+  "homeTodayMealTitle": "أكلة النهارده",
+  "homeMealIdeaTitle": "فكرة لأكلة النهارده",
+  "homeNoMealIdea": "أفكار الأكل هتظهر هنا أول ما الوصفات تبقى متاحة.",
+  "homeClearSearch": "امسح البحث",
+  "homePlannedMeals": "{count} أكلة في الخطة",
+  "@homePlannedMeals": {"placeholders": {"count": {"type": "int"}}}
 }

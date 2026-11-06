@@ -1890,8 +1890,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get remindersSectionTitle => 'التذكيرات';
 
   @override
+  String get reminderAutomaticStatus =>
+      'الإشعارات مسموح بيها، والتذكيرات متظبطة تلقائيًا.';
+
+  @override
   String get remindersSectionSubtitle =>
-      'تنبيهات خفيفة، ومش بتشتغل غير لما تفعّلها. بتتجدول على موبايلك ومفيش حاجة بتتبعت لأي مكان.';
+      'التذكيرات بتتظبط تلقائيًا على موبايلك. تقدر تتحكم في السماح بالإشعارات من إعدادات الموبايل.';
 
   @override
   String get reminderIdeaLabel => 'فكرة أكلة';
@@ -2426,4 +2430,29 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get waitlistRewardUnavailable =>
       'مفيش مكافأة جديدة من قائمة الانتظار للحساب ده.';
+
+  @override
+  String get homeExploreMeals => 'اكتشف أكلات';
+
+  @override
+  String get homeExploreSubtitle =>
+      'أكلات على قد الميزانية، ومطابخ مختلفة، ومفضلاتك';
+
+  @override
+  String get homeTodayMealTitle => 'أكلة النهارده';
+
+  @override
+  String get homeMealIdeaTitle => 'فكرة لأكلة النهارده';
+
+  @override
+  String get homeNoMealIdea =>
+      'أفكار الأكل هتظهر هنا أول ما الوصفات تبقى متاحة.';
+
+  @override
+  String get homeClearSearch => 'امسح البحث';
+
+  @override
+  String homePlannedMeals(int count) {
+    return '$count أكلة في الخطة';
+  }
 }

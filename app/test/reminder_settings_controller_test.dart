@@ -14,14 +14,14 @@ Future<void> _settle() async {
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  test('a fresh install has every reminder off, at the agreed times', () async {
+  test('a fresh install has automatic reminders at the agreed times', () async {
     final controller = ReminderSettingsController();
     await _settle();
     expect(controller.state, ReminderSettings.defaults);
-    expect(controller.state.anyEnabled, isFalse);
+    expect(controller.state.anyEnabled, isTrue);
   });
 
-  test('a switch and a time survive a restart', () async {
+  test('automatic reminders and a saved time survive a restart', () async {
     final first = ReminderSettingsController();
     await _settle();
     await first.update(
@@ -38,7 +38,8 @@ void main() {
     expect(second.state.progress, ReminderSettings.defaults.progress);
   });
 
-  test('turning one off keeps the time the person chose', () async {
+  test('legacy disabled input keeps the time but reminders remain automatic',
+      () async {
     final controller = ReminderSettingsController();
     await _settle();
     await controller.update(
@@ -52,7 +53,7 @@ void main() {
 
     final restored = ReminderSettingsController();
     await _settle();
-    expect(restored.state.idea.enabled, isFalse);
+    expect(restored.state.idea.enabled, isTrue);
     expect(restored.state.idea.time, const ReminderTime(15, 0));
   });
 }

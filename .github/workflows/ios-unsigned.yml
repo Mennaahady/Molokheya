@@ -4,6 +4,19 @@ on:
     branches: [codex/mobile-launch-build]
     paths: ["app/**", ".github/workflows/ios-unsigned.yml"]
   workflow_dispatch:
+    inputs:
+      billing_url:
+        description: HTTPS billing endpoint for this build
+        type: string
+        required: false
+      assistant_url:
+        description: HTTPS assistant endpoint for this build
+        type: string
+        required: false
+      price_sync_url:
+        description: Optional HTTPS price catalog endpoint
+        type: string
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -58,8 +71,14 @@ jobs:
         id: compile
         working-directory: app
         env:
-          BILLING_URL: ${{ vars.BILLING_URL }}
-        run: flutter build ios --release --no-codesign --no-pub --dart-define=BILLING_URL="$BILLING_URL"
+          BILLING_URL: ${{ inputs.billing_url || vars.BILLING_URL }}
+          ASSISTANT_URL: ${{ inputs.assistant_url || vars.ASSISTANT_URL }}
+          PRICE_SYNC_URL: ${{ inputs.price_sync_url || vars.PRICE_SYNC_URL }}
+        run: >-
+          flutter build ios --release --no-codesign --no-pub
+          --dart-define=BILLING_URL="$BILLING_URL"
+          --dart-define=ASSISTANT_URL="$ASSISTANT_URL"
+          --dart-define=PRICE_SYNC_URL="$PRICE_SYNC_URL"
       - name: Package unsigned app
         if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
         id: package

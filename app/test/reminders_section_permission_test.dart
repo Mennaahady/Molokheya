@@ -12,100 +12,100 @@ import 'package:molokheya/features/settings/reminders_section.dart';
 import 'package:molokheya/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Found on the emulator on 2026-10-14: a reminder switched on, then the
-/// notification permission revoked in the phone's settings, left Settings
-/// showing the switch "on" while nothing could fire. The screen must follow
-/// the real permission.
-class _FakeService extends ReminderNotificationService {
-  bool granted;
-
-  _FakeService({required this.granted});
-
+class PermissionService extends ReminderNotificationService {
+  final bool granted;
+  int settingsOpened = 0;
+  PermissionService(this.granted);
   @override
-  Future<bool> permissionGranted() async => granted;
-
+  Future<bool> permissionGrantedAfterSettling() async => granted;
   @override
-  Future<bool> requestPermission() async => granted;
+  Future<void> openSystemSettings() async {
+    settingsOpened++;
+  }
 }
 
-Future<ReminderSettingsController> _pump(
-  WidgetTester tester, {
-  required bool granted,
-}) async {
+Future<ReminderSettingsController> pumpReminders(
+    WidgetTester tester, PermissionService service, String language,
+    {bool premium = false}) async {
   SharedPreferences.setMockInitialValues({});
   final controller = ReminderSettingsController();
-  await tester.runAsync(() async {
-    await controller.update(
-      ReminderKind.idea,
-      const ReminderConfig(enabled: true, time: ReminderTime(13, 30)),
-    );
-    await controller.update(
-      ReminderKind.cookedLog,
-      const ReminderConfig(enabled: true, time: ReminderTime(20, 30)),
-    );
-  });
-
-  await tester.pumpWidget(
-    ProviderScope(
+  await tester.pumpWidget(ProviderScope(
       overrides: [
         reminderSettingsProvider.overrideWith((ref) => controller),
-        reminderNotificationServiceProvider.overrideWithValue(_FakeService(granted: granted)),
-        isPremiumProvider.overrideWithValue(false),
+        reminderNotificationServiceProvider.overrideWithValue(service),
+        isPremiumProvider.overrideWithValue(premium),
       ],
-      child: const MaterialApp(
-        locale: Locale('en'),
-        localizationsDelegates: [
+      child: MaterialApp(
+        locale: Locale(language),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: const [
           AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate
         ],
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(body: SingleChildScrollView(child: RemindersSection())),
-      ),
-    ),
-  );
-  // Past the one-second settle that a "no" gets before it is believed.
-  for (var i = 0; i < 30; i++) {
-    await tester.pump(const Duration(milliseconds: 100));
-  }
+        builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(2)),
+            child: child!),
+        home: const Scaffold(
+            body: SingleChildScrollView(child: RemindersSection())),
+      )));
+  await tester.pumpAndSettle();
   return controller;
 }
 
 void main() {
-  // The override has to be cleared inside each test body: flutter_test
-  // verifies its invariants before tearDown runs.
-  void androidOnly() => debugDefaultTargetPlatformOverride = TargetPlatform.android;
-  void restore() => debugDefaultTargetPlatformOverride = null;
-
-  testWidgets('permission missing: the switches are turned off and stay off', (tester) async {
-    androidOnly();
-    final controller = await _pump(tester, granted: false);
-
-    expect(controller.state.anyEnabled, isFalse);
-    final switches = tester.widgetList<Switch>(find.byType(Switch));
-    expect(switches, isNotEmpty);
-    expect(switches.every((s) => !s.value), isTrue);
-    restore();
-  });
-
-  testWidgets('turning them off keeps the times the person chose', (tester) async {
-    androidOnly();
-    final controller = await _pump(tester, granted: false);
-
-    expect(controller.state.idea.time, const ReminderTime(13, 30));
-    expect(controller.state.cookedLog.time, const ReminderTime(20, 30));
-    restore();
-  });
-
-  testWidgets('permission granted: the switches are left alone', (tester) async {
-    androidOnly();
-    final controller = await _pump(tester, granted: true);
-
-    expect(controller.state.idea.enabled, isTrue);
-    expect(controller.state.cookedLog.enabled, isTrue);
-    final on = tester.widgetList<Switch>(find.byType(Switch)).where((s) => s.value);
-    expect(on, hasLength(2));
-    restore();
+  for (final language in ['en', 'ar']) {
+    for (final granted in [false, true]) {
+      testWidgets(
+          '$language: automatic reminder status without switches, permission=$granted',
+          (tester) async {
+        debugDefaultTargetPlatformOverride = TargetPlatform.android;
+        try {
+          await tester.binding.setSurfaceSize(const Size(320, 700));
+          final service = PermissionService(granted);
+          final controller = await pumpReminders(tester, service, language);
+          final l10n = await AppLocalizations.delegate.load(Locale(language));
+          expect(find.byType(Switch), findsNothing);
+          expect(find.byType(SwitchListTile), findsNothing);
+          expect(
+              ReminderKind.values
+                  .every((kind) => controller.state.of(kind).enabled),
+              isTrue);
+          expect(
+              find.text(granted
+                  ? l10n.reminderAutomaticStatus
+                  : l10n.reminderPermissionDenied),
+              findsOneWidget);
+          expect(find.text(l10n.reminderProgressLabel), findsNothing);
+          expect(
+              Directionality.of(tester.element(find.byType(RemindersSection))),
+              language == 'ar' ? TextDirection.rtl : TextDirection.ltr);
+          expect(tester.takeException(), isNull);
+          final settings = find.text(l10n.reminderOpenSettings);
+          await tester.ensureVisible(settings);
+          await tester.tap(settings);
+          await tester.pumpAndSettle();
+          expect(service.settingsOpened, 1);
+        } finally {
+          debugDefaultTargetPlatformOverride = null;
+          await tester.binding.setSurfaceSize(null);
+        }
+      });
+    }
+  }
+  testWidgets('Plus accounts see the weekly progress reminder without a switch',
+      (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    try {
+      await pumpReminders(tester, PermissionService(true), 'en', premium: true);
+      final l10n = await AppLocalizations.delegate.load(const Locale('en'));
+      expect(find.text(l10n.reminderProgressLabel), findsOneWidget);
+      expect(find.byType(Switch), findsNothing);
+      expect(tester.takeException(), isNull);
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
   });
 }
