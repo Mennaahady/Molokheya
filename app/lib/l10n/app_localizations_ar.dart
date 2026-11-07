@@ -1444,6 +1444,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get purchaseInProgress => 'بنعالج طلبك…';
 
   @override
+  String get purchasePreparingCheckout => 'بنجهّز الدفع…';
+
+  @override
+  String get subscriptionPricesLoading => 'بنجيب الأسعار…';
+
+  @override
+  String get subscriptionOptionUnavailable => 'مش متاح';
+
+  @override
   String get termsOfServiceLabel => 'شروط الاستخدام';
 
   @override

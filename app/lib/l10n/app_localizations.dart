@@ -2582,6 +2582,24 @@ abstract class AppLocalizations {
   /// **'Processing...'**
   String get purchaseInProgress;
 
+  /// No description provided for @purchasePreparingCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing checkout…'**
+  String get purchasePreparingCheckout;
+
+  /// No description provided for @subscriptionPricesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading prices…'**
+  String get subscriptionPricesLoading;
+
+  /// No description provided for @subscriptionOptionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get subscriptionOptionUnavailable;
+
   /// No description provided for @termsOfServiceLabel.
   ///
   /// In en, this message translates to:

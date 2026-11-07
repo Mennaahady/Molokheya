@@ -113,9 +113,20 @@ class SubscriptionService {
   Future<void> buyMonthly() => _buy(SubscriptionConfig.monthlyProductId);
   Future<void> buyYearly() => _buy(SubscriptionConfig.yearlyProductId);
   Future<void> _buy(String productId) async {
-    final token = await _billing.purchaseContext();
-    final response = await _purchases.queryProducts();
-    final products = response.productDetails.where((p) => p.id == productId);
+    final uid = _ref.read(currentUidProvider);
+    if (_ref.read(checkoutAccountTokenProvider).hasError) {
+      _ref.invalidate(checkoutAccountTokenProvider);
+    }
+    final prepared = await Future.wait<Object>([
+      _ref.read(subscriptionProductsProvider.future),
+      _ref.read(checkoutAccountTokenProvider.future),
+    ], eagerError: true);
+    if (_disposed || _ref.read(currentUidProvider) != uid) {
+      throw const BillingClientException('account_changed');
+    }
+    final token = prepared[1] as String;
+    final products =
+        (prepared[0] as List<ProductDetails>).where((p) => p.id == productId);
     if (products.isEmpty ||
         !await _purchases.buy(products.first, accountToken: token)) {
       throw const BillingClientException('store_unavailable');
@@ -153,6 +164,44 @@ final entitlementProvider = Provider<Entitlement>((ref) =>
     ref.watch(rawEntitlementProvider).valueOrNull ?? Entitlement.free());
 final isPremiumProvider =
     Provider<bool>((ref) => ref.watch(entitlementProvider).isActive);
-final subscriptionProductsProvider = FutureProvider<List<ProductDetails>>(
-    (ref) async => (await ref.watch(purchaseRepositoryProvider).queryProducts())
-        .productDetails);
+
+/// Shared by prefetch, the current paywall and Subscribe. Never persisted.
+/// Without a visible paywall, a completed prefetch lives for only 30 seconds.
+final subscriptionProductsProvider =
+    FutureProvider.autoDispose<List<ProductDetails>>((ref) async {
+  ref.watch(currentUidProvider);
+  final keepAlive = ref.keepAlive();
+  Timer? expiry;
+  var disposed = false;
+  ref.onDispose(() {
+    disposed = true;
+    expiry?.cancel();
+  });
+  try {
+    final response =
+        await ref.watch(purchaseRepositoryProvider).queryProducts();
+    if (response.error != null || response.productDetails.isEmpty) {
+      throw const BillingClientException('store_unavailable');
+    }
+    if (!disposed) {
+      expiry = Timer(const Duration(seconds: 30), keepAlive.close);
+    }
+    return List<ProductDetails>.unmodifiable(response.productDetails);
+  } catch (_) {
+    keepAlive.close();
+    rethrow;
+  }
+});
+
+/// Only warmed by the paywall. The uid dependency prevents reusing another
+/// account's token; the server still verifies every resulting purchase.
+final checkoutAccountTokenProvider =
+    FutureProvider.autoDispose<String>((ref) async {
+  ref.watch(currentUidProvider);
+  final pending = ref.keepAlive();
+  try {
+    return await ref.watch(billingClientProvider).purchaseContext();
+  } finally {
+    pending.close();
+  }
+});

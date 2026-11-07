@@ -13,7 +13,6 @@ import '../../data/repositories/promo_code_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../data/services/billing_client.dart';
 import '../../widgets/chalk.dart';
-import '../../widgets/format_cost.dart';
 import '../../widgets/gradient_app_bar.dart';
 import '../../widgets/molokheya_logo.dart';
 import '../../widgets/molokheya_plus_icon.dart' show GoldPlusBadge;
@@ -89,6 +88,9 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
     });
     final productsAsync = ref.watch(subscriptionProductsProvider);
     final isPremium = ref.watch(isPremiumProvider);
+    if (!isPremium) {
+      ref.watch(checkoutAccountTokenProvider);
+    }
 
     // Fires on every path that grants premium (a store purchase completing
     // asynchronously via the purchase stream, or a promo code) — not just the button the user happened to tap. A returning
@@ -130,8 +132,23 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
             const SizedBox(height: 24),
             if (!isPremium) ...[
               productsAsync.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (error, stackTrace) => Text(l10n.subscriptionLoadError),
+                loading: () => _PlanPickerSection(
+                  l10n: l10n,
+                  products: const [],
+                  selected: _selected,
+                  onSelect: (choice) => setState(() => _selected = choice),
+                  busy: false,
+                  loadingProducts: true,
+                  onSubscribe: _subscribe,
+                ),
+                error: (error, stackTrace) => Column(children: [
+                  Text(l10n.subscriptionLoadError),
+                  TextButton(
+                    onPressed: () =>
+                        ref.invalidate(subscriptionProductsProvider),
+                    child: Text(l10n.retryCta),
+                  ),
+                ]),
                 data: (products) => _PlanPickerSection(
                   l10n: l10n,
                   products: products,
@@ -157,8 +174,9 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
             const SizedBox(height: 12),
             const _PromoCodeSection(),
             const SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 TextButton(
                   onPressed: () => context.pushOnce('/terms'),
@@ -221,18 +239,21 @@ class _HeroSection extends StatelessWidget {
         children: [
           const MolokheyaLogo(size: 64, shadowColor: AppTheme.accentGold),
           const SizedBox(height: 16),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ChalkText(
-                l10n.subscriptionHeroTitle,
-                chalk: AppTheme.chalkYellow,
-                style:
-                    const TextStyle(fontSize: 32, fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(width: 6),
-              const GoldPlusBadge(size: 26),
-            ],
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ChalkText(
+                  l10n.subscriptionHeroTitle,
+                  chalk: AppTheme.chalkYellow,
+                  style: const TextStyle(
+                      fontSize: 32, fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(width: 6),
+                const GoldPlusBadge(size: 26),
+              ],
+            ),
           ),
           const SizedBox(height: 10),
           ChalkText(
@@ -297,6 +318,7 @@ class _PlanPickerSection extends StatelessWidget {
   final ValueChanged<BillingPeriodChoice> onSelect;
   final bool busy;
   final VoidCallback onSubscribe;
+  final bool loadingProducts;
 
   const _PlanPickerSection({
     required this.l10n,
@@ -305,6 +327,7 @@ class _PlanPickerSection extends StatelessWidget {
     required this.onSelect,
     required this.busy,
     required this.onSubscribe,
+    this.loadingProducts = false,
   });
 
   ProductDetails? _find(String id) {
@@ -324,20 +347,19 @@ class _PlanPickerSection extends StatelessWidget {
     final monthly = _find(SubscriptionConfig.monthlyProductId);
     final yearly = _find(SubscriptionConfig.yearlyProductId);
 
-    // Live store prices are preferred whenever the product has actually
-    // been queried back (e.g. once it's set up in Google Play Console /
-    // App Store Connect); the configured reference price is only a
-    // fallback so the paywall shows real numbers before that setup exists
-    // instead of a blank dash — it's never used once a live price is
-    // available.
-    final monthlyPrice =
-        monthly?.rawPrice ?? SubscriptionConfig.referenceMonthlyPriceEgp;
-    final yearlyPrice =
-        yearly?.rawPrice ?? SubscriptionConfig.referenceYearlyPriceEgp;
     final l10n = AppLocalizations.of(context)!;
-    final monthlyDisplay = monthly?.price ?? formatCostEgp(l10n, monthlyPrice);
-    final yearlyDisplay = yearly?.price ?? formatCostEgp(l10n, yearlyPrice);
-    final savings = _savingsPercent(monthlyPrice, yearlyPrice);
+    final monthlyDisplay = loadingProducts
+        ? '…'
+        : monthly?.price ?? l10n.subscriptionOptionUnavailable;
+    final yearlyDisplay = loadingProducts
+        ? '…'
+        : yearly?.price ?? l10n.subscriptionOptionUnavailable;
+    final savings = monthly != null && yearly != null
+        ? _savingsPercent(monthly.rawPrice, yearly.rawPrice)
+        : 0;
+    final selectedAvailable = selected == BillingPeriodChoice.monthly
+        ? monthly != null
+        : yearly != null;
 
     return Column(
       children: [
@@ -345,7 +367,7 @@ class _PlanPickerSection extends StatelessWidget {
           title: l10n.planMonthlyLabel,
           price: monthlyDisplay,
           selected: selected == BillingPeriodChoice.monthly,
-          onTap: () => onSelect(BillingPeriodChoice.monthly),
+          onTap: busy ? null : () => onSelect(BillingPeriodChoice.monthly),
         ),
         const SizedBox(height: 12),
         _PlanCard(
@@ -353,14 +375,20 @@ class _PlanPickerSection extends StatelessWidget {
           price: yearlyDisplay,
           badge: savings > 0 ? l10n.planYearlySavings(savings) : null,
           selected: selected == BillingPeriodChoice.yearly,
-          onTap: () => onSelect(BillingPeriodChoice.yearly),
+          onTap: busy ? null : () => onSelect(BillingPeriodChoice.yearly),
         ),
         const SizedBox(height: 16),
         SizedBox(
           width: double.infinity,
           child: FilledButton(
-            onPressed: busy ? null : onSubscribe,
-            child: Text(busy ? l10n.purchaseInProgress : l10n.subscribeCta),
+            onPressed: busy || loadingProducts || !selectedAvailable
+                ? null
+                : onSubscribe,
+            child: Text(busy
+                ? l10n.purchasePreparingCheckout
+                : loadingProducts
+                    ? l10n.subscriptionPricesLoading
+                    : l10n.subscribeCta),
           ),
         ),
       ],
@@ -373,7 +401,7 @@ class _PlanCard extends StatelessWidget {
   final String? price;
   final String? badge;
   final bool selected;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   const _PlanCard({
     required this.title,
@@ -430,12 +458,15 @@ class _PlanCard extends StatelessWidget {
                   ],
                 ),
               ),
-              Text(
-                price ?? '—',
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700),
+              Flexible(
+                child: Text(
+                  price ?? '—',
+                  textAlign: TextAlign.end,
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w700),
+                ),
               ),
             ],
           ),

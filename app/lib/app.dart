@@ -7,6 +7,7 @@ import 'core/localization/locale_controller.dart';
 import 'core/reminders/reminder_scheduler.dart';
 import 'core/router/app_router.dart';
 import 'core/subscription/subscription_service.dart';
+import 'core/subscription/subscription_store_warmup.dart';
 import 'core/theme/app_theme.dart';
 import 'data/services/auth_service.dart';
 import 'features/assistant/assistant_overlay.dart';
@@ -43,7 +44,8 @@ class MolokheyaApp extends ConsumerWidget {
 
     return userAsync.when(
       loading: () => _shell(locale, const _SplashScreen()),
-      error: (error, stackTrace) => _shell(locale, _SplashScreen(error: error.toString())),
+      error: (error, stackTrace) =>
+          _shell(locale, _SplashScreen(error: error.toString())),
       data: (user) => user == null
           ? _shell(locale, const AuthGateScreen())
           : _SignedInApp(locale: locale),
@@ -82,7 +84,8 @@ class _SignedInApp extends ConsumerStatefulWidget {
   ConsumerState<_SignedInApp> createState() => _SignedInAppState();
 }
 
-class _SignedInAppState extends ConsumerState<_SignedInApp> with WidgetsBindingObserver {
+class _SignedInAppState extends ConsumerState<_SignedInApp>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
@@ -134,7 +137,8 @@ class _SignedInAppState extends ConsumerState<_SignedInApp> with WidgetsBindingO
     ref.watch(subscriptionServiceProvider);
     ref.watch(reminderSchedulerProvider);
 
-    return MaterialApp.router(
+    return SubscriptionStoreWarmup(
+        child: MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: 'Molokheya',
       theme: AppTheme.light(),
@@ -145,7 +149,7 @@ class _SignedInAppState extends ConsumerState<_SignedInApp> with WidgetsBindingO
       routerConfig: appRouter,
       builder: (context, child) =>
           AssistantOverlay(child: _dismissKeyboardOnTap(context, child)),
-    );
+    ));
   }
 }
 
@@ -173,40 +177,47 @@ class _SplashScreen extends StatelessWidget {
         child: ShopBackdrop(
           children: [
             Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const MolokheyaLogo(size: 88),
-              const SizedBox(height: 16),
-              ShopEntrance(
-                slideY: 14,
-                scaleFrom: 0.92,
-                delay: const Duration(milliseconds: 150),
-                child: ShopSign(text: AppLocalizations.of(context)?.appTitle ?? 'Molokheya'),
-              ),
-              if (AppLocalizations.of(context) != null) ...[
-                const SizedBox(height: 12),
-                ShopEntrance(
-                  slideY: 8,
-                  delay: const Duration(milliseconds: 300),
-                  child: Text(
-                    AppLocalizations.of(context)!.heroSubtitle,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: AppTheme.darkColor.withValues(alpha: 0.8), fontSize: 15),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const MolokheyaLogo(size: 88),
+                  const SizedBox(height: 16),
+                  ShopEntrance(
+                    slideY: 14,
+                    scaleFrom: 0.92,
+                    delay: const Duration(milliseconds: 150),
+                    child: ShopSign(
+                        text: AppLocalizations.of(context)?.appTitle ??
+                            'Molokheya'),
                   ),
-                ),
-              ],
-              const SizedBox(height: 24),
-              if (error == null)
-                const CircularProgressIndicator(color: AppTheme.primaryGreen)
-              else
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Text(AppLocalizations.of(context)!.dataLoadError, style: const TextStyle(color: AppTheme.darkColor), textAlign: TextAlign.center),
-                ),
-            ],
-          ),
-        ),
+                  if (AppLocalizations.of(context) != null) ...[
+                    const SizedBox(height: 12),
+                    ShopEntrance(
+                      slideY: 8,
+                      delay: const Duration(milliseconds: 300),
+                      child: Text(
+                        AppLocalizations.of(context)!.heroSubtitle,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: AppTheme.darkColor.withValues(alpha: 0.8),
+                            fontSize: 15),
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 24),
+                  if (error == null)
+                    const CircularProgressIndicator(
+                        color: AppTheme.primaryGreen)
+                  else
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Text(AppLocalizations.of(context)!.dataLoadError,
+                          style: const TextStyle(color: AppTheme.darkColor),
+                          textAlign: TextAlign.center),
+                    ),
+                ],
+              ),
+            ),
           ],
         ),
       ),

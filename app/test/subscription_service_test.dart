@@ -12,12 +12,17 @@ import 'package:molokheya/data/repositories/subscription_repository.dart';
 import 'package:molokheya/data/services/billing_client.dart';
 
 const accountToken = '12345678-1234-4234-8234-123456789012';
+final testUidProvider = StateProvider<String>((ref) => 'qa-owner');
 
 class Purchases implements PurchaseRepository {
   final events = StreamController<List<PurchaseDetails>>.broadcast();
   final completed = <PurchaseDetails>[];
   String? boundToken;
   PurchaseDetails? restored;
+  int queries = 0, buys = 0;
+  Object? queryFailure;
+  Completer<ProductDetailsResponse>? productGate;
+  ProductDetails? purchasedProduct;
   void emit(PurchaseDetails purchase) => events.add([purchase]);
   @override
   Stream<List<PurchaseDetails>> get purchaseStream => events.stream;
@@ -29,19 +34,26 @@ class Purchases implements PurchaseRepository {
   @override
   Future<bool> isAvailable() async => true;
   @override
-  Future<ProductDetailsResponse> queryProducts() async =>
-      ProductDetailsResponse(productDetails: [
-        ProductDetails(
-            id: SubscriptionConfig.monthlyProductId,
-            title: 'Monthly',
-            description: 'Test product',
-            price: 'EGP 1',
-            rawPrice: 1,
-            currencyCode: 'EGP')
-      ], notFoundIDs: []);
+  Future<ProductDetailsResponse> queryProducts() async {
+    queries++;
+    if (queryFailure != null) throw queryFailure!;
+    if (productGate != null) return productGate!.future;
+    return ProductDetailsResponse(productDetails: [
+      ProductDetails(
+          id: SubscriptionConfig.monthlyProductId,
+          title: 'Monthly',
+          description: 'Test product',
+          price: 'EGP 1',
+          rawPrice: 1,
+          currencyCode: 'EGP')
+    ], notFoundIDs: []);
+  }
+
   @override
   Future<bool> buy(ProductDetails product, {String? accountToken}) async {
     boundToken = accountToken;
+    buys++;
+    purchasedProduct = product;
     return true;
   }
 
@@ -75,8 +87,17 @@ class Billing extends BillingClient {
   int verifications = 0;
   String? error;
   Completer<void>? pending;
+  int contexts = 0;
+  Completer<String>? contextGate;
+  String? contextFailure;
   @override
-  Future<String> purchaseContext() async => accountToken;
+  Future<String> purchaseContext() async {
+    contexts++;
+    if (contextFailure != null) throw BillingClientException(contextFailure!);
+    if (contextGate != null) return contextGate!.future;
+    return accountToken;
+  }
+
   @override
   Future<void> verify(
       {required String platform,
@@ -106,13 +127,15 @@ void main() {
   late Promos promos;
   late Billing billing;
   late ProviderContainer container;
+  var containerDisposed = false;
   setUp(() {
+    containerDisposed = false;
     purchases = Purchases();
     subscriptions = Subscriptions();
     promos = Promos();
     billing = Billing();
     container = ProviderContainer(overrides: [
-      currentUidProvider.overrideWithValue('qa-owner'),
+      currentUidProvider.overrideWith((ref) => ref.watch(testUidProvider)),
       purchaseRepositoryProvider.overrideWithValue(purchases),
       subscriptionRepositoryProvider.overrideWithValue(subscriptions),
       promoCodeRepositoryProvider.overrideWithValue(promos),
@@ -121,8 +144,81 @@ void main() {
     container.read(subscriptionServiceProvider);
   });
   tearDown(() async {
-    container.dispose();
+    if (!containerDisposed) container.dispose();
     await purchases.events.close();
+  });
+  test('Subscribe reuses the product already loaded for the visible paywall',
+      () async {
+    final displayed =
+        container.listen(subscriptionProductsProvider, (_, __) {});
+    addTearDown(displayed.close);
+    final products = await container.read(subscriptionProductsProvider.future);
+    await container.read(subscriptionServiceProvider).buyMonthly();
+    expect(purchases.queries, 1);
+    expect(purchases.purchasedProduct, same(products.single));
+  });
+  test('product lookup runs while the server context is still pending',
+      () async {
+    billing.contextGate = Completer<String>();
+    final buy = container.read(subscriptionServiceProvider).buyMonthly();
+    await flush();
+    try {
+      expect(purchases.queries, 1);
+      expect(purchases.buys, 0);
+    } finally {
+      billing.contextGate!.complete(accountToken);
+      await buy;
+    }
+  });
+  test('changing accounts during preparation cannot launch a bound purchase',
+      () async {
+    billing.contextGate = Completer<String>();
+    final buy = container.read(subscriptionServiceProvider).buyMonthly();
+    await flush();
+    container.read(testUidProvider.notifier).state = 'qa-other';
+    billing.contextGate!.complete(accountToken);
+    await expectLater(
+        buy,
+        throwsA(isA<BillingClientException>()
+            .having((e) => e.code, 'code', 'account_changed')));
+    expect(purchases.buys, 0);
+  });
+  testWidgets('a catalog prefetch expires when no paywall is displaying it',
+      (tester) async {
+    try {
+      await container.read(subscriptionProductsProvider.future);
+      expect(purchases.queries, 1);
+      await tester.pump(const Duration(seconds: 31));
+      await tester.pump();
+      await container.read(subscriptionProductsProvider.future);
+      expect(purchases.queries, 2);
+    } finally {
+      container.dispose();
+      containerDisposed = true;
+      await tester.pump(const Duration(milliseconds: 1));
+    }
+  });
+  test('a failed warmed context is retried by an explicit Subscribe attempt',
+      () async {
+    billing.contextFailure = 'billing_unavailable';
+    final visible = container.listen(checkoutAccountTokenProvider, (_, __) {});
+    addTearDown(visible.close);
+    await expectLater(container.read(checkoutAccountTokenProvider.future),
+        throwsA(isA<BillingClientException>()));
+    billing.contextFailure = null;
+    await container.read(subscriptionServiceProvider).buyMonthly();
+    expect(billing.contexts, 2);
+    expect(purchases.buys, 1);
+  });
+  test('warmed account context is replaced after the signed-in uid changes',
+      () async {
+    final visible = container.listen(checkoutAccountTokenProvider, (_, __) {});
+    addTearDown(visible.close);
+    await container.read(checkoutAccountTokenProvider.future);
+    expect(billing.contexts, 1);
+    container.read(testUidProvider.notifier).state = 'qa-other';
+    await container.read(checkoutAccountTokenProvider.future);
+    expect(billing.contexts, 2);
   });
   test(
       'successful purchase is verified before completion and never grants locally',

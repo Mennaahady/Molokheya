@@ -1400,6 +1400,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseInProgress => 'Processing...';
 
   @override
+  String get purchasePreparingCheckout => 'Preparing checkout…';
+
+  @override
+  String get subscriptionPricesLoading => 'Loading prices…';
+
+  @override
+  String get subscriptionOptionUnavailable => 'Unavailable';
+
+  @override
   String get termsOfServiceLabel => 'Terms of Service';
 
   @override
