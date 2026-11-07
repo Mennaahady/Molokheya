@@ -4,6 +4,8 @@ import {createApp} from '../src/app.js';
 import worker from '../src/index.js';
 import {BUNDLE_ID, hash} from '../../billing-service/src/core.js';
 import {MemoryStore} from './memory-store.js';
+import {ConfigError} from '../src/google-auth.js';
+import {FirestoreError} from '../src/firestore.js';
 
 const NOW = new Date('2026-11-02T12:00:00Z');
 const ACCOUNT = '12345678-1234-4234-8234-123456789012';
@@ -37,6 +39,29 @@ function fixture(env = {}) {
 }
 const buy = {action: 'verify', platform: 'google_play', productId: 'molokheya_plus_monthly', proof: 'tok'};
 const json = async response => ({status: response.status, body: await response.json()});
+
+test('context failures log only a classified dependency failure, never credentials or identities', async t => {
+  const cases = [
+    [new ConfigError('GOOGLE_SERVICE_ACCOUNT is not valid JSON'), {dependency:'google_credentials', reason:'invalid_json'}],
+    [new ConfigError('google oauth answered 401'), {dependency:'google_oauth', reason:'request_rejected', upstreamStatus:401}],
+    [new FirestoreError(403, 'PERMISSION_DENIED'), {dependency:'firestore', reason:'request_rejected', upstreamStatus:403, upstreamCode:'PERMISSION_DENIED'}],
+    [new TypeError('Illegal invocation: function called with incorrect this reference'), {dependency:'internal',reason:'illegal_invocation',errorType:'TypeError'}],
+    [new TypeError('Illegal invocation: function called with incorrect `this` reference. See runtime documentation.'), {dependency:'internal',reason:'illegal_invocation',errorType:'TypeError'}],
+    [new Error('private-key-fixture account@example.test purchase-proof-fixture'), {dependency:'internal', reason:'unexpected_error', errorType:'Error'}],
+  ];
+  for (const [failure, detail] of cases) {
+    const f = fixture();
+    f.store.transaction = async () => { throw failure; };
+    const entries=[];
+    const logger=t.mock.method(console,'warn',(message, data)=>entries.push({message,...data}));
+    try {
+      assert.deepEqual(await json(await f.call({action:'context'})), {status:503,body:{error:'billing_unavailable'}});
+      assert.deepEqual(entries, [{message:'Billing request rejected',code:'billing_unavailable',status:503,...detail}]);
+      const serialized=JSON.stringify(entries);
+      for(const secret of ['private-key-fixture','account@example.test','purchase-proof-fixture','u1']) assert.equal(serialized.includes(secret),false);
+    } finally {logger.mock.restore();}
+  }
+});
 
 test('an anonymous GET gets the method gate the release probe looks for', async () => {
   const {call} = fixture();

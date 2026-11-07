@@ -1,9 +1,40 @@
 import {BillingService, BillingError, hash} from '../../billing-service/src/core.js';
 import {appleNotificationTarget} from './stores.js';
+import {ConfigError} from './google-auth.js';
+import {FirestoreError} from './firestore.js';
 
 const MAX_BODY = 24000;
 const NEVER = 253402300799999;
 const HOUR = 3600000;
+
+// A closed vocabulary keeps dependency diagnosis useful without logging raw
+// exception messages, provider bodies, user ids, keys or purchase proofs.
+function failureDetail(error) {
+  if (error instanceof ConfigError) {
+    const reasons = new Map([
+      ['GOOGLE_SERVICE_ACCOUNT is not set on this Worker', 'missing'],
+      ['GOOGLE_SERVICE_ACCOUNT is not valid JSON', 'invalid_json'],
+      ['GOOGLE_SERVICE_ACCOUNT has no client_email or private_key', 'missing_fields'],
+      ['service account private_key is not a valid PKCS8 key', 'invalid_key'],
+      ['google oauth returned no token', 'missing_access_token'],
+    ]);
+    const status = /^google oauth answered (\d{3})$/.exec(error.message);
+    if (status) return {dependency:'google_oauth',reason:'request_rejected',upstreamStatus:Number(status[1])};
+    return {dependency:'google_credentials',reason:reasons.get(error.message) ?? 'invalid_configuration'};
+  }
+  if (error instanceof FirestoreError) {
+    const codes = new Set(['PERMISSION_DENIED','UNAUTHENTICATED','INVALID_ARGUMENT','NOT_FOUND','ALREADY_EXISTS','ABORTED','UNAVAILABLE','RESOURCE_EXHAUSTED','FAILED_PRECONDITION','INTERNAL','DEADLINE_EXCEEDED']);
+    return {dependency:'firestore',reason:'request_rejected',
+      ...(Number.isInteger(error.status) && error.status>=400 && error.status<=599 ? {upstreamStatus:error.status} : {}),
+      ...(codes.has(error.code) ? {upstreamCode:error.code} : {})};
+  }
+  if (error instanceof BillingError) return {};
+  if (error instanceof TypeError && /^Illegal invocation\b/.test(error.message)) {
+    return {dependency:'internal',reason:'illegal_invocation',errorType:'TypeError'};
+  }
+  const types = new Set(['Error','TypeError','RangeError','ReferenceError','SyntaxError']);
+  return {dependency:'internal',reason:'unexpected_error',errorType:types.has(error?.name) ? error.name : 'Error'};
+}
 
 /**
  * Request handling for the billing Worker. Everything the outside world can
@@ -93,7 +124,7 @@ export function createApp({env, store, verifier, verifyToken, now = () => new Da
     } catch (error) {
       // Never log purchase tokens, JWTs, keys or provider bodies.
       const known = error instanceof BillingError;
-      console.warn('Billing request rejected', {code: known ? error.code : 'billing_unavailable', status: known ? error.status : 503});
+      console.warn('Billing request rejected', {code: known ? error.code : 'billing_unavailable', status: known ? error.status : 503, ...failureDetail(error)});
       return reply(known ? error.status : 503, {error: known ? error.code : 'billing_unavailable'}, cors);
     }
   }
