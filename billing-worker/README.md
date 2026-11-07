@@ -1,6 +1,6 @@
 # Molokheya+ billing on a Cloudflare Worker
 
-The same verified-billing service as `billing-service/`, running on a free Cloudflare Worker instead of Firebase Cloud Functions, so the Firebase project can stay on the free Spark plan. Nothing here is deployed yet.
+The same verified-billing service as `billing-service/`, running on a free Cloudflare Worker instead of Firebase Cloud Functions, so the Firebase project can stay on the free Spark plan. The Worker is deployed. On 7 November 2026, live authenticated pre-purchase context and account-cleanup checks passed; store purchase and lifecycle validation remain separate release gates. See [the context-failure repair](../docs/BILLING_CONTEXT_FIX.md).
 
 The wire contract is unchanged: one HTTPS POST endpoint, `{action: context | verify | trial | promo | waitlist | erase}`, a Firebase ID token in `Authorization`. `BillingClient` in the app already speaks it; only `BILLING_URL` changes. The billing rules themselves (account binding, replay protection, grants, expiry maths) are not copied: this Worker imports `billing-service/src/core.js`, so the 31 tests of that file cover both. If `billing-service/` is ever deleted, move `core.js` here first.
 
@@ -31,7 +31,7 @@ Apple's transaction JWS are decoded without re-checking the certificate chain, b
 
 ```text
 npm install
-npm test                      # 35 tests: Firestore client, both stores, routing, auth, erase, sweep
+npm test                      # 38 tests: Firestore client, both stores, routing, auth, erase, sweep, safe diagnostics
 FIRESTORE_EMULATOR_HOST=127.0.0.1:8091 node --test test/emulator.integration.js
 ```
 
