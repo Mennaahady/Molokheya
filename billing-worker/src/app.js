@@ -29,6 +29,9 @@ function failureDetail(error) {
       ...(codes.has(error.code) ? {upstreamCode:error.code} : {})};
   }
   if (error instanceof BillingError) return {};
+  if (error instanceof TypeError && /^Illegal invocation\b/.test(error.message)) {
+    return {dependency:'internal',reason:'illegal_invocation',errorType:'TypeError'};
+  }
   const types = new Set(['Error','TypeError','RangeError','ReferenceError','SyntaxError']);
   return {dependency:'internal',reason:'unexpected_error',errorType:types.has(error?.name) ? error.name : 'Error'};
 }

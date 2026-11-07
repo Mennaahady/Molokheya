@@ -3,6 +3,15 @@ import assert from 'node:assert/strict';
 import {Firestore, FirestoreError, encodeValue, decodeFields, encodeFields} from '../src/firestore.js';
 
 const json = (status, body) => new Response(JSON.stringify(body), {status});
+
+test('the HTTP transport is called without a Firestore instance receiver', async () => {
+  const fetchImpl = async function () {
+    if (this !== undefined) throw new TypeError('Illegal invocation: function called with incorrect `this` reference.');
+    return json(200, {fields:{ok:{booleanValue:true}}});
+  };
+  const db = new Firestore({projectId:'p',token:async()=>'fixture-token',fetchImpl});
+  assert.deepEqual(await db.get('fixtures/receiver'), {ok:true});
+});
 function client(handler) {
   const calls = [];
   const fetchImpl = async (url, init) => {

@@ -51,7 +51,9 @@ const API = 'https://firestore.googleapis.com/v1';
 
 export class Firestore {
   constructor({projectId, token, fetchImpl = fetch, attempts = 6, backoffMs = 40, apiBase = API}) {
-    this.projectId = projectId; this.token = token; this.fetch = fetchImpl; this.attempts = attempts;
+    this.projectId = projectId; this.token = token; this.attempts = attempts;
+    // Workers rejects native fetch when called with this database as receiver.
+    this.fetch = (...args) => fetchImpl(...args);
     this.backoffMs = backoffMs; this.api = apiBase;
   }
   get root() { return `projects/${this.projectId}/databases/(default)/documents`; }

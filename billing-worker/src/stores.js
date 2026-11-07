@@ -17,7 +17,9 @@ const APPLE_HOSTS = {Production: 'api.storekit.itunes.apple.com', Sandbox: 'api.
  */
 export class StoreVerifier {
   constructor({env, fetchImpl = fetch, now = () => new Date()}) {
-    this.env = env; this.fetch = fetchImpl; this.now = now;
+    this.env = env; this.now = now;
+    // Keep the native Worker transport separate from the verifier's receiver.
+    this.fetch = (...args) => fetchImpl(...args);
   }
 
   async #googleToken() {

@@ -15,6 +15,19 @@ const ec = await generateKeyPair('ES256', {extractable: true});
 const serviceAccount = JSON.stringify({client_email: 'sa@p.iam.gserviceaccount.com', private_key: await exportPKCS8(rsa.privateKey)});
 const appleEnv = async () => ({APPLE_IAP_PRIVATE_KEY: await exportPKCS8(ec.privateKey), APPLE_IAP_KEY_ID: 'KID', APPLE_IAP_ISSUER_ID: 'ISS'});
 
+test('store HTTP transports do not receive the verifier instance as this', async () => {
+  clearTokenCache();
+  const fetchImpl = async function (url) {
+    if (this !== undefined) throw new TypeError('Illegal invocation: function called with incorrect `this` reference.');
+    return String(url)==='https://oauth2.googleapis.com/token'
+      ? reply(200,{access_token:'fixture-token',expires_in:3600})
+      : reply(200,{ok:true});
+  };
+  const v = new StoreVerifier({env:{GOOGLE_SERVICE_ACCOUNT:serviceAccount},fetchImpl,now:()=>NOW});
+  assert.deepEqual(await v.appleGet('Sandbox','/inApps/v1/transactions/123','fixture-jwt'),{ok:true});
+  assert.deepEqual(await v.googleRequest('purchases/subscriptionsv2/tokens/fixture'),{ok:true});
+});
+
 function verifier(env, routes) {
   clearTokenCache();
   const calls = [];

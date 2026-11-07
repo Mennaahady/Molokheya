@@ -45,6 +45,8 @@ test('context failures log only a classified dependency failure, never credentia
     [new ConfigError('GOOGLE_SERVICE_ACCOUNT is not valid JSON'), {dependency:'google_credentials', reason:'invalid_json'}],
     [new ConfigError('google oauth answered 401'), {dependency:'google_oauth', reason:'request_rejected', upstreamStatus:401}],
     [new FirestoreError(403, 'PERMISSION_DENIED'), {dependency:'firestore', reason:'request_rejected', upstreamStatus:403, upstreamCode:'PERMISSION_DENIED'}],
+    [new TypeError('Illegal invocation: function called with incorrect this reference'), {dependency:'internal',reason:'illegal_invocation',errorType:'TypeError'}],
+    [new TypeError('Illegal invocation: function called with incorrect `this` reference. See runtime documentation.'), {dependency:'internal',reason:'illegal_invocation',errorType:'TypeError'}],
     [new Error('private-key-fixture account@example.test purchase-proof-fixture'), {dependency:'internal', reason:'unexpected_error', errorType:'Error'}],
   ];
   for (const [failure, detail] of cases) {
