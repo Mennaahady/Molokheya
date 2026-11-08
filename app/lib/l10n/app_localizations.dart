@@ -63,7 +63,7 @@ import 'app_localizations_en.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -86,16 +86,16 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
-    Locale('en')
+    Locale('en'),
   ];
 
   /// No description provided for @appTitle.
@@ -4375,6 +4375,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} planned meals'**
   String homePlannedMeals(int count);
+
+  /// No description provided for @assistantConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the Molokheya assistant?'**
+  String get assistantConsentTitle;
+
+  /// No description provided for @assistantConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To answer, your messages are sent to Anthropic, an AI company, through our service. If you have Molokheya+, your meal plan and daily targets are sent too. We don\'t send your name, email, age, weight or allergies, and we don\'t keep your conversations. Please don\'t type anything private.'**
+  String get assistantConsentBody;
+
+  /// No description provided for @assistantConsentAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree and continue'**
+  String get assistantConsentAgree;
+
+  /// No description provided for @assistantConsentDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get assistantConsentDecline;
+
+  /// No description provided for @assistantWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw permission'**
+  String get assistantWithdraw;
 }
 
 class _AppLocalizationsDelegate
@@ -4404,8 +4434,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }

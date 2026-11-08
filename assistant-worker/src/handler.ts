@@ -18,6 +18,8 @@ export interface Deps {
     snapshot?: Snapshot;
   }): Promise<ClaudeResult>;
   now(): Date;
+  /** Daily cap across all users; defaults to LIMITS.global. */
+  globalLimit?: number;
 }
 
 const PLUS_POOL = "global:plus";
@@ -136,7 +138,7 @@ export async function handleRequest(req: Request, deps: Deps): Promise<Response>
   const day = cairoDayKey(deps.now());
   const userScope = `u:${uid}`;
 
-  const globalSlot = await deps.usage.reserve("global", day, LIMITS.global);
+  const globalSlot = await deps.usage.reserve("global", day, deps.globalLimit ?? LIMITS.global);
   if (!globalSlot.allowed) {
     const used = await deps.usage.count(userScope, day);
     return json(429, { error: "limit_reached", scope: "global", used, limit }, cors);

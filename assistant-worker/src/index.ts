@@ -16,7 +16,15 @@ export interface Env {
   ANTHROPIC_API_KEY?: string;
   FIREBASE_PROJECT_ID: string;
   ALLOWED_ORIGINS: string;
+  // Daily cap across all users. Raise it with `wrangler secret`/vars when
+  // usage grows; unset or invalid falls back to LIMITS.global.
+  GLOBAL_DAILY_LIMIT?: string;
   USAGE: DurableObjectNamespace<UsageCounter>;
+}
+
+function parseLimit(raw: string | undefined): number | undefined {
+  const n = Number(raw);
+  return Number.isInteger(n) && n > 0 ? n : undefined;
 }
 
 export default {
@@ -37,6 +45,7 @@ export default {
         });
       },
       now: () => new Date(),
+      globalLimit: parseLimit(env.GLOBAL_DAILY_LIMIT),
     });
   },
 };

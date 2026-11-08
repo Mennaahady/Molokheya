@@ -844,5 +844,10 @@
   "homeNoMealIdea": "أفكار الأكل هتظهر هنا أول ما الوصفات تبقى متاحة.",
   "homeClearSearch": "امسح البحث",
   "homePlannedMeals": "{count} أكلة في الخطة",
-  "@homePlannedMeals": {"placeholders": {"count": {"type": "int"}}}
+  "@homePlannedMeals": {"placeholders": {"count": {"type": "int"}}},
+  "assistantConsentTitle": "استخدام مساعد ملوخية؟",
+  "assistantConsentBody": "للإجابة، تُرسَل رسائلك إلى شركة Anthropic، وهي شركة ذكاء اصطناعي، عبر خدمتنا. وإذا كنت من مشتركي ملوخية+ فتُرسَل أيضًا خطة وجباتك وأهدافك اليومية. ولا نرسل اسمك أو بريدك الإلكتروني أو عمرك أو وزنك أو حساسياتك، ولا نحتفظ بمحادثاتك. من فضلك لا تكتب أي معلومات خاصة.",
+  "assistantConsentAgree": "موافق ومتابعة",
+  "assistantConsentDecline": "ليس الآن",
+  "assistantWithdraw": "سحب الإذن"
 }

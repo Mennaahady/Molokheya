@@ -1153,5 +1153,10 @@
   "homeNoMealIdea": "Meal ideas will appear here when recipes are available.",
   "homeClearSearch": "Clear search",
   "homePlannedMeals": "{count} planned meals",
-  "@homePlannedMeals": {"placeholders": {"count": {"type": "int"}}}
+  "@homePlannedMeals": {"placeholders": {"count": {"type": "int"}}},
+  "assistantConsentTitle": "Use the Molokheya assistant?",
+  "assistantConsentBody": "To answer, your messages are sent to Anthropic, an AI company, through our service. If you have Molokheya+, your meal plan and daily targets are sent too. We don't send your name, email, age, weight or allergies, and we don't keep your conversations. Please don't type anything private.",
+  "assistantConsentAgree": "Agree and continue",
+  "assistantConsentDecline": "Not now",
+  "assistantWithdraw": "Withdraw permission"
 }

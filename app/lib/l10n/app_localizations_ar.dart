@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -2464,4 +2465,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String homePlannedMeals(int count) {
     return '$count أكلة في الخطة';
   }
+
+  @override
+  String get assistantConsentTitle => 'استخدام مساعد ملوخية؟';
+
+  @override
+  String get assistantConsentBody =>
+      'للإجابة، تُرسَل رسائلك إلى شركة Anthropic، وهي شركة ذكاء اصطناعي، عبر خدمتنا. وإذا كنت من مشتركي ملوخية+ فتُرسَل أيضًا خطة وجباتك وأهدافك اليومية. ولا نرسل اسمك أو بريدك الإلكتروني أو عمرك أو وزنك أو حساسياتك، ولا نحتفظ بمحادثاتك. من فضلك لا تكتب أي معلومات خاصة.';
+
+  @override
+  String get assistantConsentAgree => 'موافق ومتابعة';
+
+  @override
+  String get assistantConsentDecline => 'ليس الآن';
+
+  @override
+  String get assistantWithdraw => 'سحب الإذن';
 }

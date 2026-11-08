@@ -5,6 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:molokheya/features/assistant/assistant_client.dart';
+import 'package:molokheya/features/assistant/assistant_consent.dart';
 import 'package:molokheya/features/assistant/assistant_controller.dart';
 import 'package:molokheya/features/assistant/assistant_overlay.dart';
 import 'package:molokheya/features/assistant/assistant_providers.dart';
@@ -12,6 +13,7 @@ import 'package:molokheya/l10n/app_localizations.dart';
 import 'package:molokheya/widgets/molokheya_logo.dart';
 
 class _Transport implements AssistantTransport {
+  int sent = 0;
   Future<AssistantReply> Function() next = () async =>
       const AssistantReply(reply: 'Open the Shopping tab.', used: 1, limit: 8);
 
@@ -21,20 +23,37 @@ class _Transport implements AssistantTransport {
     required List<AssistantTurn> history,
     required String locale,
     Map<String, dynamic>? snapshot,
-  }) =>
-      next();
+  }) {
+    sent++;
+    return next();
+  }
+}
+
+class _FixedConsentStore implements AssistantConsentStore {
+  _FixedConsentStore(this.granted);
+  bool granted;
+
+  @override
+  Future<bool> read(String uid) async => granted;
+
+  @override
+  Future<void> write(String uid, bool value) async => granted = value;
 }
 
 Widget _app({
   required _Transport transport,
   bool enabled = true,
   bool plus = false,
+  bool consent = true,
   Locale locale = const Locale('en'),
 }) {
   return ProviderScope(
     overrides: [
       assistantEnabledProvider.overrideWithValue(enabled),
       assistantIsPlusProvider.overrideWithValue(plus),
+      assistantConsentProvider.overrideWith(
+        (ref) => AssistantConsentController(store: _FixedConsentStore(consent), uid: 'test'),
+      ),
       assistantControllerProvider.overrideWith(
         (ref) => AssistantController(transport: transport, snapshot: () => null, locale: () => locale.languageCode),
       ),
@@ -91,6 +110,9 @@ void main() {
         overrides: [
           assistantEnabledProvider.overrideWithValue(true),
           assistantIsPlusProvider.overrideWithValue(false),
+          assistantConsentProvider.overrideWith(
+            (ref) => AssistantConsentController(store: _FixedConsentStore(true), uid: 'test'),
+          ),
           assistantControllerProvider.overrideWith(
             (ref) => AssistantController(transport: _Transport(), snapshot: () => null, locale: () => 'en'),
           ),
@@ -287,6 +309,101 @@ void main() {
 
     gate.complete(const AssistantReply(reply: 'ok', used: 1, limit: 8));
     await tester.pumpAndSettle();
+  });
+
+  group('one-time consent before anything is sent to the AI service', () {
+    testWidgets('the first open asks permission and offers no input', (tester) async {
+      final transport = _Transport();
+      await tester.pumpWidget(_app(transport: transport, consent: false));
+      await tester.pump();
+      await tester.tap(_button('Ask Molokheya'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Use the Molokheya assistant?'), findsOneWidget);
+      expect(find.textContaining('your messages are sent to Anthropic'), findsOneWidget);
+      expect(find.text('Agree and continue'), findsOneWidget);
+      expect(find.text('Not now'), findsOneWidget);
+      expect(find.byType(TextField), findsNothing);
+      expect(transport.sent, 0);
+    });
+
+    testWidgets('Not now closes the panel and sends nothing', (tester) async {
+      final transport = _Transport();
+      await tester.pumpWidget(_app(transport: transport, consent: false));
+      await tester.pump();
+      await tester.tap(_button('Ask Molokheya'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Not now'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(find.text('Use the Molokheya assistant?'), findsNothing);
+      expect(_button('Ask Molokheya'), findsOneWidget);
+      expect(transport.sent, 0);
+    });
+
+    testWidgets('Agree and continue opens the chat', (tester) async {
+      await tester.pumpWidget(_app(transport: _Transport(), consent: false));
+      await tester.pump();
+      await tester.tap(_button('Ask Molokheya'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Agree and continue'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TextField), findsOneWidget);
+      expect(find.text('Hi! Ask me where to find something or how to use the app.'), findsOneWidget);
+      expect(find.text('Use the Molokheya assistant?'), findsNothing);
+    });
+
+    testWidgets('a user who already agreed goes straight to the chat', (tester) async {
+      await tester.pumpWidget(_app(transport: _Transport(), consent: true));
+      await tester.pump();
+      await tester.tap(_button('Ask Molokheya'));
+      await tester.pumpAndSettle();
+      expect(find.byType(TextField), findsOneWidget);
+      expect(find.text('Use the Molokheya assistant?'), findsNothing);
+    });
+
+    testWidgets('permission can be withdrawn from the chat, which asks again', (tester) async {
+      await tester.pumpWidget(_app(transport: _Transport(), consent: true));
+      await tester.pump();
+      await tester.tap(_button('Ask Molokheya'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Withdraw permission'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Use the Molokheya assistant?'), findsOneWidget);
+      expect(find.byType(TextField), findsNothing);
+    });
+
+    testWidgets('the consent text is in Arabic for an Arabic user', (tester) async {
+      await tester.pumpWidget(_app(transport: _Transport(), consent: false, locale: const Locale('ar')));
+      await tester.pump();
+      await tester.tap(_button('اسأل ملوخية'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('استخدام مساعد ملوخية؟'), findsOneWidget);
+      expect(find.text('موافق ومتابعة'), findsOneWidget);
+      expect(find.text('ليس الآن'), findsOneWidget);
+      expect(find.byType(TextField), findsNothing);
+    });
+
+    testWidgets('the consent card does not clip on a small phone with the keyboard closed', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 568);
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(_app(transport: _Transport(), consent: false));
+      await tester.pump();
+      await tester.tap(_button('Ask Molokheya'));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull, reason: 'consent card overflowed a 320x568 screen');
+      expect(find.text('Agree and continue'), findsOneWidget);
+    });
   });
 
   testWidgets('a free user is not invited to ask about their plan', (tester) async {

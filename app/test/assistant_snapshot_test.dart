@@ -41,17 +41,15 @@ void main() {
   // 2026-10-12 is a Monday.
   final monday = DateTime(2026, 10, 12, 9);
 
-  test('names today, the goal and the targets', () {
+  test('names today and the daily targets, and nothing about the user\'s goal', () {
     final snapshot = buildAssistantSnapshot(
       plan: WeeklyPlan.empty(),
       mealsById: const {},
       targets: _targets,
-      goalName: 'loseGradually',
       languageCode: 'en',
       now: monday,
     );
     expect(snapshot['today'], 'mon');
-    expect(snapshot['goal'], 'loseGradually');
     expect(snapshot['targets'], {
       'calories': 2000,
       'proteinG': 100,
@@ -59,6 +57,9 @@ void main() {
       'fatG': 70,
       'fiberG': 30,
     });
+    // "goal" is on the privacy policy's list of profile data, which is never
+    // shared. It must not reach the assistant.
+    expect(snapshot.containsKey('goal'), isFalse);
   });
 
   test('lists planned meals by name in the requested language with scaled calories', () {
@@ -66,9 +67,9 @@ void main() {
     final mealsById = {'k': _meal('k', 'Koshari', 'كشري', 400)};
 
     final en = buildAssistantSnapshot(
-        plan: plan, mealsById: mealsById, targets: _targets, goalName: null, languageCode: 'en', now: monday);
+        plan: plan, mealsById: mealsById, targets: _targets, languageCode: 'en', now: monday);
     final ar = buildAssistantSnapshot(
-        plan: plan, mealsById: mealsById, targets: _targets, goalName: null, languageCode: 'ar', now: monday);
+        plan: plan, mealsById: mealsById, targets: _targets, languageCode: 'ar', now: monday);
 
     expect(en['days']['mon'], [
       {'meal': 'Koshari', 'servings': 1.5, 'calories': 600},
@@ -83,7 +84,7 @@ void main() {
       'b': _meal('b', 'B', 'ب', 200, complete: false),
     };
     final snapshot = buildAssistantSnapshot(
-        plan: plan, mealsById: mealsById, targets: _targets, goalName: null, languageCode: 'en', now: monday);
+        plan: plan, mealsById: mealsById, targets: _targets, languageCode: 'en', now: monday);
 
     expect(snapshot['dayTotals']['tue']['calories'], 300);
     expect(snapshot['dayTotals']['tue']['incomplete'], true);
@@ -95,34 +96,32 @@ void main() {
       plan: WeeklyPlan.empty(),
       mealsById: const {},
       targets: null,
-      goalName: null,
       languageCode: 'en',
       now: monday,
     );
     expect(snapshot['targets'], isNull);
-    expect(snapshot['goal'], isNull);
   });
 
   test('a planned meal missing from the catalogue is named by its id and has no calories', () {
     final plan = WeeklyPlan.empty().addMeal(day: 'wed', mealId: 'ghost');
     final snapshot = buildAssistantSnapshot(
-        plan: plan, mealsById: const {}, targets: null, goalName: null, languageCode: 'en', now: monday);
+        plan: plan, mealsById: const {}, targets: null, languageCode: 'en', now: monday);
     expect(snapshot['days']['wed'], [
       {'meal': 'ghost', 'servings': 1.0, 'calories': null},
     ]);
   });
 
-  test('never contains personal profile fields', () {
+  test('never contains personal profile fields, including the goal', () {
     final snapshot = buildAssistantSnapshot(
         plan: WeeklyPlan.empty(),
         mealsById: const {},
         targets: _targets,
-        goalName: 'loseGradually',
         languageCode: 'en',
         now: monday);
     final text = snapshot.toString().toLowerCase();
-    for (final banned in ['allerg', 'weight', 'photo', 'email']) {
+    for (final banned in ['allerg', 'weight', 'photo', 'email', 'goal', 'lose', 'gain']) {
       expect(text.contains(banned), isFalse, reason: 'snapshot leaked "$banned"');
     }
+    expect(snapshot.keys.toSet(), {'today', 'targets', 'days', 'dayTotals'});
   });
 }

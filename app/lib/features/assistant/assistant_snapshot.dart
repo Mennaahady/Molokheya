@@ -4,12 +4,13 @@ import '../../data/models/nutrition_profile.dart';
 import '../../data/models/weekly_plan.dart';
 
 /// What the assistant is allowed to know about a Molokheya+ user's plan.
-/// Names and numbers only: no age, weight, allergies, photos or email.
+/// Names and numbers only: no age, weight, allergies, photos or email, and
+/// no goal either: the privacy policy lists "goal" as profile data that is
+/// never shared.
 Map<String, dynamic> buildAssistantSnapshot({
   required WeeklyPlan plan,
   required Map<String, Meal> mealsById,
   NutritionTargets? targets,
-  String? goalName,
   required String languageCode,
   required DateTime now,
 }) {
@@ -43,7 +44,6 @@ Map<String, dynamic> buildAssistantSnapshot({
 
   return {
     'today': weekDayOrder[now.weekday % 7],
-    'goal': goalName,
     'targets': targets == null
         ? null
         : {

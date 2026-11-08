@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import 'assistant_client.dart';
+import 'assistant_consent.dart';
 import 'assistant_controller.dart';
 import 'assistant_providers.dart';
 import 'assistant_text.dart';
@@ -124,6 +125,7 @@ class _AssistantPanelState extends ConsumerState<AssistantPanel> {
     final available = media.size.height - media.viewInsets.bottom - media.padding.top - 24;
     final height = math.max(220.0, math.min(math.min(media.size.height * 0.72, 560.0), available));
     final isPlus = ref.watch(assistantIsPlusProvider);
+    final consent = ref.watch(assistantConsentProvider);
 
     return Material(
       elevation: 12,
@@ -153,6 +155,13 @@ class _AssistantPanelState extends ConsumerState<AssistantPanel> {
                 ],
               ),
             ),
+            // Nothing is shown to type into, and nothing can be sent, until the
+            // user has explicitly agreed to their messages going to the AI service.
+            if (consent == AssistantConsentState.unknown)
+              const Expanded(child: SizedBox.shrink())
+            else if (consent == AssistantConsentState.notGranted)
+              Expanded(child: _consentCard(l10n, scheme))
+            else ...[
             Expanded(
               child: ListView(
                 controller: _scroll,
@@ -192,13 +201,29 @@ class _AssistantPanelState extends ConsumerState<AssistantPanel> {
                 ),
               ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  l10n.assistantNotice,
-                  style: TextStyle(fontSize: 11, color: scheme.onSurface.withValues(alpha: 0.7)),
-                ),
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 8, 0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.assistantNotice,
+                      style: TextStyle(fontSize: 11, color: scheme.onSurface.withValues(alpha: 0.7)),
+                    ),
+                  ),
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      minimumSize: const Size(0, 32),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      foregroundColor: scheme.onSurface.withValues(alpha: 0.75),
+                    ),
+                    onPressed: () => ref.read(assistantConsentProvider.notifier).withdraw(),
+                    child: Text(
+                      l10n.assistantWithdraw,
+                      style: const TextStyle(fontSize: 11, decoration: TextDecoration.underline),
+                    ),
+                  ),
+                ],
               ),
             ),
             Padding(
@@ -232,9 +257,56 @@ class _AssistantPanelState extends ConsumerState<AssistantPanel> {
                 ],
               ),
             ),
+            ],
           ],
         ),
       ),
+    );
+  }
+
+  /// The one-time explicit permission (Apple Guideline 5.1.2(i)): what is
+  /// sent, to whom, and what is not. Scrolls, so it fits a small phone.
+  Widget _consentCard(AppLocalizations l10n, ColorScheme scheme) {
+    return Column(
+      children: [
+        // Only the text scrolls. The two buttons stay pinned below it, so on a
+        // short screen the user can never be left unable to answer.
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  l10n.assistantConsentTitle,
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: scheme.onSurface),
+                ),
+                const SizedBox(height: 12),
+                Text(l10n.assistantConsentBody, style: TextStyle(height: 1.4, color: scheme.onSurface)),
+              ],
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              FilledButton(
+                style: FilledButton.styleFrom(backgroundColor: AppTheme.primaryGreen),
+                onPressed: () => ref.read(assistantConsentProvider.notifier).grant(),
+                child: Text(l10n.assistantConsentAgree),
+              ),
+              const SizedBox(height: 4),
+              TextButton(
+                style: TextButton.styleFrom(foregroundColor: scheme.onSurface),
+                onPressed: widget.onClose,
+                child: Text(l10n.assistantConsentDecline),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 

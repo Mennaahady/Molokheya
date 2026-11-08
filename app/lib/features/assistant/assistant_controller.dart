@@ -38,9 +38,11 @@ class AssistantController extends StateNotifier<AssistantState> {
     required AssistantTransport transport,
     required Map<String, dynamic>? Function() snapshot,
     required String Function() locale,
+    bool Function()? hasConsent,
   })  : _transport = transport,
         _snapshot = snapshot,
         _locale = locale,
+        _hasConsent = hasConsent,
         super(const AssistantState());
 
   static const int maxHistoryTurns = 8;
@@ -49,9 +51,15 @@ class AssistantController extends StateNotifier<AssistantState> {
   final Map<String, dynamic>? Function() _snapshot;
   final String Function() _locale;
 
+  /// Null means "no gate" (tests); in the app it is the user's explicit yes.
+  final bool Function()? _hasConsent;
+
   Future<void> send(String raw) async {
     final text = raw.trim();
     if (text.isEmpty || state.sending) return;
+    // Defence in depth: the panel already hides the input without consent,
+    // but nothing may leave the device without it.
+    if (_hasConsent != null && !_hasConsent()) return;
 
     final history = [
       for (final m in state.messages)

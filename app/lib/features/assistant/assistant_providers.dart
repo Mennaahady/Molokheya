@@ -7,6 +7,7 @@ import '../../data/repositories/meal_repository.dart';
 import '../../data/repositories/nutrition_profile_repository.dart';
 import '../../data/repositories/plan_repository.dart';
 import 'assistant_client.dart';
+import 'assistant_consent.dart';
 import 'assistant_controller.dart';
 import 'assistant_snapshot.dart';
 
@@ -28,6 +29,20 @@ final assistantTransportProvider = Provider<AssistantTransport>((ref) {
   );
 });
 
+final assistantConsentStoreProvider =
+    Provider<AssistantConsentStore>((ref) => PrefsAssistantConsentStore());
+
+/// The user's one-time yes to sending messages to the AI service. Rebuilt
+/// per account, so a different person on the same device is asked again.
+final assistantConsentProvider =
+    StateNotifierProvider<AssistantConsentController, AssistantConsentState>((ref) {
+  final uid = ref.watch(currentUserProvider.select((user) => user.valueOrNull?.uid));
+  return AssistantConsentController(
+    store: ref.watch(assistantConsentStoreProvider),
+    uid: uid ?? '',
+  );
+});
+
 final assistantControllerProvider =
     StateNotifierProvider<AssistantController, AssistantState>((ref) {
   // Watching the uid makes a new controller (an empty conversation) when a
@@ -35,6 +50,7 @@ final assistantControllerProvider =
   ref.watch(currentUserProvider.select((user) => user.valueOrNull?.uid));
 
   return AssistantController(
+    hasConsent: () => ref.read(assistantConsentProvider) == AssistantConsentState.granted,
     transport: ref.watch(assistantTransportProvider),
     locale: () => ref.read(localeControllerProvider)?.languageCode ?? 'en',
     snapshot: () {
@@ -50,7 +66,6 @@ final assistantControllerProvider =
         plan: plan,
         mealsById: {for (final meal in meals) meal.id: meal},
         targets: profile?.targets,
-        goalName: profile?.goal.name,
         languageCode: ref.read(localeControllerProvider)?.languageCode ?? 'en',
         now: DateTime.now(),
       );

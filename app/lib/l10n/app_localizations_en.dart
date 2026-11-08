@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -2423,4 +2424,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String homePlannedMeals(int count) {
     return '$count planned meals';
   }
+
+  @override
+  String get assistantConsentTitle => 'Use the Molokheya assistant?';
+
+  @override
+  String get assistantConsentBody =>
+      'To answer, your messages are sent to Anthropic, an AI company, through our service. If you have Molokheya+, your meal plan and daily targets are sent too. We don\'t send your name, email, age, weight or allergies, and we don\'t keep your conversations. Please don\'t type anything private.';
+
+  @override
+  String get assistantConsentAgree => 'Agree and continue';
+
+  @override
+  String get assistantConsentDecline => 'Not now';
+
+  @override
+  String get assistantWithdraw => 'Withdraw permission';
 }

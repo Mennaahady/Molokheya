@@ -9,7 +9,6 @@ export interface Turn {
 /** Built on the device for Molokheya+ users. Names and numbers only. */
 export interface Snapshot {
   today: string;
-  goal?: string | null;
   targets?: { calories: number; proteinG: number; carbsG: number; fatG: number; fiberG: number } | null;
   days: Record<string, Array<{ meal: string; servings: number; calories: number | null }>>;
   dayTotals: Record<
