@@ -9,7 +9,16 @@ import 'package:molokheya/data/repositories/meal_repository.dart';
 import 'package:molokheya/data/repositories/nutrition_profile_repository.dart';
 import 'package:molokheya/data/repositories/plan_repository.dart';
 import 'package:molokheya/features/assistant/assistant_client.dart';
+import 'package:molokheya/features/assistant/assistant_consent.dart';
 import 'package:molokheya/features/assistant/assistant_providers.dart';
+
+class _GrantedConsentStore implements AssistantConsentStore {
+  @override
+  Future<bool> read(String uid) async => true;
+
+  @override
+  Future<void> write(String uid, bool granted) async {}
+}
 
 Meal _meal(String id, String en, Cuisine cuisine, double calories) => Meal(
       id: id,
@@ -60,6 +69,9 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         assistantTransportProvider.overrideWithValue(transport),
+        assistantConsentProvider.overrideWith(
+          (ref) => AssistantConsentController(store: _GrantedConsentStore(), uid: 'test'),
+        ),
         isPremiumProvider.overrideWithValue(true),
         currentUserProvider.overrideWith((ref) => Stream.value(null)),
         mealsProvider.overrideWith((ref) async => [_meal('koshari', 'Koshari', Cuisine.egyptian, 500)]),
@@ -80,6 +92,8 @@ void main() {
     // The same loading Home does before anyone can open the assistant.
     await container.read(allMealsProvider.future);
     await container.read(weeklyPlanProvider.future);
+    container.read(assistantConsentProvider);
+    await Future<void>.delayed(Duration.zero);
 
     await container.read(assistantControllerProvider.notifier).send('what is on Monday?');
 

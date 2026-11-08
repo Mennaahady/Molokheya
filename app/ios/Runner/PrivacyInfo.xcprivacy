@@ -111,6 +111,26 @@
 				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
 			</array>
 		</dict>
+		<!-- The optional assistant: the questions a user types are sent to our
+		     assistant service and on to Anthropic to be answered, after a
+		     one-time consent. Plus users' plan and targets travel with them,
+		     but those are health and fitness data already declared above.
+		     Linked, because the request is authenticated with the account
+		     and the account is what the daily message cap is counted
+		     against. Never used for tracking. Keep in step with
+		     docs/ASSISTANT_PRIVACY_DRAFT.md and docs/APP_STORE_LISTING.md. -->
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeOtherUserContent</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
 		<!-- The Molokheya+ entitlement: product id, billing period, expiry
 		     and where it came from, kept in Firestore so the tier survives a
 		     reinstall. Apple processes the payment; we never see card data.

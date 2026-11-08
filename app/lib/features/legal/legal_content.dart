@@ -10,8 +10,8 @@ const String legalContactEmail = 'support@molokheya-app.com';
 /// wrong for a contract: these clauses have to read as binding, and a
 /// reader comparing them against the English needs the register to match.
 String legalLastUpdated(String languageCode) => languageCode == 'ar'
-    ? 'آخر تحديث: 1 نوفمبر 2026'
-    : 'Last updated: November 1, 2026';
+    ? 'آخر تحديث: 8 نوفمبر 2026'
+    : 'Last updated: November 8, 2026';
 
 String termsOfServiceIntro(String languageCode) => languageCode == 'ar'
     ? 'تحكم شروط الاستخدام هذه ("الشروط") استخدامك لتطبيق ملوخية، وهو تطبيق مصري '
@@ -154,11 +154,18 @@ final List<LegalSection> termsOfServiceSections = [
     'The app relies on Firebase (a Google service) to store your account data, '
         'and on Google Sign-In, Sign in with Apple, Google Play, and the Apple App '
         'Store for authentication and payment. Your use of those services is also '
-        'governed by their own terms and privacy policies.',
+        'governed by their own terms and privacy policies. The in-app assistant is '
+        'powered by a third-party AI service. Its answers are generated '
+        'automatically, may be inaccurate or incomplete, and are not medical, '
+        'nutritional or dietary advice. Check recipes and ingredients yourself, '
+        'especially if you have allergies.',
     '٨. خدمات الأطراف الثالثة',
     'يعتمد التطبيق على Firebase (وهي خدمة من جوجل) لتخزين بيانات حسابك، وعلى تسجيل '
         'الدخول بجوجل، وتسجيل الدخول بأبل، وجوجل بلاي، ومتجر تطبيقات أبل للمصادقة '
-        'والدفع. ويخضع استخدامك لتلك الخدمات أيضًا لشروطها وسياسات الخصوصية الخاصة بها.',
+        'والدفع. ويخضع استخدامك لتلك الخدمات أيضًا لشروطها وسياسات الخصوصية الخاصة بها. '
+        'ويعمل المساعد داخل التطبيق بخدمة ذكاء اصطناعي من طرف ثالث. وتُولَّد إجاباته '
+        'تلقائيًا، وقد تكون غير دقيقة أو غير مكتملة، وليست نصيحة طبية أو غذائية. '
+        'تحقق بنفسك من الوصفات والمكونات، خاصة إذا كانت لديك حساسية.',
   ),
   const LegalSection(
     '9. Termination',
@@ -213,10 +220,14 @@ final List<LegalSection> termsOfServiceSections = [
 String privacyPolicyIntro(String languageCode) => languageCode == 'ar'
     ? 'توضح سياسة الخصوصية هذه ما تجمعه ملوخية من معلومات، ولماذا، وكيف يتم '
         'التعامل معها. ملوخية مبني على Firebase؛ ونحن لا نستخدم شبكات إعلانية ولا '
-        'أدوات تحليلات من أطراف ثالثة، ولا نبيع بياناتك أبدًا.'
+        'أدوات تحليلات من أطراف ثالثة، ولا نبيع بياناتك أبدًا. وإذا اخترت استخدام '
+        'المساعد الاختياري داخل التطبيق، فإن رسائلك تُعالَج عبر Cloudflare وAnthropic '
+        'على النحو الموضح أدناه.'
     : 'This Privacy Policy explains what information Molokheya collects, why, and '
         'how it\'s handled. Molokheya is built on Firebase; we don\'t use advertising '
-        'networks or third-party analytics, and we never sell your data.';
+        'networks or third-party analytics, and we never sell your data. If you choose '
+        'to use the optional in-app assistant, your messages are processed by '
+        'Cloudflare and Anthropic as described below.';
 
 final List<LegalSection> privacyPolicySections = [
   const LegalSection(
@@ -233,7 +244,8 @@ final List<LegalSection> privacyPolicySections = [
         'intolerances; dietary and religious preferences; and any ingredients you '
         'mark as excluded or disliked. This is health-adjacent information you '
         'choose to provide so the app can calculate targets and build a plan around '
-        'it. We treat it as sensitive, and it is never shared or sold.\n\n'
+        'it. We treat it as sensitive and never sell it. It is not shared with anyone, '
+        'except in the one case described under "Assistant messages" below.\n\n'
         'Progress data (Molokheya+): weight entries you log over time.\n\n'
         'Plan and shopping data: your weekly meal plan, shopping list, and '
         'favorited recipes.\n\n'
@@ -246,6 +258,15 @@ final List<LegalSection> privacyPolicySections = [
         'store your payment card details.\n\n'
         'A short-lived hashed deletion marker prevents in-flight requests from '
         'recreating erased records; it is eligible for automatic deletion after one day.\n\n'
+        'Assistant messages (only if you use the assistant): the questions you type. '
+        'We do not store them on our servers or in your account; they are kept on your '
+        'device only while the app is open. To answer, each message is sent to our '
+        'assistant service. If you are a Molokheya+ member, it is sent together with '
+        'your current week\'s meal plan (meal names and portions) and your daily '
+        'calorie and nutrition targets, so the assistant can answer questions about '
+        'them. We never send your name, email address, age, sex, height, weight, '
+        'allergies or preferences. To enforce daily message limits we keep one number '
+        'per account per day: how many messages were used.\n\n'
         'What we don\'t collect: we don\'t track your precise location, access your '
         'contacts or camera, or use any advertising or analytics SDK to track your '
         'behavior in the app or across other apps and websites.',
@@ -260,8 +281,9 @@ final List<LegalSection> privacyPolicySections = [
         'والجنس، والطول، والوزن، ومستوى النشاط، والهدف؛ والحساسيات وحالات عدم '
         'التحمّل؛ والتفضيلات الغذائية والدينية؛ وأي مكونات تحددها كمستبعدة أو غير '
         'مرغوبة. هذه معلومات ذات صلة بالصحة تختار أنت تقديمها كي يتمكن التطبيق من '
-        'حساب الأهداف وبناء خطة حولها. ونتعامل معها بوصفها معلومات حساسة، ولا تتم '
-        'مشاركتها أو بيعها أبدًا.\n\n'
+        'حساب الأهداف وبناء خطة حولها. ونتعامل معها بوصفها معلومات حساسة، ولا نبيعها '
+        'أبدًا، ولا نشاركها مع أي جهة إلا في الحالة الوحيدة الموضحة تحت بند "رسائل '
+        'المساعد" أدناه.\n\n'
         'بيانات التقدم (ملوخية+): سجلات الوزن التي تدوّنها مع الوقت.\n\n'
         'بيانات الخطة والتسوق: خطة وجباتك الأسبوعية، وقائمة التسوق، والوصفات '
         'المفضلة لديك.\n\n'
@@ -273,6 +295,14 @@ final List<LegalSection> privacyPolicySections = [
         ' بك أبدًا.\n\n'
         'تمنع علامة حذف مؤقتة مشتقة من معرّف الحساب باستخدام التجزئة الطلبات الجارية '
         'من إعادة إنشاء السجلات المحذوفة، وتصبح مؤهلة للحذف التلقائي بعد يوم واحد.\n\n'
+        'رسائل المساعد (فقط إذا استخدمت المساعد): الأسئلة التي تكتبها. ولا نخزّنها على '
+        'خوادمنا ولا في حسابك؛ بل تبقى على جهازك فقط ما دام التطبيق مفتوحًا. وللإجابة '
+        'تُرسَل كل رسالة إلى خدمة المساعد لدينا. وإذا كنت من مشتركي ملوخية+ فإنها '
+        'تُرسَل مع خطة وجباتك للأسبوع الحالي (أسماء الوجبات والحصص) وأهدافك اليومية '
+        'من السعرات والعناصر الغذائية، كي يتمكن المساعد من الإجابة عن أسئلتك بشأنها. '
+        'ولا نرسل أبدًا اسمك أو بريدك الإلكتروني أو عمرك أو جنسك أو طولك أو وزنك أو '
+        'حساسياتك أو تفضيلاتك. ولتطبيق الحد اليومي للرسائل نحتفظ برقم واحد لكل حساب '
+        'في كل يوم: عدد الرسائل المستخدمة.\n\n'
         'ما لا نجمعه: لا نتتبع موقعك الدقيق، ولا نصل إلى جهات اتصالك أو الكاميرا، '
         'ولا نستخدم أي أدوات إعلانية أو تحليلية لتتبع سلوكك داخل التطبيق أو عبر '
         'تطبيقات ومواقع أخرى.',
@@ -285,14 +315,17 @@ final List<LegalSection> privacyPolicySections = [
         'Molokheya+ subscription status. We also use your email address to respond '
         'if you contact us for support, and, only if you opted in, to send you '
         'occasional email about new recipes and features. You can withdraw that '
-        'permission at any time without affecting your account.',
+        'permission at any time without affecting your account. If you choose to use '
+        'the assistant, we use your messages, and the plan data described above, only '
+        'to answer you.',
     '٢. كيف نستخدم معلوماتك',
     'لتوفير المميزات التي تستخدمها: تسجيل دخولك، وحفظ خطتك وقائمة تسوقك ومزامنتهما '
         'عبر أجهزتك، وحساب أهدافك الغذائية، وإنشاء خطتك الأسبوعية وتكييفها، وتتبع '
         'تقدمك، وإدارة حالة اشتراكك في ملوخية+. كما نستخدم بريدك الإلكتروني للرد '
         'عليك إذا تواصلت معنا للدعم، وكذلك، فقط إذا اخترت ذلك، لإرسال رسائل من وقت '
         'لآخر عن وصفات ومميزات جديدة. ويمكنك سحب هذا الإذن في أي وقت دون أن يؤثر ذلك '
-        'على حسابك.',
+        'على حسابك. وإذا اخترت استخدام المساعد، فإننا نستخدم رسائلك وبيانات الخطة '
+        'الموضحة أعلاه فقط للإجابة عنك.',
   ),
   const LegalSection(
     '3. Where Your Data Is Stored',
@@ -301,13 +334,19 @@ final List<LegalSection> privacyPolicySections = [
         'signed-in account can read or write your data. No other user, and no '
         'public listing, can see it. Firebase\'s infrastructure may process or store '
         'data in Google Cloud regions outside Egypt; by using the app, you consent '
+        'to this transfer. If you use the assistant, your messages pass through a '
+        'service we run on Cloudflare and are processed by Anthropic. Both may '
+        'process data in regions outside Egypt; by using the assistant, you consent '
         'to this transfer.',
     '٣. أين تُخزَّن بياناتك',
     'تُخزَّن بياناتك في Firebase (سحابة جوجل)، ومشفّرة أثناء النقل. والوصول إليها '
         'مقيّد بقواعد أمان على الخادم بحيث لا يستطيع قراءتها أو الكتابة فيها سوى '
         'حسابك أنت بعد تسجيل الدخول. ولا يمكن لأي مستخدم آخر ولا لأي قائمة عامة '
         'الاطلاع عليها. وقد تعالج بنية Firebase التحتية البيانات أو تخزّنها في مناطق '
-        'لسحابة جوجل خارج مصر؛ وباستخدامك التطبيق فإنك توافق على هذا النقل.',
+        'لسحابة جوجل خارج مصر؛ وباستخدامك التطبيق فإنك توافق على هذا النقل. وإذا '
+        'استخدمت المساعد، فإن رسائلك تمر عبر خدمة نشغّلها على Cloudflare وتُعالَج لدى '
+        'Anthropic. وقد يعالج كلاهما البيانات في مناطق خارج مصر؛ وباستخدامك المساعد '
+        'فإنك توافق على هذا النقل.',
   ),
   const LegalSection(
     '4. Who We Share Data With',
@@ -316,14 +355,24 @@ final List<LegalSection> privacyPolicySections = [
         'Cloud (our backend infrastructure and, if used, Google Sign-In), Sign in '
         'with Apple, and Google Play or the Apple App Store (who process your '
         'Molokheya+ payments and verify purchase and subscription records, never card '
-        'details). We may also disclose information if legally required to '
-        'do so.',
+        'details), and, only if you use the optional assistant, Cloudflare (which '
+        'runs our assistant service) and Anthropic (the AI service that writes the '
+        'replies). Anthropic\'s terms state that it may not train its models on the '
+        'content we send it, and Anthropic deletes messages it receives through its '
+        'API from its systems within 30 days, except where it must keep them for '
+        'legal or safety reasons. We may also disclose information if legally '
+        'required to do so.',
     '٤. مع من نشارك البيانات',
     'نحن لا نبيع بياناتك، ولا نشاركها مع المعلنين. والأطراف الوحيدة المعنية هي تلك '
         'اللازمة لتشغيل التطبيق نفسه: Firebase وسحابة جوجل (بنيتنا الخلفية، وتسجيل '
         'الدخول بجوجل إن استُخدم)، وتسجيل الدخول بأبل، وجوجل بلاي أو متجر تطبيقات '
         'أبل (اللذان يعالجان دفعات ملوخية+ ويتحققان من سجلات الشراء والاشتراك، دون '
-        'مشاركة بيانات بطاقتك معنا). وقد نفصح عن معلومات أيضًا إذا ألزمنا القانون بذلك.',
+        'مشاركة بيانات بطاقتك معنا)، وكذلك، فقط إذا استخدمت المساعد الاختياري، '
+        'Cloudflare (التي تشغّل خدمة المساعد لدينا) وAnthropic (خدمة الذكاء '
+        'الاصطناعي التي تكتب الردود). وتنص شروط Anthropic على أنه لا يجوز لها تدريب '
+        'نماذجها على المحتوى الذي نرسله إليها، وهي تحذف الرسائل التي تصلها عبر '
+        'واجهتها البرمجية من أنظمتها خلال 30 يومًا، إلا ما يلزمها الاحتفاظ به لأسباب '
+        'قانونية أو أمنية. وقد نفصح عن معلومات أيضًا إذا ألزمنا القانون بذلك.',
   ),
   const LegalSection(
     '5. Your Rights',
@@ -351,11 +400,14 @@ final List<LegalSection> privacyPolicySections = [
     '6. Data Retention',
     'We keep your data for as long as your account is active. If you request '
         'deletion, we remove it within a reasonable time, other than the limited '
-        'records we\'re required to keep for legal or accounting purposes.',
+        'records we\'re required to keep for legal or accounting purposes. We do not '
+        'keep your assistant conversations. The daily message count is a single number '
+        'per account that is overwritten the next day.',
     '٦. الاحتفاظ بالبيانات',
     'نحتفظ ببياناتك ما دام حسابك نشطًا. وإذا طلبت الحذف فإننا نزيلها خلال مدة '
         'معقولة، فيما عدا السجلات المحدودة التي يُطلب منا الاحتفاظ بها لأغراض قانونية '
-        'أو محاسبية.',
+        'أو محاسبية. ولا نحتفظ بمحادثاتك مع المساعد. وعدد الرسائل اليومي رقم واحد '
+        'لكل حساب يُستبدل في اليوم التالي.',
   ),
   const LegalSection(
     '7. Children\'s Privacy',
@@ -370,15 +422,21 @@ final List<LegalSection> privacyPolicySections = [
   const LegalSection(
     '8. Health Information Note',
     'Nutrition profile and progress data you enter is used only to power the '
-        'app\'s planning and tracking features described above. It is not reviewed '
+        'app\'s planning and tracking features described above and, if you choose to '
+        'use the assistant, the plan and daily targets derived from it are sent to '
+        'the assistant as described in section 4. It is not reviewed '
         'by a medical professional, not used for any medical purpose, and not '
         'shared with insurers or employers. See our Terms of Service for the full '
-        'nutrition/health disclaimer.',
+        'nutrition/health disclaimer. The assistant\'s answers are generated by AI, '
+        'may be wrong, and are not medical advice.',
     '٨. ملاحظة بشأن المعلومات الصحية',
     'تُستخدم بيانات الملف الغذائي والتقدم التي تدخلها فقط لتشغيل مميزات التخطيط '
-        'والتتبع الموضحة أعلاه. ولا يراجعها مختص طبي، ولا تُستخدم لأي غرض طبي، ولا '
+        'والتتبع الموضحة أعلاه، وإذا اخترت استخدام المساعد فإن الخطة والأهداف '
+        'اليومية المشتقة منها تُرسَل إليه على النحو الموضح في البند ٤. ولا يراجعها '
+        'مختص طبي، ولا تُستخدم لأي غرض طبي، ولا '
         'تُشارك مع شركات التأمين أو جهات العمل. راجع شروط الاستخدام للاطلاع على إخلاء '
-        'المسؤولية الكامل بشأن التغذية والصحة.',
+        'المسؤولية الكامل بشأن التغذية والصحة. وتُولَّد إجابات المساعد بالذكاء '
+        'الاصطناعي، وقد تكون خاطئة، وليست نصيحة طبية.',
   ),
   const LegalSection(
     '9. Changes to This Policy',

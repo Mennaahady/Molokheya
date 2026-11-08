@@ -1,9 +1,6 @@
-# Assistant: policy edits, consent text and store declarations (DRAFT, not applied)
+# Assistant: policy edits, consent text and store declarations (applied 2026-11-08)
 
-Status: redrafted 2026-10-17 against the policy text that is live today. **Nothing here has been applied** to
-the app, the landing pages, the store listings or `PrivacyInfo.xcprivacy`. Apply it when a build with the
-assistant is about to ship, not before: the iOS build now in review has no assistant, so its current privacy
-labels stay correct.
+Status: APPLIED to the app and landing pages on 2026-11-08 on branch assistant-consent (not deployed, not published). Store forms (App Privacy, Data safety) still need doing by hand in each console.
 
 ## Sources checked
 

@@ -31,9 +31,9 @@
 
   <main>
     <h1>Privacy Policy</h1>
-    <p class="last-updated">Last updated: November 1, 2026</p>
+    <p class="last-updated">Last updated: November 8, 2026</p>
 
-    <p class="intro">This Privacy Policy explains what information Molokheya collects, why, and how it's handled. Molokheya is built on Firebase; we don't use advertising networks or third-party analytics, and we never sell your data.</p>
+    <p class="intro">This Privacy Policy explains what information Molokheya collects, why, and how it's handled. Molokheya is built on Firebase; we don't use advertising networks or third-party analytics, and we never sell your data. If you choose to use the optional in-app assistant, your messages are processed by Cloudflare and Anthropic as described below.</p>
 
     <section>
       <h2>1. Information We Collect</h2>
@@ -41,7 +41,7 @@
 
 Consent records: whether you accepted the Terms and Privacy Policy at sign-up, the date you did, and whether you opted in to receive email about new recipes and features.
 
-Nutrition profile data (only if you create one, a Molokheya+ feature): age, sex, height, weight, activity level, and goal; allergies and intolerances; dietary and religious preferences; and any ingredients you mark as excluded or disliked. This is health-adjacent information you choose to provide so the app can calculate targets and build a plan around it. We treat it as sensitive, and it is never shared or sold.
+Nutrition profile data (only if you create one, a Molokheya+ feature): age, sex, height, weight, activity level, and goal; allergies and intolerances; dietary and religious preferences; and any ingredients you mark as excluded or disliked. This is health-adjacent information you choose to provide so the app can calculate targets and build a plan around it. We treat it as sensitive and never sell it. It is not shared with anyone, except in the one case described under "Assistant messages" below.
 
 Progress data (Molokheya+): weight entries you log over time.
 
@@ -49,22 +49,24 @@ Plan and shopping data: your weekly meal plan, shopping list, and favorited reci
 
 Subscription records: your plan, product, expiry, renewal and verification status. To verify purchases and prevent duplicate claims, our server processes purchase tokens or receipts, transaction identifiers and an opaque account identifier with Google Play or the App Store. Private verification records and one-time trial or promotional claim records are kept for subscription checks and restore, and are removed as part of account deletion. We never receive or store your payment card details. A short-lived hashed deletion marker prevents in-flight requests from recreating erased records; it is eligible for automatic deletion after one day.
 
+Assistant messages (only if you use the assistant): the questions you type. We do not store them on our servers or in your account; they are kept on your device only while the app is open. To answer, each message is sent to our assistant service. If you are a Molokheya+ member, it is sent together with your current week's meal plan (meal names and portions) and your daily calorie and nutrition targets, so the assistant can answer questions about them. We never send your name, email address, age, sex, height, weight, allergies or preferences. To enforce daily message limits we keep one number per account per day: how many messages were used.
+
 What we don't collect: we don't track your precise location, access your contacts or camera, or use any advertising or analytics SDK to track your behavior in the app or across other apps and websites.</p>
     </section>
 
     <section>
       <h2>2. How We Use Your Information</h2>
-      <p>To provide the features you use: sign you in, save and sync your plan and shopping list across your devices, calculate your nutrition targets, generate and adapt your weekly plan, track your progress, and manage your Molokheya+ subscription status. We also use your email address to respond if you contact us for support, and, only if you opted in, to send you occasional email about new recipes and features. You can withdraw that permission at any time without affecting your account.</p>
+      <p>To provide the features you use: sign you in, save and sync your plan and shopping list across your devices, calculate your nutrition targets, generate and adapt your weekly plan, track your progress, and manage your Molokheya+ subscription status. We also use your email address to respond if you contact us for support, and, only if you opted in, to send you occasional email about new recipes and features. You can withdraw that permission at any time without affecting your account. If you choose to use the assistant, we use your messages, and the plan data described above, only to answer you.</p>
     </section>
 
     <section>
       <h2>3. Where Your Data Is Stored</h2>
-      <p>Your data is stored in Firebase (Google Cloud), encrypted in transit. Access is restricted by server-side security rules so that only your own signed-in account can read or write your data. No other user, and no public listing, can see it. Firebase's infrastructure may process or store data in Google Cloud regions outside Egypt; by using the app, you consent to this transfer.</p>
+      <p>Your data is stored in Firebase (Google Cloud), encrypted in transit. Access is restricted by server-side security rules so that only your own signed-in account can read or write your data. No other user, and no public listing, can see it. Firebase's infrastructure may process or store data in Google Cloud regions outside Egypt; by using the app, you consent to this transfer. If you use the assistant, your messages pass through a service we run on Cloudflare and are processed by Anthropic. Both may process data in regions outside Egypt; by using the assistant, you consent to this transfer.</p>
     </section>
 
     <section>
       <h2>4. Who We Share Data With</h2>
-      <p>We do not sell your data, and we do not share it with advertisers. The only parties involved are the ones needed to run the app itself: Firebase/Google Cloud (our backend infrastructure and, if used, Google Sign-In), Sign in with Apple, and Google Play or the Apple App Store (who process your Molokheya+ payment and verify purchase and subscription records, never your card details). We may also disclose information if legally required to do so.</p>
+      <p>We do not sell your data, and we do not share it with advertisers. The only parties involved are the ones needed to run the app itself: Firebase/Google Cloud (our backend infrastructure and, if used, Google Sign-In), Sign in with Apple, and Google Play or the Apple App Store (who process your Molokheya+ payment and verify purchase and subscription records, never your card details), and, only if you use the optional assistant, Cloudflare (which runs our assistant service) and Anthropic (the AI service that writes the replies). Anthropic's terms state that it may not train its models on the content we send it, and Anthropic deletes messages it receives through its API from its systems within 30 days, except where it must keep them for legal or safety reasons. We may also disclose information if legally required to do so.</p>
     </section>
 
     <section>
@@ -74,7 +76,7 @@ What we don't collect: we don't track your precise location, access your contact
 
     <section>
       <h2>6. Data Retention</h2>
-      <p>We keep your data for as long as your account is active. If you request deletion, we remove it within a reasonable time, other than the limited records we're required to keep for legal or accounting purposes.</p>
+      <p>We keep your data for as long as your account is active. If you request deletion, we remove it within a reasonable time, other than the limited records we're required to keep for legal or accounting purposes. We do not keep your assistant conversations. The daily message count is a single number per account that is overwritten the next day.</p>
     </section>
 
     <section>
@@ -84,7 +86,7 @@ What we don't collect: we don't track your precise location, access your contact
 
     <section>
       <h2>8. Health Information Note</h2>
-      <p>Nutrition profile and progress data you enter is used only to power the app's planning and tracking features described above. It is not reviewed by a medical professional, not used for any medical purpose, and not shared with insurers or employers. See our Terms of Service for the full nutrition/health disclaimer.</p>
+      <p>Nutrition profile and progress data you enter is used only to power the app's planning and tracking features described above and, if you choose to use the assistant, the plan and daily targets derived from it are sent to the assistant as described in section 4. It is not reviewed by a medical professional, not used for any medical purpose, and not shared with insurers or employers. See our Terms of Service for the full nutrition/health disclaimer. The assistant's answers are generated by AI, may be wrong, and are not medical advice.</p>
     </section>
 
     <section>

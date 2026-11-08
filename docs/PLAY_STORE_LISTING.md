@@ -106,3 +106,7 @@ Verified serving 200 on 2026-09-20. Use this one.
 there was wrong. The domain that exists is `molokheya-app.com`, and it is
 suspended on a registrant-contact hold, so it resolves to nothing. Whenever
 that clears, this URL and the Play Console field both need updating together.
+
+## Data safety: the optional assistant (add before any build with ASSISTANT_URL ships)
+
+Declare **Other user-generated content** (the questions typed to the assistant) as collected and shared with a service provider (Cloudflare runs the relay, Anthropic writes the replies), purpose **App functionality**, not used for advertising, **optional** (the user must tick the one-time consent first). For Molokheya+ users the plan and daily targets travel with each message; they fall under the Health and fitness answers already given. Keep this in step with `app/ios/Runner/PrivacyInfo.xcprivacy` and `docs/ASSISTANT_PRIVACY_DRAFT.md`. Also read Google Play's AI-generated content policy before release: the assistant needs an in-app way to report offensive output.

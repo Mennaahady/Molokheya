@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -625,7 +624,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutBodyPrivacy =>
-      'Every recipe is real home-style Egyptian cooking, never AI-generated. Your profile and progress data stay private to your account.';
+      'Every recipe is real home-style Egyptian cooking, never AI-generated. Your profile and progress data stay private to your account. The optional assistant is the one exception: see the Privacy Policy.';
 
   @override
   String get daySat => 'Saturday';

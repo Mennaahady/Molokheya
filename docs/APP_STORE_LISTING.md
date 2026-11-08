@@ -238,7 +238,7 @@ Functionality** only.
 | Health & Fitness | Fitness | Activity level, which feeds the calorie calculation |
 | Sensitive Info | Sensitive Info | Religious dietary preferences. In the app this is a halal or no-pork filter, but Apple counts religious belief as sensitive however mundane the use |
 | Purchases | Purchase History | The Molokheya+ entitlement: product, period, expiry, source |
-| User Content | Other User Content | Notes on progress entries, star ratings on cooked meals |
+| User Content | Other User Content | Notes on progress entries, star ratings on cooked meals, and the questions typed to the optional assistant (sent to Anthropic via our Cloudflare service after a one-time consent; linked to the account, not used for tracking, app functionality only) |
 
 Two of those are easy to miss and expensive to get wrong. **Health** and
 **Sensitive Info** are both genuinely collected here, and under-declaring

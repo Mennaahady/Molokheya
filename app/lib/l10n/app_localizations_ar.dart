@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -666,7 +665,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutBodyPrivacy =>
-      'الوصفات أكل حقيقي بيتعمل في البيت، ومش مولّدة بالذكاء الاصطناعي. بياناتك ومتابعتك خاصين بحسابك.';
+      'الوصفات أكل حقيقي بيتعمل في البيت، ومش مولّدة بالذكاء الاصطناعي. بياناتك ومتابعتك خاصين بحسابك. المساعد الاختياري هو الاستثناء الوحيد: راجع سياسة الخصوصية.';
 
   @override
   String get daySat => 'السبت';
