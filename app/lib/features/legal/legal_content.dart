@@ -266,7 +266,9 @@ final List<LegalSection> privacyPolicySections = [
         'calorie and nutrition targets, so the assistant can answer questions about '
         'them. We never send your name, email address, age, sex, height, weight, '
         'allergies or preferences. To enforce daily message limits we keep one number '
-        'per account per day: how many messages were used.\n\n'
+        'per account per day: how many messages were used. '
+        'If you report an answer, we receive that answer, the question it replied to '
+        'and your note, and keep them until we have reviewed them.\n\n'
         'What we don\'t collect: we don\'t track your precise location, access your '
         'contacts or camera, or use any advertising or analytics SDK to track your '
         'behavior in the app or across other apps and websites.',
@@ -302,7 +304,9 @@ final List<LegalSection> privacyPolicySections = [
         'من السعرات والعناصر الغذائية، كي يتمكن المساعد من الإجابة عن أسئلتك بشأنها. '
         'ولا نرسل أبدًا اسمك أو بريدك الإلكتروني أو عمرك أو جنسك أو طولك أو وزنك أو '
         'حساسياتك أو تفضيلاتك. ولتطبيق الحد اليومي للرسائل نحتفظ برقم واحد لكل حساب '
-        'في كل يوم: عدد الرسائل المستخدمة.\n\n'
+        'في كل يوم: عدد الرسائل المستخدمة. '
+        'وإذا بلّغت عن رد، فإننا نستلم هذا الرد والسؤال الذي كان ردًا عليه وملاحظتك، '
+        'ونحتفظ بها إلى أن نراجعها.\n\n'
         'ما لا نجمعه: لا نتتبع موقعك الدقيق، ولا نصل إلى جهات اتصالك أو الكاميرا، '
         'ولا نستخدم أي أدوات إعلانية أو تحليلية لتتبع سلوكك داخل التطبيق أو عبر '
         'تطبيقات ومواقع أخرى.',
@@ -401,12 +405,13 @@ final List<LegalSection> privacyPolicySections = [
     'We keep your data for as long as your account is active. If you request '
         'deletion, we remove it within a reasonable time, other than the limited '
         'records we\'re required to keep for legal or accounting purposes. We do not '
-        'keep your assistant conversations. The daily message count is a single number '
+        'keep your assistant conversations, except a report you choose to send. '
+        'The daily message count is a single number '
         'per account that is overwritten the next day.',
     '٦. الاحتفاظ بالبيانات',
     'نحتفظ ببياناتك ما دام حسابك نشطًا. وإذا طلبت الحذف فإننا نزيلها خلال مدة '
         'معقولة، فيما عدا السجلات المحدودة التي يُطلب منا الاحتفاظ بها لأغراض قانونية '
-        'أو محاسبية. ولا نحتفظ بمحادثاتك مع المساعد. وعدد الرسائل اليومي رقم واحد '
+        'أو محاسبية. ولا نحتفظ بمحادثاتك مع المساعد، إلا بلاغًا تختار أنت إرساله. وعدد الرسائل اليومي رقم واحد '
         'لكل حساب يُستبدل في اليوم التالي.',
   ),
   const LegalSection(

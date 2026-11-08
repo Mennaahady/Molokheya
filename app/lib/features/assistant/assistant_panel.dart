@@ -10,6 +10,7 @@ import 'assistant_client.dart';
 import 'assistant_consent.dart';
 import 'assistant_controller.dart';
 import 'assistant_providers.dart';
+import 'assistant_report_form.dart';
 import 'assistant_text.dart';
 
 /// The waiting line: a pot icon and a kitchen phrase that changes every
@@ -78,6 +79,10 @@ class _AssistantPanelState extends ConsumerState<AssistantPanel> {
   final _input = TextEditingController();
   final _scroll = ScrollController();
 
+  /// The reply being reported, while the report form is showing.
+  ({String question, String answer})? _reporting;
+  bool _reportSent = false;
+
   @override
   void dispose() {
     _input.dispose();
@@ -89,6 +94,7 @@ class _AssistantPanelState extends ConsumerState<AssistantPanel> {
     final text = _input.text;
     if (text.trim().isEmpty) return;
     _input.clear();
+    if (_reportSent) setState(() => _reportSent = false);
     final future = ref.read(assistantControllerProvider.notifier).send(text);
     _scrollToEnd();
     await future;
@@ -161,6 +167,19 @@ class _AssistantPanelState extends ConsumerState<AssistantPanel> {
               const Expanded(child: SizedBox.shrink())
             else if (consent == AssistantConsentState.notGranted)
               Expanded(child: _consentCard(l10n, scheme))
+            else if (_reporting != null)
+              Expanded(
+                child: AssistantReportForm(
+                  sink: ref.read(assistantReportSinkProvider),
+                  question: _reporting!.question,
+                  answer: _reporting!.answer,
+                  locale: l10n.localeName,
+                  onDone: (sent) => setState(() {
+                    _reporting = null;
+                    _reportSent = sent;
+                  }),
+                ),
+              )
             else ...[
             Expanded(
               child: ListView(
@@ -168,7 +187,8 @@ class _AssistantPanelState extends ConsumerState<AssistantPanel> {
                 padding: const EdgeInsets.all(12),
                 children: [
                   if (state.messages.isEmpty) _welcome(l10n, scheme, isPlus: isPlus),
-                  for (final message in state.messages) _bubble(context, l10n, message),
+                  for (var i = 0; i < state.messages.length; i++)
+                    _bubble(context, l10n, state.messages[i], question: _questionBefore(state.messages, i)),
                   if (state.sending)
                     Align(
                       alignment: AlignmentDirectional.centerStart,
@@ -189,6 +209,17 @@ class _AssistantPanelState extends ConsumerState<AssistantPanel> {
                 ],
               ),
             ),
+            if (_reportSent)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    l10n.assistantReportThanks,
+                    style: const TextStyle(fontSize: 12, color: AppTheme.greenText),
+                  ),
+                ),
+              ),
             if (state.used != null && state.limit != null)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -331,7 +362,18 @@ class _AssistantPanelState extends ConsumerState<AssistantPanel> {
     );
   }
 
-  Widget _bubble(BuildContext context, AppLocalizations l10n, AssistantMessage message) {
+  /// The user's message that this reply answers, for the report.
+  String _questionBefore(List<AssistantMessage> messages, int index) {
+    for (var i = index - 1; i >= 0; i--) {
+      if (messages[i].kind == AssistantMessageKind.user) return messages[i].text;
+    }
+    return '';
+  }
+
+  void _report(String question, String answer) =>
+      setState(() => _reporting = (question: question, answer: answer));
+
+  Widget _bubble(BuildContext context, AppLocalizations l10n, AssistantMessage message, {String question = ''}) {
     final scheme = Theme.of(context).colorScheme;
     switch (message.kind) {
       case AssistantMessageKind.user:
@@ -348,10 +390,31 @@ class _AssistantPanelState extends ConsumerState<AssistantPanel> {
         return _bubbleBox(
           alignment: AlignmentDirectional.centerStart,
           color: scheme.surfaceContainerHighest,
-          child: Text(
-            message.text,
-            textDirection: textDirectionFor(message.text),
-            style: TextStyle(color: scheme.onSurface),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                message.text,
+                textDirection: textDirectionFor(message.text),
+                style: TextStyle(color: scheme.onSurface),
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton.icon(
+                  key: const ValueKey('report-answer'),
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    minimumSize: const Size(0, 32),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    foregroundColor: scheme.onSurface.withValues(alpha: 0.7),
+                  ),
+                  onPressed: () => _report(question, message.text),
+                  icon: const Icon(Icons.flag_outlined, size: 16),
+                  label: Text(l10n.assistantReport, style: const TextStyle(fontSize: 11)),
+                ),
+              ),
+            ],
           ),
         );
       case AssistantMessageKind.error:

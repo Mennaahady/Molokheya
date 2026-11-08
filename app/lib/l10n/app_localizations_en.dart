@@ -2439,4 +2439,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assistantWithdraw => 'Withdraw permission';
+
+  @override
+  String get assistantReport => 'Report this answer';
+
+  @override
+  String get assistantReportTitle => 'Report this answer';
+
+  @override
+  String get assistantReportIntro =>
+      'Tell us what\'s wrong. We receive this answer, your question and your note, and keep them until we have reviewed them.';
+
+  @override
+  String get assistantReportOffensive => 'Offensive or inappropriate';
+
+  @override
+  String get assistantReportWrong =>
+      'Wrong or unsafe, for example about allergies or health';
+
+  @override
+  String get assistantReportOther => 'Something else';
+
+  @override
+  String get assistantReportNoteHint => 'Add a note (optional)';
+
+  @override
+  String get assistantReportSend => 'Send report';
+
+  @override
+  String get assistantReportCancel => 'Cancel';
+
+  @override
+  String get assistantReportThanks => 'Thanks. We\'ll review it.';
+
+  @override
+  String get assistantReportFailed =>
+      'Couldn\'t send the report. Check your connection and try again.';
 }

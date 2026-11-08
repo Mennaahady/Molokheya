@@ -849,5 +849,16 @@
   "assistantConsentBody": "للإجابة، تُرسَل رسائلك إلى شركة Anthropic، وهي شركة ذكاء اصطناعي، عبر خدمتنا. وإذا كنت من مشتركي ملوخية+ فتُرسَل أيضًا خطة وجباتك وأهدافك اليومية. ولا نرسل اسمك أو بريدك الإلكتروني أو عمرك أو وزنك أو حساسياتك، ولا نحتفظ بمحادثاتك. من فضلك لا تكتب أي معلومات خاصة.",
   "assistantConsentAgree": "موافق ومتابعة",
   "assistantConsentDecline": "ليس الآن",
-  "assistantWithdraw": "سحب الإذن"
+  "assistantWithdraw": "سحب الإذن",
+  "assistantReport": "بلّغ عن الرد ده",
+  "assistantReportTitle": "بلّغ عن الرد",
+  "assistantReportIntro": "قولنا إيه المشكلة. هيوصلنا الرد وسؤالك وملاحظتك، وهنحتفظ بيهم لحد ما نراجعهم.",
+  "assistantReportOffensive": "مسيء أو مش مناسب",
+  "assistantReportWrong": "غلط أو مش آمن، زي الحساسية أو الصحة",
+  "assistantReportOther": "حاجة تانية",
+  "assistantReportNoteHint": "ضيف ملاحظة (اختياري)",
+  "assistantReportSend": "ابعت البلاغ",
+  "assistantReportCancel": "إلغاء",
+  "assistantReportThanks": "شكرًا. هنراجعه.",
+  "assistantReportFailed": "معرفناش نبعت البلاغ. اتأكد من النت وجرّب تاني."
 }

@@ -4405,6 +4405,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Withdraw permission'**
   String get assistantWithdraw;
+
+  /// No description provided for @assistantReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this answer'**
+  String get assistantReport;
+
+  /// No description provided for @assistantReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this answer'**
+  String get assistantReportTitle;
+
+  /// No description provided for @assistantReportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what\'s wrong. We receive this answer, your question and your note, and keep them until we have reviewed them.'**
+  String get assistantReportIntro;
+
+  /// No description provided for @assistantReportOffensive.
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive or inappropriate'**
+  String get assistantReportOffensive;
+
+  /// No description provided for @assistantReportWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong or unsafe, for example about allergies or health'**
+  String get assistantReportWrong;
+
+  /// No description provided for @assistantReportOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get assistantReportOther;
+
+  /// No description provided for @assistantReportNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note (optional)'**
+  String get assistantReportNoteHint;
+
+  /// No description provided for @assistantReportSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get assistantReportSend;
+
+  /// No description provided for @assistantReportCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get assistantReportCancel;
+
+  /// No description provided for @assistantReportThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. We\'ll review it.'**
+  String get assistantReportThanks;
+
+  /// No description provided for @assistantReportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send the report. Check your connection and try again.'**
+  String get assistantReportFailed;
 }
 
 class _AppLocalizationsDelegate

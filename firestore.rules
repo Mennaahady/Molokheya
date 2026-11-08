@@ -73,6 +73,26 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // A user flagging an assistant answer (Google Play's AI-content policy
+    // requires an in-app way to do it). Create-only: nobody can read, edit or
+    // delete a report from the app; the developer reads them in the console.
+    // Capped field by field so the collection cannot be used to store bulk
+    // data, and the uid must be the signer's own.
+    match /assistantReports/{reportId} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'question', 'answer', 'reason', 'note', 'locale', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'question', 'answer', 'reason', 'locale', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.question is string && request.resource.data.question.size() <= 500
+        && request.resource.data.answer is string && request.resource.data.answer.size() <= 4000
+        && request.resource.data.reason in ['offensive', 'wrongOrUnsafe', 'other']
+        && (!('note' in request.resource.data.keys())
+            || (request.resource.data.note is string && request.resource.data.note.size() <= 300))
+        && request.resource.data.locale in ['ar', 'en']
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if false;
+    }
+
     // Per-device (anonymous auth) user data.
     match /users/{uid} {
       allow read, write: if false; // no fields live directly on this doc

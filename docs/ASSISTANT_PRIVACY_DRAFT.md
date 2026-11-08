@@ -176,3 +176,11 @@ This replaces the permanent one-line notice's job of disclosure. The one-line no
   the opted-in testers as an ordinary update, so it does not restart the 14-day clock (the clock counts
   testers, not builds). Apply the policy edits, consent step and Data safety changes first.
 - **iOS:** leave the build in review alone. After approval, ship the assistant as the next version.
+
+## In-app reporting (added 2026-11-08)
+
+Google Play's AI-generated content policy requires an in-app way to report offensive output without leaving the app. Each assistant reply now has a "Report this answer" action. The form (reason, optional 300-character note) is drawn inside the assistant panel, because the panel sits above the app's Navigator and cannot push a dialog.
+
+- **Stored:** one document per report in the Firestore collection `assistantReports`: uid, the user's question, the reply, the reason, the note, the language, a server timestamp. Create-only for signed-in users; nobody can read, edit or delete one from the app. Read them in the Firebase console. `firestore.rules` must be deployed for reporting to work (`firebase deploy --only firestore:rules`).
+- **Policy wording applied:** privacy section 1 (assistant messages) and section 6 (retention) now say a report the user chooses to send is kept until reviewed. The consent text still says conversations are not kept, which stays true because a report is a separate, deliberate act.
+- **Delete reports** on request from the console; they are tied to the uid.

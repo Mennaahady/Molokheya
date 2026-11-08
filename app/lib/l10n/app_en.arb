@@ -1158,5 +1158,16 @@
   "assistantConsentBody": "To answer, your messages are sent to Anthropic, an AI company, through our service. If you have Molokheya+, your meal plan and daily targets are sent too. We don't send your name, email, age, weight or allergies, and we don't keep your conversations. Please don't type anything private.",
   "assistantConsentAgree": "Agree and continue",
   "assistantConsentDecline": "Not now",
-  "assistantWithdraw": "Withdraw permission"
+  "assistantWithdraw": "Withdraw permission",
+  "assistantReport": "Report this answer",
+  "assistantReportTitle": "Report this answer",
+  "assistantReportIntro": "Tell us what's wrong. We receive this answer, your question and your note, and keep them until we have reviewed them.",
+  "assistantReportOffensive": "Offensive or inappropriate",
+  "assistantReportWrong": "Wrong or unsafe, for example about allergies or health",
+  "assistantReportOther": "Something else",
+  "assistantReportNoteHint": "Add a note (optional)",
+  "assistantReportSend": "Send report",
+  "assistantReportCancel": "Cancel",
+  "assistantReportThanks": "Thanks. We'll review it.",
+  "assistantReportFailed": "Couldn't send the report. Check your connection and try again."
 }

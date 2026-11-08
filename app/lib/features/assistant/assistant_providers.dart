@@ -9,6 +9,7 @@ import '../../data/repositories/plan_repository.dart';
 import 'assistant_client.dart';
 import 'assistant_consent.dart';
 import 'assistant_controller.dart';
+import 'assistant_report.dart';
 import 'assistant_snapshot.dart';
 
 /// Empty (the default) means the assistant is off: no button, no requests.
@@ -28,6 +29,9 @@ final assistantTransportProvider = Provider<AssistantTransport>((ref) {
         FirebaseAuth.instance.currentUser?.getIdToken(forceRefresh),
   );
 });
+
+final assistantReportSinkProvider =
+    Provider<AssistantReportSink>((ref) => FirestoreAssistantReportSink());
 
 final assistantConsentStoreProvider =
     Provider<AssistantConsentStore>((ref) => PrefsAssistantConsentStore());

@@ -2480,4 +2480,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get assistantWithdraw => 'سحب الإذن';
+
+  @override
+  String get assistantReport => 'بلّغ عن الرد ده';
+
+  @override
+  String get assistantReportTitle => 'بلّغ عن الرد';
+
+  @override
+  String get assistantReportIntro =>
+      'قولنا إيه المشكلة. هيوصلنا الرد وسؤالك وملاحظتك، وهنحتفظ بيهم لحد ما نراجعهم.';
+
+  @override
+  String get assistantReportOffensive => 'مسيء أو مش مناسب';
+
+  @override
+  String get assistantReportWrong => 'غلط أو مش آمن، زي الحساسية أو الصحة';
+
+  @override
+  String get assistantReportOther => 'حاجة تانية';
+
+  @override
+  String get assistantReportNoteHint => 'ضيف ملاحظة (اختياري)';
+
+  @override
+  String get assistantReportSend => 'ابعت البلاغ';
+
+  @override
+  String get assistantReportCancel => 'إلغاء';
+
+  @override
+  String get assistantReportThanks => 'شكرًا. هنراجعه.';
+
+  @override
+  String get assistantReportFailed =>
+      'معرفناش نبعت البلاغ. اتأكد من النت وجرّب تاني.';
 }
