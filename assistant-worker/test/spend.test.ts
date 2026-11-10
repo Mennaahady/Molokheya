@@ -10,9 +10,9 @@ const systemChars = {
 };
 
 describe("worst-case spend", () => {
-  it("a Plus request costs far more than a free one, so the Plus pool needs its own cap", () => {
+  it("a Plus request costs more than a free one (bigger snapshot and longer answers)", () => {
     expect(worstCaseRequestUsd("plus", systemChars.plus)).toBeGreaterThan(
-      10 * worstCaseRequestUsd("free", systemChars.free),
+      worstCaseRequestUsd("free", systemChars.free),
     );
   });
 
@@ -29,9 +29,10 @@ describe("worst-case spend", () => {
     expect(worstCaseDailyUsd(systemChars)).toBeLessThanOrEqual(15);
   });
 
-  it("would have been far higher without the Plus pool", () => {
-    const withoutPool = LIMITS.global * worstCaseRequestUsd("plus", systemChars.plus);
-    expect(withoutPool).toBeGreaterThan(2 * worstCaseDailyUsd(systemChars));
+  it("stays under the ceiling even if every request of the day were a Plus one", () => {
+    // Both routes run Haiku now, so the Plus pool is no longer what protects
+    // the budget. If Plus moves to a dearer model again, restore the pool test.
+    expect(LIMITS.global * worstCaseRequestUsd("plus", systemChars.plus)).toBeLessThanOrEqual(15);
   });
 
   it("reads the real output caps", () => {

@@ -10,7 +10,7 @@ export const LIMITS = { free: 8, plus: 40, global: 3000, plusGlobal: 400 } as co
 
 export const MODELS = {
   free: "claude-haiku-5-5",
-  plus: "claude-sonnet-5-5",
+  plus: "claude-haiku-5-5",
 } as const;
 
 export const INPUT = { maxMessageChars: 500, maxHistoryTurns: 8, maxSnapshotChars: 6000 } as const;

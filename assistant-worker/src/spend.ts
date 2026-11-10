@@ -7,7 +7,7 @@ import { INPUT, LIMITS, MAX_OUTPUT_TOKENS } from "./config";
  */
 export const PRICE_PER_MTOK = {
   free: { input: 0.1, output: 0.5 }, // claude-haiku-5-5
-  plus: { input: 2, output: 10 }, // claude-sonnet-5-5
+  plus: { input: 0.1, output: 0.5 }, // claude-haiku-5-5
 } as const;
 
 /**

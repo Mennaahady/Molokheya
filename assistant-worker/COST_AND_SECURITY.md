@@ -12,7 +12,7 @@ How it is made up:
 
 | Route | Requests a day, at most | Model | Worst case each | Total |
 |---|---|---|---|---|
-| Plus | 400 (`LIMITS.plusGlobal`) | Sonnet 5.5 | about $0.027 | about $11.0 |
+| Plus | 400 (`LIMITS.plusGlobal`) | Haiku 5.5 (since 2026-11-10) | under $0.004 | under $1.6 |
 | Everything else | 2,600 (3,000 minus the Plus 400) | Haiku 5.5 | about $0.0007 | about $1.8 |
 
 The figures assume a full-size plan snapshot, a full chat history, the longest allowed

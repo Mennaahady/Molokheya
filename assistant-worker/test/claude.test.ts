@@ -32,7 +32,7 @@ describe("askClaude", () => {
     expect(result).toEqual({ kind: "reply", text: "Open the Shopping tab." });
   });
 
-  it("uses Haiku with thinking off for free and Sonnet for Plus", async () => {
+  it("uses Haiku with thinking off for both free and Plus", async () => {
     const free: { params?: any } = {};
     await askClaude(api({ stop_reason: "end_turn", content: [{ type: "text", text: "ok" }] }, free), {
       ...base,
@@ -47,7 +47,7 @@ describe("askClaude", () => {
       ...base,
       tier: "plus",
     });
-    expect(plus.params.model).toBe("claude-sonnet-5-5");
+    expect(plus.params.model).toBe("claude-haiku-5-5");
     expect(plus.params.thinking).toBeUndefined();
   });
 
