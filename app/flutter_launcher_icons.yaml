@@ -3,6 +3,9 @@ flutter_launcher_icons:
   ios: true
   remove_alpha_ios: true
   image_path: "assets/icon/icon.png"
+  # The iPhone icon is the shadowed badge, the same design as the Play icon.
+  # Made by tools/store_assets/play_icon.py (ios-icon-1024.png), copied here.
+  image_path_ios: "assets/icon/ios_icon.png"
   min_sdk_android: 21
   # icon.png already bakes in the green gradient background (see
   # _AppIconPainter in molokheya_logo.dart), so this generates a standard

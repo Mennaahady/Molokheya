@@ -31,13 +31,15 @@ BACKGROUND = (0xFB, 0xF6, 0xEF)  # the app's warm background
 SCALE = 4            # draw big, shrink once, for clean edges
 
 
-def build() -> Image.Image:
+def build(canvas_px: int = CANVAS) -> Image.Image:
+    """The badge icon at any square size; every proportion scales with the canvas."""
+    k = canvas_px / CANVAS
     s = SCALE
-    size = CANVAS * s
+    size = canvas_px * s
     canvas = Image.new("RGB", (size, size), BACKGROUND)
     draw = ImageDraw.Draw(canvas)
 
-    badge, ring, lift = BADGE * s, RING * s, LIFT * s
+    badge, ring, lift = BADGE * k * s, RING * k * s, LIFT * k * s
     # Centre the badge and its shadow together as one shape.
     left = (size - (badge + lift)) / 2
     top = left
@@ -52,7 +54,7 @@ def build() -> Image.Image:
     ImageDraw.Draw(mask).ellipse([0, 0, mark.width - 1, mark.height - 1], fill=255)
     canvas.paste(mark, (round(left + ring), round(top + ring)), mask)
 
-    return canvas.resize((CANVAS, CANVAS), Image.LANCZOS)
+    return canvas.resize((canvas_px, canvas_px), Image.LANCZOS)
 
 
 if __name__ == "__main__":
@@ -60,3 +62,7 @@ if __name__ == "__main__":
     path = os.path.join(OUT, "play-icon-512.png")
     build().save(path, optimize=True)
     print(path, os.path.getsize(path), "bytes")
+    # The iPhone icon: the same badge at 1024, opaque and square (iOS rounds the corners itself).
+    ios = os.path.join(OUT, "ios-icon-1024.png")
+    build(1024).save(ios, optimize=True)
+    print(ios, os.path.getsize(ios), "bytes")
