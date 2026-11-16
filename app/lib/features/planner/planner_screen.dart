@@ -27,6 +27,7 @@ import '../../widgets/textured_scaffold.dart';
 import 'add_meal_sheet.dart';
 import 'premium_meal_card.dart';
 import '../../widgets/shop_front.dart';
+import 'share_week_card.dart';
 import '../../core/router/push_once.dart';
 
 /// A planned day can reference a meal id that's since vanished from the
@@ -133,6 +134,21 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
       appBar: GradientAppBar(
         title: Text(l10n.planTitle),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.savings_outlined),
+            tooltip: l10n.budgetWeekTooltip,
+            onPressed: () => context.pushOnce('/budget-week'),
+          ),
+          if (planAsync.valueOrNull?.plannedMealIds.isNotEmpty ?? false)
+            IconButton(
+              icon: const Icon(Icons.ios_share),
+              tooltip: l10n.shareWeekTooltip,
+              onPressed: () => showShareWeekDialog(
+                context,
+                plan: planAsync.requireValue,
+                mealsById: mealsById,
+              ),
+            ),
           if (isPremium) ...[
             // Editing the profile lives one tap further, inside the
             // Nutrition tab this opens — a dedicated "Edit profile" button

@@ -63,7 +63,8 @@ final assistantControllerProvider =
     transport: ref.watch(assistantTransportProvider),
     locale: () => ref.read(localeControllerProvider)?.languageCode ?? 'en',
     snapshot: () {
-      if (!ref.read(isPremiumProvider)) return null;
+      // Sent for every signed-in account: a free account's first questions have every feature.
+      // The Worker decides whether to use it.
       final plan = ref.read(weeklyPlanProvider).valueOrNull;
       // Every kitchen: a plan can hold Italian, Mexican, Asian or Lebanese
       // dishes, and a dish missing here would reach the assistant as a raw id

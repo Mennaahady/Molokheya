@@ -51,10 +51,9 @@ export function worstCaseRequestUsd(tier: "free" | "plus", systemChars: number):
  * the real figure.
  */
 export function worstCaseDailyUsd(systemChars: { free: number; plus: number }): number {
-  const plusRequests = LIMITS.plusGlobal;
-  const otherRequests = LIMITS.global - LIMITS.plusGlobal;
-  return (
-    plusRequests * worstCaseRequestUsd("plus", systemChars.plus) +
-    otherRequests * worstCaseRequestUsd("free", systemChars.free)
-  );
+  // Every request now runs the full route (a free account's first prompts included),
+  // so every slot is priced at the Plus price. `systemChars.free` is kept so the
+  // callers and the test do not change shape.
+  void systemChars.free;
+  return LIMITS.global * worstCaseRequestUsd("plus", systemChars.plus);
 }

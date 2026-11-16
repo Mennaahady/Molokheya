@@ -3569,14 +3569,20 @@ abstract class AppLocalizations {
   /// No description provided for @assistantPlusRequiredTitle.
   ///
   /// In en, this message translates to:
-  /// **'That one is for Molokheya+'**
+  /// **'You\'ve used your free questions'**
   String get assistantPlusRequiredTitle;
 
   /// No description provided for @assistantPlusRequiredBody.
   ///
   /// In en, this message translates to:
-  /// **'Questions about your plan, meals and calories are part of Molokheya+.'**
+  /// **'Subscribe to Molokheya+ to continue the conversation. Members can ask the assistant anything, every day.'**
   String get assistantPlusRequiredBody;
+
+  /// No description provided for @assistantFreeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Free questions left: {count}'**
+  String assistantFreeLeft(int count);
 
   /// No description provided for @assistantSeePlus.
   ///
@@ -4579,6 +4585,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Code copied'**
   String get inviteCopied;
+
+  /// No description provided for @budgetWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A week for my budget'**
+  String get budgetWeekTitle;
+
+  /// No description provided for @budgetWeekIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Type what you want to spend on dinners this week. We pick one main meal for each day that fits, using the app\'s price estimates.'**
+  String get budgetWeekIntro;
+
+  /// No description provided for @budgetWeekAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget for the week (EGP)'**
+  String get budgetWeekAmountLabel;
+
+  /// No description provided for @budgetWeekBuildCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Build my week'**
+  String get budgetWeekBuildCta;
+
+  /// No description provided for @budgetWeekRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan week'**
+  String get budgetWeekRamadan;
+
+  /// No description provided for @budgetWeekRamadanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Iftar and suhoor every day'**
+  String get budgetWeekRamadanHint;
+
+  /// No description provided for @budgetWeekShuffle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle'**
+  String get budgetWeekShuffle;
+
+  /// No description provided for @budgetWeekUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this week'**
+  String get budgetWeekUse;
+
+  /// No description provided for @budgetWeekTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'About {cost} for the week'**
+  String budgetWeekTotal(String cost);
+
+  /// No description provided for @budgetWeekTooSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'That is too small for seven dinners. The cheapest week we can make costs about {cost}.'**
+  String budgetWeekTooSmall(String cost);
+
+  /// No description provided for @budgetWeekNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each price is the whole dish, the same figure your planner shows. Prices are estimates.'**
+  String get budgetWeekNote;
+
+  /// No description provided for @budgetWeekReplaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace your plan?'**
+  String get budgetWeekReplaceTitle;
+
+  /// No description provided for @budgetWeekReplaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This week already has meals. Using this one replaces them.'**
+  String get budgetWeekReplaceBody;
+
+  /// No description provided for @budgetWeekCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get budgetWeekCancel;
+
+  /// No description provided for @budgetWeekReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get budgetWeekReplace;
+
+  /// No description provided for @budgetWeekDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week is ready in the planner.'**
+  String get budgetWeekDone;
+
+  /// No description provided for @budgetWeekSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the week. Try again.'**
+  String get budgetWeekSaveError;
+
+  /// No description provided for @budgetWeekTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'A week for my budget'**
+  String get budgetWeekTooltip;
+
+  /// No description provided for @shareWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Egyptian week'**
+  String get shareWeekTitle;
+
+  /// No description provided for @shareWeekTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'About {cost} for the week'**
+  String shareWeekTotal(String cost);
+
+  /// No description provided for @shareWeekFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned with Molokheya. Prices are estimates.'**
+  String get shareWeekFooter;
+
+  /// No description provided for @shareWeekCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my week'**
+  String get shareWeekCta;
+
+  /// No description provided for @shareWeekTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my week'**
+  String get shareWeekTooltip;
+
+  /// No description provided for @shareWeekError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not share the picture. Try again.'**
+  String get shareWeekError;
+
+  /// No description provided for @shareWeekMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'My week of Egyptian food, planned with Molokheya. Free to start, on Google Play (Android): https://play.google.com/store/apps/details?id=com.molokheya.app'**
+  String get shareWeekMessage;
 
   /// No description provided for @inviteCount.
   ///

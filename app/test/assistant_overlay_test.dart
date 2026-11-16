@@ -201,10 +201,10 @@ void main() {
 
     expect(find.text('where is my list?'), findsOneWidget);
     expect(find.text('Open the Shopping tab.'), findsOneWidget);
-    expect(find.text('Messages left today: 7'), findsOneWidget);
+    expect(find.text('Free questions left: 7'), findsOneWidget);
   });
 
-  testWidgets('plus_required shows the locked card with a Molokheya+ button', (tester) async {
+  testWidgets('free allowance used up shows the subscribe card with a Molokheya+ button', (tester) async {
     final transport = _Transport()
       ..next = () async => throw const AssistantException(AssistantErrorCode.plusRequired);
     await tester.pumpWidget(_app(transport: transport));
@@ -216,7 +216,7 @@ void main() {
     await tester.tap(find.byTooltip('Send'));
     await tester.pumpAndSettle();
 
-    expect(find.text('That one is for Molokheya+'), findsOneWidget);
+    expect(find.text("You've used your free questions"), findsOneWidget);
     expect(find.text('See Molokheya+'), findsOneWidget);
   });
 

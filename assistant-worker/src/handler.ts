@@ -1,5 +1,5 @@
 import type { ClaudeResult } from "./claude";
-import { INPUT, LIMITS } from "./config";
+import { FREE_TRIAL_KEY, FREE_TRIAL_SCOPE_PREFIX, INPUT, LIMITS } from "./config";
 import { cairoDayKey } from "./day";
 import { limitFor, type Tier } from "./limits";
 import type { ChatRequest, ErrorCode, Locale, Snapshot, Turn } from "./types";
@@ -130,8 +130,10 @@ export async function handleRequest(req: Request, deps: Deps): Promise<Response>
     logFailure("entitlement", err);
     return json(503, { error: "unavailable" }, cors);
   }
-  const tier: Tier = plus ? "plus" : "free";
-  const limit = limitFor(tier);
+  // A free account gets LIMITS.freeTrial prompts in total, with every feature (the Plus
+  // route and the plan snapshot), then is asked to subscribe. Plus keeps its daily allowance.
+  const tier: Tier = "plus";
+  const limit = plus ? limitFor("plus") : LIMITS.freeTrial;
 
   // Reserve before spending: the check and the increment are one atomic step,
   // so a burst of parallel requests cannot all see room under the cap.
@@ -157,9 +159,14 @@ export async function handleRequest(req: Request, deps: Deps): Promise<Response>
       deps.usage.release("global", day),
       ...(plus ? [deps.usage.release(PLUS_POOL, day)] : []),
     ]);
-  const userSlot = await deps.usage.reserve(userScope, day, limit);
+  // The free allowance is counted on its own scope and key, so it never shares a row with
+  // a daily count and survives the day rolling over.
+  const slotScope = plus ? userScope : `${FREE_TRIAL_SCOPE_PREFIX}${uid}`;
+  const slotKey = plus ? day : FREE_TRIAL_KEY;
+  const userSlot = await deps.usage.reserve(slotScope, slotKey, limit);
   if (!userSlot.allowed) {
     await releasePools();
+    if (!plus) return json(403, { error: "free_trial_over", used: userSlot.count, limit }, cors);
     return json(
       429,
       { error: "limit_reached", scope: "user", used: userSlot.count, limit },
@@ -175,12 +182,12 @@ export async function handleRequest(req: Request, deps: Deps): Promise<Response>
       locale: parsed.locale,
       history: parsed.history,
       message: parsed.message,
-      snapshot: plus ? parsed.snapshot : undefined,
+      snapshot: parsed.snapshot,
     });
   } catch (err) {
     logFailure("claude", err);
     // A failed call costs the user nothing.
-    await Promise.all([deps.usage.release(userScope, day), releasePools()]);
+    await Promise.all([deps.usage.release(slotScope, slotKey), releasePools()]);
     return json(503, { error: "unavailable" }, cors);
   }
 

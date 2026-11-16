@@ -226,7 +226,10 @@ class _AssistantPanelState extends ConsumerState<AssistantPanel> {
                 child: Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: Text(
-                    l10n.assistantRemaining(math.max(0, state.limit! - state.used!)),
+                    // A free account counts its five free questions in total; Plus counts today's.
+                    isPlus
+                        ? l10n.assistantRemaining(math.max(0, state.limit! - state.used!))
+                        : l10n.assistantFreeLeft(math.max(0, state.limit! - state.used!)),
                     style: TextStyle(fontSize: 12, color: scheme.onSurface.withValues(alpha: 0.7)),
                   ),
                 ),

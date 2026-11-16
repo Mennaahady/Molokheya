@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 
+import '../../features/budget_week/budget_week_screen.dart';
 import '../../features/budget_meal_finder/budget_meal_finder_screen.dart';
 import '../../features/favorites/favorites_screen.dart';
 import '../../features/history/history_screen.dart';
@@ -83,6 +84,11 @@ final GoRouter appRouter = GoRouter(
       path: '/what-can-i-cook',
       pageBuilder: (context, state) => fadeSlidePage(state,
           WhatCanICookScreen(kitchen: state.uri.queryParameters['kitchen'])),
+    ),
+    GoRoute(
+      path: '/budget-week',
+      pageBuilder: (context, state) =>
+          fadeSlidePage(state, const BudgetWeekScreen()),
     ),
     GoRoute(
       path: '/budget-meal-finder',

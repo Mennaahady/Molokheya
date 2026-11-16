@@ -27,6 +27,7 @@ export interface ChatRequest {
 export type ErrorCode =
   | "limit_reached"
   | "plus_required"
+  | "free_trial_over"
   | "bad_request"
   | "unauthorized"
   | "unavailable";

@@ -1958,11 +1958,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'You\'ve used today\'s messages. Come back tomorrow.';
 
   @override
-  String get assistantPlusRequiredTitle => 'That one is for Molokheya+';
+  String get assistantPlusRequiredTitle => 'You\'ve used your free questions';
 
   @override
   String get assistantPlusRequiredBody =>
-      'Questions about your plan, meals and calories are part of Molokheya+.';
+      'Subscribe to Molokheya+ to continue the conversation. Members can ask the assistant anything, every day.';
+
+  @override
+  String assistantFreeLeft(int count) {
+    return 'Free questions left: $count';
+  }
 
   @override
   String get assistantSeePlus => 'See Molokheya+';
@@ -2540,6 +2545,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inviteCopied => 'Code copied';
+
+  @override
+  String get budgetWeekTitle => 'A week for my budget';
+
+  @override
+  String get budgetWeekIntro =>
+      'Type what you want to spend on dinners this week. We pick one main meal for each day that fits, using the app\'s price estimates.';
+
+  @override
+  String get budgetWeekAmountLabel => 'Budget for the week (EGP)';
+
+  @override
+  String get budgetWeekBuildCta => 'Build my week';
+
+  @override
+  String get budgetWeekRamadan => 'Ramadan week';
+
+  @override
+  String get budgetWeekRamadanHint => 'Iftar and suhoor every day';
+
+  @override
+  String get budgetWeekShuffle => 'Shuffle';
+
+  @override
+  String get budgetWeekUse => 'Use this week';
+
+  @override
+  String budgetWeekTotal(String cost) {
+    return 'About $cost for the week';
+  }
+
+  @override
+  String budgetWeekTooSmall(String cost) {
+    return 'That is too small for seven dinners. The cheapest week we can make costs about $cost.';
+  }
+
+  @override
+  String get budgetWeekNote =>
+      'Each price is the whole dish, the same figure your planner shows. Prices are estimates.';
+
+  @override
+  String get budgetWeekReplaceTitle => 'Replace your plan?';
+
+  @override
+  String get budgetWeekReplaceBody =>
+      'This week already has meals. Using this one replaces them.';
+
+  @override
+  String get budgetWeekCancel => 'Cancel';
+
+  @override
+  String get budgetWeekReplace => 'Replace';
+
+  @override
+  String get budgetWeekDone => 'Your week is ready in the planner.';
+
+  @override
+  String get budgetWeekSaveError => 'Could not save the week. Try again.';
+
+  @override
+  String get budgetWeekTooltip => 'A week for my budget';
+
+  @override
+  String get shareWeekTitle => 'My Egyptian week';
+
+  @override
+  String shareWeekTotal(String cost) {
+    return 'About $cost for the week';
+  }
+
+  @override
+  String get shareWeekFooter => 'Planned with Molokheya. Prices are estimates.';
+
+  @override
+  String get shareWeekCta => 'Share my week';
+
+  @override
+  String get shareWeekTooltip => 'Share my week';
+
+  @override
+  String get shareWeekError => 'Could not share the picture. Try again.';
+
+  @override
+  String get shareWeekMessage =>
+      'My week of Egyptian food, planned with Molokheya. Free to start, on Google Play (Android): https://play.google.com/store/apps/details?id=com.molokheya.app';
 
   @override
   String inviteCount(int count, int max) {

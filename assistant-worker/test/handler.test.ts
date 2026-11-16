@@ -82,13 +82,13 @@ describe("parseChatRequest", () => {
 });
 
 describe("handleRequest", () => {
-  it("answers a free user and reports usage", async () => {
+  it("answers a free user with the full route and reports the free allowance", async () => {
     const deps = makeDeps();
     const res = await handleRequest(post({ message: "where is shopping?", locale: "en" }), deps);
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toBe("application/json; charset=utf-8");
-    expect(await res.json()).toEqual({ reply: "Open the Shopping tab.", used: 1, limit: 8 });
-    expect(deps.calls[0].tier).toBe("free");
+    expect(await res.json()).toEqual({ reply: "Open the Shopping tab.", used: 1, limit: 5 });
+    expect(deps.calls[0].tier).toBe("plus");
   });
 
   it("returns 401 without a token or with a bad one", async () => {
@@ -106,14 +106,33 @@ describe("handleRequest", () => {
     expect(await res.json()).toEqual({ error: "bad_request" });
   });
 
-  it("stops a free user at 8 messages without calling Claude", async () => {
+  it("stops a free user after 5 prompts in total with free_trial_over, without calling Claude", async () => {
     const deps = makeDeps();
-    for (let i = 0; i < 8; i++) await handleRequest(post({ message: "hi" }), deps);
+    for (let i = 0; i < 5; i++) expect((await handleRequest(post({ message: "hi" }), deps)).status).toBe(200);
     const callsBefore = deps.calls.length;
     const res = await handleRequest(post({ message: "hi" }), deps);
-    expect(res.status).toBe(429);
-    expect(await res.json()).toEqual({ error: "limit_reached", scope: "user", used: 8, limit: 8 });
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({ error: "free_trial_over", used: 5, limit: 5 });
     expect(deps.calls.length).toBe(callsBefore);
+  });
+
+  it("does not give a free account its allowance back on a new day", async () => {
+    let now = new Date("2026-01-15T21:59:00Z");
+    const deps = makeDeps({ now: () => now });
+    for (let i = 0; i < 5; i++) await handleRequest(post({ message: "q" }), deps);
+    expect((await handleRequest(post({ message: "q" }), deps)).status).toBe(403);
+    now = new Date("2026-01-17T10:00:00Z");
+    expect((await handleRequest(post({ message: "q" }), deps)).status).toBe(403);
+  });
+
+  it("keeps the assistant open for Plus after the free allowance is used up", async () => {
+    const usage = makeDeps().usage;
+    const free = makeDeps({ usage });
+    for (let i = 0; i < 6; i++) await handleRequest(post({ message: "hi" }), free);
+    const plus = makeDeps({ usage, isPlus: async () => true });
+    const res = await handleRequest(post({ message: "hi" }), plus);
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ limit: 40 });
   });
 
   it("gives Plus the Plus route, the snapshot and the larger cap", async () => {
@@ -125,23 +144,24 @@ describe("handleRequest", () => {
     expect(deps.calls[0].snapshot).toEqual(snapshot);
   });
 
-  it("never forwards a snapshot for a free user", async () => {
+  it("forwards the plan snapshot for a free user's first prompts too (all features)", async () => {
     const deps = makeDeps();
-    await handleRequest(post({ message: "q", snapshot: { today: "mon", days: {}, dayTotals: {} } }), deps);
-    expect(deps.calls[0].snapshot).toBeUndefined();
+    const snapshot = { today: "mon", days: {}, dayTotals: {} };
+    await handleRequest(post({ message: "q", snapshot }), deps);
+    expect(deps.calls[0].snapshot).toEqual(snapshot);
   });
 
   it("treats an expired or missing entitlement as free (decided by the Worker, not the client)", async () => {
     const deps = makeDeps({ isPlus: async () => false });
     const res = await handleRequest(post({ message: "q", tier: "plus", plus: true }), deps);
-    expect(((await res.json()) as { limit: number }).limit).toBe(8);
+    expect(((await res.json()) as { limit: number }).limit).toBe(5);
   });
 
   it("turns the sentinel into 403 plus_required and still counts the message", async () => {
     const deps = makeDeps({ claude: async () => ({ kind: "plus_required" }) });
     const res = await handleRequest(post({ message: "what is my plan?" }), deps);
     expect(res.status).toBe(403);
-    expect(await res.json()).toEqual({ error: "plus_required", used: 1, limit: 8 });
+    expect(await res.json()).toEqual({ error: "plus_required", used: 1, limit: 5 });
   });
 
   it("replaces a declined answer with a polite localized line", async () => {
@@ -237,7 +257,7 @@ describe("handleRequest", () => {
     expect(deps.calls.length).toBe(0);
   });
 
-  it("holds the cap under parallel requests (reserve before Claude, not count after)", async () => {
+  it("holds the free allowance under parallel requests (reserve before Claude, not count after)", async () => {
     const deps = makeDeps({
       claude: async (args) => {
         deps.calls.push(args);
@@ -249,10 +269,10 @@ describe("handleRequest", () => {
       Array.from({ length: 20 }, () => handleRequest(post({ message: "q" }), deps)),
     );
     const statuses = responses.map((r) => r.status);
-    expect(statuses.filter((s) => s === 200).length).toBe(8);
-    expect(statuses.filter((s) => s === 429).length).toBe(12);
-    expect(deps.calls.length).toBe(8);
-    expect(await deps.usage.count("u:u1", "2026-10-15")).toBe(8);
+    expect(statuses.filter((s) => s === 200).length).toBe(5);
+    expect(statuses.filter((s) => s === 403).length).toBe(15);
+    expect(deps.calls.length).toBe(5);
+    expect(await deps.usage.count("trial:u1", "lifetime")).toBe(5);
   });
 
   describe("the Plus pool", () => {
@@ -312,12 +332,12 @@ describe("handleRequest", () => {
     });
   });
 
-  it("does not charge the global ceiling for a request the user's own cap refused", async () => {
+  it("does not charge the global ceiling for a request the free allowance refused", async () => {
     const deps = makeDeps();
-    for (let i = 0; i < 8; i++) await handleRequest(post({ message: "q" }), deps);
+    for (let i = 0; i < 5; i++) await handleRequest(post({ message: "q" }), deps);
     const globalBefore = await deps.usage.count("global", "2026-10-15");
     const res = await handleRequest(post({ message: "q" }), deps);
-    expect(res.status).toBe(429);
+    expect(res.status).toBe(403);
     expect(await deps.usage.count("global", "2026-10-15")).toBe(globalBefore);
   });
 
@@ -328,14 +348,14 @@ describe("handleRequest", () => {
       },
     });
     await handleRequest(post({ message: "q" }), deps);
-    expect(await deps.usage.count("u:u1", "2026-10-15")).toBe(0);
+    expect(await deps.usage.count("trial:u1", "lifetime")).toBe(0);
     expect(await deps.usage.count("global", "2026-10-15")).toBe(0);
   });
 
-  it("counts a new Cairo day from zero", async () => {
+  it("counts a new Cairo day from zero for Plus", async () => {
     let now = new Date("2026-01-15T21:59:00Z");
-    const deps = makeDeps({ now: () => now });
-    for (let i = 0; i < 8; i++) await handleRequest(post({ message: "q" }), deps);
+    const deps = makeDeps({ now: () => now, isPlus: async () => true });
+    for (let i = 0; i < 40; i++) await handleRequest(post({ message: "q" }), deps);
     expect((await handleRequest(post({ message: "q" }), deps)).status).toBe(429);
     now = new Date("2026-01-15T22:00:01Z");
     expect((await handleRequest(post({ message: "q" }), deps)).status).toBe(200);

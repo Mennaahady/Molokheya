@@ -21,6 +21,7 @@ dependencies:
   url_launcher: ^6.3.0
   package_info_plus: ^10.2.1
   share_plus: ^13.2.1
+  in_app_review: ^2.0.9
   google_fonts: ^6.2.1
   google_sign_in: ^6.2.1
   # Sign in with Apple is not optional for us: App Review guideline 4.8

@@ -6,7 +6,16 @@
  * global allowance at the Plus price. src/spend.ts turns these into a dollar
  * ceiling and a test pins it.
  */
-export const LIMITS = { free: 8, plus: 40, global: 3000, plusGlobal: 400 } as const;
+export const LIMITS = { free: 8, plus: 40, global: 3000, plusGlobal: 400, freeTrial: 5 } as const;
+
+/**
+ * A free account gets this many prompts in total, never per day, with every
+ * feature (the Plus route and the plan snapshot). After them the assistant asks
+ * the person to subscribe. `free` above is the old per-day cap for the reduced
+ * free route and is no longer used by the handler.
+ */
+export const FREE_TRIAL_SCOPE_PREFIX = "trial:";
+export const FREE_TRIAL_KEY = "lifetime";
 
 export const MODELS = {
   free: "claude-haiku-5-5",

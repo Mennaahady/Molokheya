@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../core/images/cooked_photo_processor.dart';
+import '../core/review/review_prompt.dart';
 import '../data/repositories/cooked_meal_repository.dart';
 import '../data/repositories/plan_repository.dart';
 import '../data/services/cooked_photo_storage.dart';
@@ -25,11 +26,15 @@ class MarkCookedDialog extends ConsumerStatefulWidget {
 
   const MarkCookedDialog({super.key, required this.entryId});
 
-  static Future<void> show(BuildContext context, String entryId) {
-    return showDialog<void>(
+  static Future<void> show(BuildContext context, String entryId) async {
+    // Read before the await: the context may be gone when the dialog closes.
+    final container = ProviderScope.containerOf(context, listen: false);
+    await showDialog<void>(
       context: context,
       builder: (_) => MarkCookedDialog(entryId: entryId),
     );
+    // A meal cooked is the best moment to ask for a rating (see ReviewPrompt).
+    container.read(reviewPromptProvider).noteCooked();
   }
 
   @override

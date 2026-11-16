@@ -2008,11 +2008,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get assistantLimitReached => 'خلصت رسائل النهارده. ارجع بكرة.';
 
   @override
-  String get assistantPlusRequiredTitle => 'ده في ملوخية+';
+  String get assistantPlusRequiredTitle => 'خلصت أسئلتك المجانية';
 
   @override
   String get assistantPlusRequiredBody =>
-      'الأسئلة عن خطتك ووجباتك والسعرات جزء من ملوخية+.';
+      'اشترك في ملوخية+ عشان تكمّل المحادثة. المشتركين يسألوا المساعد في أي حاجة كل يوم.';
+
+  @override
+  String assistantFreeLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'فاضلك $count سؤال مجاني',
+      few: 'فاضلك $count أسئلة مجانية',
+      two: 'فاضلك سؤالين مجانيين',
+      one: 'فاضلك سؤال مجاني واحد',
+      zero: 'خلصت أسئلتك المجانية',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get assistantSeePlus => 'شوف ملوخية+';
@@ -2578,6 +2592,91 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get inviteCopied => 'الكود اتنسخ';
+
+  @override
+  String get budgetWeekTitle => 'أسبوع على قد ميزانيتي';
+
+  @override
+  String get budgetWeekIntro =>
+      'اكتب هتصرف كام على العشا الأسبوع ده. هنختار لك وجبة رئيسية لكل يوم تناسبك، بأسعار التطبيق التقديرية.';
+
+  @override
+  String get budgetWeekAmountLabel => 'ميزانية الأسبوع (جنيه)';
+
+  @override
+  String get budgetWeekBuildCta => 'اعمل لي أسبوعي';
+
+  @override
+  String get budgetWeekRamadan => 'أسبوع رمضان';
+
+  @override
+  String get budgetWeekRamadanHint => 'فطار وسحور كل يوم';
+
+  @override
+  String get budgetWeekShuffle => 'غيّر';
+
+  @override
+  String get budgetWeekUse => 'استخدم الأسبوع ده';
+
+  @override
+  String budgetWeekTotal(String cost) {
+    return 'حوالي $cost للأسبوع';
+  }
+
+  @override
+  String budgetWeekTooSmall(String cost) {
+    return 'المبلغ ده قليل لسبع عشوات. أرخص أسبوع نقدر نعمله حوالي $cost.';
+  }
+
+  @override
+  String get budgetWeekNote =>
+      'كل سعر هو سعر الطبق كله، نفس الرقم اللي بيظهر في المخطط. الأسعار تقديرية.';
+
+  @override
+  String get budgetWeekReplaceTitle => 'تستبدل خطتك؟';
+
+  @override
+  String get budgetWeekReplaceBody =>
+      'الأسبوع ده فيه وجبات بالفعل. استخدام الأسبوع الجديد هيستبدلها.';
+
+  @override
+  String get budgetWeekCancel => 'إلغاء';
+
+  @override
+  String get budgetWeekReplace => 'استبدل';
+
+  @override
+  String get budgetWeekDone => 'أسبوعك جاهز في المخطط.';
+
+  @override
+  String get budgetWeekSaveError => 'مقدرناش نحفظ الأسبوع. جرّب تاني.';
+
+  @override
+  String get budgetWeekTooltip => 'أسبوع على قد ميزانيتي';
+
+  @override
+  String get shareWeekTitle => 'أسبوعي من الأكل المصري';
+
+  @override
+  String shareWeekTotal(String cost) {
+    return 'حوالي $cost للأسبوع';
+  }
+
+  @override
+  String get shareWeekFooter => 'متخطط بملوخية. الأسعار تقديرية.';
+
+  @override
+  String get shareWeekCta => 'شارك أسبوعي';
+
+  @override
+  String get shareWeekTooltip => 'شارك أسبوعي';
+
+  @override
+  String get shareWeekError => 'مقدرناش نشارك الصورة. جرّب تاني.';
+
+  @override
+  String get shareWeekMessage =>
+      'أسبوعي من الأكل المصري، متخطط بملوخية. ابدأ مجانًا، على Google Play (أندرويد): https://play.google.com/store/apps/details?id=com.molokheya.app';
 
   @override
   String inviteCount(int count, int max) {
