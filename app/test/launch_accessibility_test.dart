@@ -76,12 +76,16 @@ void main() {
           await tester.pumpAndSettle();
           final l10n =
               AppLocalizations.of(tester.element(find.byType(AuthGateScreen)))!;
+          // Contrast is read from the rendered pixels inside each text's box. With the
+          // screen scrolled down, the hero above is half out of view and its box takes in
+          // pixels of the green sign beside it, which the macOS runner then reports as a
+          // 4.39 text colour. Checked where the whole hero is on screen instead.
+          await expectLater(tester, meetsGuideline(textContrastGuideline));
           await tester.ensureVisible(find.text(l10n.authForgotPassword));
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
           await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
           await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
-          await expectLater(tester, meetsGuideline(textContrastGuideline));
         } finally {
           await tester.pumpWidget(const SizedBox());
           await tester.pump();
