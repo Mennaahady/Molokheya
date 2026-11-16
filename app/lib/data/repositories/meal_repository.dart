@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/enums.dart';
 import '../models/meal.dart';
 import '../services/firestore_service.dart';
+import 'catalog_cache.dart';
 
 /// Meals change rarely, so fetch once and cache in memory rather than
 /// keeping a live listener open.
@@ -11,16 +12,26 @@ class MealRepository {
   final FirestoreService _firestore;
   List<Meal>? _cache;
   List<Meal>? _worldCache;
+  final CatalogCache _saved;
 
-  MealRepository(this._firestore);
+  MealRepository(this._firestore, {CatalogCache? saved}) : _saved = saved ?? CatalogCache();
 
   Future<List<Meal>> fetchAll() async {
     final cached = _cache;
     if (cached != null) return cached;
-    final snapshot = await _firestore.meals.get();
-    final meals = snapshot.docs.map((doc) => doc.data()).toList();
-    _cache = meals;
-    return meals;
+    try {
+      final snapshot = await _firestore.meals.get();
+      final meals = snapshot.docs.map((doc) => doc.data()).toList();
+      _cache = meals;
+      _saved.save('meals', meals);
+      return meals;
+    } catch (_) {
+      // The live read failed: fall back to the copy from the last good read.
+      // Not kept in memory, so the next call asks the server again.
+      final saved = await _saved.load('meals');
+      if (saved != null) return saved;
+      rethrow;
+    }
   }
 
   /// The World Kitchens dishes, from their own `world_meals`
@@ -39,10 +50,13 @@ class MealRepository {
           // shown in the Egyptian catalogue's place, so it is dropped.
           if (doc.data().cuisine != Cuisine.egyptian) doc.data(),
       ];
-      if (meals.isNotEmpty) _worldCache = meals;
+      if (meals.isNotEmpty) {
+        _worldCache = meals;
+        _saved.save('world', meals);
+      }
       return meals;
     } catch (_) {
-      return const [];
+      return await _saved.load('world') ?? const [];
     }
   }
 }

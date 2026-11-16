@@ -47,7 +47,17 @@ Still to do by hand (Menna), none of it can be done from the code:
 - The code to ship is the `assistant-consent` branch, which already contains build 28 plus the assistant work, so 1.0.1 builds on top of the live release.
 - Do not build the bundle until Menna confirms everything above is done (her instruction, 2026-11-16).
 
+## Added 2026-11-16 (after "build the rest")
+
+| # | Item | State |
+|---|------|-------|
+| 5 | Recipe catalogue fallback: when the live read of `meals` or `world_meals` fails (offline, or asked before sign-in finished) the app uses the copy from the last good read instead of an empty screen. | In this build. `data/repositories/catalog_cache.dart`, wired in `meal_repository.dart`, tests in `catalog_cache_test.dart` (the whole real catalogue round-trips unchanged). The live read always wins, the copy is never read first. A first-ever read that fails still fails. |
+| 6 | Guest cleanup: an anonymous account unused for 60 days is removed with its plan data. | Server side, `_billingworker` commit 77e24c4 (`guest-cleanup.js`). **Ships as a dry run**: `wrangler.toml` has `GUEST_CLEANUP_DRY_RUN = "true"`, so after Menna deploys it only logs what it would remove. To switch on: read the log (`npx wrangler tail`) at the next hour mark, then set the variable to `"false"` and deploy. The service account must be allowed to manage Firebase Authentication users; if it is not, the log shows an `auth 403` and nothing happens. |
+| 7 | Recipe pages on the website: regenerated from the current catalogue, 117 dishes in both languages, fresh prices, still no cooking method. | `_site` commit f03cf97, audit clean (236 pages). Deploy with the W1 command. The 22 newer dishes were missing from the site and the prices were from September. |
+| 8 | Referral program: invite a friend, you both get 30 days, 5 friends at most. | **For 1.0.2, not in this build.** Branch `referral-program` (worktree `C:\Personal\Molokheya\_referral`, commit 36161fb) and `_billingworker` commit 6b3c1db. See `docs/REFERRAL_PROGRAM.md` on that branch. |
+
+Finding: the domain `molokheya-app.com` now serves the site (HTTP 200, Cloudflare nameservers), so the old "domain suspended" note is out of date. The canonicals already point at it.
+
 ## Ideas, not in this build
 
-- Cache the recipe catalogue on the phone so a slow start or a failed read does not leave screens empty (the world dishes problem above is one case of it).
-- Referral program (asked 2026-11-11): the promo codes already work, a referral would give both people free days through the same Worker.
+- Read the cached catalogue first and refresh in the background, for a faster start (the fallback above only helps after a failure).
