@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/analytics/analytics.dart';
 import '../../core/localization/locale_controller.dart';
 import '../../core/theme/app_theme.dart';
 import '../../widgets/molokheya_logo.dart';
@@ -64,9 +65,14 @@ class OnboardingScreen extends ConsumerWidget {
                       SizedBox(
                         width: double.infinity,
                         child: FilledButton(
-                          onPressed: () => ref
-                              .read(localeControllerProvider.notifier)
-                              .setLocale(const Locale('en')),
+                          onPressed: () {
+                            ref.read(analyticsProvider).log(
+                                AnalyticsEvents.languageChosen,
+                                {'language': 'en'});
+                            ref
+                                .read(localeControllerProvider.notifier)
+                                .setLocale(const Locale('en'));
+                          },
                           child: const Padding(
                             padding: EdgeInsets.symmetric(vertical: 12),
                             child:
@@ -78,9 +84,14 @@ class OnboardingScreen extends ConsumerWidget {
                       SizedBox(
                         width: double.infinity,
                         child: OutlinedButton(
-                          onPressed: () => ref
-                              .read(localeControllerProvider.notifier)
-                              .setLocale(const Locale('ar')),
+                          onPressed: () {
+                            ref.read(analyticsProvider).log(
+                                AnalyticsEvents.languageChosen,
+                                {'language': 'ar'});
+                            ref
+                                .read(localeControllerProvider.notifier)
+                                .setLocale(const Locale('ar'));
+                          },
                           child: const Padding(
                             padding: EdgeInsets.symmetric(vertical: 12),
                             child:

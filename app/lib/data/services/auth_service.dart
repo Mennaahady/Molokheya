@@ -46,6 +46,53 @@ class AuthService {
     return user.uid;
   }
 
+  /// A guest is a Firebase anonymous account: it holds the person's plan on
+  /// this phone and nothing else. The billing and assistant Workers refuse
+  /// anonymous tokens on purpose (a script could mint unlimited anonymous
+  /// accounts, each with its own free trial and daily allowance), so a guest
+  /// has to make a real account before Molokheya+, a promo code or the
+  /// assistant.
+  Future<void> signInAsGuest() => _auth.signInAnonymously();
+
+  bool get isGuest => _auth.currentUser?.isAnonymous ?? false;
+
+  /// Turns the guest into a real account without changing the uid, so the
+  /// plan they built is still theirs. Each method refreshes the ID token at
+  /// the end: the Workers read the sign-in provider out of it, and a token
+  /// minted before the link would still say "anonymous" for up to an hour.
+  Future<void> linkWithEmail({required String email, required String password}) async {
+    final user = _auth.currentUser;
+    if (user == null) throw StateError('No guest account to link.');
+    await user.linkWithCredential(
+        EmailAuthProvider.credential(email: email, password: password));
+    await user.getIdToken(true);
+  }
+
+  Future<bool> linkWithGoogle() async {
+    final user = _auth.currentUser;
+    if (user == null) throw StateError('No guest account to link.');
+    final googleUser = await _googleSignIn.signIn();
+    if (googleUser == null) return false; // cancelled
+    final googleAuth = await googleUser.authentication;
+    await user.linkWithCredential(GoogleAuthProvider.credential(
+      accessToken: googleAuth.accessToken,
+      idToken: googleAuth.idToken,
+    ));
+    await user.getIdToken(true);
+    return true;
+  }
+
+  Future<bool> linkWithApple() async {
+    final user = _auth.currentUser;
+    if (user == null) throw StateError('No guest account to link.');
+    final provider = AppleAuthProvider()
+      ..addScope('email')
+      ..addScope('name');
+    await user.linkWithProvider(provider);
+    await user.getIdToken(true);
+    return true;
+  }
+
   Future<void> signUpWithEmail(
       {required String email, required String password}) {
     return _auth.createUserWithEmailAndPassword(
@@ -184,6 +231,11 @@ final authServiceProvider = Provider<AuthService>((ref) => AuthService());
 final currentUserProvider = StreamProvider<User?>(
   (ref) => ref.watch(authServiceProvider).authStateChanges,
 );
+
+/// True while the person is using the app as a guest. Re-emits when the guest
+/// links an account, because [AuthService.authStateChanges] is userChanges().
+final isGuestProvider = Provider<bool>(
+    (ref) => ref.watch(currentUserProvider).valueOrNull?.isAnonymous ?? false);
 
 /// Only safe to read once the app has confirmed a user is signed in (see the
 /// gating in app.dart) — throws otherwise, deliberately, since a screen that

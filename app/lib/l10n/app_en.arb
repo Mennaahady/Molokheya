@@ -1169,5 +1169,15 @@
   "assistantReportSend": "Send report",
   "assistantReportCancel": "Cancel",
   "assistantReportThanks": "Thanks. We'll review it.",
-  "assistantReportFailed": "Couldn't send the report. Check your connection and try again."
+  "assistantReportFailed": "Couldn't send the report. Check your connection and try again.",
+  "authContinueAsGuest": "Continue as a guest",
+  "authGuestNoticeLead": "By continuing you accept the",
+  "guestCardTitle": "You're using Molokheya as a guest",
+  "guestCardBody": "Create a free account to keep your plan if you change phones, and to use Molokheya+ and the assistant.",
+  "guestCreateAccountCta": "Create a free account",
+  "guestAccountRequiredPlus": "Create a free account to subscribe or use a promo code.",
+  "guestAccountRequiredAssistant": "Create a free account to use the assistant.",
+  "guestSignOutWarning": "Signing out as a guest deletes your plan on this phone. Create an account first to keep it.",
+  "authLinkSuccess": "Your account is ready. Your plan is saved to it.",
+  "promoCodeAlreadyActive": "You already have free Molokheya+ days running. You can use another code when they end."
 }

@@ -11,7 +11,11 @@ enum PromoCodeRedemptionResult {
   inactive,
   expired,
   limitReached,
-  alreadyRedeemed
+  alreadyRedeemed,
+
+  /// Free Molokheya+ days from a trial, the waitlist or another code are still
+  /// running. One at a time: a second code is refused until they end.
+  promoActive
 }
 
 class PromoCodeRedemption {

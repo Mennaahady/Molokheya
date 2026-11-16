@@ -6,6 +6,7 @@ import '../../core/subscription/subscription_service.dart';
 import '../../data/repositories/meal_repository.dart';
 import '../../data/repositories/nutrition_profile_repository.dart';
 import '../../data/repositories/plan_repository.dart';
+import '../../data/services/auth_service.dart';
 import 'assistant_client.dart';
 import 'assistant_consent.dart';
 import 'assistant_controller.dart';
@@ -16,7 +17,11 @@ import 'assistant_snapshot.dart';
 /// Set at build time: `--dart-define=ASSISTANT_URL=https://...`.
 const String kAssistantUrl = String.fromEnvironment('ASSISTANT_URL');
 
-final assistantEnabledProvider = Provider<bool>((ref) => kAssistantUrl.isNotEmpty);
+/// Off for a guest: the assistant Worker refuses anonymous tokens (see
+/// AuthService.signInAsGuest), so the button would only lead to an error.
+/// It appears as soon as the guest makes a real account.
+final assistantEnabledProvider = Provider<bool>(
+    (ref) => kAssistantUrl.isNotEmpty && !ref.watch(isGuestProvider));
 
 /// Whether this account may ask about its plan. The server decides for real
 /// (it reads the entitlement itself); this only decides what the panel says.

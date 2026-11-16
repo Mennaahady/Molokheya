@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/analytics/analytics.dart';
 
 import '../../core/nutrition/planned_nutrition_service.dart';
 import '../../core/nutrition/recipe_suitability_service.dart';
@@ -88,6 +89,7 @@ class _AddMealSheetState extends ConsumerState<_AddMealSheet> {
     final uid = ref.read(currentUidProvider);
     final currentPlan = ref.read(weeklyPlanProvider).valueOrNull ?? WeeklyPlan.empty();
     await ref.read(planRepositoryProvider).save(uid, currentPlan.addMeal(day: day, mealId: meal.id));
+    ref.read(analyticsProvider).log(AnalyticsEvents.planMealAdded);
   }
 
   Future<void> _removeMeal(WidgetRef ref, String mealId) async {

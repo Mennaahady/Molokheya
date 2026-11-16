@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show TextInput;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/analytics/analytics.dart';
 import '../../core/theme/app_theme.dart';
 
 import '../../data/repositories/meal_repository.dart';
@@ -16,7 +17,12 @@ import '../legal/privacy_policy_screen.dart';
 import '../legal/terms_of_service_screen.dart';
 
 class AuthGateScreen extends ConsumerStatefulWidget {
-  const AuthGateScreen({super.key});
+  /// True when a guest is making a real account from inside the app: the form
+  /// is sign-up only, the account is linked to the guest's uid so their plan
+  /// is kept, and the screen closes itself when it is done.
+  final bool linkMode;
+
+  const AuthGateScreen({super.key, this.linkMode = false});
 
   @override
   ConsumerState<AuthGateScreen> createState() => _AuthGateScreenState();
@@ -27,7 +33,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
 
-  bool _isSignUp = false;
+  late bool _isSignUp = widget.linkMode;
   bool _isSubmitting = false;
   bool _acceptedTerms = false;
   bool _marketingOptIn = false;
@@ -130,6 +136,41 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
     );
   }
 
+  /// Under the guest button: no checkbox (a guest gives nothing but a plan on
+  /// this phone), but the same two documents, one tap away.
+  Widget _guestNotice(BuildContext context, AppLocalizations l10n) {
+    final linkStyle = Theme.of(context).textTheme.bodySmall?.copyWith(
+          color: AppTheme.greenText,
+          fontWeight: FontWeight.w700,
+          decoration: TextDecoration.underline,
+        );
+    final bodyStyle = Theme.of(context).textTheme.bodySmall;
+    // Real buttons, not tappable text: the links have to be a 48 point target
+    // on a small phone, which the consent row's own links get from the row.
+    Widget link(String label, Widget screen) => TextButton(
+          style: TextButton.styleFrom(
+            minimumSize: const Size(48, 48),
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            textStyle: linkStyle,
+          ),
+          onPressed: () => Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => screen)),
+          child: Text(label, style: linkStyle),
+        );
+    return Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 4,
+      runSpacing: 2,
+      children: [
+        Text(l10n.authGuestNoticeLead, style: bodyStyle),
+        link(l10n.authTermsLink, const TermsOfServiceScreen()),
+        Text(l10n.authAcceptTermsAnd, style: bodyStyle),
+        link(l10n.authPrivacyLink, const PrivacyPolicyScreen()),
+      ],
+    );
+  }
+
   /// The consent row. The links open the same screens the Profile tab
   /// does, pushed with [Navigator] rather than the router: this screen is
   /// rendered by app.dart above the GoRouter, so `context.push` has no
@@ -181,6 +222,45 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
     );
   }
 
+  void _log(String name, [Map<String, Object> parameters = const {}]) =>
+      ref.read(analyticsProvider).log(name, parameters);
+
+  /// After any successful sign-in, sign-up or link: the event, and in link
+  /// mode the way back out of this screen (app.dart swaps screens by itself
+  /// for a plain sign-in, but a pushed link screen has to close).
+  void _finishAuth({required String method, required bool isNewAccount}) {
+    if (widget.linkMode) {
+      _log(AnalyticsEvents.accountLinked, {'method': method});
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(AppLocalizations.of(context)!.authLinkSuccess)));
+        Navigator.of(context).maybePop();
+      }
+    } else if (isNewAccount) {
+      _log(AnalyticsEvents.signUpDone, {'method': method});
+    } else {
+      _log(AnalyticsEvents.signInDone, {'method': method});
+    }
+  }
+
+  Future<void> _continueAsGuest() async {
+    final l10n = AppLocalizations.of(context)!;
+    setState(() {
+      _isSubmitting = true;
+      _errorMessage = null;
+    });
+    try {
+      await ref.read(authServiceProvider).signInAsGuest();
+      _log(AnalyticsEvents.guestStarted);
+      // currentUserProvider emits the guest and app.dart opens the app.
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _errorMessage = l10n.authGenericError(_messageFor(e)));
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
+  }
+
   /// The keyboard's Done / Enter key. Same as the button, and like the button
   /// it does nothing while a request is already in flight.
   void _submitIfIdle() {
@@ -219,7 +299,12 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
 
     try {
       final authService = ref.read(authServiceProvider);
-      if (_isSignUp) {
+      if (widget.linkMode) {
+        await authService.linkWithEmail(
+          email: _emailController.text.trim(),
+          password: _passwordController.text,
+        );
+      } else if (_isSignUp) {
         await authService.signUpWithEmail(
           email: _emailController.text.trim(),
           password: _passwordController.text,
@@ -234,6 +319,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
       // email and password and fills them in next time.
       TextInput.finishAutofillContext();
       await _recordConsent(isNewAccount: _isSignUp, termsAccepted: _isSignUp);
+      _finishAuth(method: 'email', isNewAccount: _isSignUp);
       // On success, currentUserProvider emits the new user and app.dart
       // swaps to the main shell automatically — nothing else to do here.
     } catch (e) {
@@ -262,8 +348,11 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
       _errorMessage = null;
     });
     try {
-      final isNewAccount = await ref.read(authServiceProvider).signInWithGoogle();
+      final auth = ref.read(authServiceProvider);
+      final isNewAccount =
+          widget.linkMode ? await auth.linkWithGoogle() : await auth.signInWithGoogle();
       await _recordConsent(isNewAccount: isNewAccount, termsAccepted: _isSignUp);
+      _finishAuth(method: 'google', isNewAccount: isNewAccount);
     } catch (e) {
       if (!mounted) return;
       setState(() => _errorMessage = l10n.authGenericError(_messageFor(e)));
@@ -281,8 +370,11 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
       _errorMessage = null;
     });
     try {
-      final isNewAccount = await ref.read(authServiceProvider).signInWithApple();
+      final auth = ref.read(authServiceProvider);
+      final isNewAccount =
+          widget.linkMode ? await auth.linkWithApple() : await auth.signInWithApple();
       await _recordConsent(isNewAccount: isNewAccount, termsAccepted: _isSignUp);
+      _finishAuth(method: 'apple', isNewAccount: isNewAccount);
     } catch (e) {
       // Cancelling the sheet is not an error worth showing.
       if (AuthService.isAppleSignInCancelled(e)) return;
@@ -443,12 +535,14 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                                     : Text(_isSignUp ? l10n.authSignUpButton : l10n.authSignInButton),
                               ),
                             ),
+                            if (!widget.linkMode)
                             TextButton(
                               onPressed: _isSubmitting
                                   ? null
                                   : () => setState(() {
                                         _isSignUp = !_isSignUp;
                                         _errorMessage = null;
+                                        if (_isSignUp) _log(AnalyticsEvents.signUpStarted);
                                       }),
                               child: Text(
                                 _isSignUp ? l10n.authHaveAccountPrompt : l10n.authNoAccountPrompt,
@@ -490,6 +584,14 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                                   child: Text(l10n.authContinueWithApple),
                                 ),
                               ),
+                            ],
+                            if (!widget.linkMode) ...[
+                              const SizedBox(height: 12),
+                              TextButton(
+                                onPressed: _isSubmitting ? null : _continueAsGuest,
+                                child: Text(l10n.authContinueAsGuest),
+                              ),
+                              _guestNotice(context, l10n),
                             ],
                           ],
                          ),

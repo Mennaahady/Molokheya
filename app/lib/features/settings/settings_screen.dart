@@ -15,6 +15,7 @@ import '../../core/theme/app_theme.dart';
 import '../../data/models/entitlement.dart';
 import '../../data/repositories/meal_repository.dart';
 import '../../data/services/auth_service.dart';
+import '../auth/guest_prompt.dart';
 import '../../data/services/billing_client.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/gradient_app_bar.dart';
@@ -71,17 +72,23 @@ class SettingsScreen extends ConsumerWidget {
           const SizedBox(height: 32),
           const PlanKitchensSection(),
           if (user != null) ...[
-            EmailVerificationCard(verified: user.emailVerified),
-            const SizedBox(height: 16),
-            Text(
-              l10n.settingsSignedInAs(user.email ?? user.uid),
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
+            if (user.isAnonymous)
+              const GuestAccountCard()
+            else ...[
+              EmailVerificationCard(verified: user.emailVerified),
+              const SizedBox(height: 16),
+              Text(
+                l10n.settingsSignedInAs(user.email ?? user.uid),
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ],
             const SizedBox(height: 8),
             OutlinedButton.icon(
               icon: const Icon(Icons.logout),
               label: Text(l10n.settingsSignOut),
-              onPressed: () => ref.read(authServiceProvider).signOut(),
+              onPressed: () => user.isAnonymous
+                  ? _confirmGuestSignOut(context, ref)
+                  : ref.read(authServiceProvider).signOut(),
             ),
             const SizedBox(height: 12),
             // Play requires an in-app route to account deletion for any app
@@ -125,6 +132,28 @@ class SettingsScreen extends ConsumerWidget {
   /// Confirmation for an irreversible action, gated on typing the word
   /// rather than on a second tap. A plain "are you sure" dialog is one
   /// mis-tap away from erasing someone's weight history.
+  /// A guest's plan lives only on this phone, so leaving means losing it.
+  Future<void> _confirmGuestSignOut(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final leave = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        content: Text(l10n.guestSignOutWarning),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(MaterialLocalizations.of(dialogContext).cancelButtonLabel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.settingsSignOut),
+          ),
+        ],
+      ),
+    );
+    if (leave == true) await ref.read(authServiceProvider).signOut();
+  }
+
   Future<void> _confirmDeleteAccount(
       BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context)!;

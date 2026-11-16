@@ -3,6 +3,9 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/analytics/analytics.dart';
+import '../../data/services/auth_service.dart';
+import '../auth/guest_prompt.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
 import '../../core/subscription/subscription_config.dart';
@@ -37,6 +40,11 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
 
   Future<void> _subscribe() async {
     final l10n = AppLocalizations.of(context)!;
+    if (ref.read(isGuestProvider)) {
+      // The buttons are hidden for a guest; this is the belt to those braces.
+      openCreateAccount(context);
+      return;
+    }
     setState(() => _busy = true);
     try {
       final service = ref.read(subscriptionServiceProvider);
@@ -88,8 +96,9 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
     });
     final productsAsync = ref.watch(subscriptionProductsProvider);
     final isPremium = ref.watch(isPremiumProvider);
+    final isGuest = ref.watch(isGuestProvider);
     if (!isPremium) {
-      ref.watch(checkoutAccountTokenProvider);
+      if (!ref.watch(isGuestProvider)) ref.watch(checkoutAccountTokenProvider);
     }
 
     // Fires on every path that grants premium (a store purchase completing
@@ -130,7 +139,9 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
             const SizedBox(height: 24),
             _BenefitsSection(l10n: l10n),
             const SizedBox(height: 24),
-            if (!isPremium) ...[
+            if (!isPremium && isGuest)
+              GuestAccountCard(reason: l10n.guestAccountRequiredPlus)
+            else if (!isPremium) ...[
               productsAsync.when(
                 loading: () => _PlanPickerSection(
                   l10n: l10n,
@@ -164,15 +175,17 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
               // Terms link further down.
               _RenewalNotice(l10n: l10n),
             ],
-            const SizedBox(height: 12),
-            Center(
-              child: TextButton(
-                onPressed: (_busy || verifying) ? null : _restore,
-                child: Text(l10n.restorePurchasesCta),
+            if (!isGuest) ...[
+              const SizedBox(height: 12),
+              Center(
+                child: TextButton(
+                  onPressed: (_busy || verifying) ? null : _restore,
+                  child: Text(l10n.restorePurchasesCta),
+                ),
               ),
-            ),
-            const SizedBox(height: 12),
-            const _PromoCodeSection(),
+              const SizedBox(height: 12),
+              const _PromoCodeSection(),
+            ],
             const SizedBox(height: 12),
             Wrap(
               alignment: WrapAlignment.center,
@@ -509,6 +522,7 @@ class _PromoCodeSectionState extends ConsumerState<_PromoCodeSection> {
         PromoCodeRedemptionResult.limitReached => l10n.promoCodeLimitReached,
         PromoCodeRedemptionResult.alreadyRedeemed =>
           l10n.promoCodeAlreadyRedeemed,
+        PromoCodeRedemptionResult.promoActive => l10n.promoCodeAlreadyActive,
       };
 
   Future<void> _redeem() async {
@@ -527,6 +541,7 @@ class _PromoCodeSectionState extends ConsumerState<_PromoCodeSection> {
                 _messageFor(l10n, redemption.result, redemption.grantsDays))),
       );
       if (redemption.result == PromoCodeRedemptionResult.success) {
+        ref.read(analyticsProvider).log(AnalyticsEvents.promoRedeemed);
         _controller.clear();
         setState(() => _expanded = false);
       }

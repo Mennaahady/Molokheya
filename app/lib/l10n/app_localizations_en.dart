@@ -2475,4 +2475,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get assistantReportFailed =>
       'Couldn\'t send the report. Check your connection and try again.';
+
+  @override
+  String get authContinueAsGuest => 'Continue as a guest';
+
+  @override
+  String get authGuestNoticeLead => 'By continuing you accept the';
+
+  @override
+  String get guestCardTitle => 'You\'re using Molokheya as a guest';
+
+  @override
+  String get guestCardBody =>
+      'Create a free account to keep your plan if you change phones, and to use Molokheya+ and the assistant.';
+
+  @override
+  String get guestCreateAccountCta => 'Create a free account';
+
+  @override
+  String get guestAccountRequiredPlus =>
+      'Create a free account to subscribe or use a promo code.';
+
+  @override
+  String get guestAccountRequiredAssistant =>
+      'Create a free account to use the assistant.';
+
+  @override
+  String get guestSignOutWarning =>
+      'Signing out as a guest deletes your plan on this phone. Create an account first to keep it.';
+
+  @override
+  String get authLinkSuccess =>
+      'Your account is ready. Your plan is saved to it.';
+
+  @override
+  String get promoCodeAlreadyActive =>
+      'You already have free Molokheya+ days running. You can use another code when they end.';
 }

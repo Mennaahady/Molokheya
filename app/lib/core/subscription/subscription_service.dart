@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../analytics/analytics.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import '../../data/models/entitlement.dart';
 import '../../data/repositories/plan_repository.dart';
@@ -113,6 +114,9 @@ class SubscriptionService {
   Future<void> buyMonthly() => _buy(SubscriptionConfig.monthlyProductId);
   Future<void> buyYearly() => _buy(SubscriptionConfig.yearlyProductId);
   Future<void> _buy(String productId) async {
+    _ref.read(analyticsProvider).log(AnalyticsEvents.purchaseStarted, {
+      'plan': productId == SubscriptionConfig.yearlyProductId ? 'yearly' : 'monthly',
+    });
     final uid = _ref.read(currentUidProvider);
     if (_ref.read(checkoutAccountTokenProvider).hasError) {
       _ref.invalidate(checkoutAccountTokenProvider);

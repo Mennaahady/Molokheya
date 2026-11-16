@@ -3,6 +3,7 @@ import 'package:flutter/services.dart' show SystemChannels;
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/analytics/analytics.dart';
 import 'core/localization/locale_controller.dart';
 import 'core/reminders/reminder_scheduler.dart';
 import 'core/router/app_router.dart';
@@ -86,10 +87,23 @@ class _SignedInApp extends ConsumerStatefulWidget {
 
 class _SignedInAppState extends ConsumerState<_SignedInApp>
     with WidgetsBindingObserver {
+  String? _lastScreen;
+
+  /// One screen_view per change of screen, named without ids or queries.
+  void _logScreen() {
+    final name = screenNameForLocation(
+        appRouter.routeInformationProvider.value.uri.toString());
+    if (name == _lastScreen) return;
+    _lastScreen = name;
+    ref.read(analyticsProvider).log('screen_view', {'screen_name': name});
+  }
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    appRouter.routerDelegate.addListener(_logScreen);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _logScreen());
     // Arriving from the sign-in form, the keyboard can still be open.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       FocusManager.instance.primaryFocus?.unfocus();
@@ -120,6 +134,7 @@ class _SignedInAppState extends ConsumerState<_SignedInApp>
 
   @override
   void dispose() {
+    appRouter.routerDelegate.removeListener(_logScreen);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

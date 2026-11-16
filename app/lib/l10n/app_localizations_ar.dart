@@ -2515,4 +2515,39 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get assistantReportFailed =>
       'معرفناش نبعت البلاغ. اتأكد من النت وجرّب تاني.';
+
+  @override
+  String get authContinueAsGuest => 'كمّل كضيف';
+
+  @override
+  String get authGuestNoticeLead => 'بالمتابعة إنت موافق على';
+
+  @override
+  String get guestCardTitle => 'إنت داخل كضيف';
+
+  @override
+  String get guestCardBody =>
+      'اعمل حساب مجاني عشان خطتك تفضل معاك لو بدلت التليفون، وعشان تستخدم ملوخية+ والمساعد.';
+
+  @override
+  String get guestCreateAccountCta => 'اعمل حساب مجاني';
+
+  @override
+  String get guestAccountRequiredPlus =>
+      'اعمل حساب مجاني عشان تشترك أو تستخدم كود.';
+
+  @override
+  String get guestAccountRequiredAssistant =>
+      'اعمل حساب مجاني عشان تستخدم المساعد.';
+
+  @override
+  String get guestSignOutWarning =>
+      'لو خرجت كضيف خطتك على التليفون هتتمسح. اعمل حساب الأول عشان تحتفظ بيها.';
+
+  @override
+  String get authLinkSuccess => 'حسابك جاهز. خطتك اتحفظت فيه.';
+
+  @override
+  String get promoCodeAlreadyActive =>
+      'عندك أيام مجانية شغالة دلوقتي. تقدر تستخدم كود تاني لما تخلص.';
 }

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Status-bar glyph for reminders. Android wants white on transparent: it
      tints the shape itself, and a coloured launcher icon would render as a
-     grey square. A single leaf, the Molokheya mark reduced to a silhouette. -->
+     grey square. Traced from the app mark by tools/store_assets/notification_icon.py,
+     so it is the same two-leaf mark as the launcher icon. Do not edit by hand. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
@@ -9,5 +10,6 @@
     android:viewportHeight="24">
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M12,2.5C6.5,5 3.5,9.2 3.5,13.4C3.5,17.8 7.1,21 12,21.5C16.9,21 20.5,17.8 20.5,13.4C20.5,9.2 17.5,5 12,2.5Z M12,7.5L12,18.5L11,18.5L11,9Z" />
+        android:fillType="evenOdd"
+        android:pathData="M3.96,2.04 L4.62,2.00 L4.69,2.08 L5.23,2.15 L6.38,2.69 L7.54,3.46 L8.62,4.38 L10.27,6.12 L12.00,8.46 L13.04,6.96 L14.27,5.50 L16.15,3.69 L17.85,2.54 L18.77,2.15 L19.00,2.15 L19.38,2.00 L20.00,2.00 L20.62,2.23 L21.04,2.65 L21.27,3.12 L21.27,3.42 L21.35,3.50 L21.35,11.73 L21.27,11.81 L21.27,12.42 L21.19,12.50 L21.19,12.96 L21.12,13.04 L21.04,13.73 L20.50,15.35 L19.96,16.42 L19.19,17.58 L17.85,18.92 L16.92,19.62 L16.69,19.69 L15.54,20.46 L12.54,22.00 L12.50,19.58 L12.58,19.50 L12.58,18.65 L12.65,18.58 L12.88,17.19 L13.42,15.65 L13.88,14.65 L14.81,13.12 L15.96,11.65 L17.42,10.27 L18.12,9.73 L17.92,9.69 L17.08,10.08 L16.92,10.08 L16.54,10.31 L15.46,11.08 L14.27,12.27 L13.12,13.96 L12.58,15.04 L12.00,16.69 L11.65,15.65 L10.81,13.88 L10.65,13.73 L10.50,13.35 L9.58,12.12 L8.62,11.15 L7.69,10.46 L6.54,9.85 L5.77,9.62 L5.85,9.77 L6.54,10.23 L8.42,12.12 L9.42,13.50 L9.81,14.27 L9.96,14.42 L10.58,15.73 L11.27,17.96 L11.27,18.35 L11.42,18.88 L11.38,22.00 L7.69,20.00 L6.23,19.00 L5.42,18.27 L4.58,17.27 L4.12,16.58 L3.42,15.19 L2.81,13.12 L2.81,12.65 L2.73,12.58 L2.73,12.12 L2.65,12.04 L2.65,3.42 L2.88,2.73 L3.38,2.23 Z" />
 </vector>

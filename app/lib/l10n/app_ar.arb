@@ -860,5 +860,15 @@
   "assistantReportSend": "ابعت البلاغ",
   "assistantReportCancel": "إلغاء",
   "assistantReportThanks": "شكرًا. هنراجعه.",
-  "assistantReportFailed": "معرفناش نبعت البلاغ. اتأكد من النت وجرّب تاني."
+  "assistantReportFailed": "معرفناش نبعت البلاغ. اتأكد من النت وجرّب تاني.",
+  "authContinueAsGuest": "كمّل كضيف",
+  "authGuestNoticeLead": "بالمتابعة إنت موافق على",
+  "guestCardTitle": "إنت داخل كضيف",
+  "guestCardBody": "اعمل حساب مجاني عشان خطتك تفضل معاك لو بدلت التليفون، وعشان تستخدم ملوخية+ والمساعد.",
+  "guestCreateAccountCta": "اعمل حساب مجاني",
+  "guestAccountRequiredPlus": "اعمل حساب مجاني عشان تشترك أو تستخدم كود.",
+  "guestAccountRequiredAssistant": "اعمل حساب مجاني عشان تستخدم المساعد.",
+  "guestSignOutWarning": "لو خرجت كضيف خطتك على التليفون هتتمسح. اعمل حساب الأول عشان تحتفظ بيها.",
+  "authLinkSuccess": "حسابك جاهز. خطتك اتحفظت فيه.",
+  "promoCodeAlreadyActive": "عندك أيام مجانية شغالة دلوقتي. تقدر تستخدم كود تاني لما تخلص."
 }

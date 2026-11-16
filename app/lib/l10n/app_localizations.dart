@@ -4471,6 +4471,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t send the report. Check your connection and try again.'**
   String get assistantReportFailed;
+
+  /// No description provided for @authContinueAsGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue as a guest'**
+  String get authContinueAsGuest;
+
+  /// No description provided for @authGuestNoticeLead.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing you accept the'**
+  String get authGuestNoticeLead;
+
+  /// No description provided for @guestCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re using Molokheya as a guest'**
+  String get guestCardTitle;
+
+  /// No description provided for @guestCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a free account to keep your plan if you change phones, and to use Molokheya+ and the assistant.'**
+  String get guestCardBody;
+
+  /// No description provided for @guestCreateAccountCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a free account'**
+  String get guestCreateAccountCta;
+
+  /// No description provided for @guestAccountRequiredPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a free account to subscribe or use a promo code.'**
+  String get guestAccountRequiredPlus;
+
+  /// No description provided for @guestAccountRequiredAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a free account to use the assistant.'**
+  String get guestAccountRequiredAssistant;
+
+  /// No description provided for @guestSignOutWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing out as a guest deletes your plan on this phone. Create an account first to keep it.'**
+  String get guestSignOutWarning;
+
+  /// No description provided for @authLinkSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is ready. Your plan is saved to it.'**
+  String get authLinkSuccess;
+
+  /// No description provided for @promoCodeAlreadyActive.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have free Molokheya+ days running. You can use another code when they end.'**
+  String get promoCodeAlreadyActive;
 }
 
 class _AppLocalizationsDelegate

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/analytics/analytics.dart';
 import '../../core/router/app_router.dart';
 import '../../l10n/app_localizations.dart';
 import 'assistant_geometry.dart';
@@ -118,7 +119,10 @@ class _AssistantLayerState extends ConsumerState<_AssistantLayer> {
               safe: safe,
               fractions: fractions,
               onFractionsChanged: _save,
-              onTap: () => setState(() => _open = true),
+              onTap: () {
+                ref.read(analyticsProvider).log(AnalyticsEvents.assistantOpened);
+                setState(() => _open = true);
+              },
               label: l10n.assistantButtonLabel,
             ),
         ],

@@ -43,12 +43,19 @@ final List<LegalSection> termsOfServiceSections = [
         'an account with an email address and password, or by signing in with '
         'Google or Apple. You are responsible for keeping your login credentials '
         'secure and for all activity under your account. Each account is for one '
-        'person\'s personal use.',
+        'person\'s personal use.\n\n'
+        'You can also use Molokheya as a guest without creating an account. Some '
+        'features, including Molokheya+, promo codes and the assistant, need an '
+        'account. A guest\'s plan is kept only for that guest account on that device '
+        'and cannot be recovered after the guest signs out.',
     '٢. الأهلية والحسابات',
     'يجب ألا يقل عمرك عن ١٦ عامًا لإنشاء حساب في ملوخية. يمكنك إنشاء حساب باستخدام '
         'بريد إلكتروني وكلمة مرور، أو بتسجيل الدخول عبر جوجل أو أبل. أنت مسؤول عن '
         'الحفاظ على سرية بيانات دخولك وعن كل نشاط يتم من خلال حسابك. كل حساب مخصص '
-        'للاستخدام الشخصي لفرد واحد.',
+        'للاستخدام الشخصي لفرد واحد.\n\n'
+        'يمكنك أيضًا استخدام ملوخية كضيف دون إنشاء حساب. وتحتاج بعض المميزات، ومنها '
+        'ملوخية+ ورموز العروض والمساعد، إلى حساب. وتُحفظ خطة الضيف لحساب الضيف على '
+        'ذلك الجهاز فقط، ولا يمكن استرجاعها بعد أن يخرج الضيف.',
   ),
   const LegalSection(
     '3. Molokheya+ Subscriptions and Billing',
@@ -220,14 +227,17 @@ final List<LegalSection> termsOfServiceSections = [
 String privacyPolicyIntro(String languageCode) => languageCode == 'ar'
     ? 'توضح سياسة الخصوصية هذه ما تجمعه ملوخية من معلومات، ولماذا، وكيف يتم '
         'التعامل معها. ملوخية مبني على Firebase؛ ونحن لا نستخدم شبكات إعلانية ولا '
-        'أدوات تحليلات من أطراف ثالثة، ولا نبيع بياناتك أبدًا. وإذا اخترت استخدام '
-        'المساعد الاختياري داخل التطبيق، فإن رسائلك تُعالَج عبر Cloudflare وAnthropic '
-        'على النحو الموضح أدناه.'
+        'نبيع بياناتك أبدًا. وكي نفهم أي أجزاء التطبيق يستخدمها الناس وأين يتعثرون، '
+        'نستخدم Google Analytics for Firebase لعدّ أحداث الاستخدام، على النحو الموضح '
+        'أدناه. وإذا اخترت استخدام المساعد الاختياري داخل التطبيق، فإن رسائلك تُعالَج '
+        'عبر Cloudflare وAnthropic على النحو الموضح أدناه.'
     : 'This Privacy Policy explains what information Molokheya collects, why, and '
-        'how it\'s handled. Molokheya is built on Firebase; we don\'t use advertising '
-        'networks or third-party analytics, and we never sell your data. If you choose '
-        'to use the optional in-app assistant, your messages are processed by '
-        'Cloudflare and Anthropic as described below.';
+        'how it\'s handled. Molokheya is built on Firebase. We don\'t use advertising '
+        'networks and we never sell your data. To understand which parts of the app '
+        'people use and where they get stuck, we use Google Analytics for Firebase to '
+        'count usage events, as described below. If you choose to use the optional '
+        'in-app assistant, your messages are processed by Cloudflare and Anthropic as '
+        'described below.';
 
 final List<LegalSection> privacyPolicySections = [
   const LegalSection(
@@ -269,9 +279,27 @@ final List<LegalSection> privacyPolicySections = [
         'per account per day: how many messages were used. '
         'If you report an answer, we receive that answer, the question it replied to '
         'and your note, and keep them until we have reviewed them.\n\n'
+        'Usage analytics: we use Google Analytics for Firebase to understand how the '
+        'app is used. It records events such as the app being opened, the language you '
+        'choose, the screens you visit, when you start creating an account, add a meal '
+        'to your plan or open the Molokheya+ screen, and whether a promo code or a '
+        'purchase was started or completed. Each event is linked to a random '
+        'identifier for your installation of the app, together with basic device and '
+        'app information: device model, operating system version, app version, '
+        'language and approximate country. We do not put your name, email address, '
+        'search text, assistant messages or health information in an event. '
+        'Advertising identifiers and ad personalisation are switched off for '
+        'analytics.\n\n'
+        'Guest use: you can use Molokheya as a guest, without an email address. A '
+        'guest account is an anonymous account that keeps only your plan, shopping '
+        'list and favourites for that device. Guests cannot use Molokheya+ purchases, '
+        'promo codes or the assistant until they create an account. If you create an '
+        'account, your guest data is kept and joined to it. If you sign out as a '
+        'guest, you can no longer reach that guest data.\n\n'
         'What we don\'t collect: we don\'t track your precise location, access your '
-        'contacts or camera, or use any advertising or analytics SDK to track your '
-        'behavior in the app or across other apps and websites.',
+        'contacts, use your camera except when you choose to photograph a meal you '
+        'cooked, or use advertising SDKs. We don\'t use the analytics described above '
+        'to follow you across other apps and websites.',
     '١. المعلومات التي نجمعها',
     'معلومات الحساب: بريدك الإلكتروني، وإذا سجلت الدخول بجوجل أو أبل فالاسم والبريد '
         'المرتبطان بذلك الحساب. نستخدم Firebase Authentication لإدارة تسجيل الدخول، '
@@ -307,9 +335,23 @@ final List<LegalSection> privacyPolicySections = [
         'في كل يوم: عدد الرسائل المستخدمة. '
         'وإذا بلّغت عن رد، فإننا نستلم هذا الرد والسؤال الذي كان ردًا عليه وملاحظتك، '
         'ونحتفظ بها إلى أن نراجعها.\n\n'
-        'ما لا نجمعه: لا نتتبع موقعك الدقيق، ولا نصل إلى جهات اتصالك أو الكاميرا، '
-        'ولا نستخدم أي أدوات إعلانية أو تحليلية لتتبع سلوكك داخل التطبيق أو عبر '
-        'تطبيقات ومواقع أخرى.',
+        'تحليلات الاستخدام: نستخدم Google Analytics for Firebase لنفهم كيف يُستخدم '
+        'التطبيق. وهو يسجّل أحداثًا مثل فتح التطبيق، واللغة التي تختارها، والشاشات '
+        'التي تزورها، وبدء إنشاء حساب، وإضافة وجبة إلى خطتك، وفتح شاشة ملوخية+، وما '
+        'إذا كان رمز العرض أو عملية الشراء قد بدأ أو اكتمل. ويرتبط كل حدث بمعرّف '
+        'عشوائي لنسختك من التطبيق، مع معلومات أساسية عن الجهاز والتطبيق: طراز '
+        'الجهاز، وإصدار نظام التشغيل، وإصدار التطبيق، واللغة، والدولة التقريبية. '
+        'ولا نضع اسمك أو بريدك الإلكتروني أو نص البحث أو رسائل المساعد أو معلوماتك '
+        'الصحية في أي حدث. ومعرّفات الإعلانات وتخصيص الإعلانات معطّلة في '
+        'التحليلات.\n\n'
+        'الاستخدام كضيف: يمكنك استخدام ملوخية كضيف دون بريد إلكتروني. حساب الضيف '
+        'حساب مجهول يحفظ فقط خطتك وقائمة تسوقك ووصفاتك المفضلة على ذلك الجهاز. ولا '
+        'يستطيع الضيف استخدام اشتراك ملوخية+ أو رموز العروض أو المساعد حتى ينشئ '
+        'حسابًا. وإذا أنشأت حسابًا فتُحفظ بيانات الضيف وتُربط به. وإذا خرجت كضيف '
+        'فلن تتمكن بعد ذلك من الوصول إلى بيانات الضيف.\n\n'
+        'ما لا نجمعه: لا نتتبع موقعك الدقيق، ولا نصل إلى جهات اتصالك، ولا نستخدم '
+        'الكاميرا إلا حين تختار تصوير وجبة طبختها، ولا نستخدم أدوات إعلانية. ولا '
+        'نستخدم التحليلات الموضحة أعلاه لتتبعك عبر تطبيقات ومواقع أخرى.',
   ),
   const LegalSection(
     '2. How We Use Your Information',
@@ -321,7 +363,9 @@ final List<LegalSection> privacyPolicySections = [
         'occasional email about new recipes and features. You can withdraw that '
         'permission at any time without affecting your account. If you choose to use '
         'the assistant, we use your messages, and the plan data described above, only '
-        'to answer you.',
+        'to answer you. We use usage analytics only to understand and improve the '
+        'app: which features are used, where people leave, and how well the app '
+        'performs.',
     '٢. كيف نستخدم معلوماتك',
     'لتوفير المميزات التي تستخدمها: تسجيل دخولك، وحفظ خطتك وقائمة تسوقك ومزامنتهما '
         'عبر أجهزتك، وحساب أهدافك الغذائية، وإنشاء خطتك الأسبوعية وتكييفها، وتتبع '
@@ -329,7 +373,8 @@ final List<LegalSection> privacyPolicySections = [
         'عليك إذا تواصلت معنا للدعم، وكذلك، فقط إذا اخترت ذلك، لإرسال رسائل من وقت '
         'لآخر عن وصفات ومميزات جديدة. ويمكنك سحب هذا الإذن في أي وقت دون أن يؤثر ذلك '
         'على حسابك. وإذا اخترت استخدام المساعد، فإننا نستخدم رسائلك وبيانات الخطة '
-        'الموضحة أعلاه فقط للإجابة عنك.',
+        'الموضحة أعلاه فقط للإجابة عنك. ونستخدم تحليلات الاستخدام فقط لفهم التطبيق '
+        'وتحسينه: أي المميزات تُستخدم، وأين يغادر الناس، ومدى جودة أداء التطبيق.',
   ),
   const LegalSection(
     '3. Where Your Data Is Stored',
@@ -356,7 +401,9 @@ final List<LegalSection> privacyPolicySections = [
     '4. Who We Share Data With',
     'We do not sell your data, and we do not share it with advertisers. The only '
         'parties involved are the ones needed to run the app itself: Firebase/Google '
-        'Cloud (our backend infrastructure and, if used, Google Sign-In), Sign in '
+        'Cloud (our backend infrastructure and, if used, Google Sign-In), Google '
+        '(through Google Analytics for Firebase, which receives the usage events '
+        'described above and processes them for us), Sign in '
         'with Apple, and Google Play or the Apple App Store (who process your '
         'Molokheya+ payments and verify purchase and subscription records, never card '
         'details), and, only if you use the optional assistant, Cloudflare (which '
@@ -369,7 +416,9 @@ final List<LegalSection> privacyPolicySections = [
     '٤. مع من نشارك البيانات',
     'نحن لا نبيع بياناتك، ولا نشاركها مع المعلنين. والأطراف الوحيدة المعنية هي تلك '
         'اللازمة لتشغيل التطبيق نفسه: Firebase وسحابة جوجل (بنيتنا الخلفية، وتسجيل '
-        'الدخول بجوجل إن استُخدم)، وتسجيل الدخول بأبل، وجوجل بلاي أو متجر تطبيقات '
+        'الدخول بجوجل إن استُخدم)، وGoogle (عبر Google Analytics for Firebase التي '
+        'تتلقى أحداث الاستخدام الموضحة أعلاه وتعالجها لصالحنا)، وتسجيل الدخول بأبل، '
+        'وجوجل بلاي أو متجر تطبيقات '
         'أبل (اللذان يعالجان دفعات ملوخية+ ويتحققان من سجلات الشراء والاشتراك، دون '
         'مشاركة بيانات بطاقتك معنا)، وكذلك، فقط إذا استخدمت المساعد الاختياري، '
         'Cloudflare (التي تشغّل خدمة المساعد لدينا) وAnthropic (خدمة الذكاء '
@@ -407,12 +456,14 @@ final List<LegalSection> privacyPolicySections = [
         'records we\'re required to keep for legal or accounting purposes. We do not '
         'keep your assistant conversations, except a report you choose to send. '
         'The daily message count is a single number '
-        'per account that is overwritten the next day.',
+        'per account that is overwritten the next day. Usage analytics are kept in '
+        'Google Analytics for no more than 14 months and then deleted.',
     '٦. الاحتفاظ بالبيانات',
     'نحتفظ ببياناتك ما دام حسابك نشطًا. وإذا طلبت الحذف فإننا نزيلها خلال مدة '
         'معقولة، فيما عدا السجلات المحدودة التي يُطلب منا الاحتفاظ بها لأغراض قانونية '
         'أو محاسبية. ولا نحتفظ بمحادثاتك مع المساعد، إلا بلاغًا تختار أنت إرساله. وعدد الرسائل اليومي رقم واحد '
-        'لكل حساب يُستبدل في اليوم التالي.',
+        'لكل حساب يُستبدل في اليوم التالي. وتُحفظ تحليلات الاستخدام في Google '
+        'Analytics مدة لا تزيد على ١٤ شهرًا ثم تُحذف.',
   ),
   const LegalSection(
     '7. Children\'s Privacy',
