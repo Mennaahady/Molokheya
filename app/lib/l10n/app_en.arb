@@ -1179,5 +1179,19 @@
   "guestAccountRequiredAssistant": "Create a free account to use the assistant.",
   "guestSignOutWarning": "Signing out as a guest deletes your plan on this phone. Create an account first to keep it.",
   "authLinkSuccess": "Your account is ready. Your plan is saved to it.",
-  "promoCodeAlreadyActive": "You already have free Molokheya+ days running. You can use another code when they end."
+  "promoCodeAlreadyActive": "You already have free Molokheya+ days running. You can use another code when they end.",
+  "promoCodeNotEligible": "Invite codes are for new accounts only.",
+  "promoCodeOwnInvite": "That is your own invite code. Send it to a friend.",
+  "inviteTitle": "Invite a friend, you both get {days} free days",
+  "@inviteTitle": {"placeholders": {"days": {"type": "int"}}},
+  "inviteBody": "Your friend types your code in the code box on Molokheya+. You each get {days} days of Molokheya+ free. Up to {max} friends.",
+  "@inviteBody": {"placeholders": {"days": {"type": "int"}, "max": {"type": "int"}}},
+  "inviteYourCode": "Your invite code",
+  "inviteShareCta": "Share my code",
+  "inviteCopyCta": "Copy",
+  "inviteCopied": "Code copied",
+  "inviteCount": "{count} of {max} friends joined",
+  "@inviteCount": {"placeholders": {"count": {"type": "int"}, "max": {"type": "int"}}},
+  "inviteShareMessage": "Try Molokheya, the Egyptian meal planner. Put my code {code} in the code box on Molokheya+ and we both get {days} free days. Get it on Google Play (Android): https://play.google.com/store/apps/details?id=com.molokheya.app",
+  "@inviteShareMessage": {"placeholders": {"code": {"type": "String"}, "days": {"type": "int"}}}
 }

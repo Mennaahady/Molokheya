@@ -870,5 +870,19 @@
   "guestAccountRequiredAssistant": "اعمل حساب مجاني عشان تستخدم المساعد.",
   "guestSignOutWarning": "لو خرجت كضيف خطتك على التليفون هتتمسح. اعمل حساب الأول عشان تحتفظ بيها.",
   "authLinkSuccess": "حسابك جاهز. خطتك اتحفظت فيه.",
-  "promoCodeAlreadyActive": "عندك أيام مجانية شغالة دلوقتي. تقدر تستخدم كود تاني لما تخلص."
+  "promoCodeAlreadyActive": "عندك أيام مجانية شغالة دلوقتي. تقدر تستخدم كود تاني لما تخلص.",
+  "promoCodeNotEligible": "أكواد الدعوة للحسابات الجديدة بس.",
+  "promoCodeOwnInvite": "ده كود الدعوة بتاعك. ابعته لصاحبك.",
+  "inviteTitle": "ادعو صاحبك، وانتوا الاتنين تاخدوا {days} يوم مجانًا",
+  "@inviteTitle": {"placeholders": {"days": {"type": "int"}}},
+  "inviteBody": "صاحبك يكتب كودك في خانة الكود في ملوخية+. كل واحد فيكم ياخد {days} يوم ملوخية+ مجانًا. لحد {max} أصحاب.",
+  "@inviteBody": {"placeholders": {"days": {"type": "int"}, "max": {"type": "int"}}},
+  "inviteYourCode": "كود الدعوة بتاعك",
+  "inviteShareCta": "شارك الكود",
+  "inviteCopyCta": "انسخ",
+  "inviteCopied": "الكود اتنسخ",
+  "inviteCount": "{count} من {max} أصحاب انضموا",
+  "@inviteCount": {"placeholders": {"count": {"type": "int"}, "max": {"type": "int"}}},
+  "inviteShareMessage": "جرّب ملوخية، تطبيق تخطيط الوجبات المصري. اكتب كودي {code} في خانة الكود في ملوخية+ وانتوا الاتنين تاخدوا {days} يوم مجانًا. حمّله من Google Play (أندرويد): https://play.google.com/store/apps/details?id=com.molokheya.app",
+  "@inviteShareMessage": {"placeholders": {"code": {"type": "String"}, "days": {"type": "int"}}}
 }

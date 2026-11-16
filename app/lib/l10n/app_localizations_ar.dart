@@ -2550,4 +2550,42 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get promoCodeAlreadyActive =>
       'عندك أيام مجانية شغالة دلوقتي. تقدر تستخدم كود تاني لما تخلص.';
+
+  @override
+  String get promoCodeNotEligible => 'أكواد الدعوة للحسابات الجديدة بس.';
+
+  @override
+  String get promoCodeOwnInvite => 'ده كود الدعوة بتاعك. ابعته لصاحبك.';
+
+  @override
+  String inviteTitle(int days) {
+    return 'ادعو صاحبك، وانتوا الاتنين تاخدوا $days يوم مجانًا';
+  }
+
+  @override
+  String inviteBody(int days, int max) {
+    return 'صاحبك يكتب كودك في خانة الكود في ملوخية+. كل واحد فيكم ياخد $days يوم ملوخية+ مجانًا. لحد $max أصحاب.';
+  }
+
+  @override
+  String get inviteYourCode => 'كود الدعوة بتاعك';
+
+  @override
+  String get inviteShareCta => 'شارك الكود';
+
+  @override
+  String get inviteCopyCta => 'انسخ';
+
+  @override
+  String get inviteCopied => 'الكود اتنسخ';
+
+  @override
+  String inviteCount(int count, int max) {
+    return '$count من $max أصحاب انضموا';
+  }
+
+  @override
+  String inviteShareMessage(String code, int days) {
+    return 'جرّب ملوخية، تطبيق تخطيط الوجبات المصري. اكتب كودي $code في خانة الكود في ملوخية+ وانتوا الاتنين تاخدوا $days يوم مجانًا. حمّله من Google Play (أندرويد): https://play.google.com/store/apps/details?id=com.molokheya.app';
+  }
 }

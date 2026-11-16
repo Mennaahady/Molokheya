@@ -15,7 +15,14 @@ enum PromoCodeRedemptionResult {
 
   /// Free Molokheya+ days from a trial, the waitlist or another code are still
   /// running. One at a time: a second code is refused until they end.
-  promoActive
+  promoActive,
+
+  /// An invite code (a friend's referral) used on an account that is not new, or
+  /// by a signed-out account. Invite codes are for new accounts only.
+  notEligible,
+
+  /// The person's own invite code.
+  referralOwn
 }
 
 class PromoCodeRedemption {
@@ -52,6 +59,41 @@ class PromoCodeRepository {
         result: result, grantsDays: (response['grantsDays'] as num?)?.toInt());
   }
 }
+
+/// A person's own invite code and how many friends have used it.
+class ReferralInfo {
+  final String code;
+  final int count;
+  final int max;
+  final int days;
+  const ReferralInfo({required this.code, required this.count, required this.max, required this.days});
+}
+
+class ReferralRepository {
+  final BillingClient _billing;
+  ReferralRepository(this._billing);
+
+  Future<ReferralInfo> myCode() async {
+    final response = await _billing.call('referralCode');
+    final code = response['code'];
+    if (code is! String || code.isEmpty) {
+      throw const BillingClientException('billing_unavailable');
+    }
+    return ReferralInfo(
+      code: code,
+      count: (response['count'] as num?)?.toInt() ?? 0,
+      max: (response['max'] as num?)?.toInt() ?? 5,
+      days: (response['days'] as num?)?.toInt() ?? 30,
+    );
+  }
+}
+
+final referralRepositoryProvider = Provider<ReferralRepository>(
+    (ref) => ReferralRepository(ref.watch(billingClientProvider)));
+
+/// Fetched when the invite card opens, never at start-up.
+final referralInfoProvider = FutureProvider.autoDispose<ReferralInfo>(
+    (ref) => ref.watch(referralRepositoryProvider).myCode());
 
 final promoCodeRepositoryProvider = Provider<PromoCodeRepository>(
     (ref) => PromoCodeRepository(ref.watch(billingClientProvider)));

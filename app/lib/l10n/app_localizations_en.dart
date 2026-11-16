@@ -2511,4 +2511,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get promoCodeAlreadyActive =>
       'You already have free Molokheya+ days running. You can use another code when they end.';
+
+  @override
+  String get promoCodeNotEligible => 'Invite codes are for new accounts only.';
+
+  @override
+  String get promoCodeOwnInvite =>
+      'That is your own invite code. Send it to a friend.';
+
+  @override
+  String inviteTitle(int days) {
+    return 'Invite a friend, you both get $days free days';
+  }
+
+  @override
+  String inviteBody(int days, int max) {
+    return 'Your friend types your code in the code box on Molokheya+. You each get $days days of Molokheya+ free. Up to $max friends.';
+  }
+
+  @override
+  String get inviteYourCode => 'Your invite code';
+
+  @override
+  String get inviteShareCta => 'Share my code';
+
+  @override
+  String get inviteCopyCta => 'Copy';
+
+  @override
+  String get inviteCopied => 'Code copied';
+
+  @override
+  String inviteCount(int count, int max) {
+    return '$count of $max friends joined';
+  }
+
+  @override
+  String inviteShareMessage(String code, int days) {
+    return 'Try Molokheya, the Egyptian meal planner. Put my code $code in the code box on Molokheya+ and we both get $days free days. Get it on Google Play (Android): https://play.google.com/store/apps/details?id=com.molokheya.app';
+  }
 }

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/analytics/analytics.dart';
 import '../../data/services/auth_service.dart';
 import '../auth/guest_prompt.dart';
+import 'invite_friends_card.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
 import '../../core/subscription/subscription_config.dart';
@@ -185,6 +186,8 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
               ),
               const SizedBox(height: 12),
               const _PromoCodeSection(),
+              const SizedBox(height: 12),
+              const InviteFriendsCard(),
             ],
             const SizedBox(height: 12),
             Wrap(
@@ -523,6 +526,8 @@ class _PromoCodeSectionState extends ConsumerState<_PromoCodeSection> {
         PromoCodeRedemptionResult.alreadyRedeemed =>
           l10n.promoCodeAlreadyRedeemed,
         PromoCodeRedemptionResult.promoActive => l10n.promoCodeAlreadyActive,
+        PromoCodeRedemptionResult.notEligible => l10n.promoCodeNotEligible,
+        PromoCodeRedemptionResult.referralOwn => l10n.promoCodeOwnInvite,
       };
 
   Future<void> _redeem() async {

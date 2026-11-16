@@ -4531,6 +4531,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You already have free Molokheya+ days running. You can use another code when they end.'**
   String get promoCodeAlreadyActive;
+
+  /// No description provided for @promoCodeNotEligible.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite codes are for new accounts only.'**
+  String get promoCodeNotEligible;
+
+  /// No description provided for @promoCodeOwnInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'That is your own invite code. Send it to a friend.'**
+  String get promoCodeOwnInvite;
+
+  /// No description provided for @inviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend, you both get {days} free days'**
+  String inviteTitle(int days);
+
+  /// No description provided for @inviteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend types your code in the code box on Molokheya+. You each get {days} days of Molokheya+ free. Up to {max} friends.'**
+  String inviteBody(int days, int max);
+
+  /// No description provided for @inviteYourCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Your invite code'**
+  String get inviteYourCode;
+
+  /// No description provided for @inviteShareCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my code'**
+  String get inviteShareCta;
+
+  /// No description provided for @inviteCopyCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get inviteCopyCta;
+
+  /// No description provided for @inviteCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get inviteCopied;
+
+  /// No description provided for @inviteCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} friends joined'**
+  String inviteCount(int count, int max);
+
+  /// No description provided for @inviteShareMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Molokheya, the Egyptian meal planner. Put my code {code} in the code box on Molokheya+ and we both get {days} free days. Get it on Google Play (Android): https://play.google.com/store/apps/details?id=com.molokheya.app'**
+  String inviteShareMessage(String code, int days);
 }
 
 class _AppLocalizationsDelegate
