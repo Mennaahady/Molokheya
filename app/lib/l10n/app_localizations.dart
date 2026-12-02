@@ -4700,6 +4700,42 @@ abstract class AppLocalizations {
   /// **'A week for my budget'**
   String get budgetWeekTooltip;
 
+  /// No description provided for @fillMyWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week is empty'**
+  String get fillMyWeekTitle;
+
+  /// No description provided for @fillMyWeekBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One Egyptian main dish a day, each with its price. Swap any day you like.'**
+  String get fillMyWeekBody;
+
+  /// No description provided for @fillMyWeekCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill my week'**
+  String get fillMyWeekCta;
+
+  /// No description provided for @fillMyWeekBudgetLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Or plan for my budget'**
+  String get fillMyWeekBudgetLink;
+
+  /// No description provided for @fillMyWeekOrTapDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Or tap a day below to add a meal yourself.'**
+  String get fillMyWeekOrTapDay;
+
+  /// No description provided for @fillMyWeekDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week is planned. Swap any day you like.'**
+  String get fillMyWeekDone;
+
   /// No description provided for @shareWeekTitle.
   ///
   /// In en, this message translates to:

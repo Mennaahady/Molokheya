@@ -28,6 +28,7 @@ abstract class AnalyticsEvents {
   static const mealOpened = 'meal_opened';
   static const planMealAdded = 'plan_meal_added';
   static const planGenerated = 'plan_generated';
+  static const weekFilled = 'week_filled'; // the one-tap starter week, 1.0.2
   static const shoppingListOpened = 'shopping_list_opened';
   static const plusOpened = 'plus_opened';
   static const promoRedeemed = 'promo_redeemed';

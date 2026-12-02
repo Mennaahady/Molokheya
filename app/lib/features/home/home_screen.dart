@@ -24,6 +24,7 @@ import '../../widgets/molokheya_plus_icon.dart' show GoldPlusBadge;
 import '../../widgets/shop_front.dart';
 import '../../widgets/textured_scaffold.dart';
 import 'home_hero_section.dart';
+import '../planner/fill_week.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -243,6 +244,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             ].join('\n')),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => context.go('/planner')),
+                  // An empty week on a free account: fill it right here, so
+                  // the first thing a new person gets is a planned week with
+                  // prices, not a blank page. Plus builds its own week.
+                  if (count == 0 && !premium) ...[
+                    const SizedBox(height: 8),
+                    const FillMyWeekCard(source: 'home', compact: true),
+                  ],
                   const Divider(height: 24),
                   ListTile(
                       key: const ValueKey('home-explore'),

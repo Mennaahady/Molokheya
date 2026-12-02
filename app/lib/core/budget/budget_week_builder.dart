@@ -110,3 +110,30 @@ BudgetWeek? buildBudgetWeek({
     totalEgp: total,
   );
 }
+
+/// The one-tap week for a new account: an everyday week, not a cheapest week
+/// and not a feast. It is the budget builder given a budget of seven times the
+/// median whole-dish price of the Egyptian main dishes and soups, so the picks
+/// spread across the ordinary middle of the catalogue and the total lands
+/// where a real household week does. Free for everyone, like the budget week:
+/// before 1.0.2 a new free account met an empty week and had to fill seven
+/// days by hand, and most never added a single meal.
+BudgetWeek? buildStarterWeek({
+  required List<Meal> meals,
+  required Random random,
+}) {
+  final costs = [
+    for (final meal in meals)
+      if (meal.cuisine == Cuisine.egyptian &&
+          _mainCategories.contains(meal.category))
+        wholeDishCostEgp(meal),
+  ].whereType<double>().where((c) => c > 0).toList()
+    ..sort();
+  if (costs.isEmpty) return null;
+  final median = costs[costs.length ~/ 2];
+  return buildBudgetWeek(
+    meals: meals,
+    budgetEgp: median * weekDayOrder.length,
+    random: random,
+  );
+}

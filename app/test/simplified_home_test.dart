@@ -189,7 +189,12 @@ void main() {
     await pumpHome(tester);
     expect(find.byType(BudgetMealFinderCard), findsNothing);
     expect(find.byType(CategoryBrowseButtons), findsNothing);
-    await tester.ensureVisible(find.byKey(const ValueKey('home-explore')));
+    // An empty week now shows the fill-my-week button above Explore, so the
+    // row sits below the first screen: scroll the list to it, then tap.
+    await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('home-explore')), 120,
+        scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('home-explore')));
     await tester.pumpAndSettle();
     expect(find.byType(ExploreMealsScreen), findsOneWidget);

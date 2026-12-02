@@ -2612,6 +2612,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetWeekTooltip => 'A week for my budget';
 
   @override
+  String get fillMyWeekTitle => 'Your week is empty';
+
+  @override
+  String get fillMyWeekBody =>
+      'One Egyptian main dish a day, each with its price. Swap any day you like.';
+
+  @override
+  String get fillMyWeekCta => 'Fill my week';
+
+  @override
+  String get fillMyWeekBudgetLink => 'Or plan for my budget';
+
+  @override
+  String get fillMyWeekOrTapDay => 'Or tap a day below to add a meal yourself.';
+
+  @override
+  String get fillMyWeekDone => 'Your week is planned. Swap any day you like.';
+
+  @override
   String get shareWeekTitle => 'My Egyptian week';
 
   @override

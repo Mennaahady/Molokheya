@@ -2658,6 +2658,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get budgetWeekTooltip => 'أسبوع على قد ميزانيتي';
 
   @override
+  String get fillMyWeekTitle => 'أسبوعك لسه فاضي';
+
+  @override
+  String get fillMyWeekBody =>
+      'أكلة مصري لكل يوم بسعرها، وتقدر تغيّر أي يوم براحتك.';
+
+  @override
+  String get fillMyWeekCta => 'خطط لي الأسبوع';
+
+  @override
+  String get fillMyWeekBudgetLink => 'أو خطط على قد ميزانيتي';
+
+  @override
+  String get fillMyWeekOrTapDay => 'أو دوس على أي يوم تحت وضيف أكلة بنفسك.';
+
+  @override
+  String get fillMyWeekDone => 'أسبوعك اتخطط. غيّر أي يوم براحتك.';
+
+  @override
   String get shareWeekTitle => 'أسبوعي من الأكل المصري';
 
   @override

@@ -28,6 +28,7 @@ import 'add_meal_sheet.dart';
 import 'premium_meal_card.dart';
 import '../../widgets/shop_front.dart';
 import 'share_week_card.dart';
+import 'fill_week.dart';
 import '../../core/router/push_once.dart';
 
 /// A planned day can reference a meal id that's since vanished from the
@@ -218,13 +219,11 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
                   ),
                 )
               else if (!hasAnyMeal)
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Text(
-                    l10n.emptyPlanMessage,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                    textAlign: TextAlign.center,
-                  ),
+                // Was a single line ("Tap a day to add one"): most new free
+                // accounts never added a meal. One tap now fills the week.
+                const Padding(
+                  padding: EdgeInsets.all(16),
+                  child: FillMyWeekCard(source: 'planner'),
                 ),
               if (hasAnyMeal)
                 CheckboxListTile(
