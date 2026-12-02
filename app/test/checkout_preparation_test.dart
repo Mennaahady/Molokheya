@@ -46,7 +46,8 @@ Future<GoRouter> pumpCheckout(
     double scale = 1,
     double width = 375,
     bool warmup = false,
-    String initial = '/subscription'}) async {
+    String initial = '/subscription',
+    List<Override> extra = const []}) async {
   SharedPreferences.setMockInitialValues({'locale_code': language});
   await tester.binding.setSurfaceSize(Size(width, 900));
   addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -79,6 +80,7 @@ Future<GoRouter> pumpCheckout(
     billingClientProvider.overrideWithValue(billing),
     promoCodeRepositoryProvider.overrideWithValue(fixtures.Promos()),
     isPremiumProvider.overrideWithValue(false),
+    ...extra,
   ], child: warmup ? SubscriptionStoreWarmup(child: app) : app));
   await tester.pump();
   return router;

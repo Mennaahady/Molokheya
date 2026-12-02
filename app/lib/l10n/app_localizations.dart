@@ -4514,6 +4514,12 @@ abstract class AppLocalizations {
   /// **'Create a free account to subscribe or use a promo code.'**
   String get guestAccountRequiredPlus;
 
+  /// No description provided for @guestAccountRequiredPlusNoCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a free account to subscribe.'**
+  String get guestAccountRequiredPlusNoCode;
+
   /// No description provided for @guestAccountRequiredAssistant.
   ///
   /// In en, this message translates to:

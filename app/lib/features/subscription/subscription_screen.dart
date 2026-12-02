@@ -9,6 +9,7 @@ import '../auth/guest_prompt.dart';
 import 'invite_friends_card.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
+import '../../core/subscription/code_unlocks.dart';
 import '../../core/subscription/subscription_config.dart';
 import '../../core/subscription/subscription_service.dart';
 import '../../core/theme/app_theme.dart';
@@ -141,7 +142,10 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
             _BenefitsSection(l10n: l10n),
             const SizedBox(height: 24),
             if (!isPremium && isGuest)
-              GuestAccountCard(reason: l10n.guestAccountRequiredPlus)
+              GuestAccountCard(
+                  reason: codeUnlocksAllowed
+                      ? l10n.guestAccountRequiredPlus
+                      : l10n.guestAccountRequiredPlusNoCode)
             else if (!isPremium) ...[
               productsAsync.when(
                 loading: () => _PlanPickerSection(
@@ -184,10 +188,12 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
                   child: Text(l10n.restorePurchasesCta),
                 ),
               ),
-              const SizedBox(height: 12),
-              const _PromoCodeSection(),
-              const SizedBox(height: 12),
-              const InviteFriendsCard(),
+              if (codeUnlocksAllowed) ...[
+                const SizedBox(height: 12),
+                const _PromoCodeSection(),
+                const SizedBox(height: 12),
+                const InviteFriendsCard(),
+              ],
             ],
             const SizedBox(height: 12),
             Wrap(

@@ -2502,6 +2502,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Create a free account to subscribe or use a promo code.';
 
   @override
+  String get guestAccountRequiredPlusNoCode =>
+      'Create a free account to subscribe.';
+
+  @override
   String get guestAccountRequiredAssistant =>
       'Create a free account to use the assistant.';
 

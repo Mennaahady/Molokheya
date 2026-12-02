@@ -2551,6 +2551,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'اعمل حساب مجاني عشان تشترك أو تستخدم كود.';
 
   @override
+  String get guestAccountRequiredPlusNoCode => 'اعمل حساب مجاني عشان تشترك.';
+
+  @override
   String get guestAccountRequiredAssistant =>
       'اعمل حساب مجاني عشان تستخدم المساعد.';
 

@@ -869,6 +869,7 @@
   "guestCardBody": "اعمل حساب مجاني عشان خطتك تفضل معاك لو بدلت التليفون، وعشان تستخدم ملوخية+ والمساعد.",
   "guestCreateAccountCta": "اعمل حساب مجاني",
   "guestAccountRequiredPlus": "اعمل حساب مجاني عشان تشترك أو تستخدم كود.",
+  "guestAccountRequiredPlusNoCode": "اعمل حساب مجاني عشان تشترك.",
   "guestAccountRequiredAssistant": "اعمل حساب مجاني عشان تستخدم المساعد.",
   "guestSignOutWarning": "لو خرجت كضيف خطتك على التليفون هتتمسح. اعمل حساب الأول عشان تحتفظ بيها.",
   "authLinkSuccess": "حسابك جاهز. خطتك اتحفظت فيه.",
