@@ -39,6 +39,24 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
   bool _marketingOptIn = false;
   String? _errorMessage;
 
+  // Services are read from the app's container, not through `ref`. A
+  // successful sign-in makes app.dart swap this screen out, so by the time an
+  // `await signIn...` returns the widget is often already disposed and
+  // `ref.read` throws. Every write that runs after the await (consent, the
+  // waitlist reward, the sign-up event) was silently lost that way in builds
+  // up to 1.0.1. The container outlives the screen, and reading from it on
+  // demand means nothing is built just by showing the form.
+  late final ProviderContainer _providers;
+  AuthService get _auth => _providers.read(authServiceProvider);
+  FirestoreService get _firestore => _providers.read(firestoreServiceProvider);
+  Analytics get _analytics => _providers.read(analyticsProvider);
+
+  @override
+  void initState() {
+    super.initState();
+    _providers = ProviderScope.containerOf(context, listen: false);
+  }
+
   @override
   void dispose() {
     _emailController.dispose();
@@ -79,9 +97,9 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
   }) async {
     if (!isNewAccount) return;
     try {
-      final auth = ref.read(authServiceProvider);
+      final auth = _auth;
       final uid = auth.currentUid;
-      final firestore = ref.read(firestoreServiceProvider);
+      final firestore = _firestore;
       if (termsAccepted) {
         await firestore.recordSignUpConsent(uid: uid, marketingOptIn: _marketingOptIn);
       }
@@ -223,7 +241,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
   }
 
   void _log(String name, [Map<String, Object> parameters = const {}]) =>
-      ref.read(analyticsProvider).log(name, parameters);
+      _analytics.log(name, parameters);
 
   /// After any successful sign-in, sign-up or link: the event, and in link
   /// mode the way back out of this screen (app.dart swaps screens by itself
@@ -250,7 +268,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
       _errorMessage = null;
     });
     try {
-      await ref.read(authServiceProvider).signInAsGuest();
+      await _auth.signInAsGuest();
       _log(AnalyticsEvents.guestStarted);
       // currentUserProvider emits the guest and app.dart opens the app.
     } catch (e) {
@@ -298,7 +316,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
     });
 
     try {
-      final authService = ref.read(authServiceProvider);
+      final authService = _auth;
       if (widget.linkMode) {
         await authService.linkWithEmail(
           email: _emailController.text.trim(),
@@ -348,7 +366,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
       _errorMessage = null;
     });
     try {
-      final auth = ref.read(authServiceProvider);
+      final auth = _auth;
       final isNewAccount =
           widget.linkMode ? await auth.linkWithGoogle() : await auth.signInWithGoogle();
       await _recordConsent(isNewAccount: isNewAccount, termsAccepted: _isSignUp);
@@ -370,7 +388,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
       _errorMessage = null;
     });
     try {
-      final auth = ref.read(authServiceProvider);
+      final auth = _auth;
       final isNewAccount =
           widget.linkMode ? await auth.linkWithApple() : await auth.signInWithApple();
       await _recordConsent(isNewAccount: isNewAccount, termsAccepted: _isSignUp);
